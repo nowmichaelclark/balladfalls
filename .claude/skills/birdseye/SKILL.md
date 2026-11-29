@@ -43,6 +43,16 @@ needs them.
    do with it.
 4. Sort `docs/inbox.md`. Each line becomes an item, stays, or leaves. Ask
    Mikey before you delete a line.
+   - **Research ideas** are the lines that start with "Scout", "Radar" or
+     "Lab". You judge them, not Mikey. Pick the best one to three. For each,
+     ask Mikey one plain question: what it makes better in the app, what it
+     costs, and your recommendation, for example "Try a cheaper reverb? It
+     could free 20 voices on phones. I recommend yes." Mikey never designs
+     the test. On yes, queue a Research item "Lab: <idea>" with the test
+     from the line. A lab that won becomes a Build item the same way. On no,
+     delete the line.
+   - If there are no research ideas and the last scout is more than four
+     weeks old, queue a Research item "Scout: <the hardest area>".
 5. Ask Mikey the open taste questions (`docs/notes/for-mikey.md`,
    `docs/ALBUMS.md`), with options and a recommendation. Write a decision
    only after he agrees. Make it one dated line in `docs/DECISIONS.md`,

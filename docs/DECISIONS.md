@@ -112,6 +112,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## How the project runs
 
+- 2026-11-29 -- **Up to three sessions at once,** when `/cycle start` starts them: at most one code session (Build, Fix, Tune), Research and Hygiene beside it, Bird's-eye alone. Otherwise one session at a time, as in Broken Friends (R27).
 - 2026-11-26 -- **The repo was slimmed after 1.0 with Broken Friends' habits:** the finished docs out (`docs/archived.txt`), the queue's status table, the briefs, the inbox and the toolbox (balladfalls #9 to #11).
 - 2026-11-26 -- **Ears folds into Research:** a Research session measures his records with `tools/ears/` and writes the findings in the wiki.
 - 2026-11-26 -- **No baked design spec is kept.** `design/test-kit/bake.mjs` makes one when a Painter session needs it.

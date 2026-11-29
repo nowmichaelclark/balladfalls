@@ -54,6 +54,14 @@ behind, so go to the place where news first appears:
   releases, merged changes and open proposals: `gh release list -R <repo>`,
   `gh pr list -R <repo> --state merged`. Read the newest release notes of
   Chrome, Firefox and Safari for audio, AudioWorklet and WebAssembly.
+- **If `gh` fails** (a cloud session often has no access to other
+  repos), use the public REST API with `curl`. It allows about 60 calls an
+  hour, so keep them few:
+  `https://api.github.com/repos/<owner>/<repo>/releases?per_page=5`, and
+  `.../pulls?state=closed&sort=updated&direction=desc&per_page=30` (keep
+  the ones with a recent `merged_at`). `git ls-remote --tags <url>` also
+  works. Crates: `curl -A research https://crates.io/api/v1/crates/<name>`.
+  Papers: `https://export.arxiv.org/api/query?search_query=cat:<cat>&sortBy=submittedDate&sortOrder=descending`.
 - **The craft.** For a sound or a method, read the newest papers (arXiv
   `cs.SD` and `eess.AS`, DAFx, ISMIR) and the posts and talks of the people
   who make it.

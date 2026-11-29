@@ -21,10 +21,10 @@ result that an item needs. This session changes no app code and no core.
    `gh repo clone nowmichaelclark/wiki ~/dev/wiki`.
 3. Find two or three sources: papers, open-source code, articles. Note the
    method, the cost and the license of each.
-4. Write the article in the wiki's style (`~/dev/wiki/CLAUDE.md`). Never
-   invent a source. If you cannot check a fact against a page that you
-   read, leave it out.
-5. Run the wiki's check. Then commit and push the wiki.
+4. Write the article with `~/dev/wiki/.claude/skills/write-article/SKILL.md`.
+   Never invent a source. If you cannot check a fact against a page that
+   you read, leave it out.
+5. Follow the wiki's `finish` skill (`~/dev/wiki/.claude/skills/finish/SKILL.md`).
 6. Link the article from the item, or from `docs/inbox.md`.
 
 ## Measuring a record

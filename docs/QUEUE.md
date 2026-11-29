@@ -1,11 +1,11 @@
 # The queue
 
-The brain writes this queue for Claude Code (the hands). Work from the top
-down. The queue holds only what is live: the status, the standing rules, the
+A Bird's-eye session writes this queue. Every other session works from the
+top down. The queue holds only what is live: the status, the standing rules, the
 open items, the known issues and the merge policy. A finished item leaves
 this file: its PR keeps the text, and `docs/DONE.md` has its line.
 `docs/README.md` is the map of all the docs. Mikey listens later, to albums
-that the brain builds from `docs/DONE.md`.
+that a Bird's-eye session builds from `docs/DONE.md`.
 
 ## Status
 
@@ -30,13 +30,12 @@ first ready line.
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | ready, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
-The session types are in `docs/briefs/README.md`. Write ideas for later in
+The session types are the skills in `.claude/skills/` (`/cycle` lists them). Write ideas for later in
 `docs/inbox.md`, one line each.
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
-`core/`, and core-track items do not wait for the app (`docs/BRAIN.md`, "Two
-tracks").
+`core/`, and core-track items do not wait for the app (`.claude/skills/birdseye/vibes-and-tracks.md`).
 
 ## Standing rules, for every item
 
@@ -104,7 +103,7 @@ tracks").
   change adds work on the audio thread, report the baseline's costs and keep
   them within 5%, unless the PR says why.
 - **Sound items** name two corpus loops (corpus seed 20261009) that draw the
-  new sound, with a time, in their line in `docs/DONE.md`. Then the brain can
+  new sound, with a time, in their line in `docs/DONE.md`. Then Bird's-eye can
   build the album without a search.
 
 ### Taste and decisions
@@ -133,7 +132,7 @@ tracks").
 ## K1. The app keeps a code's version
 
 Not written yet. The known issue "The app drops a code's version" (below)
-says what is wrong. The brain writes this item before any new sound joins.
+says what is wrong. Bird's-eye writes this item before any new sound joins.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

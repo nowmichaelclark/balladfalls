@@ -2,8 +2,63 @@
 
 A tool is a thing that a session runs to see, test, measure or make
 something without Mikey. Each tool's own header says how to run it and
-what it checks. `AGENTS.md`, "Build and test", names the ones that CI and
-the gate run.
+what it checks. "Build and test" below names the ones that CI and the gate
+run.
+
+## Build and test
+
+- **Page:** run `python3 -m http.server 8000`, then open
+  <http://localhost:8000>. ES modules do not load over `file://`.
+- **The gate** (item 103): `tools/gate.sh` runs what CI holds a merge to.
+  Its parts are `core`, `sketch`, `node`, `baseline` and `docs`. The slow
+  renders are the nightly's (`.github/workflows/nightly.yml`) and hold
+  nothing. CI's run is the gate (Mikey, 2026-11-17). Run a part locally
+  only to find a failure. Never run two heavy checks at once (about 7 GB).
+- **The long pieces:** the full check is CI's `longform` workflow, in
+  shards, against the table of `main`. The commands are
+  `node tools/longform.mjs --shard`, `--merge` and `--against`.
+- **Tests** (Node 22): `worklet`, `core-host`, `data`, `dials`, `fit`,
+  `golden`, `picks`, `quality` and `player`. Run each as
+  `node test/<name>.test.mjs`. Some read what the generator decides, and so
+  do `stats`, `dials`, `gen-golden` and `octave` (`tools/gen-lib.mjs`).
+  They need the tools' build first: `tools/build-core.sh --tools`.
+- **Generation goldens** (item 77): `node tools/gen-golden.mjs --check`.
+  After a change that must move what is generated, run it without
+  `--check`. Say in the PR which cases moved.
+- **What a loop draws with nothing picked, and what never comes** (item
+  117): `node tools/unasked.mjs`. The gate runs it with `--check`.
+- **Balance lock:** `node tools/stats.mjs --check`. **Core baseline:**
+  `node tools/baseline.mjs`. Use `--update` on purpose, and say what moved.
+- **Core:** `tools/build-core.sh` rebuilds `js/dlplayer.wasm`. With
+  `--check` it proves that the file matches the source. Run
+  `cd core && cargo test --locked` for the tests, and
+  `tools/golden.sh --strict <target>` for the golden renders.
+  `core/AGENTS.md` has more.
+- **Measuring:** `tools/measure.mjs` (on the player, in Node: loudness, the
+  voice probe, refusals, endings), `tools/perf.mjs` and `tools/views.mjs`.
+  Usage is in the standing rules of the queue and in the file headers.
+  `node tools/rows.mjs` checks each control of the app on the player.
+  `--long` adds the minute of the length slider.
+- **Accessibility** (item 114): `node tools/a11y.mjs` (Playwright's
+  Chromium). CI's `a11y` job in the export workflow runs it. It is not the
+  gate, because it takes minutes and needs a browser.
+- **The old address** (session 31a): `old-address/` is its own Worker,
+  deployed under the old name `driftloom`. It sends every path on to the
+  new address. `test/old-address.test.mjs` checks it in Node.
+  `node tools/old-address.mjs` checks it in Chromium: an installed app is
+  sent on and its Library moves. CI's `move` job in the export workflow
+  runs it.
+- **Icons** (item 120): `node tools/icons.mjs` makes every size from
+  `icons/icon.svg`. `--check` tests the safe zones. It needs ImageMagick 7
+  with librsvg.
+- **Docs:** `node tools/check-docs.mjs`. It also checks the skills in
+  `.claude/skills/`.
+- **Android** (item 107): `cd android && ./gradlew assembleDebug`. It needs
+  the NDK that `android/gradle.properties` pins, and rustup.
+  `android/native/build.sh` builds the core native. Run
+  `cd android/native && cargo test` for its tests. `android/README.md` says
+  the rest. CI builds it on PRs that touch `android/` or the files of the
+  app (`.github/workflows/android.yml`). It is not part of the gate yet.
 
 ## The tools
 

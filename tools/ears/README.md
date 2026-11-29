@@ -2,7 +2,7 @@
 
 Measuring records and Ballad Falls renders the same way. Built by the ears
 sessions; since 2026-11-26 Research sessions run them
-(`docs/briefs/research.md`). What they found, and each measure's limits,
+(`.claude/skills/research/SKILL.md`). What they found, and each measure's limits,
 are on the wiki's "Ballad Falls/What the ears found" and its subpages. Python needs
 `pip install --break-system-packages librosa soundfile` and ffmpeg; the
 renderer needs Playwright's Chromium. Run everything from a working folder

@@ -84,9 +84,8 @@ active voice and simple words. The rules and a scanner are in the
 
 Session types. Mikey starts each one. The model and effort are in the skill.
 
-- `/cycle`: pick the next type from the queue's status. `/cycle start` runs
-  up to three at once. It holds the cycle
-  and the rules of every session.
+- `/cycle`: pick the next type from the queue's status. It holds the cycle
+  and the rules of every session. `/cycle start` runs up to three at once.
 - `/build`: do one queue item: code, checks, PR, merge.
 - `/fix`: show and fix one known issue or a red nightly.
 - `/tune`: turn Mikey's listening notes into data and defaults.

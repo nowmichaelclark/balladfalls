@@ -11,10 +11,10 @@
 # Every row is `name id since`, or for a member taken out
 # `name id since gone` or `name id since gone stand-in`.
 #
-# - **No member is added until the app keeps a code's version** (Mikey,
-#   2026-11-22: "Before first new sound"; docs/notes/105e-page.md): the app
-#   drops it today, so an addition would move every older code played there.
-#   Take this rule out with that fix.
+# - **The app keeps a code's version:** a loop's record holds the version
+#   it was drawn at, and every load, export and re-share asks the core for it
+#   (`dl_play_version`). test/versions.test.mjs plays the 1.0 codes on the
+#   dummy build, a later version, through the page, and holds them.
 # - **Ids are forever.** The id is the name's number in a code, given once
 #   and never changed, reused or taken back, whatever happens to the list's
 #   order elsewhere. A new member takes the next free id of its list. A

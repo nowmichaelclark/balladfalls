@@ -22,6 +22,7 @@ run.
   `node test/<name>.test.mjs`. Some read what the generator decides, and so
   do `stats`, `dials`, `gen-golden` and `octave` (`tools/gen-lib.mjs`).
   They need the tools' build first: `tools/build-core.sh --tools`.
+  `versions` needs the dummy build: `tools/build-core.sh --dummy`.
 - **Generation goldens** (item 77): `node tools/gen-golden.mjs --check`.
   After a change that must move what is generated, run it without
   `--check`. Say in the PR which cases moved.
@@ -77,6 +78,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Use it to | Run | Limits |
 |---|---|---|
 | Build the core to `js/dlplayer.wasm`, or prove it matches the source | `tools/build-core.sh [--check|--tools]` | a line added above shipped code can change the bytes (`core/AGENTS.md`) |
+| Play the 1.0 codes on a later version through the page (records, re-shares, the worklet's and the export's asks) | `tools/build-core.sh --dummy`, then `node test/versions.test.mjs` | the dummy build's members only (`core/tests/dummy/`); one 1.0 code in four |
 | Hold the core's sound to the stored baseline | `node tools/baseline.mjs [--update]` | 40 loops; a change meant to move the sound runs `--update` and says what moved |
 | Check the golden renders on one target | `tools/golden.sh --strict <target>`, `node tools/golden-wasm.mjs` | six targets; each needs its toolchain |
 | Check the generator against the generation goldens | `node tools/gen-golden.mjs [--check]`, `tools/gen-core.sh` | needs `tools/build-core.sh --tools` first |

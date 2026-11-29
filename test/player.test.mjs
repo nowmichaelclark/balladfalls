@@ -182,13 +182,21 @@ function coreNotes(tracks, layer) {
   }));
 }
 
+// The page's record without the share-code version it keeps (the core's
+// spec has no such field: the version is the request's). This build has one
+// version, so the record's is 2 (test/versions.test.mjs plays a later one).
+function drawn(spec) {
+  const { version, ...rest } = spec;
+  return version === 2 ? rest : spec;
+}
+
 // The page's record and notes, and what the player describes, against the
 // core's spec and tracks for the same seed and request.
 function describes(label, x, spec, c) {
   const d = about(x);
   const p = render(spec);
   const made = core.parts(c.seed, c.request);
-  check(`${label}: the page's record is the core's spec`, canonical(spec) === canonical(made.spec), `\n    page ${canonical(spec).slice(0, 300)}\n    core ${canonical(made.spec).slice(0, 300)}`);
+  check(`${label}: the page's record is the core's spec`, canonical(drawn(spec)) === canonical(made.spec), `\n    page ${canonical(drawn(spec)).slice(0, 300)}\n    core ${canonical(made.spec).slice(0, 300)}`);
   check(`${label}: the page's notes are the core's tracks`, LAYERS.every((l) => same(pageNotes(p, l), coreNotes(made, l))));
   check(`${label}: the page's form and choir`, p.form === !!made.form.form && p.choir === !!made.meta.choir && p.totalSteps === made.form.totalSteps && p.stepsPerBar === made.form.stepsPerBar, `${p.form} ${p.choir}`);
   const want = {
@@ -270,7 +278,7 @@ console.log('Every kind of request (the goldens\' cases, a dozen of each set)');
       const spec = edited(c.seed, c.request);
       const made = core.parts(c.seed, c.request);
       const p = render(spec);
-      check(`${c.name}: the page's record is the core's spec`, canonical(spec) === canonical(made.spec), `\n    page ${canonical(spec).slice(0, 400)}\n    core ${canonical(made.spec).slice(0, 400)}`);
+      check(`${c.name}: the page's record is the core's spec`, canonical(drawn(spec)) === canonical(made.spec), `\n    page ${canonical(drawn(spec)).slice(0, 400)}\n    core ${canonical(made.spec).slice(0, 400)}`);
       check(`${c.name}: the page's notes are the core's tracks`, LAYERS.every((l) => same(pageNotes(p, l), coreNotes(made, l))));
     }
   }

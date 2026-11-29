@@ -129,8 +129,9 @@ export function encodeSong(spec) {
 }
 
 // A code's request as the core wrote it: its asks (js/request.js reads
-// them) and its edits, with its version apart. A code's loop is drawn at
-// its version; this build's version is the only one so far.
+// them, its version among them) and its edits. A code's loop is drawn at
+// its version, and its record keeps it, so a later build that adds members
+// plays it as it was and shares it again as the same code.
 function split(text) {
   const asks = [];
   const edits = {};
@@ -138,7 +139,6 @@ function split(text) {
     const eq = item.indexOf('=');
     const name = item.slice(0, eq < 0 ? item.length : eq);
     const value = eq < 0 ? '' : item.slice(eq + 1);
-    if (name === 'version') continue;
     if (!name.startsWith('edit.')) { asks.push(item); continue; }
     const edit = name.slice(5);
     const [kind, layer] = edit.split('.');

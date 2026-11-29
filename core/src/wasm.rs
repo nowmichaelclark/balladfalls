@@ -666,6 +666,24 @@ mod player {
         *request() = request().with_theme(seed);
     }
 
+    /// Draw the next `dl_play_load` at share-code version `version`
+    /// (`Request::with_version`): a loop keeps the version it was made at,
+    /// so a later build that adds members still plays it as it was. Left
+    /// unasked, the loop is drawn at this build's newest (`dl_code_newest`).
+    /// 1 if this build has that version.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_version(version: u32) -> u32 {
+        take(request().with_version(version))
+    }
+
+    /// This build's newest share-code version (`data/codes.txt`): the version
+    /// a loop is drawn at when its request asks none. The page keeps it in a
+    /// new loop's record.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_code_newest() -> u32 {
+        crate::generator::data::CODE_NEWEST
+    }
+
     /// Ask the next `dl_play_load` for a piece `bars` bars long, or Endless
     /// with `bars` infinite (`Request::with_length`). 1 if it
     /// can be met.

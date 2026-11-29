@@ -15,7 +15,7 @@ and what needs a decision. Say in the PR that there is a note.
 
 The notes here now:
 
-- `105e-page.md`: what the code freeze still needs from the page (open).
+- `105e-page.md`: what the code freeze still needs from the page (point 2 open).
 - `107-reproducible.md`: how the Android build is made reproducible (the
   record that the `fdroid` workflow and `android/native/build.sh` point to).
 - `113-fewer-words.md`: Mikey's choices for the app's words, and how the

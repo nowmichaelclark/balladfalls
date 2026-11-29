@@ -307,6 +307,8 @@ class DriftloomCore extends AudioWorkletProcessor {
     if (!core || !a) return;
     let refused = 0;
     const take = (ok) => { if (!ok) refused++; };
+    // The share-code version it was made at, first.
+    if (a.version != null) take(core.dl_play_version(a.version));
     // Each vibe with its weight, or none (a listener's pick), and the tempo.
     for (const [i, w] of a.vibes || []) take(w == null ? core.dl_play_vibe(i) : core.dl_play_weight(i, w));
     if (a.tempo) take(core.dl_play_ask_tempo(a.tempo[0], a.tempo[1]));

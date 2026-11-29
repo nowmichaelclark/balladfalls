@@ -225,6 +225,30 @@ pub extern "C" fn dl_player_ask_tempo(player: *mut Engine, lo: f64, hi: f64) -> 
     }
 }
 
+/// Draw the next `dl_player_load` at share-code version `version`
+/// (`Request::with_version`): a loop keeps the version it was made at, so a
+/// later build that adds members still plays it as it was. Null if this
+/// build has that version; else the line saying why not, and the request is
+/// left as it was.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_version(player: *mut Engine, version: u32) -> *const c_char {
+    let Some(e) = engine(player) else { return line("") };
+    match e.request.with_version(version) {
+        Ok(r) => {
+            e.request = r;
+            ptr::null()
+        }
+        Err(why) => line(why),
+    }
+}
+
+/// This build's newest share-code version (`data/codes.txt`): the one a
+/// loop is drawn at when its request asks none.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_newest() -> u32 {
+    crate::generator::data::CODE_NEWEST
+}
+
 /// Pin setting `number` at `value` for the next `dl_player_load`
 /// (`Request::with_pin`, `request::Pins`: a word by its place in
 /// the pin's list). Null if it can be met; else the line saying why not,

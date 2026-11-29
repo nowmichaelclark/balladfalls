@@ -76,6 +76,7 @@ export function ask(x, a) {
   let refused = 0;
   const take = (ok) => { if (!ok) refused++; };
   if (!a) return 0;
+  if (a.version != null) take(x.dl_play_version(a.version));
   for (const [i, w] of a.vibes || []) take(w == null ? x.dl_play_vibe(i) : x.dl_play_weight(i, w));
   if (a.tempo) take(x.dl_play_ask_tempo(a.tempo[0], a.tempo[1]));
   for (const [i, v] of a.pins || []) take(x.dl_play_pin(i, v));

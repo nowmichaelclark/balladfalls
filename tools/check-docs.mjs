@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// The live docs stay small (docs/BRAIN.md, "The docs stay small"): each role
-// loads only its own docs, and the claude.ai Project syncs a few of them, so
-// every one has a size limit. Over a limit, the fix is to take what is
-// finished out of the live docs, not to raise the limit. It also checks that
-// every pointer into docs/ and design/ resolves (docs/archived.txt).
+// The live docs stay small (/cycle, "Rules of every session"): each session
+// type loads only its own docs, so every one has a size limit. Over a limit,
+// the fix is to take what is finished out of the live docs, not to raise the
+// limit. It also checks that every pointer into docs/ and design/ resolves
+// (docs/archived.txt), and the skills in .claude/skills/ (as Broken Friends'
+// tools/check-docs.py does): a size limit for each file, the frontmatter, the
+// model and effort of a session skill, and every repo path that a skill names.
 //
 //   node tools/check-docs.mjs          check the limits (CI runs this)
 //   node tools/check-docs.mjs --list   print the size of every live doc too
@@ -11,7 +13,7 @@
 // A KB is 1024 bytes. Exits 1 if a file is over its limit or missing, or a
 // pointer is broken.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,10 +21,10 @@ import { fileURLToPath } from 'node:url';
 const KB = 1024;
 // File -> limit in KB. docs/README.md is the map of who reads what.
 const LIMITS = {
-  'AGENTS.md': 9, // 6 until the voice rules shared with Broken Friends (2026-11-26)
+  'AGENTS.md': 6,
   'core/AGENTS.md': 10,
   'docs/QUEUE.md': 80,
-  'docs/BRAIN.md': 50,
+  'docs/BRAIN.md': 12,
   'docs/DECISIONS.md': 40,
 };
 const LIVE = ['CLAUDE.md', 'README.md', 'ROADMAP.md', 'docs/README.md', 'docs/DONE.md', 'docs/CORE.md',
@@ -61,7 +63,85 @@ if (process.argv.includes('--list')) {
   for (const file of LIVE) if (existsSync(join(root, file))) console.log(`         ${file.padEnd(20)} ${kb(size(file))}`);
 }
 if (failed) {
-  console.error('\nA live doc is over its limit: take the finished parts out (docs/BRAIN.md, "The docs stay small").');
+  console.error('\nA live doc is over its limit: take the finished parts out. Do not raise the limit.');
+}
+
+// The skills (.claude/skills/<name>/SKILL.md), as Broken Friends checks them.
+const SKILL_MD = 6; // KB for each SKILL.md
+const SKILL_MD_OWN = { cycle: 8 }; // a SKILL.md that has a reason to be larger
+const SKILL_OTHER = 8; // KB for each other .md file in a skill folder
+const SESSION_SKILLS = new Set(['build', 'fix', 'tune', 'hygiene', 'research', 'birdseye']);
+// A repo path in backticks that a skill, AGENTS.md or the docs map names.
+const REPO_PATH = /`((?:\.claude|\.github|docs|core|tools|js|data|test|design|android|css|icons|fastlane|old-address)\/[^`\s]*|AGENTS\.md|CLAUDE\.md|README\.md|ROADMAP\.md|CHANGELOG\.md|sw\.js|wrangler\.jsonc)`/g;
+const skillProblems = [];
+const skillRows = [];
+function checkSize(rel, limit) {
+  const bytes = size(rel);
+  skillRows.push(`${rel.padEnd(46)} ${kb(bytes)}  (limit ${limit} KB)`);
+  if (bytes > limit * KB) skillProblems.push(`${rel} is ${(bytes / KB).toFixed(1)} KB (limit ${limit} KB)`);
+}
+function frontmatter(rel) {
+  // The simple "key: value" lines between the first two "---" lines, or null.
+  const lines = readFileSync(join(root, rel), 'utf8').split('\n');
+  if (lines[0].trim() !== '---') return null;
+  const meta = {};
+  for (const line of lines.slice(1)) {
+    if (line.trim() === '---') return meta;
+    const m = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
+    if (m) meta[m[1]] = m[2].trim();
+  }
+  return null;
+}
+function checkPaths(rel, onlyNew) {
+  for (const m of readFileSync(join(root, rel), 'utf8').matchAll(REPO_PATH)) {
+    const p = m[1].replace(/[.,:;]+$/, '');
+    if (/[<*{]|NNN|\.\.\./.test(p)) continue; // a pattern, not a file
+    if (onlyNew && !p.startsWith('.claude/')) continue;
+    if (!existsSync(join(root, p))) skillProblems.push(`${rel} names \`${p}\`, which does not exist`);
+  }
+}
+const skillsDir = join(root, '.claude/skills');
+const skillFolders = existsSync(skillsDir)
+  ? readdirSync(skillsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()
+  : [];
+for (const name of skillFolders) {
+  const rel = `.claude/skills/${name}/SKILL.md`;
+  if (!existsSync(join(root, rel))) {
+    skillProblems.push(`.claude/skills/${name} has no SKILL.md`);
+    continue;
+  }
+  checkSize(rel, SKILL_MD_OWN[name] ?? SKILL_MD);
+  for (const other of readdirSync(join(skillsDir, name))) {
+    if (other !== 'SKILL.md' && other.endsWith('.md')) checkSize(`.claude/skills/${name}/${other}`, SKILL_OTHER);
+  }
+  const meta = frontmatter(rel);
+  if (!meta) {
+    skillProblems.push(`${rel} has no frontmatter`);
+    continue;
+  }
+  if (meta.name !== name) skillProblems.push(`${rel}: name is '${meta.name}', not '${name}'`);
+  const desc = meta.description ?? '';
+  if (!desc) skillProblems.push(`${rel} has no description`);
+  else if (!/^["']/.test(desc) && /: | #/.test(desc)) skillProblems.push(`${rel}: an unquoted description must not hold ": " (YAML breaks)`);
+  else if (desc.length > 400) skillProblems.push(`${rel}: the description has ${desc.length} characters (limit 400)`);
+  if (SESSION_SKILLS.has(name)) {
+    if (meta['disable-model-invocation'] !== 'true') skillProblems.push(`${rel}: a session skill needs disable-model-invocation: true`);
+    for (const key of ['model', 'effort']) if (!meta[key]) skillProblems.push(`${rel}: a session skill needs ${key}`);
+  } else if ('disable-model-invocation' in meta) {
+    skillProblems.push(`${rel}: only the session skills disable model invocation`);
+  }
+  for (const other of readdirSync(join(skillsDir, name))) {
+    if (other.endsWith('.md')) checkPaths(`.claude/skills/${name}/${other}`, false);
+  }
+}
+for (const file of ['AGENTS.md', 'docs/README.md', 'docs/QUEUE.md', 'tools/README.md']) checkPaths(file, true);
+if (process.argv.includes('--list')) for (const row of skillRows) console.log(`         ${row}`);
+if (skillProblems.length) {
+  failed = true;
+  for (const p of skillProblems) console.log(`SKILL   ${p}`);
+  if (skillProblems.some((p) => p.includes('limit'))) console.error('\nA skill file is over its limit: take the finished parts out. Do not raise the limit.');
+} else {
+  console.log(`ok      ${skillFolders.length} skills: sizes, frontmatter, names, model and effort, and every path they name`);
 }
 
 // Pointers into docs/ and design/ resolve (the slim after 1.0): every such

@@ -1,0 +1,93 @@
+---
+name: cycle
+description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table.
+---
+
+# The cycle and the rules of every session
+
+A session is one Claude Code session in `~/dev/balladfalls`. Each session
+has one type. The type says what to do and what not to do.
+
+## Pick the next type
+
+1. Run `git fetch origin`. If this branch is behind `origin/main`, run
+   `git pull --rebase origin main`. The branch has no work of its own yet,
+   so the rebase is safe. After you push, never rebase: merge `main` in
+   (`docs/QUEUE.md`, "The PR").
+2. Read "Status" in `docs/QUEUE.md`. The first ready line names the item
+   and its type.
+3. Tell Mikey in a few lines what is done and which type is next.
+4. Tell Mikey to type `/<type>` (the table below). Each type sets its own
+   model and effort. You cannot start it yourself.
+
+If Mikey names a type, use that type.
+
+## The types
+
+| Type | Job | Model, effort | Queue "Type" |
+|---|---|---|---|
+| `/build` | Does one queue item: code, checks, PR, merge | Opus 5.5, medium | Build |
+| `/fix` | Finds, shows and fixes one known issue or a red nightly | Opus 5.5, medium | Fix |
+| `/tune` | Turns Mikey's listening notes into data and defaults | Sonnet 5.5, medium | Tune |
+| `/hygiene` | Docs, tests, CI, tools, weak spots | Sonnet 5.5, medium | Hygiene |
+| `/research` | Wiki articles, research for an item, records measured | Sonnet 5.5, medium | Research |
+| `/birdseye` | Checks results, red-teams, builds albums, writes the queue | Opus 5.5, high | none |
+
+The model and the effort are in the `model` and `effort` lines of each
+skill. They apply to the turn that the command starts. If you change this
+table, change those lines too. A Build item for `core/` can ask for a
+higher effort in its queue line. Then tell Mikey, so that he can change
+it.
+
+## The cycle
+
+1. **Build:** the ready items of the queue, one PR each.
+2. **Fix:** the known issues and a red nightly, before Mikey listens.
+3. **Hygiene:** clean after the wave: docs, tools, the inbox's new lines.
+4. **Mikey listens:** Bird's-eye builds an album from `docs/DONE.md`.
+   Mikey listens when he likes. Nothing waits on him.
+5. **Tune:** turn his notes into changes. A note that is a bug becomes a
+   known issue for Fix.
+6. **Bird's-eye:** every week, or after Mikey listens. It checks the
+   results, sorts the inbox and writes the next items.
+
+Research has no fixed place. Run it before an item that needs it, or while
+the cycle waits for Mikey. A session can stop early. Then it writes in the
+queue's status which type is next.
+
+## Rules of every session
+
+**Start.**
+
+1. Read `AGENTS.md`, the queue's status, its standing rules, and the skill
+   of your type. If you touch `core/`, read `core/AGENTS.md` too.
+2. Read the open notes in `docs/notes/`, and the last lines of
+   `docs/DONE.md`.
+3. Look at the latest `nightly.yml` run on `main`. A red nightly with a
+   reason in the code comes first (`docs/QUEUE.md`, "Before you start").
+
+**Work.**
+
+- Do the work of your type only. Write ideas for later in `docs/inbox.md`,
+  one line each. If you find work for a different type, add a line there or
+  an item to the queue's status.
+- Look in `tools/README.md` before you check a thing by hand. Make a tool
+  when you do a check the second time.
+- Ask Mikey only about listening and taste (`AGENTS.md`, "How Claude talks
+  to Mikey"). Ask him before you delete or move a file.
+- Do not change the permission settings. If many prompts slow the work,
+  tell Mikey which commands repeat, and let him decide.
+- The docs stay small. `node tools/check-docs.mjs` gives each doc a size
+  limit. If a doc is over its limit, take out the finished parts. Do not
+  raise the limit.
+
+**End.**
+
+1. Write the queue's status again: the line of your item changes or
+   leaves. Name the next type in it.
+2. In the PR body, write one line "Model check". Give the model and the
+   effort of the session. Say if each was enough, too weak, or more than
+   the work needed. Bird's-eye reads these lines and changes the table
+   above.
+3. Follow `/finish` for the PR and the merge.
+4. Tell Mikey to type `/<type>` for the next session.

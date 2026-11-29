@@ -2,7 +2,8 @@
 """Report the cost of the workflow, one line for each week.
 
 This is Broken Friends' tool of the same name (its S-231), for Ballad
-Falls. The brain or a Hygiene session runs it (docs/briefs/hygiene.md).
+Falls. A Bird's-eye or a Hygiene session runs it
+(.claude/skills/hygiene/SKILL.md).
 It needs no packages, only git. It reads the history of the current branch:
 
   python3 tools/workflow-cost.py            the last 8 weeks
@@ -13,15 +14,17 @@ The columns:
 - Docs only: the commits that change only docs. A file is a doc if its
   name ends in ".md", or if it is in docs/ or design/. Merge commits
   are not counted.
-- Read before work: the words that a hands session reads before it
-  starts: CLAUDE.md, AGENTS.md, docs/QUEUE.md and the longest brief in
-  docs/briefs/.
+- Read before work: the words that a session reads before it starts:
+  CLAUDE.md, AGENTS.md, docs/QUEUE.md, the cycle skill and the longest
+  session skill (.claude/skills/*/SKILL.md). Before the skills
+  (2026-11-29), it was docs/briefs/README.md and the longest brief in
+  docs/briefs/. Old commits still count that folder.
 - Status lines: the lines of the queue's "## Status" section (the cap is
   40, as tools/check-docs.mjs holds it), and the queue's words.
 
 The sizes are those of the last commit of the week. A week is Monday
 to Sunday, by commit date. If a number climbs two weeks in a row, the
-report says so. Then the brain queues a Hygiene session.
+report says so. Then Bird's-eye queues a Hygiene item.
 """
 import argparse
 import datetime as dt
@@ -35,7 +38,7 @@ READ_FIRST = [
     "AGENTS.md",
     "docs/QUEUE.md",
 ]
-BRIEFS = "docs/briefs/"
+BRIEFS = ["docs/briefs/", ".claude/skills/"]
 QUEUE = "docs/QUEUE.md"
 STATUS_CAP = 40  # the same as STATUS_LINES in tools/check-docs.mjs
 
@@ -81,13 +84,23 @@ def sizes(commit):
     """Words before work, the longest brief, status lines, queue words."""
     words = sum(len(show(commit, p).split()) for p in READ_FIRST)
     try:
-        listed = git("ls-tree", "--name-only", commit, BRIEFS).split()
+        listed = git("ls-tree", "-r", "--name-only", commit, "--", *BRIEFS).split("\n")
     except subprocess.CalledProcessError:
         listed = []
-    briefs = [p for p in listed if p.endswith(".md") and not p.endswith("README.md")]
-    longest = max(briefs, key=lambda p: len(show(commit, p).split()), default="")
+    briefs = [
+        p for p in listed
+        if (p.startswith("docs/briefs/") and p.endswith(".md"))
+        or p.endswith("/SKILL.md")
+    ]
+    # A session reads the cycle skill (or the old briefs README) and its own.
+    cycle = ".claude/skills/cycle/SKILL.md"
+    others = [p for p in briefs if p != cycle and not p.endswith("briefs/README.md")]
+    longest = max(others, key=lambda p: len(show(commit, p).split()), default="")
     words += len(show(commit, longest).split()) if longest else 0
-    words += len(show(commit, BRIEFS + "README.md").split())
+    if cycle in briefs:
+        words += len(show(commit, cycle).split())
+    elif "docs/briefs/README.md" in briefs:
+        words += len(show(commit, "docs/briefs/README.md").split())
     queue = show(commit, QUEUE)
     return words, longest, status_lines(queue), len(queue.split())
 

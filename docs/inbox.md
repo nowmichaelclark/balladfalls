@@ -13,3 +13,4 @@ Broken Friends' `plan/inbox.md`.
 - A native Android app's own audio (AAudio through Oboe, a fast core, a high priority) belongs to its platform phase.
 - The melody twang (Mikey, 2026-11-11: after 1.0): batch 6's twang voice playing the tune, beside session 09's chord twang.
 - A sketch voice for a layer (`docs/archive/notes/83-sketch-voice.md`): option 1, sketches stay channel sources until an ears session needs a voice's note-by-note play (brain, 2026-10-31).
+- Hygiene: `docs/DECISIONS.md` is 39.9 KB of its 40 KB, and Bird's-eye reads it all. Keep one line per decision that still binds. Move the reasons and the history to the wiki page "Ballad Falls/Why it was decided" (2026-11-29).

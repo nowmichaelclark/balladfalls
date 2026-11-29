@@ -146,7 +146,7 @@ version runs.
 - `AGENTS.md`: the guide for anyone who works on the code.
 - `docs/README.md`: the map of the docs, and who reads each one.
 - `docs/QUEUE.md`: the work that is next, and its rules.
-- `docs/DECISIONS.md`: what Mikey decided, and why.
+- `docs/DECISIONS.md`: what Mikey decided (the reasons are in the wiki).
 - `ROADMAP.md`: what is ahead, and what was decided against.
 - `CHANGELOG.md`: what changed for listeners.
 - The [Workshop Wiki](https://nowmichaelclark.github.io/wiki/), folder

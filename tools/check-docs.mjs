@@ -26,7 +26,7 @@ const LIMITS = {
   'docs/QUEUE.md': 32, // every session reads it (status, rules, its item)
   'docs/notes/for-mikey.md': 20,
   'docs/BRAIN.md': 12,
-  'docs/DECISIONS.md': 40,
+  'docs/DECISIONS.md': 24,
 };
 const LIVE = ['CLAUDE.md', 'README.md', 'ROADMAP.md', 'docs/README.md', 'docs/DONE.md', 'docs/CORE.md',
   'docs/MOODS.md', 'docs/VIBES.md', 'docs/ALBUMS.md', 'docs/PAINTER.md'];

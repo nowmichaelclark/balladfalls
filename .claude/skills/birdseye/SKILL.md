@@ -46,7 +46,8 @@ needs them.
 5. Ask Mikey the open taste questions (`docs/notes/for-mikey.md`,
    `docs/ALBUMS.md`), with options and a recommendation. Write a decision
    only after he agrees. Make it one dated line in `docs/DECISIONS.md`,
-   under its topic, in his words.
+   under its topic, in his words. Put the reasons in the wiki page
+   "Ballad Falls/Why it was decided", not in the repo.
 6. Build a listening album for what changed
    (`.claude/skills/birdseye/albums.md`). Mikey listens when he likes.
 7. Check the way of working: the cycle and the model table in `/cycle`.

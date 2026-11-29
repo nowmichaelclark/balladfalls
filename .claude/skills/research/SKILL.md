@@ -42,6 +42,32 @@ then "how does this record differ from Ballad Falls?"
    `tools/ears/data.csv` if they are new rows.
 5. Never build a sound in the app. Sketch it offline. Bird's-eye queues it.
 
+## Find what is new
+
+Your training data stops months before today. Never trust memory for what
+is current. Look at the sources themselves. Search results can be days
+behind, so go to the place where news first appears:
+
+- **The platform.** Use `gh` for the specs and tools that the app stands
+  on: the Web Audio API (`WebAudio/web-audio-api`), WebAssembly
+  (`WebAssembly/proposals`) and Rust (`rust-lang/rust`). Read the newest
+  releases, merged changes and open proposals: `gh release list -R <repo>`,
+  `gh pr list -R <repo> --state merged`. Read the newest release notes of
+  Chrome, Firefox and Safari for audio, AudioWorklet and WebAssembly.
+- **The craft.** For a sound or a method, read the newest papers (arXiv
+  `cs.SD` and `eess.AS`, DAFx, ISMIR) and the posts and talks of the people
+  who make it.
+- **Recent code.** Search GitHub for new repos and commits that solve the
+  same problem (`gh search repos <words> --sort updated`).
+- **Fresh search.** Use extended web search with the year and the month
+  in the query, and look at the date of each result.
+
+Write the date of each new fact. A fact from a preprint, a pull request
+or a blog post is new, not settled. Mark it `[unverified]` until a test or
+a render in this repo shows it. A new method goes to the queue only as an
+item with checks. Background articles in the wiki use settled sources only
+(`write-article`). Put new findings in the project article, with dates.
+
 ## Rules
 
 - The wiki has its own writing rules. The plain style of this repo

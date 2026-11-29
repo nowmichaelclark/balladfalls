@@ -40,7 +40,7 @@ problems better than we do now. It changes no app code and no core.
 5. **Rank and keep five at most.** Rank by the gain for the cost. A
    surprise idea from outside the field is welcome if its test is cheap.
 6. **Write the shortlist.** Add one line for each candidate to
-   `docs/inbox.md`: `- Scout YYYY-MM-DD: <technique> for <problem>
+   `docs/inbox.md`: `- Scout YYYY-MM-DD: <technique, or own idea> for <problem>
    (<source URL>, <date>). Test: <cheap test>. [unverified]`. If a
    technique needs explaining, write a wiki article with
    `~/dev/wiki/.claude/skills/write-article/SKILL.md`. Make one docs-only
@@ -50,9 +50,13 @@ problems better than we do now. It changes no app code and no core.
 
 ## Rules
 
-- Your training data is months old. Find each candidate in a source that
-  you read in this session, with its date. Never suggest one from memory
-  alone.
+- Your training data is months old. A candidate from the field needs a
+  source that you read in this session, with its date. Never present one
+  from memory as current.
+- Your own ideas are welcome: a new combination of methods, a trick that
+  fits our sizes and limits, a piece of math that you work out. Mark such a
+  candidate "own idea". Say the reasoning behind it, and name what you read
+  that is close to it. An own idea always goes to lab mode first.
 - A candidate is a proposal. It goes into the queue only when `/birdseye`
   makes an item for its test.
 - Never build a sound in the app. Sketch it offline. Mikey's ears decide.

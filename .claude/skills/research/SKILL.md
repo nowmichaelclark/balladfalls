@@ -1,7 +1,7 @@
 ---
 name: research
 description: Use when Mikey starts a Research session. Writes what is known as articles in the Workshop Wiki, researches before a queue item, and measures records that Mikey loves against Ballad Falls with tools/ears/. With lab, tests one idea with a prototype and a measurement. With scout, looks for new techniques, math and tools that could beat what the app does now. Changes no app code.
-argument-hint: "[a question, scout [area], or lab <idea>]"
+argument-hint: "[a question, scout [area], or lab [idea]]"
 disable-model-invocation: true
 model: claude-sonnet-5-5
 effort: medium
@@ -22,8 +22,9 @@ instead of the steps below. Read "Find what is new" first.
 
 ## Lab mode
 
-If Mikey starts the session with `lab` (`/research lab <idea>`), follow
-`.claude/skills/research/lab.md` instead of the steps below.
+If Mikey starts the session with `lab` (`/research lab`, with or without an
+idea), follow `.claude/skills/research/lab.md` instead of the steps below.
+A row or item whose name starts with "Lab:" or "Scout:" uses that mode.
 
 ## Steps
 

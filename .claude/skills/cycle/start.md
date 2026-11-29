@@ -1,0 +1,50 @@
+# Start mode: up to three sessions at once
+
+Mikey starts it with `/cycle start`, or `/cycle start <types>` (for example
+`/cycle start fix research`). This session is the conductor. It starts the
+sessions as fresh sessions, watches them and reports. It does no work of a
+type itself. It works only in the Claude desktop app, which can start
+sessions. If you cannot start a session, say so, and give Mikey the
+commands to type.
+
+## The rules (Mikey, 2026-11-29, `docs/DECISIONS.md`)
+
+- **Three sessions at most** at the same time.
+- **One code session at most.** `/build`, `/fix` and `/tune` change the
+  app, the core or the data, and bump `BUILD` and `CACHE`. Only one of them
+  runs at a time.
+- **`/research` and `/hygiene` can run beside it.** Research writes the
+  wiki and sketches offline. Beside a code session, Hygiene changes docs
+  and tools only, not the app, the core or the data.
+- **`/birdseye` runs alone.** It is a talk with Mikey, and it changes the
+  queue that the others read.
+- **No shared files.** Before you start two sessions, write down the
+  files that each one will change. If they share one, start only the first.
+  Each session opens its own PR from the latest `main`.
+
+## Steps
+
+1. Run `git fetch origin`. If this branch is behind `origin/main`, run
+   `git pull --rebase origin main`. Read "Status" in `docs/QUEUE.md`.
+2. Pick the sessions. If Mikey named types, use them, if the rules allow
+   it. If not, take the first ready line, then add up to two that can run
+   beside it and have ready work. Name the item of each one.
+3. Show Mikey a short table: each session, its item, its model and effort
+   (the table in `SKILL.md`), and why it is safe beside the others. Say that
+   each session uses usage. Then start them. Do not wait for an answer,
+   because Mikey asked for the start.
+4. Start each one as a fresh session in its own worktree, with the model
+   and the effort of the table. Give it this brief, filled in:
+   "You are a <type> session for <item>. Read
+   `.claude/skills/<type>/SKILL.md` and follow it. Other sessions run at the
+   same time: <types and their files>. Do not change their files. Change
+   only your own line of the queue's status. If you need Mikey, ask him in
+   your own session."
+5. Wait. When a session ends, check its result yourself: its PR, its CI
+   and the merge. A session's own summary is not proof. Tell Mikey in one
+   or two lines. If a session waits for Mikey, tell him which one.
+6. Start nothing new on your own. If a finished session unblocks the next
+   one, tell Mikey, and start it only if he says yes.
+7. When all the sessions end, give the summary: each session, its PR, what
+   is left, and **Weak spots**. Remove the worktrees that are clean and on
+   `main` (the `/hygiene` rule). Offer to archive the finished sessions.

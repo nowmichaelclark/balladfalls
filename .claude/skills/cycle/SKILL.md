@@ -1,12 +1,14 @@
 ---
 name: cycle
-description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table.
+description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table. With start, starts up to three safe sessions at once as fresh sessions.
+argument-hint: "[start [types]]"
 ---
 
 # The cycle and the rules of every session
 
 A session is one Claude Code session in `~/dev/balladfalls`. Each session
-has one type. The type says what to do and what not to do.
+has one type. The type says what to do and what not to do. One session
+runs at a time, or up to three when `/cycle start` starts them.
 
 ## Pick the next type
 
@@ -21,6 +23,12 @@ has one type. The type says what to do and what not to do.
    model and effort. You cannot start it yourself.
 
 If Mikey names a type, use that type.
+
+## Start mode
+
+If Mikey types `/cycle start` (or `/cycle start <types>`), follow
+`.claude/skills/cycle/start.md`. It starts up to three sessions at once as
+fresh sessions, under Mikey's rules there.
 
 ## The types
 

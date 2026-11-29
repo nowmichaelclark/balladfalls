@@ -42,7 +42,10 @@ const RATE = 48000;
 async function bytes() {
   if (IN_NODE) {
     const { readFile } = await import('node:fs/promises');
-    return readFile(new URL('./dlplayer.wasm', import.meta.url));
+    // A test may play another build of the module (test/versions.test.mjs:
+    // the dummy build, a later version).
+    const other = process.env.DL_CORE_WASM;
+    return readFile(other || new URL('./dlplayer.wasm', import.meta.url));
   }
   const { fetchCore, coreUnsupported } = await import('./core.js');
   if (typeof WebAssembly !== 'object' || typeof WebAssembly.Module !== 'function') throw new Error(coreUnsupported() || 'no WebAssembly in this browser');
@@ -79,6 +82,7 @@ const fromUtf8 = new TextDecoder();
 function ask(a) {
   let ok = true;
   const take = (taken) => { if (!taken) ok = false; };
+  if (a.version != null) take(x.dl_play_version(a.version));
   for (const [i, w] of a.vibes || []) take(w == null ? x.dl_play_vibe(i) : x.dl_play_weight(i, w));
   if (a.tempo) take(x.dl_play_ask_tempo(a.tempo[0], a.tempo[1]));
   for (const [i, v] of a.pins || []) take(x.dl_play_pin(i, v));
@@ -169,6 +173,10 @@ function record(asked) {
     layerSeeds: Object.fromEntries(LAYERS.map((l, i) => [l, seeds[i] >>> 0])),
     mutes: Object.fromEntries(LAYERS.map((l) => [l, false])),
     tone: Object.fromEntries(TONE.map((k, i) => [k, tone[i]])),
+    // The share-code version it was drawn at: the one asked (a code's), or
+    // this build's newest. It is kept, so a later build that adds members
+    // still plays it as it was.
+    version: asked.version != null ? asked.version : x.dl_code_newest(),
   };
   // The layers that a code's edits re-rolled. They play whatever their
   // chances draw.

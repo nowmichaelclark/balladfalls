@@ -9,7 +9,7 @@ that a Bird's-eye session builds from `docs/DONE.md`.
 
 ## Status
 
-Updated 2026-11-26. Write this section again each time; do not add to its
+Updated 2026-11-29. Write this section again each time; do not add to its
 end. It holds one line for each open item, and `node tools/check-docs.mjs`
 holds it to 40 lines (as Broken Friends holds `plan/STATE.md`). The full text
 of each item is below. The order of the table is the order of the work.
@@ -25,7 +25,7 @@ first ready line.
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| K1 | The app keeps a code's version (known issue "The app drops a code's version") | Fix | not yet written | **first** after 1.0, before any new sound |
+| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **next** |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | ready, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -129,11 +129,6 @@ on next to the core track, in separate PRs. App-track sessions stay out of
   manifest, Android's one resource, and fastlane's title. It is never in the
   code format.
 
-## K1. The app keeps a code's version
-
-Not written yet. The known issue "The app drops a code's version" (below)
-says what is wrong. Bird's-eye writes this item before any new sound joins.
-
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 
 The Android app is built (`android/README.md`,
@@ -212,11 +207,13 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
-- **The app drops a code's version** (found in #450; Mikey, 2026-11-22:
-  "Before first new sound"). This blocks the first addition after 1.0. No
-  member joins `data/codes.txt` until the app keeps a code's version
-  (`docs/notes/105e-page.md`, point 1). Until then, an addition would move
-  every older code that the app plays.
+- **The export drops an asked journey** (found 2026-11-29, in the fix for
+  K1). `ask` in `js/export-render.js` sends no `dl_play_journey`, but the
+  worklet's `ask` does. So a long piece asked to wander exports as another
+  piece: on seed 20261009 with `length: 128, journey: 'wander'`, the
+  section marks differ (an arc journey happens to match). The fix sends
+  it, and a test holds the three asks (`js/gen.js`, `js/worklet.js`,
+  `js/export-render.js`) to the same calls.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

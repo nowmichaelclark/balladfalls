@@ -107,6 +107,10 @@ pub fn ask(a: &Value) -> Asked {
         }
     };
     let index = |v: &Value| v.u32() as usize;
+    // `dl_play_version`: the version the loop was made at, first.
+    if a.get("version").truthy() {
+        take(r.with_version(a.get("version").u32()), &mut r);
+    }
     for v in a.get("vibes").items() {
         let (i, w) = (index(v.at(0)), v.at(1));
         if w.is_null() {

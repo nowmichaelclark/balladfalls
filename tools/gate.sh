@@ -9,7 +9,7 @@
 #   tools/gate.sh sketch          the same tests and clippy, sketch build
 #   tools/gate.sh node            the Node tests, the generation goldens and
 #                                 the balance lock, on the core's generator
-#                                 (the tools' build: it makes it first)
+#                                 (the tools' and the dummy builds: it makes them first)
 #   tools/gate.sh baseline [PARTS]
 #                                 the core against its baseline ("nothing
 #                                 moved"); PARTS as baseline.mjs --only takes
@@ -55,6 +55,9 @@ node_part() {
   # The tools' build: the generator's parts, for the tests and tools that
   # read them (tools/gen-lib.mjs).
   tools/build-core.sh --tools
+  # The dummy build (a later version), which test/versions.test.mjs plays
+  # the 1.0 codes on.
+  tools/build-core.sh --dummy
   for t in test/*.test.mjs; do
     echo "gate: node $t"
     node "$t"

@@ -94,6 +94,17 @@ const char *dl_player_weight(dl_player *player, const char *id, double weight);
    190. The loop's tempo is drawn across it from the seed. */
 const char *dl_player_ask_tempo(dl_player *player, double lo, double hi);
 
+/* Draw the loop at share-code version `version` (data/codes.txt): a loop
+   keeps the version it was made at, so that a later build, with members
+   added, still plays it as it was. Unasked, the loop is drawn at this
+   build's newest (dl_player_newest). "needs a newer version" past it, "a
+   bad version" before the first (2). */
+const char *dl_player_version(dl_player *player, uint32_t version);
+
+/* This build's newest share-code version: the one a loop is drawn at when
+   no version is asked. A host keeps it in a new loop's record. */
+uint32_t dl_player_newest(void);
+
 /* Pin a named setting (queue item 85b) by its number: the choices from 0
    in data/choices.txt's order, then the settings from 16 (arc.shape,
    arc.period, arc.from, arc.floor, kick.note, kick.short, kick.long,

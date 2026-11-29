@@ -6,7 +6,8 @@
 //   the tempo, the mix and the rest, for the card, the cover, the Library
 //   and a share code;
 // - what was asked of it (the request): vibes, tempo, pins, a theme, a
-//   length, keys, modes, styles, voices and layers;
+//   length, keys, modes, styles, voices and layers, and the share-code
+//   version it is drawn at;
 // - what a listener changed since: a layer re-rolled, the tone, the tempo,
 //   the mutes.
 // This module reads a request (strictly, with the core's own short lines
@@ -128,7 +129,8 @@ export function vibeSelection(selection) {
 // null or a seed, pins null or { name: value } in the pins' order, length
 // null, a number of bars or 'endless', key null or home notes (numbers, low
 // first), scale null or modes' names in their frozen order, style null or
-// profile names in theirs.
+// profile names in theirs, version null (this build's newest) or the
+// share-code version the loop is drawn at (`Request::with_version`).
 
 // The tempos that the core plays, in bpm: what the share code's tempo byte
 // holds.
@@ -139,13 +141,18 @@ export { RequestError };
 const WEIGHT_TEXT = /^\d+(\.\d+)?$/;
 const BPM_TEXT = /^\d+$/;
 
+// The version of a record saved with none: every loop made before the
+// page kept a code's version (the known issue "The app drops a code's
+// version") is a version 2 one, the only version there was until then.
+export const UNVERSIONED = 2;
+
 export function readRequest(input) {
-  const out = { vibes: null, tempo: null, theme: null, pins: null, length: null, key: null, scale: null, style: null, voices: null, layers: null, journey: null };
+  const out = { vibes: null, tempo: null, theme: null, pins: null, length: null, key: null, scale: null, style: null, voices: null, layers: null, journey: null, version: null };
   if (input == null) return out;
   if (typeof input === 'string') return parseRequest(input);
   if (Array.isArray(input)) return { ...out, vibes: lenientVibes(input) };
   if (typeof input !== 'object') throw new RequestError('a request is text, a list or an object');
-  if (!['vibes', 'tempo', 'theme', 'pins', 'length', 'key', 'scale', 'style', 'voices', 'layers', 'journey'].some((k) => k in input)) return { ...out, vibes: lenientVibes(Object.keys(input)) };
+  if (!['vibes', 'tempo', 'theme', 'pins', 'length', 'key', 'scale', 'style', 'voices', 'layers', 'journey', 'version'].some((k) => k in input)) return { ...out, vibes: lenientVibes(Object.keys(input)) };
   const vibes = input.vibes;
   if (Array.isArray(vibes) && vibes.some(Array.isArray)) {
     // The read form's own pairs, so that a request read is read the same
@@ -180,11 +187,13 @@ export function readRequest(input) {
   if (input.layers != null) out.layers = layersOf(input.layers);
   // The journey that a long piece takes (the core's `Journey`).
   if (input.journey != null) out.journey = journeyOf(input.journey);
+  // The share-code version it is drawn at. The core says if this build has it.
+  if (input.version != null) out.version = versionOf(input.version);
   return out;
 }
 
 export function parseRequest(text) {
-  const out = { vibes: null, tempo: null, theme: null, pins: null, length: null, key: null, scale: null, style: null, voices: null, layers: null, journey: null };
+  const out = { vibes: null, tempo: null, theme: null, pins: null, length: null, key: null, scale: null, style: null, voices: null, layers: null, journey: null, version: null };
   const t = String(text).trim();
   if (t === '' || t === '-') return out;
   const asked = new Map();
@@ -206,6 +215,8 @@ export function parseRequest(text) {
       out.length = lengthOf(value === 'endless' ? value : Number(value));
     } else if (name === 'journey') {
       out.journey = journeyOf(value);
+    } else if (name === 'version') {
+      out.version = versionOf(value == null ? '' : value);
     } else if (name === 'theme') {
       if (value == null || !BPM_TEXT.test(value)) throw new RequestError('a bad theme');
       out.theme = themeOf(Number(value));
@@ -250,6 +261,7 @@ export function requestText(request) {
   if (r.voices) for (const layer of LAYERS) if (r.voices[layer]) items.push(`voice.${layer}=${r.voices[layer].join('|')}`);
   if (r.layers) for (const layer of LAYERS) if (r.layers[layer]) items.push(`layer.${layer}=${r.layers[layer]}`);
   items.push(...pinItems(r.pins));
+  if (r.version != null) items.push(`version=${r.version}`);
   return items.length ? items.join(',') : '-';
 }
 
@@ -272,6 +284,9 @@ export function requestOf(spec) {
     voices: spec && spec.askVoices ? Object.fromEntries(Object.entries(spec.askVoices).map(([l, v]) => [l, v.slice()])) : null,
     layers: spec && spec.askLayers ? { ...spec.askLayers } : null,
     journey: spec && spec.askJourney ? spec.askJourney : null,
+    // The version it was made at: a record saved with none is a version 2
+    // one.
+    version: !spec ? null : Number.isInteger(spec.version) ? spec.version : UNVERSIONED,
   };
 }
 
@@ -350,6 +365,14 @@ export function journeyNumber(journey) {
 }
 
 // A journey: 'arc' or 'wander', or refused with the core's own line.
+// A share-code version: a whole number. Whether this build has it is the
+// core's to say ("needs a newer version").
+function versionOf(x) {
+  const n = typeof x === 'string' && BPM_TEXT.test(x) ? Number(x) : x;
+  if (!Number.isInteger(n) || n < 0) throw new RequestError('a bad version');
+  return n;
+}
+
 function journeyOf(x) {
   if (typeof x !== 'string' || !JOURNEYS.includes(x)) throw new RequestError('no such journey');
   return x;
@@ -515,6 +538,7 @@ export function askOf(spec) {
     seeds,
     tone: tone && tone.every((v) => v != null) ? tone : null,
     bpm: Number.isFinite(spec.bpm) ? spec.bpm : null,
+    version: asked.version,
   };
 }
 
@@ -534,6 +558,7 @@ export function askFor(asked) {
     voices: LAYERS.map((l) => voiceMask(asked.voices, l)),
     layers: LAYERS.map((l) => layerState(asked.layers, l)),
     journey: journeyNumber(asked.journey),
+    version: asked.version,
   };
 }
 

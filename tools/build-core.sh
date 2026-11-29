@@ -14,6 +14,11 @@
 #                                core/target/dlcore-wide.wasm (not committed:
 #                                the tools that render goldens above 96 kHz
 #                                in Node read it)
+#   tools/build-core.sh --dummy  build the app's module with the dummy build's
+#                                members (core/tests/dummy/: a version 3), to
+#                                core/target/dldummy.wasm (not committed:
+#                                test/versions.test.mjs plays the 1.0 codes on
+#                                it, as a later build would)
 #
 # The built file is committed (roadmap 16): the site stays plain files with
 # no build step, and the bytes that were checked are the bytes that ship.
@@ -32,12 +37,14 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 check=no
 wide=no
 tools=no
+dummy=no
 case "${1:-}" in
   --check) check=yes ;;
   --wide) wide=yes ;;
   --tools) tools=yes ;;
+  --dummy) dummy=yes ;;
   '') ;;
-  *) echo "usage: tools/build-core.sh [--check | --wide | --tools]" >&2; exit 2 ;;
+  *) echo "usage: tools/build-core.sh [--check | --wide | --tools | --dummy]" >&2; exit 2 ;;
 esac
 
 cd "$root/core"
@@ -65,6 +72,12 @@ if [ "$tools" = yes ]; then
   cargo rustc -q --release --locked --target wasm32-unknown-unknown --no-default-features --features tools --crate-type cdylib,rlib
   cp "$root/core/target/wasm32-unknown-unknown/release/dlcore.wasm" "$root/core/target/dltools.wasm"
   echo "build-core: wrote core/target/dltools.wasm ($(wc -c < "$root/core/target/dltools.wasm" | tr -d ' ') bytes)"
+  exit 0
+fi
+if [ "$dummy" = yes ]; then
+  cargo rustc -q --release --locked --target wasm32-unknown-unknown --no-default-features --features player,flac,codes,dummy --crate-type cdylib,rlib
+  cp "$root/core/target/wasm32-unknown-unknown/release/dlcore.wasm" "$root/core/target/dldummy.wasm"
+  echo "build-core: wrote core/target/dldummy.wasm ($(wc -c < "$root/core/target/dldummy.wasm" | tr -d ' ') bytes)"
   exit 0
 fi
 # The app's module has three features:

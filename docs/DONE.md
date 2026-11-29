@@ -145,3 +145,7 @@ repository.
 - balladfalls #26, `docs/briefs/` removed (Mikey, 2026-11-29; docs only): the
   skills replace the six briefs, and `docs/archived.txt` names the commit
   that has them. Nothing to hear.
+- balladfalls #32, K1: the app keeps a code's version (v227). A record keeps
+  the version it was drawn at, and every load, export and re-share asks the
+  core for it (`dl_play_version`); `test/versions.test.mjs` plays the 1.0
+  codes on the dummy build. New sounds may join now. Nothing to hear.

@@ -29,7 +29,12 @@ sounds.
    the summary, and cut what is not needed.
 7. Move the inbox's lines that are now queue items, done or wrong out of
    `docs/inbox.md`. Bird's-eye sorts the rest.
-8. Make one docs-only PR. A docs-only PR needs no `BUILD` bump.
+8. Remove old worktrees (`git worktree list`, also `.claude/worktrees/`,
+   where the app makes them). Remove one only if `git status` in it is
+   clean and its commits are on `main`
+   (`git merge-base --is-ancestor <commit> origin/main`). Then run
+   `git worktree remove <path>` and `git branch -d <branch>`. Never force.
+9. Make one docs-only PR. A docs-only PR needs no `BUILD` bump.
 
 ## Rules
 

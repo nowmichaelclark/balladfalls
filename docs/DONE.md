@@ -137,3 +137,11 @@ repository.
   fresh clone is 9 MB, down from 83 MB. The old history is under
   `refs/archive/main-before-fresh-start`, and the `v1.0` tag is on 108e4c5.
   Nothing to hear.
+- balladfalls #25, the session briefs became skills (Mikey, 2026-11-29; docs
+  and tools only): `.claude/skills/` has `cycle`, `build`, `fix`, `tune`,
+  `hygiene`, `research`, `birdseye`, `finish`, `plain-style` and `verify`.
+  `AGENTS.md` is short, `docs/BRAIN.md` keeps the memory and the state, and
+  `tools/check-docs.mjs` checks the skills. Nothing to hear.
+- balladfalls #26, `docs/briefs/` removed (Mikey, 2026-11-29; docs only): the
+  skills replace the six briefs, and `docs/archived.txt` names the commit
+  that has them. Nothing to hear.

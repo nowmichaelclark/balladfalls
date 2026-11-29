@@ -61,7 +61,9 @@ queue's status which type is next.
 
 1. Read `AGENTS.md`, the queue's status, its standing rules, and the skill
    of your type. If you touch `core/`, read `core/AGENTS.md` too.
-2. Read the open notes in `docs/notes/`, and the last lines of
+2. List `docs/notes/`. A note is named `<item>-<name>.md`. Read only the
+   notes of your item. Read `docs/notes/for-mikey.md` only when your work
+   needs Mikey's ears, phone or accounts. Read the last lines of
    `docs/DONE.md`.
 3. Look at the latest `nightly.yml` run on `main`. A red nightly with a
    reason in the code comes first (`docs/QUEUE.md`, "Before you start").

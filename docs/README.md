@@ -17,7 +17,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | Session | Start at | Then read |
 |---|---|---|
 | Any session | `AGENTS.md` (in the root) | the skill of your type, below |
-| Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, "Status" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the open notes in `docs/notes/` |
+| Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, "Status" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the notes of your item in `docs/notes/` |
 | Research | `.claude/skills/research/SKILL.md` | `tools/ears/README.md`; the wiki page "What the ears found" |
 | Bird's-eye | `.claude/skills/birdseye/SKILL.md` | `docs/BRAIN.md`, `docs/DECISIONS.md`, `docs/QUEUE.md`, `ROADMAP.md` |
 | Design | `docs/PAINTER.md` | `design/README.md`, `design/next-picks.md` |

@@ -23,7 +23,8 @@ const KB = 1024;
 const LIMITS = {
   'AGENTS.md': 6,
   'core/AGENTS.md': 10,
-  'docs/QUEUE.md': 80,
+  'docs/QUEUE.md': 32, // every session reads it (status, rules, its item)
+  'docs/notes/for-mikey.md': 20,
   'docs/BRAIN.md': 12,
   'docs/DECISIONS.md': 40,
 };
@@ -45,6 +46,17 @@ for (const [file, limit] of Object.entries(LIMITS)) {
   const over = bytes > limit * KB;
   if (over) failed = true;
   console.log(`${over ? 'OVER   ' : 'ok     '} ${file.padEnd(20)} ${kb(bytes)}  (limit ${limit} KB)${over ? '  over by ' + kb(bytes - limit * KB).trim() : ''}`);
+}
+// Each other open note in docs/notes/. A session reads only the notes of its
+// item, but Bird's-eye reads them all. A long note is a sign to finish it.
+const NOTE_LIMIT = 16;
+for (const name of readdirSync(join(root, 'docs/notes')).sort()) {
+  if (!name.endsWith('.md') || name === 'for-mikey.md' || name === 'README.md') continue;
+  const file = `docs/notes/${name}`;
+  const bytes = size(file);
+  const over = bytes > NOTE_LIMIT * KB;
+  if (over) failed = true;
+  console.log(`${over ? 'OVER   ' : 'ok     '} ${file.padEnd(20)} ${kb(bytes)}  (limit ${NOTE_LIMIT} KB)${over ? '  over by ' + kb(bytes - NOTE_LIMIT * KB).trim() : ''}`);
 }
 // The queue's status (from "## Status" to the next "## ") is the short page a
 // session reads first, as Broken Friends' plan/STATE.md is: 40 lines at most.

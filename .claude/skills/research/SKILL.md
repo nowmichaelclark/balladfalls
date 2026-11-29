@@ -1,6 +1,7 @@
 ---
 name: research
-description: Use when Mikey starts a Research session. Writes what is known as articles in the Workshop Wiki, researches before a queue item, and measures records that Mikey loves against Ballad Falls with tools/ears/. Changes no app code.
+description: Use when Mikey starts a Research session. Writes what is known as articles in the Workshop Wiki, researches before a queue item, and measures records that Mikey loves against Ballad Falls with tools/ears/. With scout, looks for new techniques, math and tools that could beat what the app does now. Changes no app code.
+argument-hint: "[a question, or scout [area]]"
 disable-model-invocation: true
 model: claude-sonnet-5-5
 effort: medium
@@ -12,6 +13,12 @@ Read `.claude/skills/cycle/SKILL.md` first (the rules of every session).
 Research goes in the Workshop Wiki (`nowmichaelclark/wiki`, folder
 `Ballad Falls/`). In this repo, link to the article and keep only the
 result that an item needs. This session changes no app code and no core.
+
+## Scout mode
+
+If Mikey starts the session with `scout` (`/research scout`, or
+`/research scout <area>`), follow `.claude/skills/research/scout.md`
+instead of the steps below. Read "Find what is new" first.
 
 ## Steps
 

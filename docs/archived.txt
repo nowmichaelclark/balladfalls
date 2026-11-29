@@ -73,3 +73,7 @@ docs/notes/82-for-broken-friends.md
 docs/EARS.md
 docs/ears/
 design/driftloom_v20.html
+
+# Part 3 (2026-11-29): the session briefs became skills in .claude/skills/.
+# Read the briefs at commit 84055d6 (the last commit that has them).
+docs/briefs/

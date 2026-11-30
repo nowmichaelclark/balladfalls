@@ -149,3 +149,10 @@ repository.
   the version it was drawn at, and every load, export and re-share asks the
   core for it (`dl_play_version`); `test/versions.test.mjs` plays the 1.0
   codes on the dummy build. New sounds may join now. Nothing to hear.
+- balladfalls #44, item 124a: a loudness meter and a true-peak limiter in the
+  core (v228). The old -3 dB ceiling is gone. A lookahead limiter holds the
+  true peak at -1.0 dBTP at most (6 ms, as before), and a BS.1770-4 meter
+  reads what leaves it (`Core::meter`, `tools/loudness.mjs`). The listener's
+  volume moved after the limiter. The level does not move (0.01 LU at most).
+  No ear test (item 124). Live, the slider plays 1.4 dB quieter at the same
+  place until 124b.

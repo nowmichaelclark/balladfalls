@@ -102,6 +102,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Use it to | Run | Limits |
 |---|---|---|
 | Measure loudness, a voice, refusals and endings on the player | `node tools/measure.mjs` (`--voice`, `--profile <id>`) | the player in Node, not a browser |
+| Measure corpus loops' loudness and true peak three ways (the core's meter, ffmpeg, `meter.mjs`), and hold item 124's checks | `node tools/loudness.mjs [--check] [--against MAIN.json] [--hot DB] [--lite] [--mono] [--rate HZ]` | needs ffmpeg; renders with native dlrender, not the wasm player |
 | Hold each voice's loudness over a note's life | `node tools/voice-loudness.mjs [--check]` | a new voice needs its line in `[longform loudness]` |
 | Compare what the layers draw with what each layer sounds | `node tools/heard.mjs` | note by note |
 | Make listening clips with a sketch's levers | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them |

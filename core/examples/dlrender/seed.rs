@@ -47,6 +47,13 @@ pub struct Way {
     /// How long the track plays (`--track`; the app's length slider): at its
     /// end the core's own next loop follows, as in the app.
     pub track: Option<dlcore::player::Track>,
+    /// Add the core's loudness meter to the line (`--meter`): integrated,
+    /// last and loudest short-term loudness, the true peak, and the most
+    /// the limiter took off.
+    pub meter: bool,
+    /// The level before the limiter raised by this factor (`--hot DB`), to
+    /// drive the limiter on real loops: 1 for the loop as it is.
+    pub hot: f64,
 }
 
 impl Way {
@@ -127,6 +134,9 @@ struct Tracer<'a> {
     lines: &'a mut String,
     /// Settings a clip pins: (block, setting, value), whatever the loop sets.
     pins: &'a [(usize, usize, f64)],
+    /// The level before the limiter times this (`--hot`): 1, or more to
+    /// drive the limiter.
+    hot: f64,
 }
 
 impl Host for Tracer<'_> {
@@ -168,6 +178,7 @@ impl Host for Tracer<'_> {
         self.core.route(channel, block, setting, from, time);
     }
     fn param(&mut self, id: u32, op: u32, value: f64, time: f64, tau: f64) {
+        let value = if id == dlcore::LEVEL { value * self.hot } else { value };
         nums(self.lines, "param", &[f64::from(id), f64::from(op), value, time, tau]);
         self.core.param(id, op, value, time, tau);
     }
@@ -223,7 +234,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     player.set_wander_salt(way.salt);
     way.clip.apply(&mut core, &mut player)?;
     {
-        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins };
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
         player.attach(&mut host, way.rate, way.full);
         // The track's end handed over as the app's is: the
         // core makes its own next loop there, from seeds of its own.
@@ -244,7 +255,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         while done < frames {
             let mut block = String::new();
             {
-                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins };
+                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
                 player.decide(&mut host);
             }
             lines.push_str(&block);
@@ -260,7 +271,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
             let frame = core.next_frame();
             block.clear();
             let decided = {
-                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins };
+                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
                 player.decide(&mut host)
             };
 
@@ -285,7 +296,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     };
     let mut h = Fnv::new();
     h.samples(&samples);
-    let _ = write!(line, " hash={}", h.hex());
+    let _ = write!(line, " hash={}{}", h.hex(), if way.meter { meter_words(&mut core) } else { String::new() });
     if way.choices {
         // The options the loop drew other than today's, as the old
         // index listed them: `lateFloor`, or `kick:soft`.
@@ -435,4 +446,19 @@ pub fn cost_seed(seed: u32, way: &Way, runs: usize) -> Result<Costs, String> {
                 }
                 Ok(c)
             })
+}
+
+/// The core's loudness meter, as words for the line (`--meter`):
+/// integrated, last and loudest short-term loudness, the true peak, and the
+/// most the limiter took off since the start.
+fn meter_words(core: &mut Core) -> String {
+    use dlcore::blocks::meter::{INTEGRATED_LUFS, SHORT_LUFS, SHORT_MAX_LUFS, TRUE_PEAK_DB};
+    format!(
+        " lufs={:.3} short={:.3} shortmax={:.3} tp={:.3} limit={:.3}",
+        core.meter(INTEGRATED_LUFS),
+        core.meter(SHORT_LUFS),
+        core.meter(SHORT_MAX_LUFS),
+        core.meter(TRUE_PEAK_DB),
+        core.deepest(1)
+    )
 }

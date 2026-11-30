@@ -157,13 +157,14 @@ pub const FLUTTER_DEPTH: u32 = TONE_FREQ + 2;
 pub const SAT_DRIVE: u32 = TONE_FREQ + 3;
 /// When the wobble's LFOs were built.
 pub const LFO_START: u32 = TONE_FREQ + 4;
-/// The master gain.
+/// The listener's volume: a gain after the limiter, so it never changes
+/// the sound (queue item 124a). 1 until a host sets it.
 pub const VOLUME: u32 = TONE_FREQ + 5;
 /// The kill gain.
 pub const KILL: u32 = TONE_FREQ + 6;
-/// Whether both compressors are routed around.
+/// Whether the bus compressor and the limiter are routed around.
 pub const BYPASS: u32 = TONE_FREQ + 7;
-/// Whether both compressors start cold, as Chromium's do.
+/// Whether the bus compressor starts cold, as Chromium's does.
 pub const COLD: u32 = TONE_FREQ + 8;
 /// The arc: where on its swing the next one starts, 0 to 1
 /// (0 the darkest, 0.5 the brightest), for `ARC_PERIOD` to take.
@@ -213,6 +214,10 @@ pub const SPACE_AGE: u32 = TONE_FREQ + 26;
 /// the kill gain, so neither the listener's volume nor the transport's
 /// silence is touched. Any `op`.
 pub const TRACK_GAIN: u32 = TONE_FREQ + 27;
+/// The level before the limiter: the master gain at 0.85 times the
+/// profile's level (`setCharacterLevel`), which the player sets (queue
+/// item 124a). Any `op`.
+pub const LEVEL: u32 = TONE_FREQ + 28;
 
 /// How long a layout changed while the core plays takes
 /// (`Core::set_layout`), in seconds: the side fades in over it, or out
@@ -934,10 +939,11 @@ impl Core {
     /// Four are not `AudioParam`s: `SAT_DRIVE` gives the saturator the curve
     /// `tanhCurve(value)`, from the next block, as setting a `WaveShaper`'s
     /// `curve` does; `LFO_START` says when the synth built the wobble's
-    /// LFOs, `time`; `BYPASS` routes around both compressors if `value` is
-    /// not 0, at once (the measure harness's `bypass`); `COLD` starts both
-    /// compressors as Chromium's start, not warm, if `value` is not 0 (the
-    /// harness's, to null them against Chromium's own; before the first
+    /// LFOs, `time`; `BYPASS` routes around the bus compressor and the
+    /// limiter if `value` is not 0, at once (the measure harness's
+    /// `bypass`); `COLD` starts the bus compressor as Chromium's starts,
+    /// not warm, if `value` is not 0 (the harness's, to null it against
+    /// Chromium's own; before the first
     /// block). All take any `op`. The `ARC_` ones aren't either: they set
     /// up the next arc (`blocks::arc`), and `ARC_PERIOD` starts it at
     /// `time`.
@@ -966,6 +972,7 @@ impl Core {
             ARC_SHALLOW => mix::apply(self.master.arc_aim(1), op, v, time, tau, now),
             KILL => mix::apply(self.master.kill(), op, v, time, tau, now),
             TRACK_GAIN => mix::apply(self.master.track(), op, v, time, tau, now),
+            LEVEL => mix::apply(self.master.level(), op, v, time, tau, now),
             BYPASS => {
                 self.master.set_bypass(value != 0.0);
                 true
@@ -1057,17 +1064,32 @@ impl Core {
         self.master.before_comp()
     }
 
-    /// The bus compressor's `reduction` (0) or the ceiling's (1), in dB,
-    /// as of the last block.
+    /// The gain taken off by the bus compressor (0) or the limiter (1), in
+    /// dB, as of the last block.
     #[must_use]
     pub fn reduction(&self, which: usize) -> f32 {
         self.master.reduction(which)
     }
 
-    /// How hard the signal has pressed the bus compressor (0) or the
-    /// ceiling (1) since this was last asked, in dB (`Compressor::deepest`).
+    /// The most gain the bus compressor (0) or the limiter (1) has taken
+    /// off since this was last asked, in dB (`Compressor::deepest`).
     pub fn deepest(&mut self, which: usize) -> f32 {
         self.master.deepest(which)
+    }
+
+    /// A reading of the loudness meter on what leaves the limiter (queue
+    /// item 124a), by number (`blocks::meter::MOMENTARY_LUFS` and the
+    /// rest): LUFS, or dBTP for the true peak; `-inf` for silence and NaN
+    /// for no such reading. It reads the sound before the listener's
+    /// volume: what an export writes.
+    #[must_use]
+    pub fn meter(&self, which: u32) -> f64 {
+        self.master.meter().read(which)
+    }
+
+    /// Start the loudness meter again from nothing.
+    pub fn meter_reset(&mut self) {
+        self.master.meter_reset();
     }
 
     /// Let every voice go at once, sounding or waiting: the host is going

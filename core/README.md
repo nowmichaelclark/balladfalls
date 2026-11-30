@@ -88,6 +88,26 @@ for bit.
 fades over `LAYOUT_FADE` (0.25 s), so there is no click. `lanes()` says how
 many lanes the last block rendered.
 
+### The master chain
+
+`src/master.rs` takes the mix to the speakers, in this order:
+
+1. the tape wobble, the saturator, the tone lowpass (and the arc) and the
+   highpass;
+2. the bus compressor;
+3. the level (`LEVEL`: 0.85 times the profile's level, and the old
+   ceiling's makeup gain from `data/loudness.txt`), the kill gain
+   (`silence`) and the track's fades;
+4. in stereo, the width ceiling;
+5. the limiter (`blocks::limiter`): the true peak at -1.0 dBTP at most,
+   with 6 ms of lookahead (`data/loudness.txt`);
+6. the meter (`blocks::meter`): BS.1770-4 loudness and the true peak of
+   what leaves the limiter (`Core::meter`, `meter_reset`);
+7. the listener's volume (`VOLUME`).
+
+The volume comes last, so it never changes the sound. What the meter reads
+is what an export writes.
+
 ### The hosts
 
 - `examples/dlrender` is a full native host in a few hundred lines. It

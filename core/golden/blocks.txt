@@ -181,3 +181,5 @@ low_bell/spot bd6519af71a2d560 -42.23 -24.52 0.0
 low_bell/spot@choke 8b8e3ba9ed930fc8 -46.09 -24.52 0.0
 twang/soft a2d92092fba5cad5 -49.59 -27.53 0.6
 twang/soft@letgo e1ffea7843366d46 -52.75 -27.53 0.8
+limiter/ceiling a49355d899d16b3d -20.29 -8.81 33.9
+limiter/press 0ebd11c26cb7617f -22.02 -12.10 33.9

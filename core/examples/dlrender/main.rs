@@ -23,7 +23,7 @@
 //! cargo run --release --example dlrender -- --wav OUT.wav [--signal NAME] LIST
 //! cargo run --release --example dlrender -- --seed N[,N...] [--vibes ID,...]
 //!     [--request TEXT] [--seconds 45] [--rate 44100] [--stereo] [--lite] [--wander 1]
-//!     [--salt 0] [--track bars=N|passes=N] [--wav OUT.wav] [--calls OUT.calls]
+//!     [--salt 0] [--track bars=N|passes=N] [--wav OUT.wav] [--calls OUT.calls] [--meter] [--hot DB]
 //!                                           a loop from its seed on the
 //!                                           player, no note
 //!                                           list: one hash line a seed;
@@ -96,7 +96,7 @@ use dlcore::blocks::{Visit, each};
 use dlcore::Core;
 use notelist::{Blocks, Fnv, line, parse, read_wav, render, render_blocks, render_flushing, signals, wav, wav_channels};
 
-const USAGE: &str = "usage: dlrender [--twice] [--flush] [--stereo] [--rate HZ] [--blocks N,N,random] [--wav OUT.wav [--signal NAME]] LIST...\n       dlrender --seed N[,N...] | --corpus SEED:N [--vibes ID,...] [--request TEXT] [--seconds S] [--rate HZ] [--stereo] [--lite] [--wander A] [--salt N] [--wav OUT] [--calls OUT] [--costs | --fades]\n         [--pick I] [--choices] [--from S] [--force CHOICE=OPTION] [--set NAME=VALUE] [--sketch] [--pin BLOCK.SETTING=V] [--space NAME=V|LO:HI] [--route sketch[.N]=LAYER] (the last six: --features sketch)\n       dlrender --changes N [--from-corpus SEED] [--moment now|beat|bar|phrase|pass] [--crossfade S | --ring] [--rate HZ] [--lite] [--wander A] [--each] [--runs N] [--change I [--wav-to DIR]]\n       dlrender --jumps [--seed N,...] [--request TEXT] [--at S] [--settle S] [--length S] [--rate HZ]
+const USAGE: &str = "usage: dlrender [--twice] [--flush] [--stereo] [--rate HZ] [--blocks N,N,random] [--wav OUT.wav [--signal NAME]] LIST...\n       dlrender --seed N[,N...] | --corpus SEED:N [--vibes ID,...] [--request TEXT] [--seconds S] [--rate HZ] [--stereo] [--lite] [--wander A] [--salt N] [--wav OUT] [--calls OUT] [--costs | --fades]\n         [--pick I] [--choices] [--meter] [--hot DB] [--from S] [--force CHOICE=OPTION] [--set NAME=VALUE] [--sketch] [--pin BLOCK.SETTING=V] [--space NAME=V|LO:HI] [--route sketch[.N]=LAYER] (the last six: --features sketch)\n       dlrender --changes N [--from-corpus SEED] [--moment now|beat|bar|phrase|pass] [--crossfade S | --ring] [--rate HZ] [--lite] [--wander A] [--each] [--runs N] [--change I [--wav-to DIR]]\n       dlrender --jumps [--seed N,...] [--request TEXT] [--at S] [--settle S] [--length S] [--rate HZ]
        dlrender --endless HOURS [--seed N] [--request TEXT] [--rate HZ] [--stereo] [--full] [--wander A]\n       dlrender --seed N | --corpus SEED:N | LIST --flac OUT.flac [--bits 16|24] [the options above]\n       dlrender --compare A.wav B.wav\n       dlrender --block NAME/PROBE [--rate HZ] [--wav OUT.wav]";
 
 fn main() -> ExitCode {
@@ -295,6 +295,7 @@ enum Measure {
 /// The options of a loop from its seed: the seeds (each
 /// with its place in a corpus, if from one), and how to play them.
 #[derive(Default)]
+#[allow(clippy::struct_excessive_bools, reason = "command-line switches, each its own")]
 struct BySeed {
     seeds: Vec<(Option<usize>, u32)>,
     calls_to: Option<String>,
@@ -312,6 +313,10 @@ struct BySeed {
     clip: clip::Clip,
     pick: Option<usize>,
     choices: bool,
+    /// `--meter`: the core's loudness meter on the line.
+    meter: bool,
+    /// `--hot DB`: the level before the limiter raised by that much.
+    hot: Option<f64>,
     /// How long the track plays (`--track bars=N` or `passes=N`: the app's
     /// length slider, `Player::set_track`); at its end the core's own next
     /// loop follows, as the app's does (`Player::set_draws`).
@@ -324,7 +329,7 @@ impl BySeed {
     /// length, at 22,050 Hz and lite unless asked otherwise.
     fn endless(self, hours: f64, rate: Option<f64>, layout: u32) -> Result<(), String> {
         let seed = self.seeds.first().map_or(1_027_928_796, |&(_, s)| s);
-        let way = seed::Way { seconds: 0.0, rate: 0.0, full: false, layout, wander: 0.0, salt: 0, vibes: self.vibes, request: Some(self.request.unwrap_or_else(|| "bars=endless".to_string())), clip: self.clip, choices: false, track: None };
+        let way = seed::Way { seconds: 0.0, rate: 0.0, full: false, layout, wander: 0.0, salt: 0, vibes: self.vibes, request: Some(self.request.unwrap_or_else(|| "bars=endless".to_string())), clip: self.clip, choices: false, track: None, meter: false, hot: 1.0 };
         let request = way.request()?;
         endless::run(&endless::Way { hours, seed, rate: rate.unwrap_or(22_050.0), full: self.full, layout, wander: self.wander.unwrap_or(1.0), request })
     }
@@ -338,7 +343,7 @@ impl BySeed {
                 return Err(format!("--pick {i}: the corpus has no such loop"));
             }
         }
-        let way = seed::Way { seconds: self.seconds.unwrap_or(45.0), rate: rate.unwrap_or(44_100.0), full: !self.lite, layout, wander: self.wander.unwrap_or(1.0), salt: self.salt, vibes: self.vibes, request: self.request, clip: self.clip, choices: false, track: self.track };
+        let way = seed::Way { seconds: self.seconds.unwrap_or(45.0), rate: rate.unwrap_or(44_100.0), full: !self.lite, layout, wander: self.wander.unwrap_or(1.0), salt: self.salt, vibes: self.vibes, request: self.request, clip: self.clip, choices: false, track: self.track, meter: false, hot: 1.0 };
         flac::seeds(&self.seeds, &way, flac_to, bits, wav_to)
     }
 
@@ -353,7 +358,7 @@ impl BySeed {
                 return Err(format!("--pick {i}: the corpus has no such loop"));
             }
         }
-        let way = seed::Way { seconds: b.seconds.unwrap_or(45.0), rate: rate.unwrap_or(44_100.0), full: !b.lite, layout, wander: b.wander.unwrap_or(1.0), salt: b.salt, vibes: b.vibes, request: b.request, clip: b.clip, choices: b.choices, track: b.track };
+        let way = seed::Way { seconds: b.seconds.unwrap_or(45.0), rate: rate.unwrap_or(44_100.0), full: !b.lite, layout, wander: b.wander.unwrap_or(1.0), salt: b.salt, vibes: b.vibes, request: b.request, clip: b.clip, choices: b.choices, track: b.track, meter: b.meter, hot: b.hot.unwrap_or(1.0) };
         match b.measure {
             Some(Measure::Costs) => return seed_costs(&b.seeds, &way),
             Some(Measure::Fades) => return fades::run(&b.seeds, &way),
@@ -383,6 +388,8 @@ impl BySeed {
             }
             "--pick" => self.pick = Some(args.next().ok_or(USAGE)?.parse::<usize>().map_err(|_| USAGE)?),
             "--choices" => self.choices = true,
+            "--meter" => self.meter = true,
+            "--hot" => self.hot = Some(10f64.powf(number(args.next())? / 20.0)),
             "--calls" => self.calls_to = Some(args.next().ok_or(USAGE)?),
             "--costs" => self.measure = Some(Measure::Costs),
             "--fades" => self.measure = Some(Measure::Fades),

@@ -2114,8 +2114,8 @@ impl Player {
         }
     }
 
-    /// The listener's volume, 0 to 1 (the app's 0.85 until set), as the
-    /// app's slider sets it.
+    /// The listener's volume, 0 to 1, as the app's slider sets it: a gain
+    /// after the limiter (1, the sound as exported, until set).
     pub fn set_volume<H: Host>(&mut self, host: &mut H, volume: f64) {
         if !volume.is_finite() {
             return;

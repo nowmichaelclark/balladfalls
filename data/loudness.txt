@@ -1,0 +1,24 @@
+# Loudness (queue item 124; Mikey, 2026-11-30, docs/DECISIONS.md): the
+# master's last stage and the level of a loop. The core alone reads this
+# file (core/build.rs compiles it in; core/src/master.rs and
+# core/src/blocks/limiter.rs play by it); the page does not.
+
+# The limiter after everything that shapes the sound (124a): it holds the
+# true peak at `ceiling`, in dBTP, with a smooth release, its time constant
+# `release` in seconds. Its lookahead is the old ceiling's 6 ms pre-delay,
+# so the latency stays what it was. It aims `margin` dB under the ceiling:
+# its detector reads 4x oversampled, and a crest that falls between those
+# points reads a little short (ffmpeg's 192 kHz reading of a loop held at
+# exactly -1.0 by the detector was up to 0.012 dB over; a sine at 8 kHz can
+# fall 0.09 dB short at 44.1 kHz).
+[loudness limiter]
+ceiling = -1.0
+margin = 0.1
+release = 0.1
+
+# The level before the limiter, in dB over the master gain (0.85): the old
+# ceiling's makeup gain, (1 / curve(1)) ^ 0.6 of a -3 dB, 20:1 compressor,
+# which it added to everything. Kept so that a loop plays at the level it
+# had until the trim (124b) sets every loop's level.
+[loudness level]
+makeup = 1.71

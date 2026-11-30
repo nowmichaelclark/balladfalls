@@ -15,6 +15,7 @@
 use crate::block::{Block, Channel, Context, Event, Mods, Note, Sends, Signal, Voice};
 
 mod shared;
+pub mod meter;
 
 pub use shared::{Turn, midi_to_freq, retune, slide_of};
 
@@ -570,6 +571,7 @@ registry! {
         harmonics::Harmonics;
         arc::Arc;
         width::Width;
+        limiter::Limiter;
         #[cfg(test)] tremolo::Tremolo;
         #[cfg(test)] amp::Amp;
         #[cfg(test)] pan::Pan;

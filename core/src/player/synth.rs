@@ -73,7 +73,9 @@ const CANCEL: u32 = crate::mix::CANCEL;
 /// The channels' own levels in the mix (`cfg` in `Synth._build`), in the
 /// core's channel order (melody, chords, bass, texture, drums).
 pub const CHANNEL_GAIN: [f64; 5] = [0.58, 0.44, 0.62, 0.5, 0.82];
-/// The master gain before anyone sets the volume (`userVolume`).
+/// The master gain before the limiter: the app's volume before anyone set
+/// it (`userVolume`), until the listener's volume moved after the limiter
+/// (queue item 124a). The level a profile asks for is a share of it.
 pub const VOLUME: f64 = 0.85;
 
 /// How long the budget holds each drum (`DRUM_HOLD`).
@@ -236,8 +238,9 @@ pub struct Synth {
     space_pinned: [bool; crate::space::n::COUNT],
     /// Each channel muted (`_asked.mutes`), in the core's channel order.
     pub mutes: [bool; 5],
-    /// The listener's volume (`_gain`).
-    pub volume: Biased<{ VOLUME.to_bits() }>,
+    /// The listener's volume, after the limiter: 1 (the sound as it is
+    /// exported) until a host sets it.
+    pub volume: Biased<{ 1.0_f64.to_bits() }>,
     /// The profile's level (`_gain`).
     pub level: Biased<{ 1.0_f64.to_bits() }>,
     /// How far the loop plays off A440, in semitones (tuningOffset,
@@ -428,11 +431,13 @@ impl Synth {
         self.mutes = [false; 5];
         self.level.set(1.0);
         host.param(crate::LFO_START, SET, 0.0, now, 0.0);
-        host.param(crate::VOLUME, SET, self.gain(), 0.0, 0.0);
+        host.param(crate::LEVEL, SET, self.gain(), 0.0, 0.0);
+        host.param(crate::VOLUME, SET, self.volume.get(), 0.0, 0.0);
     }
 
+    /// The level before the limiter: the master gain times the profile's.
     fn gain(&self) -> f64 {
-        self.volume.get() * self.level.get()
+        VOLUME * self.level.get()
     }
 
     // ------------------------------------------------------------ the mix
@@ -453,17 +458,19 @@ impl Synth {
         host.param(crate::FLUTTER_DEPTH, TARGET, 0.00004 + wobble * 0.0005, now, 0.2);
     }
 
-    /// `setCharacterLevel(level)`, or the volume (`setVolume`): the master
-    /// gain glides to the product.
+    /// `setCharacterLevel(level)`: the level before the limiter glides to
+    /// the master gain times it. A profile's level is part of the loop's
+    /// sound, so it stays before the limiter, and an export has it.
     pub fn set_level<H: Host>(&mut self, host: &mut H, level: f64, now: f64) {
         self.level.set(level);
-        host.param(crate::VOLUME, TARGET, self.gain(), now, 0.08);
+        host.param(crate::LEVEL, TARGET, self.gain(), now, 0.08);
     }
 
-    /// `setVolume(v)`.
+    /// `setVolume(v)`: the listener's volume, after the limiter, glides to
+    /// it. It never changes the sound, only how loud it plays.
     pub fn set_volume<H: Host>(&mut self, host: &mut H, volume: f64, now: f64) {
         self.volume.set(volume);
-        host.param(crate::VOLUME, TARGET, self.gain(), now, 0.08);
+        host.param(crate::VOLUME, TARGET, self.volume.get(), now, 0.08);
     }
 
     /// `setEchoTime(seconds)`.

@@ -7,7 +7,7 @@
 # native core: the smoke test and `rows` (tools/rows.mjs --app, every row of
 # item 94a's table that makes sense in the app) drive the app's page on the
 # emulator, with a sound server for its stream. Not part of the merge gate
-# yet (docs/QUEUE.md, "Merge policy"); it is run, and read, before a merge.
+# yet (.claude/skills/finish/merge-policy.md); it is run, and read, before a merge.
 # By hand, `smoke_runs` boots that many emulators for the smoke test at once
 # (session 27: ten in a row before it is relied on).
 #

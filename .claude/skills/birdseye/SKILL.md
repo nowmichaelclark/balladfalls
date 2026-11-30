@@ -66,7 +66,7 @@ needs them.
    table and the matching skill lines from them. Run
    `python3 tools/workflow-cost.py`. If a number climbs two weeks in a row,
    queue a Hygiene item.
-8. Write the queue again: the status table, 40 lines at most, and the full
+8. Write the queue again: the page down to "Work", 50 lines at most, and the full
    text of each new item. Give each item a type (`/cycle`), a model and an
    effort. Run `node tools/check-docs.mjs`.
 9. Clean up. Take finished work out of the live docs: a finished item from

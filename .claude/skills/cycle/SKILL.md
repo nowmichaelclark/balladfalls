@@ -1,6 +1,6 @@
 ---
 name: cycle
-description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table. With start, or when Mikey says "continue the queue" or "keep going", keeps two or three safe sessions running as fresh sessions until Mikey stops it.
+description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from "Next session" in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table. With start, or when Mikey says "continue the queue" or "keep going", keeps two or three safe sessions running as fresh sessions until Mikey stops it.
 argument-hint: "[start [types]]"
 ---
 
@@ -15,9 +15,9 @@ runs at a time, or two or three when `/cycle start` starts them.
 1. Run `git fetch origin`. If this branch is behind `origin/main`, run
    `git pull --rebase origin main`. The branch has no work of its own yet,
    so the rebase is safe. After you push, never rebase: merge `main` in
-   (`docs/QUEUE.md`, "The PR").
-2. Read "Status" in `docs/QUEUE.md`. The first ready line names the item
-   and its type.
+   (`.claude/skills/build/rules.md`, "The PR").
+2. Read "Next session" in `docs/QUEUE.md`. It names the item and its
+   type.
 3. Tell Mikey in a few lines what is done and which type is next.
 4. Tell Mikey to type `/<type>` (the table below). Each type sets its own
    model and effort. You cannot start it yourself.
@@ -70,14 +70,14 @@ queue's status which type is next.
 
 **Start.**
 
-1. Read `AGENTS.md`, the queue's status, its standing rules, and the skill
+1. Read `AGENTS.md`, the queue down to "Work", the standing rules (`.claude/skills/build/rules.md`), and the skill
    of your type. If you touch `core/`, read `core/AGENTS.md` too.
 2. List `docs/notes/`. A note is named `<item>-<name>.md`. Read only the
    notes of your item. Read `docs/notes/for-mikey.md` only when your work
    needs Mikey's ears, phone or accounts. Read the last lines of
    `docs/DONE.md`.
 3. Look at the latest `nightly.yml` run on `main`. A red nightly with a
-   reason in the code comes first (`docs/QUEUE.md`, "Before you start").
+   reason in the code comes first (`.claude/skills/build/rules.md`, "Before you start").
 
 **Work.**
 
@@ -103,8 +103,8 @@ queue's status which type is next.
 
 **End.**
 
-1. Write the queue's status again: the line of your item changes or
-   leaves. Name the next type in it.
+1. Write "Next session" and "Work" in the queue again: the line of your
+   item changes or leaves. Name the next type in "Next session".
 2. In the PR body, write one line "Model check". Give the model and the
    effort of the session. Say if each was enough, too weak, or more than
    the work needed. Bird's-eye reads these lines and changes the table

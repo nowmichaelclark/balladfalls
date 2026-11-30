@@ -19,14 +19,16 @@ The columns:
   session skill (.claude/skills/*/SKILL.md). Before the skills
   (2026-11-29), it was docs/briefs/README.md and the longest brief in
   docs/briefs/. Old commits still count that folder.
-- Status lines: the lines of the queue's "## Status" section (the cap is
-  40, as tools/check-docs.mjs holds it), and the queue's words.
+- Status lines: the lines of the queue's status page, "## Phase" to the
+  first item ("## Status" before 2026-11-30). The cap is 50 (40 before),
+  as tools/check-docs.mjs holds it. Also the queue's words.
 
 The sizes are those of the last commit of the week. A week is Monday
 to Sunday, by commit date. If a number climbs two weeks in a row, the
 report says so. Then Bird's-eye queues a Hygiene item.
 """
 import argparse
+import re
 import datetime as dt
 import subprocess
 import sys
@@ -40,7 +42,7 @@ READ_FIRST = [
 ]
 BRIEFS = ["docs/briefs/", ".claude/skills/"]
 QUEUE = "docs/QUEUE.md"
-STATUS_CAP = 40  # the same as STATUS_LINES in tools/check-docs.mjs
+STATUS_CAP = 50  # the same as STATUS_LINES in tools/check-docs.mjs
 
 
 def git(*args):
@@ -68,13 +70,22 @@ def week_of(day):
 
 
 def status_lines(queue):
-    """The lines from "## Status" to the next "## " heading, or 0."""
+    """The lines of the status page, or 0.
+
+    Since 2026-11-30 it runs from "## Phase" to the first item or "Known
+    issues". Before, it ran from "## Status" to the next "## " heading.
+    """
     lines = queue.splitlines()
-    start = next((i for i, l in enumerate(lines) if l.startswith("## Status")), None)
+    start = next((i for i, l in enumerate(lines) if l.startswith("## Phase")), None)
+    if start is not None:
+        ends = re.compile(r"^## (\d|K\d|Known issues)")
+    else:
+        start = next((i for i, l in enumerate(lines) if l.startswith("## Status")), None)
+        ends = re.compile(r"^## ")
     if start is None:
         return 0
     end = next(
-        (i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")),
+        (i for i in range(start + 1, len(lines)) if ends.match(lines[i])),
         len(lines),
     )
     return end - start

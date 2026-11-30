@@ -17,7 +17,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | Session | Start at | Then read |
 |---|---|---|
 | Any session | `AGENTS.md` (in the root) | the skill of your type, below |
-| Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, "Status" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the notes of your item in `docs/notes/` |
+| Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, down to "Work" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the notes of your item in `docs/notes/` |
 | Research | `.claude/skills/research/SKILL.md` | `tools/ears/README.md`; the wiki page "What the ears found" |
 | Bird's-eye | `.claude/skills/birdseye/SKILL.md` | `docs/BIRDSEYE.md`, `docs/DECISIONS.md`, `docs/QUEUE.md`, `ROADMAP.md` |
 | Paint (design) | `.claude/skills/paint/SKILL.md` | `docs/PAINTER.md`, `design/README.md`, `design/next-picks.md` |
@@ -32,7 +32,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | `core/README.md` | How a host drives the core, how the sound is built, and how to add a block. | core sessions |
 | `core/AGENTS.md` | The rules for work in `core/`, and the rules for new sounds. | core sessions |
 | `core/golden/README.md` | The golden renders: stored results that the tests compare with. | core sessions |
-| `docs/QUEUE.md` | The work queue: the status table (40 lines at most), the standing rules, the open items, the known issues and the merge policy. | all sessions |
+| `docs/QUEUE.md` | The work queue: the phase, the next session, what waits on Mikey, the work table (50 lines at most), the open items and the known issues. | all sessions |
 | `docs/DONE.md` | One line for each PR merged since 1.0. | every session (to add), Bird's-eye |
 | `docs/inbox.md` | Ideas for later, one line each. Bird's-eye sorts them. | anyone (to add), Bird's-eye |
 | `docs/notes/` | One file for each open note from a session. `for-mikey.md` is the one list of what waits for Mikey's ears, phone, accounts or a decision. | Bird's-eye, Mikey |

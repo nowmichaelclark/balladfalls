@@ -1,133 +1,62 @@
 # The queue
 
 A Bird's-eye session writes this queue. Every other session works from the
-top down. The queue holds only what is live: the status, the standing rules, the
-open items, the known issues and the merge policy. A finished item leaves
-this file: its PR keeps the text, and `docs/DONE.md` has its line.
-`docs/README.md` is the map of all the docs. Mikey listens later, to albums
-that a Bird's-eye session builds from `docs/DONE.md`.
+top down. The queue holds only the work: the phase, the next session, what
+waits on Mikey, the open items and the known issues. A finished item leaves
+this file: its PR keeps the text, and `docs/DONE.md` has its line. The rules
+of a code session are in `.claude/skills/build/rules.md`. The merge policy is
+in `.claude/skills/finish/merge-policy.md`. `docs/README.md` is the map of all
+the docs.
 
-## Status
+The page from "Phase" to the first item has the same shape as Broken
+Friends' `plan/STATE.md` (decision of 2026-11-30): "Phase", "Next session",
+"Waits on Mikey", then the work table. Write it again each time; do not add
+to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
-Updated 2026-11-29. Write this section again each time; do not add to its
-end. It holds one line for each open item, and `node tools/check-docs.mjs`
-holds it to 40 lines (as Broken Friends holds `plan/STATE.md`). The full text
-of each item is below. The order of the table is the order of the work.
+## Phase
 
-**1.0 is out** (2026-11-25): balladfalls.com, the signed APK on the release,
-the old address forwarding, and driftloom archived. The history started
-fresh on 2026-11-26: `main` begins at one commit (108e4c5), and the `v1.0`
-tag is on it. A short hash in a doc names the old history
+Updated 2026-11-30. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+APK on the release, the old address forwarding, and driftloom archived. The
+history started fresh on 2026-11-26: `main` begins at one commit (108e4c5),
+and the `v1.0` tag is on it. A short hash in a doc names the old history
 (`docs/archived.txt` says how to read it). F-Droid closed its first review:
-an app must be maintained for more than three months first. A new session
-starts here: read the standing rules and the merge policy, then take the
-first ready line.
-
-| # | Item | Type | Model, effort | Status |
-|---|---|---|---|---|
-| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **next** |
-| 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
-| 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | ready, low priority |
-| 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-The session types are the skills in `.claude/skills/` (`/cycle` lists them). Write ideas for later in
-`docs/inbox.md`, one line each.
+an app must be maintained for more than three months first.
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
 `core/`, and core-track items do not wait for the app (`.claude/skills/birdseye/vibes-and-tracks.md`).
 
-## Standing rules, for every item
+## Next session (`/cycle`)
 
-### The PR
+- **Next session: Fix for K2** (the export drops an asked journey). Then a
+  Build session for item 75 (low priority).
 
-- **One PR for each item.** If it is cleaner, split an item into a and b.
-  Start each PR from the latest `main`, take the next version number, and
-  bump `BUILD` and `CACHE` together.
-- **Merge the latest `main` into your branch before you merge.** Never
-  rebase: force-pushes are refused on Mikey's machine. If `js/dlplayer.wasm`
-  or `BUILD` and `CACHE` conflict, take main's, rebuild with
-  `tools/build-core.sh`, take the next version after main's, and let CI run
-  again on that last commit.
-- **Merging:** see "Merge policy" at the end.
-- **When a PR is merged,** add one line to `docs/DONE.md`: the PR number,
-  the commit preview URL, and what the ears should listen for.
-- **A finished item leaves this file.** An old citation such as "item 46"
-  names the text in `docs/archive/queue-items.md`. Read it at the commit
-  that `docs/archived.txt` names.
+## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
-### Before you start
+| Sitting | Needs | How long | Waits on it |
+|---|---|---|---|
+| F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
+| On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
+| On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
+| On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
+| For your eyes | any device | a few minutes each | nothing |
+| For your ears | headphones | when you like | nothing |
+| Small calls | a few words | a minute each | nothing |
+| The old address | the phone with the old app | once | nothing |
 
-- **Look at the nightly first.** Before an item, look at the latest
-  `nightly.yml` run on `main`. If it is red for a reason in the code, fix
-  that first, in its own PR.
-- **An item that touches `core/`** also follows `core/AGENTS.md`: the
-  core's rules, and the rules for new sounds.
+## Work
 
-### The sound
+One line for each open item. The full text of each item is below. The order
+of the table is the order of the work. The session types are the skills in
+`.claude/skills/` (`/cycle` lists them). Write ideas for later in
+`docs/inbox.md`, one line each.
 
-- **Measure, do not guess.** For each new voice, texture or kit:
-  - calibrate its level to its layer's median, on notes of 0.4 s
-    (`measure.mjs --voice`);
-  - measure its `VOICE_COST` by render timing;
-  - keep its share of 2-5 kHz at the tone probe at or below the flute's.
-
-  The last one is the coffee-shop test: Mikey's aim is that nothing should
-  bother people in a coffee shop. For each new profile, solve its `level` so
-  that its loops land on the catalog median (`measure.mjs --profile <id>`).
-- **Refusals,** on full and on Lite, for the loops that the item touches.
-  At full quality, the melody's refusals stay near zero. On Lite, they are no
-  worse than the catalog. For a requested loop, read the rule per profile: a
-  request may not make any profile's Lite refusals worse than that profile's
-  own (brain, 2026-10-31).
-- **The core baseline:** run `node tools/baseline.mjs`. It plays a fixed set
-  on the player in Node (40 loops, full and Lite, mono and stereo, every
-  voice, the refusals, the costs), and fails on any difference from
-  `test/core-baseline.json`. If a change must not change the sound, it must
-  leave the baseline passing. If a change is meant to change the sound, run
-  `node tools/baseline.mjs --update` in the same PR, and say in the body
-  what moved and why. A PR that moves the core's sound also updates the
-  stored render hashes that it moves.
-- **The balance lock:** run `stats.mjs --check`. If a locked figure moves,
-  report which figure and by how much, re-baseline at `--n 10000`, and say
-  so.
-- **The long pieces hold** (brain, 2026-11-14). If a sound change moves what
-  a loop plays (a note, a hit, a velocity; not a width or a tone), it must
-  pass the full `node tools/longform.mjs` and keep every check that it kept
-  on `main`. Read the result from CI (`.github/workflows/longform.yml`, eight
-  shards, against main's table), never locally. Say in the PR what moved.
-- **Existing loops:** say exactly what changes for specs that exist. Anything
-  that the item does not name must render the same.
-- **The tablet's margin.** Mikey's Lenovo tablet, the weakest device that he
-  supports, has about 1.8 times headroom on Lite (`js/quality.js`). If a
-  change adds work on the audio thread, report the baseline's costs and keep
-  them within 5%, unless the PR says why.
-- **Sound items** name two corpus loops (corpus seed 20261009) that draw the
-  new sound, with a time, in their line in `docs/DONE.md`. Then Bird's-eye can
-  build the album without a search.
-
-### Taste and decisions
-
-- **Taste:** if the item leaves a musical choice open, take the more
-  conservative option, and write it in the PR, marked "for Mikey's ears".
-  Never guess in silence.
-- **Do not stop for Mikey.** Write what needs his ears, phone, accounts or a
-  decision as one line in `docs/notes/for-mikey.md`, and go on. Stop only for
-  a decision that cannot be undone and could go either way.
-- **Stop and leave a note** if a check cannot be met, or if the item needs a
-  decision. Each note is its own file, `docs/notes/<item>-<short-name>.md`
-  (the item number first, so notes sort with their items;
-  `docs/notes/README.md` says what goes in one). Say so in the PR.
-
-### Other rules
-
-- **Run the tests three times.**
-- **American English** in new comments, docs and PR text (Mikey,
-  2026-09-28). Do not rename identifiers or spec fields for spelling: share
-  codes and history depend on them.
-- **The app's name comes from one place:** the page's name constant and the
-  manifest, Android's one resource, and fastlane's title. It is never in the
-  code format.
+| # | Item | Type | Model, effort | Status |
+|---|---|---|---|---|
+| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: first |
+| 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
+| 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
+| 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 
@@ -222,35 +151,3 @@ says that the pilot did not work, skip this item.**
   timeout is 180), and apt's mirror (the `flac` and `long` jobs install
   without recommends and cache the packages).
 
-## Merge policy
-
-Mikey decides this section.
-
-- (yes, from Mikey) When CI is green and every check above passes, Claude
-  Code merges its own PR and starts the next item.
-- (Mikey, 2026-11-10; kept past 1.0 on 2026-11-25) "CI is green" means the
-  fast gate: the `core` and `docs` workflows (locally `tools/gate.sh`). The
-  nightly's slow renders (`nightly.yml`) never hold a merge. The next session
-  that sees a red nightly fixes it.
-- (Mikey, 2026-11-17) The gate is read from CI: green `core` and `docs`
-  workflows on the PR's last commit are the gate. `tools/gate.sh` locally is
-  not required (CI runs the same script, in parallel, in about five minutes).
-  Run a part locally only to find a failure. The long pieces' full check is
-  read from CI too: on a PR that moves what a loop plays, the `longform`
-  workflow must be green on the last commit, with its table job saying that it
-  kept every check that main kept. Never run heavy checks side by side on
-  Mikey's machine (about 7 GB).
-- (Mikey, 2026-11-18) The `export` workflow is not part of the gate, but the
-  hands usually wait for it to pass before they merge. They can merge without
-  it when the PR is docs-only or a minor change. Say so in the PR.
-- (Mikey, 2026-11-18) The brain may merge any hands PR, not only a docs-only
-  one, once CI is green on its last commit and it matches its prompt.
-- (Mikey, 2026-11-18) Do not wait for the `export` workflow's `long` job:
-  merge once every other check is green on the last commit (the export rows
-  included).
-- (Mikey, 2026-11-25, at 1.0) Save every long run for the nightly: "can we
-  skip any long waits and save those for nightly checks?" Nothing that takes
-  more than about 30 minutes holds a merge, now or after 1.0: not the
-  nightly's renders, not the export workflow's `long` job, and not its ten
-  rows. A merge waits for the gate (`core`, `docs`) and, on a PR that touches
-  them, the `fdroid` and `android` workflows.

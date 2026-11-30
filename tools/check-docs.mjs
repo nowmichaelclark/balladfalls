@@ -58,17 +58,24 @@ for (const name of readdirSync(join(root, 'docs/notes')).sort()) {
   if (over) failed = true;
   console.log(`${over ? 'OVER   ' : 'ok     '} ${file.padEnd(20)} ${kb(bytes)}  (limit ${NOTE_LIMIT} KB)${over ? '  over by ' + kb(bytes - NOTE_LIMIT * KB).trim() : ''}`);
 }
-// The queue's status (from "## Status" to the next "## ") is the short page a
-// session reads first, as Broken Friends' plan/STATE.md is: 40 lines at most.
-const STATUS_LINES = 40;
+// The queue's status page (from "## Phase" to the first item, "## 75." or
+// "## Known issues") is the short page a session reads first. It has the
+// shape of Broken Friends' plan/STATE.md (decision of 2026-11-30): these
+// headings, in this order, and 50 lines at most. ~/dev/tools/status.py and
+// /cycle read the headings.
+const STATUS_LINES = 50;
+const STATUS_HEADINGS = ['Phase', 'Next session', 'Waits on Mikey', 'Work'];
 {
   const queue = readFileSync(join(root, 'docs/QUEUE.md'), 'utf8').split('\n');
-  const start = queue.findIndex((line) => line.startsWith('## Status'));
-  const end = queue.findIndex((line, i) => i > start && line.startsWith('## '));
+  const start = queue.findIndex((line) => line.startsWith('## Phase'));
+  const end = queue.findIndex((line, i) => i > start && /^## (\d|K\d|Known issues)/.test(line));
   const lines = start < 0 ? 0 : (end < 0 ? queue.length : end) - start;
-  const over = start < 0 || lines > STATUS_LINES;
+  const found = queue.filter((line) => line.startsWith('## ')).map((line) => line.slice(3));
+  const missing = STATUS_HEADINGS.filter((h, i) => !found.some((f) => f.startsWith(h))
+    || found.findIndex((f) => f.startsWith(h)) < found.findIndex((f) => f.startsWith(STATUS_HEADINGS[Math.max(0, i - 1)])));
+  const over = start < 0 || lines > STATUS_LINES || missing.length > 0;
   if (over) failed = true;
-  console.log(`${over ? 'OVER   ' : 'ok     '} ${'docs/QUEUE.md status'.padEnd(20)} ${String(lines).padStart(6)} lines (limit ${STATUS_LINES})${start < 0 ? '  no "## Status" section' : ''}`);
+  console.log(`${over ? 'OVER   ' : 'ok     '} ${'docs/QUEUE.md status'.padEnd(20)} ${String(lines).padStart(6)} lines (limit ${STATUS_LINES})${missing.length ? '  missing or out of order: ' + missing.join(', ') : ''}`);
 }
 if (process.argv.includes('--list')) {
   console.log('');

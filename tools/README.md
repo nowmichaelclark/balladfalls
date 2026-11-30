@@ -37,7 +37,7 @@ run.
   `core/AGENTS.md` has more.
 - **Measuring:** `tools/measure.mjs` (on the player, in Node: loudness, the
   voice probe, refusals, endings), `tools/perf.mjs` and `tools/views.mjs`.
-  Usage is in the standing rules of the queue and in the file headers.
+  Usage is in the standing rules (`.claude/skills/build/rules.md`) and in the file headers.
   `node tools/rows.mjs` checks each control of the app on the player.
   `--long` adds the minute of the length slider.
 - **Accessibility** (item 114): `node tools/a11y.mjs` (Playwright's

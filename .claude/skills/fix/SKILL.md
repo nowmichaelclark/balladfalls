@@ -11,7 +11,7 @@ argument-hint: "[K1, or a bug in one line]"
 
 Read `.claude/skills/cycle/SKILL.md` first (the rules of every session).
 The Fix session does one issue. It comes from "Known issues" in
-`docs/QUEUE.md`, from a Fix line of the status, or from Mikey's arguments.
+`docs/QUEUE.md`, from a Fix line of "Work", or from Mikey's arguments.
 A bug is a thing that is wrong, not a thing that sounds wrong. Taste goes to
 `/tune`.
 

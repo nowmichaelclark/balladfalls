@@ -11,13 +11,13 @@ argument-hint: "[item number, for example 75]"
 
 Read `.claude/skills/cycle/SKILL.md` first (the rules of every session).
 The arguments of this command are the item, if Mikey gave one. If he gave
-none, take the first ready Build line in "Status" of `docs/QUEUE.md`.
+none, take the first ready Build line in "Work" of `docs/QUEUE.md`.
 
 ## Read first
 
 Read the full text of your item in `docs/QUEUE.md`. If the item touches
 `core/`, read `core/AGENTS.md`. Then read only the code that you will
-change. The standing rules of the queue (the sound, the PR) apply to the
+change. The standing rules (`.claude/skills/build/rules.md`: the sound, the PR) apply to the
 item.
 
 ## Steps

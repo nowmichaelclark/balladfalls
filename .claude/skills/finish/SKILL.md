@@ -5,15 +5,15 @@ description: Use at the end of every queue item, before the final summary. Runs 
 
 # Finish: the end of every item
 
-1. Run the checks of the item (`docs/QUEUE.md`, standing rules). For a docs
+1. Run the checks of the item (`.claude/skills/build/rules.md`). For a docs
    change, run `node tools/check-docs.mjs`. CI's run is the gate (Mikey,
    2026-11-17). Run a part of `tools/gate.sh` locally only to find a
    failure. Never run two heavy checks at once (about 7 GB).
 2. If the change is to the app, bump `BUILD` in `js/main.js` and `CACHE` in
    `sw.js`. Use the same next version in both, from the latest `main`. A PR
    that changes only docs or tools needs no bump.
-3. Update the queue. Write "Status" again: the line of your item leaves, or
-   changes. Take the finished item out of `docs/QUEUE.md`.
+3. Update the queue. Write "Next session" and "Work" again: the line of
+   your item leaves, or changes. Take the finished item out of `docs/QUEUE.md`.
 4. Make one PR for each item, from the latest `main`. Before you merge,
    merge the latest `main` into your branch. Never rebase: force-pushes are
    refused on Mikey's machine. If `js/dlplayer.wasm` or `BUILD` and `CACHE`
@@ -21,11 +21,11 @@ description: Use at the end of every queue item, before the final summary. Runs 
    and take the next version.
 5. Add the item's line to `docs/DONE.md`: the PR number, the commit preview
    URL, and what the ears should listen for. A sound item names two corpus
-   loops with a time (`docs/QUEUE.md`, "The sound").
+   loops with a time (`.claude/skills/build/rules.md`, "The sound").
 6. Write the PR body in the plain style (`/plain-style`). Say what moved,
    and what is "for Mikey's ears". End it with **Weak spots**.
 7. Merge when CI is green on the last commit and every check that the item
-   names passes (`docs/QUEUE.md`, "Merge policy"). Green means the `core`
+   names passes (`.claude/skills/finish/merge-policy.md`). Green means the `core`
    and `docs` workflows. A PR that touches them also needs `fdroid` and
    `android`. A PR that moves what a loop plays needs `longform`. Nothing
    slow holds a merge: not the nightly, not the `long` job of `export`.

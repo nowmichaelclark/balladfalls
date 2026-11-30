@@ -109,7 +109,7 @@ it.
   on 2026-11-26, because an app must be maintained for more than three months
   first. Mikey sends a new request at about the end of February 2027, with a
   recipe on a commit of the new history.
-- **The order of work after 1.0** (`docs/QUEUE.md`, "Status"):
+- **The order of work after 1.0** (`docs/QUEUE.md`, "Work"):
   1. K1 is fixed: the app keeps a code's version, so a new sound may
      join;
   2. item 107's `APP_LINK`, once F-Droid lists the app;

@@ -2,7 +2,7 @@
 
 One line for each PR that merged, newest last: the PR number, the version, the
 commit preview URL, and what the ears should listen for. Add yours when your PR
-merges (`docs/QUEUE.md`, standing rules). Started fresh at 1.0 (Mikey,
+merges (`.claude/skills/build/rules.md`). Started fresh at 1.0 (Mikey,
 2026-11-26): the lines from #357 to #482, the road to 1.0, read at commit
 f040b5b (`docs/DONE.md` there); older ones are in the archived driftloom
 repository.

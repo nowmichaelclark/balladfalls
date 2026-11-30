@@ -1,8 +1,8 @@
 # The core: rules for work in `core/`
 
 Read this before you touch `core/`, the Rust engine that `js/dlplayer.wasm`
-is built from. Read the root `AGENTS.md` first. The queue's standing rules
-(`docs/QUEUE.md`) also apply; these rules come in addition.
+is built from. Read the root `AGENTS.md` first. The standing rules
+(`.claude/skills/build/rules.md`) also apply; these rules come in addition.
 
 - `docs/CORE.md` is the charter: eleven promises, each with its measure.
 - `core/README.md` says how a host drives the core and how to add a block.

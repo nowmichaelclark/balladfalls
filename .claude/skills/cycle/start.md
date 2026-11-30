@@ -32,7 +32,7 @@ commands to type.
 ## Steps
 
 1. Run `git fetch origin`. If this branch is behind `origin/main`, run
-   `git pull --rebase origin main`. Read "Status" in `docs/QUEUE.md`.
+   `git pull --rebase origin main`. Read `docs/QUEUE.md` down to "Work".
 2. Pick the sessions. If Mikey named types, use them, if the rules allow
    it. If not, take the first ready line, then add one or two that can run
    beside it and have ready work. Name the item of each one.

@@ -15,8 +15,11 @@ decide if a change to the sound is right.
 
 ## Start of every session
 
-1. Read `docs/QUEUE.md`: "Status", the standing rules and the merge
-   policy. "Run item 75" means that item of the queue.
+1. Read `docs/QUEUE.md` down to "Work": the phase, the next session,
+   what waits on Mikey and the work. The rules of a code session are in
+   `.claude/skills/build/rules.md`, and the merge policy in
+   `.claude/skills/finish/merge-policy.md`. "Run item 75" means that item
+   of the queue.
 2. Use the skill of the session type (the list below). Mikey starts it
    with `/<type>`.
 3. If you touch `core/`, read `core/AGENTS.md` too.
@@ -28,8 +31,8 @@ decide if a change to the sound is right.
 ## Rules that hold everywhere
 
 - **Merge policy** (Mikey: yes). You merge your own PR when CI is green and
-  every check of the item passes (`docs/QUEUE.md`, "Merge policy"). If a
-  check is red or not finished, do not merge. Say what is failing. Nothing
+  every check of the item passes (`.claude/skills/finish/merge-policy.md`).
+  If a check is red or not finished, do not merge. Say what is failing. Nothing
   slow holds a merge.
 - **Never write a token anywhere.** Do not put one in a file, a commit, a
   PR, a note or a memory. If Mikey pastes one in the first message, use it
@@ -86,7 +89,7 @@ active voice and simple words. The rules and a scanner are in the
 
 Session types. Mikey starts each one. The model and effort are in the skill.
 
-- `/cycle`: pick the next type from the queue's status. It holds the cycle
+- `/cycle`: pick the next type from the queue's "Next session". It holds the cycle
   and the rules of every session. `/cycle start` (or
   "continue the queue") keeps two or three running.
 - `/build`: do one queue item: code, checks, PR, merge.
@@ -105,5 +108,5 @@ Helpers. A session can use these on its own.
 - `/plain-style`: the writing style, and a scanner for `.md` files.
 - `/verify`: check `[unverified]` claims against primary sources.
 
-What waits for Mikey's ears, phone or accounts is in
-`docs/notes/for-mikey.md`.
+What waits for Mikey's ears, phone or accounts is in `docs/QUEUE.md`,
+"Waits on Mikey". The steps are in `docs/notes/for-mikey.md`.

@@ -28,8 +28,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build 124a** (loudness, first and expedited, Mikey,
-  2026-11-30). Then 124b and 124c, each as soon as the last one merges.
+- **Next session: Build 124b** (loudness, first and expedited, Mikey,
+  2026-11-30; 124a merged). Then 124c as soon as 124b merges.
   `/cycle start build` runs them one after another. Then Fix for K2, then
   item 75 (low priority).
 
@@ -55,8 +55,7 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 124a | Loudness: a meter and a true-peak limiter in the core | Build | Opus 5.5, high | **ready**: first, expedited |
-| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | after 124a merges |
+| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | **ready**: first, expedited |
 | 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | after 124b merges |
 | K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
@@ -105,40 +104,13 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
 The three parts run one after another. Each part is its own PR and merges
 before the next part starts.
 
-### 124a. The core: a loudness meter and a true-peak limiter
-
-- **A meter block** (`core/src/blocks/`): BS.1770-4 K-weighting,
-  momentary (400 ms), short-term (3 s), gated integrated loudness, and true
-  peak (4x oversampled). It allocates nothing. A host can read it
-  (`wasm.rs`, `capi.rs`).
-- **A lookahead limiter replaces `CEILING`** and becomes the last stage,
-  after the width ceiling (a narrower side can raise one channel's peak).
-  Its ceiling is -1.0 dBTP, from a true-peak detector. Its lookahead is
-  6 ms at most: the old compressor's pre-delay is 6 ms, so the latency
-  stays the same. Its release is smooth. In stereo the two sides share one
-  gain, as the compressors do now.
-- **The listener's volume** (`setVolume`) moves after the limiter. Decide
-  where `setCharacterLevel` goes, and say why in the PR.
-- In this part, the level stays where it is: the trim comes in 124b.
-- Update the master chain's text (`master.rs`, `core/README.md`).
-
-**Checks:**
-
-- The meter reads within 0.1 LU (integrated and short-term) and within
-  0.1 dB (true peak) of ffmpeg's `ebur128=peak=true` and of
-  `tools/meter.mjs`. Test it on the 24 corpus loops, and on signals of EBU
-  Tech 3341 that the test makes itself.
-- True peak is at most -1.0 dBTP on every corpus loop. Test at 44.1, 48
-  and 96 kHz, in mono and stereo, on full quality and on Lite.
-- On the baseline set, integrated loudness is within 0.5 LU of `main`.
-- The baseline's costs stay within 5% (the tablet's margin), or the PR
-  says why. Lite may use a cheaper detector, if the true-peak check holds.
-- `tools/rates.mjs` holds. The goldens and the baseline are updated in the
-  same PR, and the PR says what moved. The `android` workflow is green,
-  because the native engine uses the same master chain.
-
 ### 124b. The core: the trim, every loop at -14 LUFS
 
+- **From 124a** (PR #44): the meter (`Core::meter`, `dl_player_meter`),
+  the limiter (`blocks::limiter`) and `node tools/loudness.mjs`. The tool
+  compares the core's meter, ffmpeg and `meter.mjs`, and `--hot DB` drives
+  the limiter. The trim replaces `[loudness level] makeup` in
+  `data/loudness.txt`, the old ceiling's gain.
 - The trim comes after the bus compressor and before the limiter. So the
   compressor works as it does now.
 - **At load,** the trim comes from an estimate of the loop's loudness.

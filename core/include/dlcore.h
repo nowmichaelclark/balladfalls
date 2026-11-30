@@ -250,7 +250,8 @@ void dl_player_resume(dl_player *player);
    composed, 1 is the app's default, up to 2.4), from the next pass. A layer
    muted (DL_DRUMS to DL_TEXTURE) or brought back, until brought back, across
    loads. The tempo in beats a minute, from the next step (asked while a loop
-   is being made, it starts at it). The listener's volume, 0 to 1 (0.85). */
+   is being made, it starts at it). The listener's volume, 0 to 1 (1): a gain
+   after the limiter, so it never changes the sound. */
 void dl_player_wander(dl_player *player, double amount);
 /* The salt on the wander's stream, from the next pass (queue item 92): send
    a new one each time a loop is played and it wanders differently each
@@ -272,6 +273,16 @@ size_t dl_player_name(dl_player *player, char *out, size_t size);
 /* Notes the core could not play as asked since the start (dropped, late or
    left out): 0, always, unless something is wrong. */
 uint32_t dl_player_trouble(dl_player *player);
+
+/* Queue item 124a: the loudness meter on what leaves the limiter, before
+   the listener's volume (what an export writes), since the start or the last
+   dl_player_meter_reset. A reading by number: momentary, short-term and
+   gated integrated loudness in LUFS (ITU-R BS.1770-4), the true peak in dBTP
+   (4x oversampled), and the loudest short-term and momentary so far. -inf for
+   silence, NaN for no such reading. */
+enum { DL_MOMENTARY = 0, DL_SHORT_TERM = 1, DL_INTEGRATED = 2, DL_TRUE_PEAK = 3, DL_SHORT_TERM_MAX = 4, DL_MOMENTARY_MAX = 5 };
+double dl_player_meter(dl_player *player, uint32_t which);
+void dl_player_meter_reset(dl_player *player);
 
 /* Queue item 94a: everything the app does, as a call or an event.
  *

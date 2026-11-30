@@ -29,7 +29,7 @@ function kWeighting(rate) {
   return [shelf, highpass];
 }
 
-// One channel at weight 1.0: the bus is mono. Returns integrated loudness
+// One channel or more at weight 1.0 (below). Returns integrated loudness
 // in LUFS (-Infinity for silence) and loudness range in LU, and the punch
 // figures: the loudest momentary (400ms) and short-term (3s) loudness, as
 // EBU R128's M and S, and the 95th percentile of momentary loudness,
@@ -39,24 +39,30 @@ function kWeighting(rate) {
 // block either standard asks for is a whole number of them: 400ms blocks
 // stepping 100ms (75% overlap) for integrated and momentary loudness, 3s
 // short-term blocks at the same 10Hz for the range and short-term.
+//
+// `data` is one channel, or an array of channels (a stereo render's two),
+// each at weight 1.0, their energies summed as BS.1770 sums them.
 function loudnessOf(data, rate) {
+  const channels = Array.isArray(data) ? data : [data];
   const [s, h] = kWeighting(rate);
   const hop = Math.round(rate / 10);
-  const hops = Math.floor(data.length / hop);
+  const hops = Math.floor(channels[0].length / hop);
   const energy = new Float64Array(hops);
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0;
-  for (let j = 0; j < hops; j++) {
-    let sum = 0;
-    for (let i = j * hop, end = i + hop; i < end; i++) {
-      const x = data[i];
-      const y = s.b[0] * x + s.b[1] * x1 + s.b[2] * x2 - s.a[0] * y1 - s.a[1] * y2;
-      const z = y - 2 * y1 + y2 - h.a[0] * z1 - h.a[1] * z2;
-      x2 = x1; x1 = x;
-      y2 = y1; y1 = y;
-      z2 = z1; z1 = z;
-      sum += z * z;
+  for (const d of channels) {
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0;
+    for (let j = 0; j < hops; j++) {
+      let sum = 0;
+      for (let i = j * hop, end = i + hop; i < end; i++) {
+        const x = d[i];
+        const y = s.b[0] * x + s.b[1] * x1 + s.b[2] * x2 - s.a[0] * y1 - s.a[1] * y2;
+        const z = y - 2 * y1 + y2 - h.a[0] * z1 - h.a[1] * z2;
+        x2 = x1; x1 = x;
+        y2 = y1; y1 = y;
+        z2 = z1; z1 = z;
+        sum += z * z;
+      }
+      energy[j] += sum;
     }
-    energy[j] = sum;
   }
   const blocks = (len) => {
     const out = [];
@@ -95,6 +101,7 @@ function loudnessOf(data, rate) {
     momentaryMax: peakOf(m),
     momentaryP95: audible.length ? pick(audible, 0.95) : -Infinity,
     shortTermMax: peakOf(st),
+    shortTermLast: st.length ? lufs(st[st.length - 1]) : -Infinity,
   };
 }
 

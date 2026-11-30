@@ -1,7 +1,8 @@
 //! The master chain, from `preBus` to the
 //! speakers, as `_build()` in synth.js makes it: the tape wobble, the
 //! saturator, the tone lowpass and the highpass, then the bus compressor,
-//! the master gain, the kill gain and the ceiling.
+//! the level, the kill gain, the width ceiling, the limiter and the
+//! listener's volume.
 //!
 //! - **Wobble**: a delay of 14 ms whose time two sine LFOs move, wow (0.32
 //!   Hz) and flutter (6.3 Hz), each through a gain `setTone` sets. The LFOs
@@ -20,18 +21,27 @@
 //!   `Biquad` the voices use.
 //! - **comp**: Chromium's `DynamicsCompressorNode` (`compressor`) at
 //!   -10 dB, a 10 dB knee, 3:1, attack 6 ms, release 0.25 s.
-//! - **master**: a gain at 0.85 that `setVolume` and `setCharacterLevel`
-//!   glide; **kill**: a gain at 1 that `silence` ramps to 0 in 60 ms and
+//! - **level**: a gain at 0.85 that `setCharacterLevel` glides (the
+//!   player sends 0.85 times the profile's level, `LEVEL`), times the old
+//!   ceiling's makeup gain (`data/loudness.txt`, until 124b's trim);
+//!   **kill**: a gain at 1 that `silence` ramps to 0 in 60 ms and
 //!   `unsilence` back in 20 ms (`HOLD` first holds it where it is, as
 //!   `setValueAtTime(g.value, when)` does); **track**: a gain at 1 the
 //!   player moves for a track's fade in and fade out
 //!   (`player::Player::set_track_with`), at 1 (and so the same to the bit)
 //!   wherever no fade is asked.
-//! - **ceiling**: a second compressor, the limiter: -3 dB, no knee, 20:1,
-//!   attack 1 ms, release 80 ms.
+//! - **width**: in stereo, the width ceiling (`blocks::width`) turns the
+//!   side down where it gets wider than its target. It comes before the
+//!   limiter, because a narrower side can raise one channel's peak.
+//! - **limiter**: the last stage that shapes the sound
+//!   (`blocks::limiter`, queue item 124a): the true peak held at -1.0 dBTP
+//!   (`data/loudness.txt`), with the old ceiling's 6 ms of lookahead. The
+//!   meter (`blocks::meter`) reads what leaves it: what an export writes.
+//! - **volume**: the listener's volume (`setVolume`, `VOLUME`), a gain at
+//!   1, after the limiter, so it never changes the sound.
 //!
 //! **Lanes.** Everything that carries the signal is kept per output
-//! channel (`Lane`), and the compressors link their channels' detection as
+//! channel (`Lane`), and the compressor links its channels' detection as
 //! Chromium's does; what moves the signal -- the LFOs, the curve, the
 //! parameters -- is shared. The graph is mono, so there is one lane
 //! (`OUT`); a stereo mix is a second lane and a wider mix, not a new chain.
@@ -41,13 +51,12 @@
 //! **Stereo** (`docs/CORE.md`, promise 9). A stereo render is
 //! the same chain on two lanes (`OUT`; `set_layout`), and the mono render
 //! still runs on the first alone, so it pays nothing for the second. In
-//! stereo the compressors are linked the other way from Chromium's: one gain
-//! for both sides, worked out from the mid, `(left + right) / 2`, so they
-//! press as they do in mono (`Compressor::process_keyed`); the saturator and
-//! the filters run on each side apart. After the ceiling, the width ceiling
-//! (`blocks::width`) turns the side down where it gets wider than its
-//! target. Fed the same on both sides (no space recipe), each side is the
-//! mono render, bit for bit.
+//! stereo the compressor is linked the other way from Chromium's: one gain
+//! for both sides, worked out from the mid, `(left + right) / 2`, so it
+//! presses as it does in mono (`Compressor::process_keyed`); the limiter
+//! takes one gain for both sides from the louder. The saturator and the
+//! filters run on each side apart. Fed the same on both sides (no space
+//! recipe), each side is the mono render, bit for bit.
 
 // The arithmetic follows Chromium's, f32 and f64 mixed as its code mixes
 // them, and frame counts, indices and sample values cross between ints
@@ -66,6 +75,8 @@ use crate::block::Signal;
 use crate::math;
 use crate::blocks::arc::{self, Arc};
 use crate::blocks::compressor::{Compressor, Settings};
+use crate::blocks::limiter::{self, Limiter};
+use crate::blocks::meter::Meter;
 use crate::blocks::width::{self, Width};
 use crate::delay::{Delay, buffer_len};
 use crate::blocks::filter::{Biquad, Kind};
@@ -73,6 +84,7 @@ use crate::blocks::osc::TableOsc;
 use crate::resample::{Down, Up};
 use crate::timeline::Timeline;
 use crate::wave::Waves;
+use crate::generator::data::LIMITER;
 use crate::QUANTUM;
 
 
@@ -107,13 +119,6 @@ const COMP: Settings = Settings {
     ratio: 3.0,
     attack: 0.006,
     release: 0.25,
-};
-const CEILING: Settings = Settings {
-    threshold: -3.0,
-    knee: 0.0,
-    ratio: 20.0,
-    attack: 0.001,
-    release: 0.08,
 };
 
 /// The most output channels: two, a stereo render's lanes. A mono render
@@ -202,20 +207,27 @@ pub struct Master {
     /// mid.
     comp: Compressor<1>,
     comp2: Compressor<2>,
-    volume: Timeline<VOLUME_EVENTS>,
+    /// The level before the limiter (`LEVEL`), and the makeup gain it is
+    /// multiplied by (`data/loudness.txt`).
+    level: Timeline<VOLUME_EVENTS>,
+    makeup: f32,
     kill: Timeline<EVENTS>,
     /// The track's fades (`TRACK_GAIN`).
     track: Timeline<EVENTS>,
-    ceiling: Compressor<1>,
-    ceiling2: Compressor<2>,
     /// The width ceiling, stereo only.
     width: Width,
-    /// Both compressors routed around (the measure harness's `bypass`).
+    limiter: Limiter,
+    /// What leaves the limiter, measured.
+    meter: Meter,
+    /// The listener's volume, after the limiter (`VOLUME`).
+    volume: Timeline<VOLUME_EVENTS>,
+    /// The compressor and the limiter routed around (the measure
+    /// harness's `bypass`).
     bypass: bool,
-    /// What reaches the bus compressor, and what leaves the ceiling.
+    /// What reaches the bus compressor, and what leaves the volume.
     before_comp: [Signal; OUT],
     out: [Signal; OUT],
-    /// The four compressors as `settle` left them, and the rate they were
+    /// The compressors as `settle` left them, and the rate they were
     /// settled at (0 before the first): see `warm`.
     settled: Settled,
     settled_at: f64,
@@ -227,8 +239,6 @@ pub struct Master {
 struct Settled {
     comp: Compressor<1>,
     comp2: Compressor<2>,
-    ceiling: Compressor<1>,
-    ceiling2: Compressor<2>,
 }
 
 impl Master {
@@ -253,21 +263,23 @@ impl Master {
             layout: 0,
             comp: Compressor::new(),
             comp2: Compressor::new(),
-            volume: Timeline::new(0.0, 0.0, 0.0),
+            level: Timeline::new(0.0, 0.0, 0.0),
+            makeup: 0.0,
             kill: Timeline::new(0.0, 0.0, 0.0),
             track: Timeline::new(0.0, 0.0, 0.0),
-            ceiling: Compressor::new(),
-            ceiling2: Compressor::new(),
             width: Width::new(),
+            limiter: Limiter::new(),
+            meter: Meter::new(),
+            volume: Timeline::new(0.0, 0.0, 0.0),
             bypass: false,
             before_comp: [[0.0; QUANTUM]; OUT],
             out: [[0.0; QUANTUM]; OUT],
-            settled: Settled { comp: Compressor::new(), comp2: Compressor::new(), ceiling: Compressor::new(), ceiling2: Compressor::new() },
+            settled: Settled { comp: Compressor::new(), comp2: Compressor::new() },
             settled_at: 0.0,
         }
     }
 
-    /// Both compressors and both ceilings built at `rate` and started warm
+    /// Both compressors (mono and stereo) built at `rate` and started warm
     /// (`Compressor::settle`): the first notes after a Play, a rebuild or
     /// the core's arrival are not dipped. Settling plays four seconds of
     /// silence through each, nine tenths of a rebuild's time (about a
@@ -287,18 +299,12 @@ impl Master {
             self.comp.settle();
             self.comp2.init(rate, COMP);
             self.comp2.settle();
-            self.ceiling.init(rate, CEILING);
-            self.ceiling.settle();
-            self.ceiling2.init(rate, CEILING);
-            self.ceiling2.settle();
-            self.settled = Settled { comp: self.comp.clone(), comp2: self.comp2.clone(), ceiling: self.ceiling.clone(), ceiling2: self.ceiling2.clone() };
+            self.settled = Settled { comp: self.comp.clone(), comp2: self.comp2.clone() };
             self.settled_at = rate;
             return;
         }
         self.comp.clone_from(&self.settled.comp);
         self.comp2.clone_from(&self.settled.comp2);
-        self.ceiling.clone_from(&self.settled.ceiling);
-        self.ceiling2.clone_from(&self.settled.ceiling2);
     }
 
     /// Build the chain at `rate`, oversampling the saturator on full
@@ -332,10 +338,14 @@ impl Master {
             aim.configure(0.0, 0.0, 1.0);
         }
         self.warm(rate);
-        self.volume.configure(f(MASTER), any.0, any.1);
+        self.level.configure(f(MASTER), any.0, any.1);
+        self.makeup = math::pow(10.0, LIMITER.makeup / 20.0) as f32;
         self.kill.configure(1.0, any.0, any.1);
         self.track.configure(1.0, 0.0, 1.0);
         self.width.ready(&width::REST, rate);
+        self.limiter.init(rate, &limiter::Settings { cheap: !full, ..limiter::REST });
+        self.meter.init(rate);
+        self.volume.configure(1.0, any.0, any.1);
         // The layout is the host's (`set_layout`), kept across a rebuild.
         self.layout = self.layout.clamp(1, OUT);
         self.bypass = false;
@@ -366,11 +376,10 @@ impl Master {
             let [first, second] = &mut self.lanes;
             second.copy_from(first);
             self.comp2.take_from(&self.comp);
-            self.ceiling2.take_from(&self.ceiling);
+            self.limiter.widen();
             self.width.restart();
         } else {
             self.comp.take_from(&self.comp2);
-            self.ceiling.take_from(&self.ceiling2);
         }
         self.layout = to;
     }
@@ -454,9 +463,25 @@ impl Master {
         &mut self.tone_freq
     }
 
-    /// The master gain (`setVolume`, `setCharacterLevel`).
+    /// The level before the limiter (`setCharacterLevel`, `LEVEL`).
+    pub fn level(&mut self) -> &mut Timeline<VOLUME_EVENTS> {
+        &mut self.level
+    }
+
+    /// The listener's volume, after the limiter (`setVolume`, `VOLUME`).
     pub fn volume(&mut self) -> &mut Timeline<VOLUME_EVENTS> {
         &mut self.volume
+    }
+
+    /// The meter on what leaves the limiter (`blocks::meter`).
+    #[must_use]
+    pub fn meter(&self) -> &Meter {
+        &self.meter
+    }
+
+    /// Start the meter again from nothing.
+    pub fn meter_reset(&mut self) {
+        self.meter.reset();
     }
 
     /// The kill gain (`silence`, `unsilence`).
@@ -469,43 +494,39 @@ impl Master {
         &mut self.track
     }
 
-    /// Route around both compressors, or not.
+    /// Route around the compressor and the limiter, or not.
     pub fn set_bypass(&mut self, bypass: bool) {
         self.bypass = bypass;
     }
 
-    /// Start both compressors as Chromium's start (`cold`) or warm, the
+    /// Start the bus compressor as Chromium's starts (`cold`) or warm, the
     /// default (`Compressor::settle`). Before the first block; the measure
-    /// harness's, to null the compressors against Chromium's own.
+    /// harness's, to null the compressor against Chromium's own.
     pub fn set_cold(&mut self, cold: bool) {
         self.comp.init(self.rate, COMP);
-        self.ceiling.init(self.rate, CEILING);
         if !cold {
             self.comp.settle();
-            self.ceiling.settle();
         }
     }
 
-    /// The compressors' `reduction`: the bus compressor's (0) or the
-    /// ceiling's (1), in dB.
+    /// The gain taken off: the bus compressor's `reduction` (0) or the
+    /// limiter's (1), in dB.
     #[must_use]
     pub fn reduction(&self, which: usize) -> f32 {
         match (which, self.layout) {
             (0, 2) => self.comp2.reduction(),
             (0, _) => self.comp.reduction(),
-            (_, 2) => self.ceiling2.reduction(),
-            _ => self.ceiling.reduction(),
+            _ => self.limiter.reduction(),
         }
     }
 
-    /// How hard the signal has pressed the bus compressor (0) or the
-    /// ceiling (1) since this was last asked, in dB (`Compressor::deepest`).
+    /// The most gain the bus compressor (0) or the limiter (1) has taken
+    /// off since this was last asked, in dB (`Compressor::deepest`).
     pub fn deepest(&mut self, which: usize) -> f32 {
         match (which, self.layout) {
             (0, 2) => self.comp2.deepest(),
             (0, _) => self.comp.deepest(),
-            (_, 2) => self.ceiling2.deepest(),
-            _ => self.ceiling.deepest(),
+            _ => self.limiter.deepest(),
         }
     }
 
@@ -618,7 +639,8 @@ impl Master {
             lane.highpass.flush();
         }
 
-        // The bus compressor, the master and kill gains, the ceiling.
+        // The bus compressor, the level and the kill gain, the track's
+        // fades, the width ceiling, the limiter, the meter, the volume.
         let mut pressed = [[0.0f32; QUANTUM]; OUT];
         let stereo = n == 2;
         if self.bypass {
@@ -631,10 +653,11 @@ impl Master {
             self.comp.process(core::array::from_ref(input), core::array::from_mut(out));
         }
         let mut g = [0.0f32; QUANTUM];
-        self.volume.fill(block, rate, &mut g);
+        self.level.fill(block, rate, &mut g);
+        let makeup = self.makeup;
         for lane in pressed.iter_mut().take(n) {
             for (y, &k) in lane.iter_mut().zip(g.iter()) {
-                *y *= k;
+                *y *= k * makeup;
             }
         }
         self.kill.fill(block, rate, &mut g);
@@ -655,18 +678,25 @@ impl Master {
                 }
             }
         }
-        if self.bypass {
-            self.out = pressed;
-        } else if stereo {
-            self.ceiling2.process_keyed(&pressed, &mid(&pressed), &mut self.out);
-        } else {
-            let [input, _] = &pressed;
-            let [out, _] = &mut self.out;
-            self.ceiling.process(core::array::from_ref(input), core::array::from_mut(out));
-        }
         if stereo {
-            self.width.process(&mut self.out);
+            self.width.process(&mut pressed);
         }
+        if !self.bypass {
+            self.limiter.process(&mut pressed, n);
+        }
+        self.meter.process(&pressed, n);
+        // The listener's volume: nothing to do while it rests at 1.
+        #[allow(clippy::float_cmp)]
+        let full = self.volume.idle() && self.volume.value() == 1.0;
+        if !full {
+            self.volume.fill(block, rate, &mut g);
+            for lane in pressed.iter_mut().take(n) {
+                for (y, &k) in lane.iter_mut().zip(g.iter()) {
+                    *y *= k;
+                }
+            }
+        }
+        self.out = pressed;
         &self.out
     }
 }
@@ -898,14 +928,14 @@ mod tests {
             })
         };
         let (mut used, waves) = built(true);
-        // Mono and stereo each have their own pair of compressors: both
-        // pressed hard first.
+        // Mono and stereo each have their own compressor: both pressed hard
+        // first.
         for lanes in [1, 2] {
             used.set_layout(lanes);
             for b in 0..400u64 {
                 used.process(b * QUANTUM as u64, &[tone(b, 0.9, RATE), tone(b, 0.9, RATE)], &waves);
             }
-            assert!(used.reduction(0) < -1.0 && used.reduction(1) < 0.0, "pressed: {} and {}", used.reduction(0), used.reduction(1));
+            assert!(used.reduction(0) < -1.0, "pressed: {}", used.reduction(0));
         }
         for (rate, full) in [(RATE, true), (RATE, false), (48_000.0, true)] {
             let mut w = Box::new(Waves::new());

@@ -266,17 +266,31 @@ pub extern "C" fn dl_bus() -> *const f32 {
     core().bus().as_ptr().cast()
 }
 
-/// The bus compressor's `reduction` (0) or the ceiling's (1), in dB.
+/// The gain taken off by the bus compressor (0) or the limiter (1), in dB.
 #[unsafe(no_mangle)]
 pub extern "C" fn dl_reduction(which: u32) -> f32 {
     core().reduction(which as usize)
 }
 
-/// How hard the signal has pressed the bus compressor (0) or the ceiling
-/// (1) since this was last asked, in dB (`Compressor::deepest`).
+/// The most gain the bus compressor (0) or the limiter (1) has taken off
+/// since this was last asked, in dB (`Compressor::deepest`).
 #[unsafe(no_mangle)]
 pub extern "C" fn dl_deepest(which: u32) -> f32 {
     core().deepest(which as usize)
+}
+
+/// A reading of the loudness meter on what leaves the limiter, before the
+/// listener's volume (`Core::meter`, `blocks::meter::MOMENTARY_LUFS` and the
+/// rest): LUFS, or dBTP for the true peak.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_meter(which: u32) -> f64 {
+    core().meter(which)
+}
+
+/// Start the loudness meter again from nothing.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_meter_reset() {
+    core().meter_reset();
 }
 
 /// Render the block that starts at frame `block` and return where its

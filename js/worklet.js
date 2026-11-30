@@ -283,11 +283,10 @@ class DriftloomCore extends AudioWorkletProcessor {
           type: 'pong',
           id: m.id,
           busy: core ? core.dl_busy() : 0,
-          // The compressors' `reduction`, in dB: the bus compressor's and
-          // the ceiling's.
+          // The gain taken off, in dB: the bus compressor's and the
+          // limiter's.
           reduction: core ? [core.dl_reduction(0), core.dl_reduction(1)] : [0, 0],
-          // And how hard the signal has pressed each one since the last
-          // ping: the deepest its curve has gone under the line.
+          // And the most each one has taken off since the last ping.
           deepest: core ? [core.dl_deepest(0), core.dl_deepest(1)] : [0, 0],
           // The core's player: where it is (0 idle, 1 making a loop, 2 its
           // first pass, 3 playing), and the step it decides next.

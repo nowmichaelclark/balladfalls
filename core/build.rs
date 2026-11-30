@@ -1142,6 +1142,35 @@ fn codes(out: &mut String, blocks: &[Block]) {
     out.push_str("];\n");
 }
 
+/// The master's limiter and level (`data/loudness.txt`, queue item 124).
+fn loudness(out: &mut String, blocks: &[Block]) {
+    let file = "data/loudness.txt";
+    let find = |name: &str| {
+        let block = blocks.iter().find(|b| b.kind == "loudness" && b.name == name).unwrap_or_else(|| panic!("{file} has no [loudness {name}]"));
+        Reader { file, block }
+    };
+    let limiter = find("limiter");
+    limiter.only(&["ceiling", "margin", "release"]);
+    let ceiling = limiter.num("ceiling").unwrap_or_else(|| panic!("{}: missing", limiter.at("ceiling")));
+    assert!((-12.0..=0.0).contains(&ceiling), "{}: a ceiling from -12 to 0 dBTP", limiter.at("ceiling"));
+    let margin = limiter.num("margin").unwrap_or_else(|| panic!("{}: missing", limiter.at("margin")));
+    assert!((0.0..=1.0).contains(&margin), "{}: a margin from 0 to 1 dB", limiter.at("margin"));
+    let release = limiter.num("release").unwrap_or_else(|| panic!("{}: missing", limiter.at("release")));
+    assert!((0.01..=2.0).contains(&release), "{}: a release from 0.01 to 2 seconds", limiter.at("release"));
+    let level = find("level");
+    level.only(&["makeup"]);
+    let makeup = level.num("makeup").unwrap_or_else(|| panic!("{}: missing", level.at("makeup")));
+    assert!((-12.0..=12.0).contains(&makeup), "{}: a gain from -12 to 12 dB", level.at("makeup"));
+    let _ = writeln!(
+        out,
+        "/// The master's limiter and level (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, makeup: {} }};",
+        f(ceiling),
+        f(margin),
+        f(release),
+        f(makeup)
+    );
+}
+
 fn main() {
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("cargo sets CARGO_MANIFEST_DIR"));
     let root = manifest.join("..").join("data");
@@ -1171,6 +1200,7 @@ fn main() {
     voices(&mut out, &read("voices"));
     longform(&mut out, &read("longform"), &vibe_names);
     codes(&mut out, &read("codes"));
+    loudness(&mut out, &read("loudness"));
     let dest = PathBuf::from(env::var("OUT_DIR").expect("cargo sets OUT_DIR")).join("gen_data.rs");
     fs::write(dest, out).expect("can write the generated tables");
     println!("cargo::rerun-if-changed=build.rs");

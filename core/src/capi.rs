@@ -608,7 +608,8 @@ pub extern "C" fn dl_player_tempo(player: *mut Engine, bpm: f64) {
     }
 }
 
-/// The listener's volume, 0 to 1 (0.85 until set).
+/// The listener's volume, 0 to 1 (1 until set): a gain after the limiter,
+/// so it never changes the sound.
 #[unsafe(no_mangle)]
 pub extern "C" fn dl_player_volume(player: *mut Engine, volume: f64) {
     if let Some(e) = engine(player) {
@@ -655,6 +656,22 @@ pub unsafe extern "C" fn dl_player_name(player: *mut Engine, out: *mut c_char, s
 #[unsafe(no_mangle)]
 pub extern "C" fn dl_player_trouble(player: *mut Engine) -> u32 {
     engine(player).map_or(0, |e| e.core.dropped().saturating_add(e.core.late()).saturating_add(e.core.missed()))
+}
+
+/// A reading of the loudness meter on what leaves the limiter, before the
+/// listener's volume (`Core::meter`; `DL_MOMENTARY` and the rest): LUFS,
+/// or dBTP for the true peak. NaN for no player or no such reading.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_meter(player: *mut Engine, which: u32) -> f64 {
+    engine(player).map_or(f64::NAN, |e| e.core.meter(which))
+}
+
+/// Start the loudness meter again from nothing.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_meter_reset(player: *mut Engine) {
+    if let Some(e) = engine(player) {
+        e.core.meter_reset();
+    }
 }
 
 /// Layer `layer`'s seed set to `seed` for the next load, change or re-roll,

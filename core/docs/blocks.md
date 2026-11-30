@@ -66,8 +66,8 @@ lists carry the routes (`route`) and hash the sixth channel (`wash=`).
 
 ## The width ceiling
 
-`src/blocks/width.rs` is a stereo processor in the master chain, after the
-ceiling. It measures the mid and the side above 200 Hz over the last
+`src/blocks/width.rs` is a stereo processor in the master chain, before the
+limiter (a narrower side can raise one channel's peak). It measures the mid and the side above 200 Hz over the last
 2 seconds. If the side rises above its target against the mid, it turns the
 side down in about half a second, and back up over about three. It never
 changes the mid, so the fold to mono stays the same. Its settings are named
@@ -75,6 +75,30 @@ in `width::SETTINGS` (`Core::param`, `WIDTH_TARGET` to `WIDTH_UP`). The kit
 feeds a stereo processor two different sides (`width/ceiling:wide`), because
 a block that works only on the side does nothing with the same signal on
 both sides.
+
+## The limiter and the meter
+
+`src/blocks/limiter.rs` is the last stage of the master chain that shapes
+the sound (queue item 124a). It replaced the old ceiling, a 20:1
+compressor at -3 dB that fast peaks got past.
+
+- It reads each channel 4x oversampled, so a peak between two samples
+  counts. On Lite it uses a cheaper detector (8 taps a phase, not 12), which
+  reads a little high.
+- Each frame asks for the gain that brings its peak to the ceiling. The
+  gain is the least asked for over the window, then a release (0.1 s), then
+  the mean over the window. So the gain is there before the peak, and it
+  never steps.
+- Its latency is the old ceiling's 6 ms. In stereo, one gain for both sides.
+- Under the ceiling, its output is its input, delayed, to the bit.
+
+The ceiling, its margin, the release and the level before it are in
+`data/loudness.txt`.
+
+`src/blocks/meter.rs` measures what leaves the limiter: momentary,
+short-term and gated integrated loudness (ITU-R BS.1770-4) and the true
+peak. It allocates nothing. `tools/loudness.mjs` holds it to ffmpeg's
+`ebur128` and to `tools/meter.mjs` on corpus loops.
 
 ## The space
 

@@ -70,6 +70,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Use it to | Run | Limits |
 |---|---|---|
 | Run what CI holds a merge to | `tools/gate.sh [core|sketch|node|baseline|docs]` | about 35 minutes locally for all; CI runs it in about ten. Never two heavy runs at once (about 7 GB) |
+| Wait for the checks that a merge needs on a PR, so that a session wakes when CI ends | `tools/wait-ci.sh <pr> [minutes]`, as a background command | needs `gh`; skips `export` and the nightly; exit 0 green, 1 red, 2 time limit (default 60 min) |
 | Check the docs' sizes, the queue's status lines and every pointer into `docs/` and `design/` | `node tools/check-docs.mjs [--list]` | checks only pointers that start with `docs/` or `design/`, not relative links |
 | See what the workflow costs a session, week by week | `python3 tools/workflow-cost.py [--weeks N]` | reads git history only; the read-before-work count is today's files |
 

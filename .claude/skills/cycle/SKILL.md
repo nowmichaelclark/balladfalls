@@ -103,8 +103,8 @@ queue's status which type is next.
 
 **End.**
 
-1. Write the queue's status again: the line of your item changes or
-   leaves. Name the next type in it.
+1. Write "Next session" and "Work" in the queue again: the line of your
+   item changes or leaves. Name the next type in "Next session".
 2. In the PR body, write one line "Model check". Give the model and the
    effort of the session. Say if each was enough, too weak, or more than
    the work needed. Bird's-eye reads these lines and changes the table

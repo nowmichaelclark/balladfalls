@@ -112,6 +112,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## How the project runs
 
+- 2026-11-30 -- **The queue has Broken Friends' shape:** "Phase", "Next session", "Waits on Mikey", then the work. It holds only the work: the rules moved to `.claude/skills/build/rules.md`, the merge policy to `.claude/skills/finish/merge-policy.md`. Both projects keep their own file names and numbers.
 - 2026-11-30 -- **`/cycle start` keeps going** (or "continue the queue"): it runs until he stops it. When a session ends, it starts the next safe one. Two sessions run at once when one is heavy (Build, Fix, Tune, Paint, a research lab), three when all are light. **Sessions make skills:** a session writes or updates a skill when it follows the same procedure the second time.
 - 2026-11-29 -- **Up to three sessions at once,** when `/cycle start` starts them: at most one code session (Build, Fix, Tune), Research and Hygiene beside it, Bird's-eye alone. Otherwise one session at a time, as in Broken Friends (R27).
 - 2026-11-26 -- **The repo was slimmed after 1.0 with Broken Friends' habits:** the finished docs out (`docs/archived.txt`), the queue's status table, the briefs, the inbox and the toolbox (balladfalls #9 to #11).

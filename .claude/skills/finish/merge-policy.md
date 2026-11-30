@@ -1,0 +1,35 @@
+# Merge policy
+
+`/finish` and `/birdseye` merge by these rules. They were in `docs/QUEUE.md`
+until 2026-11-30.
+
+Mikey decides this section.
+
+- (yes, from Mikey) When CI is green and every check of the item passes (`.claude/skills/build/rules.md`), Claude
+  Code merges its own PR and starts the next item.
+- (Mikey, 2026-11-10; kept past 1.0 on 2026-11-25) "CI is green" means the
+  fast gate: the `core` and `docs` workflows (locally `tools/gate.sh`). The
+  nightly's slow renders (`nightly.yml`) never hold a merge. The next session
+  that sees a red nightly fixes it.
+- (Mikey, 2026-11-17) The gate is read from CI: green `core` and `docs`
+  workflows on the PR's last commit are the gate. `tools/gate.sh` locally is
+  not required (CI runs the same script, in parallel, in about five minutes).
+  Run a part locally only to find a failure. The long pieces' full check is
+  read from CI too: on a PR that moves what a loop plays, the `longform`
+  workflow must be green on the last commit, with its table job saying that it
+  kept every check that main kept. Never run heavy checks side by side on
+  Mikey's machine (about 7 GB).
+- (Mikey, 2026-11-18) The `export` workflow is not part of the gate, but the
+  hands usually wait for it to pass before they merge. They can merge without
+  it when the PR is docs-only or a minor change. Say so in the PR.
+- (Mikey, 2026-11-18) The brain may merge any hands PR, not only a docs-only
+  one, once CI is green on its last commit and it matches its prompt.
+- (Mikey, 2026-11-18) Do not wait for the `export` workflow's `long` job:
+  merge once every other check is green on the last commit (the export rows
+  included).
+- (Mikey, 2026-11-25, at 1.0) Save every long run for the nightly: "can we
+  skip any long waits and save those for nightly checks?" Nothing that takes
+  more than about 30 minutes holds a merge, now or after 1.0: not the
+  nightly's renders, not the export workflow's `long` job, and not its ten
+  rows. A merge waits for the gate (`core`, `docs`) and, on a PR that touches
+  them, the `fdroid` and `android` workflows.

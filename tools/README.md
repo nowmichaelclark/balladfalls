@@ -151,6 +151,8 @@ The "Limits" column says what a tool cannot do, or what it needs.
 - If a tool was wrong or weak, write that in its "Limits" cell. Fix it if
   the fix is small.
 - If you want a tool that does not exist, write it under "Wishes".
+- If Mikey can use a tool, add it to "Tools you can run" in
+  `docs/notes/for-mikey.md`, with the exact command.
 
 ## Wishes
 

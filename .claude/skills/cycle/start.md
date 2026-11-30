@@ -1,7 +1,8 @@
-# Start mode: up to three sessions at once
+# Start mode: keep two or three sessions running
 
 Mikey starts it with `/cycle start`, or `/cycle start <types>` (for example
-`/cycle start fix research`). This session is the conductor. It starts the
+`/cycle start fix research`). He can also say "continue the queue" or
+"keep going". This session is the conductor. It starts the
 sessions as fresh sessions, watches them and reports. It does no work of a
 type itself. It works only in the Claude desktop app, which can start
 sessions. If you cannot start a session, say so, and give Mikey the
@@ -9,7 +10,10 @@ commands to type.
 
 ## The rules (Mikey, 2026-11-29, `docs/DECISIONS.md`)
 
-- **Three sessions at most** at the same time.
+- **Two or three sessions at once** (Mikey, 2026-11-30). Two when one of
+  them is heavy, three when all are light. A heavy session builds or
+  renders: `/build`, `/fix`, `/tune`, `/paint`, or a `/research lab`. The
+  other `/research` and `/hygiene` sessions are light.
 - **One code session at most.** `/build`, `/fix`, `/tune` and `/paint`
   change the app, the core or the data, and bump `BUILD` and `CACHE`. Only
   one of them runs at a time.
@@ -21,13 +25,16 @@ commands to type.
 - **No shared files.** Before you start two sessions, write down the
   files that each one will change. If they share one, start only the first.
   Each session opens its own PR from the latest `main`.
+- **Keep going until Mikey stops it** (Mikey, 2026-11-30). A run has no
+  limit on the number of sessions. When a session ends, start the next
+  safe one yourself.
 
 ## Steps
 
 1. Run `git fetch origin`. If this branch is behind `origin/main`, run
    `git pull --rebase origin main`. Read "Status" in `docs/QUEUE.md`.
 2. Pick the sessions. If Mikey named types, use them, if the rules allow
-   it. If not, take the first ready line, then add up to two that can run
+   it. If not, take the first ready line, then add one or two that can run
    beside it and have ready work. Name the item of each one.
 3. Show Mikey a short table: each session, its item, its model and effort
    (the table in `SKILL.md`), and why it is safe beside the others. Say that
@@ -43,8 +50,16 @@ commands to type.
 5. Wait. When a session ends, check its result yourself: its PR, its CI
    and the merge. A session's own summary is not proof. Tell Mikey in one
    or two lines. If a session waits for Mikey, tell him which one.
-6. Start nothing new on your own. If a finished session unblocks the next
-   one, tell Mikey, and start it only if he says yes.
+6. Keep going. When a session ends, check its result. If it is good, pick
+   the next safe session as in step 2. Tell Mikey in one line, and start it.
+   Do not wait for an answer. Run until Mikey stops you. Only these change
+   what you start:
+   - A session waits for Mikey, or its result does not check out. Tell
+     Mikey. Start no session that depends on it.
+   - A `/birdseye` session is next. Start no new session. When the others
+     end, start it alone.
+   - No session type has ready work that the rules allow. Then do step 7
+     and stop.
 7. When all the sessions end, give the summary: each session, its PR, what
    is left, and **Weak spots**. Remove the worktrees that are clean and on
    `main` (the `/hygiene` rule). Offer to archive the finished sessions.

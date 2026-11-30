@@ -283,3 +283,17 @@ If a tester ever wants the offer again,
 <https://driftloom.nowmichaelclark.workers.dev/library> makes it. Testers with
 a test APK (the working id) keep it apart: Ballad Falls from F-Droid is a new
 app; a backup moves their Library.
+
+## Tools you can run
+
+These run on your computer with no AI and no usage. Open a terminal in
+`~/dev/balladfalls` and type the command.
+
+- **Hear your own copy of the app:** `python3 -m http.server 8000`, then
+  open <http://localhost:8000>. It plays the branch that is checked out.
+- **Render a loop to a file, with no browser:** `cd core && cargo run
+  --release --example dlrender -- --seed 123 --seconds 45 --stereo --wav
+  ~/loop.wav`. Change the seed for another loop. Add `--request
+  "bpm=70-85"` to ask for a tempo, as the app does.
+
+Sessions add a tool here when you can use it too (`tools/README.md`).

@@ -1,6 +1,6 @@
 ---
 name: cycle
-description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table. With start, starts up to three safe sessions at once as fresh sessions.
+description: Use at the start of a session, or when Mikey asks which session type is next. Picks the next type from the queue's status in docs/QUEUE.md and holds the cycle, the rules every session follows, and the model and effort table. With start, or when Mikey says "continue the queue" or "keep going", keeps two or three safe sessions running as fresh sessions until Mikey stops it.
 argument-hint: "[start [types]]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[start [types]]"
 
 A session is one Claude Code session in `~/dev/balladfalls`. Each session
 has one type. The type says what to do and what not to do. One session
-runs at a time, or up to three when `/cycle start` starts them.
+runs at a time, or two or three when `/cycle start` starts them.
 
 ## Pick the next type
 
@@ -26,9 +26,10 @@ If Mikey names a type, use that type.
 
 ## Start mode
 
-If Mikey types `/cycle start` (or `/cycle start <types>`), follow
-`.claude/skills/cycle/start.md`. It starts up to three sessions at once as
-fresh sessions, under Mikey's rules there.
+If Mikey types `/cycle start` (or `/cycle start <types>`), or says
+"continue the queue" or "keep going", follow
+`.claude/skills/cycle/start.md`. It keeps two or three sessions running as
+fresh sessions, under Mikey's rules there, until Mikey stops it.
 
 ## The types
 
@@ -85,6 +86,13 @@ queue's status which type is next.
   an item to the queue's status.
 - Look in `tools/README.md` before you check a thing by hand. Make a tool
   when you do a check the second time.
+- Write a skill when you follow the same procedure of several steps the
+  second time. Do the same when Mikey corrects how a kind of job is done
+  the second time. If a skill for that job exists, add the steps to it. A
+  skill is `.claude/skills/<name>/SKILL.md`, with a `name` and a
+  `description` that says when to use it. Run `node tools/check-docs.mjs`.
+  Name new or changed skills in your summary. A skill that both projects
+  need is a `/workflow` session in `~/dev`.
 - Ask Mikey only about listening and taste (`AGENTS.md`, "How Claude talks
   to Mikey"). Ask him before you delete or move a file.
 - Do not change the permission settings. If many prompts slow the work,

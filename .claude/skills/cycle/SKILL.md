@@ -64,7 +64,7 @@ it.
 Research has no fixed place. Run it before an item that needs it, or while
 the cycle waits for Mikey. Paint has no fixed place either. Run it when
 Mikey brings a design. A session can stop early. Then it writes in the
-queue's status which type is next.
+queue's "Next session" which type is next.
 
 ## Rules of every session
 
@@ -83,7 +83,7 @@ queue's status which type is next.
 
 - Do the work of your type only. Write ideas for later in `docs/inbox.md`,
   one line each. If you find work for a different type, add a line there or
-  an item to the queue's status.
+  an item to the queue's "Work" table.
 - Look in `tools/README.md` before you check a thing by hand. Make a tool
   when you do a check the second time.
 - Write a skill when you follow the same procedure of several steps the

@@ -1,7 +1,7 @@
 # Inbox
 
 Write ideas for later here, one line for each idea. A session that has an
-idea outside its item writes it here and goes on. The brain sorts the lines:
+idea outside its item writes it here and goes on. Bird's-eye sorts the lines:
 an idea becomes a queue item, or it stays, or it leaves. This file follows
 Broken Friends' `plan/inbox.md`.
 

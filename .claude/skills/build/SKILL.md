@@ -39,7 +39,7 @@ item.
 
 - Every check of the item passes. A test or a printed number shows it.
 - CI's gate is green on the last commit of the PR.
-- The queue's status, `docs/DONE.md` and the item's text are up to date.
+- The queue's "Next session" and "Work", `docs/DONE.md` and the item's text are up to date.
 
 ## Do not
 

@@ -88,7 +88,7 @@ Session types. Mikey starts each one. The model and effort are in the skill.
 
 - `/cycle`: pick the next type from the queue's status. It holds the cycle
   and the rules of every session. `/cycle start` (or
-  "continue the queue") keeps up to three running.
+  "continue the queue") keeps two or three running.
 - `/build`: do one queue item: code, checks, PR, merge.
 - `/fix`: show and fix one known issue or a red nightly.
 - `/tune`: turn Mikey's listening notes into data and defaults.

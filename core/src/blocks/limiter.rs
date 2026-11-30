@@ -52,13 +52,36 @@ pub struct Settings {
     pub cheap: bool,
 }
 
+/// The master's limiter and level (`data/loudness.txt`, queue item 124).
+#[derive(Clone, Copy, Debug)]
+pub struct Loudness {
+    /// The limiter's ceiling, in dBTP (`[loudness limiter]`), and how far
+    /// under it, in dB, it aims (its detector's margin).
+    pub ceiling: f64,
+    pub margin: f64,
+    /// The limiter's release, its time constant in seconds.
+    pub release: f64,
+    /// The gain before the limiter, in dB over the master gain
+    /// (`[loudness level] makeup`): the old ceiling's makeup gain, until
+    /// the trim sets each loop's level.
+    pub makeup: f64,
+}
+
+/// A number from its bits, as build.rs writes every number.
+const fn f(bits: u64) -> f64 {
+    f64::from_bits(bits)
+}
+
+// The table, written by build.rs: every number by its bits.
+#[allow(clippy::unreadable_literal)]
+mod table {
+    use super::{Loudness, f};
+    include!(concat!(env!("OUT_DIR"), "/gen_loudness.rs"));
+}
+pub use table::LIMITER;
+
 /// The settings the master starts with (`data/loudness.txt`).
-pub const REST: Settings = Settings {
-    ceiling: crate::generator::data::LIMITER.ceiling,
-    margin: crate::generator::data::LIMITER.margin,
-    release: crate::generator::data::LIMITER.release,
-    cheap: false,
-};
+pub const REST: Settings = Settings { ceiling: LIMITER.ceiling, margin: LIMITER.margin, release: LIMITER.release, cheap: false };
 
 /// The limiter. All zeros, as the master that holds it; `init` builds it.
 #[derive(Clone)]

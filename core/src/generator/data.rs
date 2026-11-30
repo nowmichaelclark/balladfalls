@@ -559,28 +559,13 @@ pub struct VoiceCosts {
     pub cost: Table,
 }
 
-/// The master's limiter and level (`data/loudness.txt`, queue item 124).
-#[derive(Clone, Copy, Debug)]
-pub struct Loudness {
-    /// The limiter's ceiling, in dBTP (`[loudness limiter]`), and how far
-    /// under it, in dB, it aims (its detector's margin).
-    pub ceiling: f64,
-    pub margin: f64,
-    /// The limiter's release, its time constant in seconds.
-    pub release: f64,
-    /// The gain before the limiter, in dB over the master gain
-    /// (`[loudness level] makeup`): the old ceiling's makeup gain, until
-    /// the trim sets each loop's level.
-    pub makeup: f64,
-}
-
 // The tables, written by build.rs: every number by its bits, which are long
 // hex literals on purpose.
 #[allow(clippy::unreadable_literal)]
 mod tables {
     use super::{
         Arc, ArcPeriods, BassLift, Character, Choice, ColorTone, Degree, Dotted, Echo, Energy, FloorDrop, Gait, Joins, Kick, LateFloor, Mood, NumPool, PadSweep, Pedal,
-        Ids, Longform, Loudness, LowBellDraw, Member, Numbers, Progression, Progressions, SubDuck, SweepRanges, Tuning, TwangDraw, Vibe, VoiceCosts, Wow, f,
+        Ids, Longform, LowBellDraw, Member, Numbers, Progression, Progressions, SubDuck, SweepRanges, Tuning, TwangDraw, Vibe, VoiceCosts, Wow, f,
     };
     include!(concat!(env!("OUT_DIR"), "/gen_data.rs"));
 }

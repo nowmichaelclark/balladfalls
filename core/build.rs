@@ -1200,7 +1200,12 @@ fn main() {
     voices(&mut out, &read("voices"));
     longform(&mut out, &read("longform"), &vibe_names);
     codes(&mut out, &read("codes"));
-    loudness(&mut out, &read("loudness"));
+    // The loudness numbers go to a file of their own: the master chain
+    // reads them in every build, the web build without the generator too.
+    let mut level = String::from("// Written by core/build.rs from data/loudness.txt. Do not edit.\n");
+    loudness(&mut level, &read("loudness"));
+    let dest = PathBuf::from(env::var("OUT_DIR").expect("cargo sets OUT_DIR")).join("gen_loudness.rs");
+    fs::write(dest, level).expect("can write the loudness table");
     let dest = PathBuf::from(env::var("OUT_DIR").expect("cargo sets OUT_DIR")).join("gen_data.rs");
     fs::write(dest, out).expect("can write the generated tables");
     println!("cargo::rerun-if-changed=build.rs");

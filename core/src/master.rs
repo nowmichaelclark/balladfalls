@@ -75,7 +75,7 @@ use crate::block::Signal;
 use crate::math;
 use crate::blocks::arc::{self, Arc};
 use crate::blocks::compressor::{Compressor, Settings};
-use crate::blocks::limiter::{self, Limiter};
+use crate::blocks::limiter::{self, LIMITER, Limiter};
 use crate::blocks::meter::Meter;
 use crate::blocks::width::{self, Width};
 use crate::delay::{Delay, buffer_len};
@@ -84,7 +84,6 @@ use crate::blocks::osc::TableOsc;
 use crate::resample::{Down, Up};
 use crate::timeline::Timeline;
 use crate::wave::Waves;
-use crate::generator::data::LIMITER;
 use crate::QUANTUM;
 
 

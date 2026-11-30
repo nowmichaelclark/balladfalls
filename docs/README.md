@@ -19,7 +19,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | Any session | `AGENTS.md` (in the root) | the skill of your type, below |
 | Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, "Status" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the notes of your item in `docs/notes/` |
 | Research | `.claude/skills/research/SKILL.md` | `tools/ears/README.md`; the wiki page "What the ears found" |
-| Bird's-eye | `.claude/skills/birdseye/SKILL.md` | `docs/BRAIN.md`, `docs/DECISIONS.md`, `docs/QUEUE.md`, `ROADMAP.md` |
+| Bird's-eye | `.claude/skills/birdseye/SKILL.md` | `docs/BIRDSEYE.md`, `docs/DECISIONS.md`, `docs/QUEUE.md`, `ROADMAP.md` |
 | Paint (design) | `.claude/skills/paint/SKILL.md` | `docs/PAINTER.md`, `design/README.md`, `design/next-picks.md` |
 
 ## The live docs
@@ -38,7 +38,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | `docs/notes/` | One file for each open note from a session. `for-mikey.md` is the one list of what waits for Mikey's ears, phone, accounts or a decision. | Bird's-eye, Mikey |
 | `tools/README.md` | The toolbox: the build and test commands, then each tool, what it is for, how to run it, and its limits. | all sessions |
 | `tools/ears/` | The tools that measure a record and a render in the same way, and their measurements (`data.csv`). | research |
-| `docs/BRAIN.md` | The memory of Bird's-eye: what Mikey has heard, the methods that work, and the current state. | Bird's-eye |
+| `docs/BIRDSEYE.md` | The memory of Bird's-eye: what Mikey has heard, the methods that work, and the current state. | Bird's-eye |
 | `docs/DECISIONS.md` | What Mikey decided: one dated line for each decision, by topic. | all sessions |
 | `ROADMAP.md` | What is still ahead, what was decided against, and the rules for contributions. | Bird's-eye |
 | `docs/CORE.md` | The core's charter: ten promises, each with its measure. | Bird's-eye, core sessions |

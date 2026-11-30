@@ -101,7 +101,7 @@ repository.
   export), and the contribution rules name the core's files, not the retired
   JavaScript. Nothing to hear.
 - balladfalls #17, the plain style, the brain and the queue (docs only):
-  `docs/BRAIN.md` and `docs/QUEUE.md` rewritten. The brain's "State" keeps
+  `docs/BIRDSEYE.md` and `docs/QUEUE.md` rewritten. The brain's "State" keeps
   only where things stand now; the standing rules are grouped by topic; the
   known issue that session 30 fixed leaves. Nothing to hear.
 - balladfalls #18, the plain style, the sound docs (docs only):
@@ -140,7 +140,7 @@ repository.
 - balladfalls #25, the session briefs became skills (Mikey, 2026-11-29; docs
   and tools only): `.claude/skills/` has `cycle`, `build`, `fix`, `tune`,
   `hygiene`, `research`, `birdseye`, `finish`, `plain-style` and `verify`.
-  `AGENTS.md` is short, `docs/BRAIN.md` keeps the memory and the state, and
+  `AGENTS.md` is short, `docs/BIRDSEYE.md` keeps the memory and the state, and
   `tools/check-docs.mjs` checks the skills. Nothing to hear.
 - balladfalls #26, `docs/briefs/` removed (Mikey, 2026-11-29; docs only): the
   skills replace the six briefs, and `docs/archived.txt` names the commit

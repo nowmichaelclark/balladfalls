@@ -13,3 +13,5 @@ Broken Friends' `plan/inbox.md`.
 - A native Android app's own audio (AAudio through Oboe, a fast core, a high priority) belongs to its platform phase.
 - The melody twang (Mikey, 2026-11-11: after 1.0): batch 6's twang voice playing the tune, beside session 09's chord twang.
 - A sketch voice for a layer (`docs/archive/notes/83-sketch-voice.md`): option 1, sketches stay channel sources until an ears session needs a voice's note-by-note play (brain, 2026-10-31).
+- Stems for video makers (2026-11-30, from item 124): an export of each layer on its own, so an editor can duck the tune under speech. The export can already mute each of the five layers, but the master's compressor hears the whole mix, so the stems would not sum to the full mix exactly.
+- An "unmastered" 24-bit export for film mixers (2026-11-30, from item 124): no trim and no limiter, with headroom. Only if someone asks; the -14 LUFS file has little limiting.

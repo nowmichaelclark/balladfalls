@@ -76,6 +76,9 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## Share codes, requests and exports
 
+- 2026-11-30 -- **One loudness standard, live and exported:** every loop at -14 LUFS integrated with a true peak of -1 dBTP at most. One fixed trim per loop, never a gain that rides the music. The limiter takes 3 dB at most. Exports are 48 kHz, 24-bit, with WAV as a choice (item 124).
+- 2026-11-30 -- **The loudness work needs no ear test:** Claude checks it by measurement (item 124).
+
 - 2026-11-23 -- **An album exports whole, as the listener chooses:** one zip, or a file a track. Each file is tagged (title, album, track number and total, code, cover) (item 121).
 - 2026-11-23 -- **A seed album can be saved:** a key on its sheet puts it in the Library (item 121).
 - 2026-11-22 -- **Old codes keep their draws:** the app keeps a code's version before any member joins `data/codes.txt` (`docs/notes/105e-page.md`, #450).

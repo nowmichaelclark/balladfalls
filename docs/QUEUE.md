@@ -28,8 +28,10 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix for K2** (the export drops an asked journey). Then a
-  Build session for item 75 (low priority).
+- **Next session: Build 124a** (loudness, first and expedited, Mikey,
+  2026-11-30). Then 124b and 124c, each as soon as the last one merges.
+  `/cycle start build` runs them one after another. Then Fix for K2, then
+  item 75 (low priority).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -53,10 +55,156 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: first |
+| 124a | Loudness: a meter and a true-peak limiter in the core | Build | Opus 5.5, high | **ready**: first, expedited |
+| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | after 124a merges |
+| 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | after 124b merges |
+| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
+
+## 124. Loudness: every loop at one level, ready to upload (first, expedited)
+
+**Why** (Mikey, 2026-11-30). The exports are far too quiet, and the level
+jumps from loop to loop. Three kinds of user must be happy with no knobs:
+
+1. Listeners who set the volume once and press next, as in Spotify.
+2. People who upload exports to YouTube, Spotify and the like as they are.
+3. Video makers. They turn music down, but they never want to turn it up.
+
+**Measured on `main` (1cd19fe):** `dlrender --corpus 20261009:24 --seconds
+60 --stereo --wav DIR`, then `ffmpeg -af ebur128=peak=true` on each file.
+
+- Integrated loudness: -34.9 to -17.1 LUFS, median about -21. That is a
+  spread of 18 LU.
+- True peak: -19.9 to -1.2 dBTP. The ceiling (`CEILING` in
+  `core/src/master.rs`) is a -3 dB, 20:1 compressor, not a limiter. It
+  holds most peaks near -3.5 dBTP, but fast ones get past it (-1.2 dBTP on
+  7-sheim-gling).
+- Peak-to-loudness ratio (true peak minus integrated): 11.2 to 18.7 dB,
+  median about 15.5.
+
+**The standard** (Mikey, 2026-11-30, `docs/DECISIONS.md`):
+
+- Every loop, live and exported, plays at **-14 LUFS integrated**
+  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**.
+- **One fixed gain per loop** (the trim), never a gain that rides the
+  music. The dynamics inside a loop stay as they are. The arc's build (1.5
+  to 2 LU, a decision) stays too.
+- **A limiting budget of 3 dB.** The limiter takes at most 3 dB off the
+  highest peaks. A loop that needs more lands under -14 by the difference.
+  With today's ratios, 8 loops in 24 land 0.2 to 2.7 LU under. This keeps
+  the most dynamic loops dynamic.
+- Put the target, the ceiling, the budget and the trim's range in a data
+  file (`data/*.txt`), not in constants.
+- **What the app plays is what it exports.** The listener's volume comes
+  after the limiter, so it never changes the sound.
+- **No ear test.** Mikey decided that Claude checks this work by
+  measurement. Add no line for his ears. The checks below are the gate.
+
+The three parts run one after another. Each part is its own PR and merges
+before the next part starts.
+
+### 124a. The core: a loudness meter and a true-peak limiter
+
+- **A meter block** (`core/src/blocks/`): BS.1770-4 K-weighting,
+  momentary (400 ms), short-term (3 s), gated integrated loudness, and true
+  peak (4x oversampled). It allocates nothing. A host can read it
+  (`wasm.rs`, `capi.rs`).
+- **A lookahead limiter replaces `CEILING`** and becomes the last stage,
+  after the width ceiling (a narrower side can raise one channel's peak).
+  Its ceiling is -1.0 dBTP, from a true-peak detector. Its lookahead is
+  6 ms at most: the old compressor's pre-delay is 6 ms, so the latency
+  stays the same. Its release is smooth. In stereo the two sides share one
+  gain, as the compressors do now.
+- **The listener's volume** (`setVolume`) moves after the limiter. Decide
+  where `setCharacterLevel` goes, and say why in the PR.
+- In this part, the level stays where it is: the trim comes in 124b.
+- Update the master chain's text (`master.rs`, `core/README.md`).
+
+**Checks:**
+
+- The meter reads within 0.1 LU (integrated and short-term) and within
+  0.1 dB (true peak) of ffmpeg's `ebur128=peak=true` and of
+  `tools/meter.mjs`. Test it on the 24 corpus loops, and on signals of EBU
+  Tech 3341 that the test makes itself.
+- True peak is at most -1.0 dBTP on every corpus loop. Test at 44.1, 48
+  and 96 kHz, in mono and stereo, on full quality and on Lite.
+- On the baseline set, integrated loudness is within 0.5 LU of `main`.
+- The baseline's costs stay within 5% (the tablet's margin), or the PR
+  says why. Lite may use a cheaper detector, if the true-peak check holds.
+- `tools/rates.mjs` holds. The goldens and the baseline are updated in the
+  same PR, and the PR says what moved. The `android` workflow is green,
+  because the native engine uses the same master chain.
+
+### 124b. The core: the trim, every loop at -14 LUFS
+
+- The trim comes after the bus compressor and before the limiter. So the
+  compressor works as it does now.
+- **At load,** the trim comes from an estimate of the loop's loudness.
+  Make the estimate from what the generator knows (the voices, their
+  levels, the velocities and the density). If that is too rough, a short
+  render ahead in a second core instance can make it (the export Worker
+  already runs one).
+- **While it plays,** the core meters the first 60 seconds and makes one
+  correction. The correction glides at 0.5 dB per second at most. After
+  that, the trim holds for the rest of the loop, so long pieces and Endless
+  keep their arcs and movements.
+- **A loop change** glides from the old trim to the new one during the
+  change.
+- Show the trim, the estimate, the meter and the limiter's reduction to
+  the page (Diagnostics shows them in 124c).
+
+**Checks**, on 100 corpus loops (seed 20261009, 2 minutes each, stereo,
+full quality), and on 20 of them on Lite:
+
+- Integrated loudness is within 1.0 LU of the loop's target for 95% of the
+  loops, and within 2 LU for all of them. A loop's target is -14 LUFS, or
+  lower where the budget limits it.
+- In the first 10 seconds, the mean short-term loudness is within 2 LU of
+  the loop's final level for 90% of the loops. This check is for the
+  listener who presses next.
+- The limiter takes 3 dB at most. On the median loop it takes nothing for
+  95% of the time or more. Report the five worst loops.
+- Each loop's loudness range (LRA) is within 0.5 LU of `main`'s. The long
+  pieces' arc build is within 0.2 LU of `main`'s.
+- The trim never moves faster than 0.5 dB per second. Measure this.
+- What a loop plays does not move. `stats.mjs --check` holds, and the long
+  pieces' checks hold. Only the level hashes move.
+- If the estimate cannot meet the 10-second check, stop. Leave a note
+  with the numbers (`124-trim.md` in the notes folder).
+
+### 124c. The app: exports ready to upload, and Diagnostics
+
+- **The lossless export:** 48 kHz, 24-bit, stereo (mono when the Mono
+  switch is on). FLAC stays the default. Add WAV as a choice, beside FLAC
+  and Small. A WAV over 4 GB (about 4 hours at this rate) uses RF64, or
+  the length is capped and the view says so. Small (Opus) stays at 48 kHz.
+- **The level:** the export measures the piece in a first pass, then
+  writes the whole file with that exact trim. The core gives the same
+  samples each time. For a piece over 30 minutes, the first pass measures
+  the first 30 minutes. Each track of an album gets its own trim. The
+  fades and the tails stay.
+- The size estimates and the free-space check follow the new rate and
+  depth (`BYTES_PER_SECOND` in `js/export.js`).
+- Diagnostics shows the loop's level (LUFS), its trim and the limiter's
+  reduction.
+- Write in `README.md` and `CHANGELOG.md`, in plain words, what an export
+  is: "48 kHz, 24-bit, -14 LUFS, true peak -1 dBTP". Video makers look for
+  this.
+
+**Checks:**
+
+- With ffmpeg `ebur128=peak=true`, every file reads within 0.5 LU of its
+  target and at most -1.0 dBTP. Test 10 corpus loops, one album and one
+  long piece of 20 minutes, in FLAC and WAV (extend `tools/export.mjs`).
+- `ffprobe` shows 48000 Hz, 24 bits and 2 channels. The WAV and the FLAC
+  of one loop decode to the same samples.
+- A mono file reads -14 LUFS when played on two speakers (`ffmpeg -ac 2`).
+- The live app and its export of the same loop differ by 1 LU at most
+  (Diagnostics against the file).
+- Report how much longer an export takes with the first pass.
+- The export's tests pass three times.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

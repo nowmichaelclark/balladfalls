@@ -16,7 +16,7 @@ runs every week, or after Mikey listens.
 
 ## Read first
 
-`docs/BRAIN.md` (what Mikey has heard, the methods and the state),
+`docs/BIRDSEYE.md` (what Mikey has heard, the methods and the state),
 `docs/DECISIONS.md`, `docs/QUEUE.md`, `docs/inbox.md`,
 `docs/notes/for-mikey.md`, `docs/ALBUMS.md`, `ROADMAP.md`, and the last
 lines of `docs/DONE.md`. Read the wiki's Ballad Falls pages when a step
@@ -28,7 +28,7 @@ needs them.
    session, what Mikey has not heard, and the state of the nightly.
 2. **Check each result yourself.** Fetch `main`. Run the tests and the
    balance lock. Render loops before and after, with your own measures.
-   Reports of sessions have been wrong in useful ways (`docs/BRAIN.md`,
+   Reports of sessions have been wrong in useful ways (`docs/BIRDSEYE.md`,
    "Methods that work").
 3. **Red-team the queue.** Look for three things in the queue, the docs and
    the items.
@@ -73,7 +73,7 @@ needs them.
    `docs/QUEUE.md`, and an answered note from `docs/notes/`. The PR says
    what it was, and git keeps the text. Put the long reasoning behind a
    decision in the PR body.
-10. Keep "State" in `docs/BRAIN.md` current as you work, not only at the
+10. Keep "State" in `docs/BIRDSEYE.md` current as you work, not only at the
     end, because a session can stop without warning.
 
 ## How to talk with Mikey

@@ -1,6 +1,6 @@
 # The live docs stay small (/cycle, "Rules of every session"): each session
 # type loads only its own docs, so AGENTS.md, core/AGENTS.md, docs/QUEUE.md,
-# docs/BRAIN.md and docs/DECISIONS.md each have a size limit
+# docs/BIRDSEYE.md and docs/DECISIONS.md each have a size limit
 # (tools/check-docs.mjs). Over one, the fix is to take the finished parts out.
 # The same script fails on a pointer into docs/ or design/ that is gone
 # (docs/archived.txt), and on a skill in .claude/skills/ with a bad

@@ -129,7 +129,7 @@ Use these rules for each new voice, block or mixing choice.
   items, at the group's last item, on purpose: run `stats.mjs --check`, then
   `--n 10000`, and say what moved.
 - **For the album.** Each line in `docs/DONE.md` names two corpus loops that
-  play the item's sound, with a time. Then the brain can build a labeled
+  play the item's sound, with a time. Then Bird's-eye can build a labeled
   album (keep, tune or drop) with no search.
 - **Stop and leave a note.** If a recipe cannot be met in the core as Mikey
   heard it, write a note (`docs/notes/<item>-<name>.md`). Do not build

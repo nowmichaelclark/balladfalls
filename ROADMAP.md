@@ -130,10 +130,10 @@ then tuning and more words.
 
 ## 20. `tools/listen.mjs`: an album in one command — **S**
 
-The brain makes each listening album by hand: it filters a corpus, shuffles,
+Bird's-eye makes each listening album by hand: it filters a corpus, shuffles,
 encodes, round-trips and works out the key. A tool could do it, by voice,
 profile, kit, meter, length, development or mood, blind or labeled, with the
-key made for it. It would make albums quick for any brain session and stop
+key made for it. It would make albums quick for any Bird's-eye session and stop
 mistyped codes.
 
 ## 21. Composition depth — **M** — *two passes shipped; tuning by ear*

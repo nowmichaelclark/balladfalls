@@ -168,7 +168,7 @@ section wins.
 
 ## Tempo, key, style and voices (session 30j, queue item 118)
 
-Built plain by the hands on 2026-11-24 (Mikey, 2026-11-23: "We don't have
+Built plain by a Build session on 2026-11-24 (Mikey, 2026-11-23: "We don't have
 viewport menus for tempo, key, style or voices"), in the Bars view's parts,
 for a Painter session (30k) to restyle. `js/pickers.js`.
 

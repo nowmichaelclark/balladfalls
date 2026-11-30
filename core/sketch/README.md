@@ -1,9 +1,8 @@
 # Sketches on the core (queue item 83)
 
-For ears and brain sessions. A sketch is a new sound tried on the core itself,
-not on the JavaScript synth that retires at the end of phase 3. It is one block
-file and one line of data, built only with the `sketch` feature, so the app's
-`.wasm` never carries it.
+For Research and Bird's-eye sessions. A sketch is a new sound tried on the core
+itself. It is one block file and one line of data, built only with the
+`sketch` feature, so the app's `.wasm` never carries it.
 
 ## Drop one in
 
@@ -87,8 +86,8 @@ plain build does. All are `force`, `set`, `space` and `route` in a job (and
 
 ## Rules
 
-- A sketch is for hearing and measuring. It never goes in the app: the hands
-  build the approved sound as a real block, with the standing rules.
+- A sketch is for hearing and measuring. It never goes in the app: a Build
+  session builds the approved sound as a real block, with the standing rules.
 - Plain ASCII, no allocation, no panic, no dependencies, as every block.
 - Clean under `cargo clippy --all-targets --features sketch -- -W
   clippy::pedantic`, or CI fails (it builds the folder as it stands).

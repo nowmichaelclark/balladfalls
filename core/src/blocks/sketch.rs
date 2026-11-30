@@ -1,8 +1,8 @@
 //! The sketch slot: `core/sketch/block.rs` as a channel's
 //! own block, in the `sketch` build only.
 //!
-//! An ears or brain session sketches a sound by dropping one block file into
-//! `core/sketch/` (the kit's interface, as any block's: `Block`, and
+//! A Research or Bird's-eye session sketches a sound by dropping one block
+//! file into `core/sketch/` (the kit's interface, as any block's: `Block`, and
 //! `Channel` for where on the channel it works) and one line of data naming
 //! where it plays (`core/sketch/where.txt`). This file is the one fixed line
 //! between them and the registry: it includes the sketch's file as a module,

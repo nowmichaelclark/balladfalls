@@ -10,9 +10,9 @@ commands to type.
 ## The rules (Mikey, 2026-11-29, `docs/DECISIONS.md`)
 
 - **Three sessions at most** at the same time.
-- **One code session at most.** `/build`, `/fix` and `/tune` change the
-  app, the core or the data, and bump `BUILD` and `CACHE`. Only one of them
-  runs at a time.
+- **One code session at most.** `/build`, `/fix`, `/tune` and `/paint`
+  change the app, the core or the data, and bump `BUILD` and `CACHE`. Only
+  one of them runs at a time.
 - **`/research` and `/hygiene` can run beside it.** Research writes the
   wiki and sketches offline. Beside a code session, Hygiene changes docs
   and tools only, not the app, the core or the data.

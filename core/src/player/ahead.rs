@@ -20,7 +20,7 @@
 //! hold over a pass (`units`) say how much work it is, and a block costs a
 //! fixed part (the mix, the master chain) and a part for each unit held.
 //! The figures are in microseconds on the reference host, the player in
-//! WebAssembly in Node on the machine the hands measured on (`tools/
+//! WebAssembly in Node on the machine it was measured on (`tools/
 //! ahead.mjs --estimate` checks them). A host scales them to
 //! its own device: it times a chunk, divides by the chunk's estimate, and
 //! multiplies the next chunk's estimate by that, so it can spread the next

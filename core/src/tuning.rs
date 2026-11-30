@@ -1,7 +1,7 @@
 //! Named constants a clip can move, in the `sketch` build
 //! only.
 //!
-//! The brain's and the ears' A/B clips change one number and nothing else:
+//! The A/B clips of Bird's-eye and Research change one number and nothing else:
 //! the bass layer's lift, say, at 3 dB and at 5.5. In the app that number is
 //! a `const`, and moving it meant editing the source and rebuilding. Here
 //! the places that matter read it through [`get`], with the `const` as the

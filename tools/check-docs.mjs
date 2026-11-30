@@ -82,7 +82,7 @@ if (failed) {
 const SKILL_MD = 6; // KB for each SKILL.md
 const SKILL_MD_OWN = { cycle: 8 }; // a SKILL.md that has a reason to be larger
 const SKILL_OTHER = 8; // KB for each other .md file in a skill folder
-const SESSION_SKILLS = new Set(['build', 'fix', 'tune', 'hygiene', 'research', 'birdseye']);
+const SESSION_SKILLS = new Set(['build', 'fix', 'tune', 'hygiene', 'research', 'paint', 'birdseye']);
 // A repo path in backticks that a skill, AGENTS.md or the docs map names.
 const REPO_PATH = /`((?:\.claude|\.github|docs|core|tools|js|data|test|design|android|css|icons|fastlane|old-address)\/[^`\s]*|AGENTS\.md|CLAUDE\.md|README\.md|ROADMAP\.md|CHANGELOG\.md|sw\.js|wrangler\.jsonc)`/g;
 const skillProblems = [];

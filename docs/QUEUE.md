@@ -155,7 +155,7 @@ aim.
 
 ## 75. The reverb, rate-true for steady tones (low priority)
 
-**Hands:** Opus 5.5, high (brain, 2026-10-20).
+**Model:** Opus 5.5, high (Bird's-eye, 2026-10-20).
 
 **Why:** the reverb's comb filters (feedback 0.8) catch a held tone in a
 different way at each sample rate. A held sine into the chords channel

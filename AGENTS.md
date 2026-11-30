@@ -49,8 +49,9 @@ decide if a change to the sound is right.
 - **Keep the docs small.** A live doc holds what is live. Finished items
   and answered notes leave, and git keeps them. `node tools/check-docs.mjs`
   checks the sizes and the pointers.
-- **Make and use tools.** `tools/README.md` lists them. Look there first.
-  Make a tool when you do a check the second time.
+- **Make and use tools and skills.** `tools/README.md` lists the tools.
+  Look there first. Make a tool when you do a check the second time, and a
+  skill when you do a procedure the second time.
 - **Ask before you delete or move a file.**
 - **End a session's summary with Weak spots:** the real problems that you
   found, or "none". Do not write a fixed number.
@@ -86,7 +87,8 @@ active voice and simple words. The rules and a scanner are in the
 Session types. Mikey starts each one. The model and effort are in the skill.
 
 - `/cycle`: pick the next type from the queue's status. It holds the cycle
-  and the rules of every session. `/cycle start` runs up to three at once.
+  and the rules of every session. `/cycle start` (or
+  "continue the queue") keeps up to three running.
 - `/build`: do one queue item: code, checks, PR, merge.
 - `/fix`: show and fix one known issue or a red nightly.
 - `/tune`: turn Mikey's listening notes into data and defaults.

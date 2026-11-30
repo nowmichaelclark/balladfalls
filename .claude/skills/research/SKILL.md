@@ -10,8 +10,8 @@ effort: medium
 # Research: what is known, in the wiki
 
 Read `.claude/skills/cycle/SKILL.md` first (the rules of every session).
-Research goes in the Workshop Wiki (`nowmichaelclark/wiki`, folder
-`Ballad Falls/`). In this repo, link to the article and keep only the
+Research goes in the Workshop Wiki (`nowmichaelclark/hub`, folder
+`wiki/Ballad Falls/`). In this repo, link to the article and keep only the
 result that an item needs. This session changes no app code and no core.
 
 ## Scout mode
@@ -30,14 +30,14 @@ A row or item whose name starts with "Lab:" or "Scout:" uses that mode.
 
 1. Write the question that the item or Bird's-eye asks, in one sentence.
 2. Read what the wiki already has. Do not write an article that exists.
-   If the wiki is not at `~/dev/wiki`, clone it:
-   `gh repo clone nowmichaelclark/wiki ~/dev/wiki`.
+   If the hub (the wiki's repo) is not at `~/dev/hub`, clone it:
+   `gh repo clone nowmichaelclark/hub ~/dev/hub`.
 3. Find two or three sources: papers, open-source code, articles. Note the
    method, the cost and the license of each.
-4. Write the article with `~/dev/wiki/.claude/skills/write-article/SKILL.md`.
+4. Write the article with `~/dev/hub/.claude/skills/write-article/SKILL.md`.
    Never invent a source. If you cannot check a fact against a page that
    you read, leave it out.
-5. Follow the wiki's `finish` skill (`~/dev/wiki/.claude/skills/finish/SKILL.md`).
+5. Follow the wiki's `finish` skill (`~/dev/hub/.claude/skills/finish/SKILL.md`).
 6. Link the article from the item, or from `docs/inbox.md`.
 
 ## Measuring a record

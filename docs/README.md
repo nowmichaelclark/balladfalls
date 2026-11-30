@@ -6,7 +6,7 @@ doc and every pointer into `docs/` and `design/` (`node tools/check-docs.mjs`).
 
 The wiki explains how the parts work inside and why they are that way. Read
 the Ballad Falls pages of the Workshop Wiki
-(<https://nowmichaelclark.github.io/wiki/>). The repository keeps only what
+(<https://nowmichaelclark.github.io/hub/>). The repository keeps only what
 the work needs now.
 
 ## Start here, by session type

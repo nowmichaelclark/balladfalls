@@ -149,7 +149,7 @@ version runs.
 - `docs/DECISIONS.md`: what Mikey decided (the reasons are in the wiki).
 - `ROADMAP.md`: what is ahead, and what was decided against.
 - `CHANGELOG.md`: what changed for listeners.
-- The [Workshop Wiki](https://nowmichaelclark.github.io/wiki/), folder
+- The [Workshop Wiki](https://nowmichaelclark.github.io/hub/), folder
   Ballad Falls: how the sound works inside, the measurements, and the
   reasons behind them.
 

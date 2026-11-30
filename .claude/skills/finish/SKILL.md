@@ -32,6 +32,12 @@ description: Use at the end of every queue item, before the final summary. Runs 
    Claude Code can warn "merge without review". The merge policy is the
    answer. If a check is red or not finished, do not merge. Say what is
    failing.
+   **Wait for CI in the background.** Start `tools/wait-ci.sh <n>` as a
+   background command (Bash with `run_in_background`). It waits only for
+   the checks of the merge policy, and the session wakes when they end.
+   Do not end your turn while a check that the merge needs still runs.
+   A session that ends its turn with nothing running in the background
+   does not wake again.
 8. If a check cannot be met, or a decision is needed, stop. Leave a note in
    `docs/notes/<item>-<name>.md` and say so in the PR. If something needs
    Mikey's ears, phone or accounts, add one line to

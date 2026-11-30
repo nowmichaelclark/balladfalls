@@ -45,11 +45,22 @@ commands to type.
    "You are a <type> session for <item>. Read
    `.claude/skills/<type>/SKILL.md` and follow it. Other sessions run at the
    same time: <types and their files>. Do not change their files. Change
-   only your own line of the queue's "Work" table. If you need Mikey, ask him in
-   your own session."
-5. Wait. When a session ends, check its result yourself: its PR, its CI
-   and the merge. A session's own summary is not proof. Tell Mikey in one
-   or two lines. If a session waits for Mikey, tell him which one.
+   only your own line of the queue's "Work" table. Do not end your turn
+   while CI runs. If you need Mikey, ask him in your own session."
+5. Wait, and make sure that you wake again. A note from a session means
+   only that its turn ended, not that the session is done.
+   - On every note, read the session's PR and its checks yourself
+     (`gh pr checks <n>`). If the checks of the merge policy are green
+     and the PR is not merged, tell the session to merge.
+   - When a session opens its PR, start `tools/wait-ci.sh <n>` as a
+     background command. You then wake when its CI ends, even if the app
+     holds the session's notes.
+   - While a session runs and has no PR yet, keep `sleep 1200` running as
+     a background command. Then you wake at least every 20 minutes. On
+     each wake, look at each session.
+   When a session ends, check its result yourself: its PR, its CI and the
+   merge. A session's own summary is not proof. Tell Mikey in one or two
+   lines. If a session waits for Mikey, tell him which one.
 6. Keep going. When a session ends, check its result. If it is good, pick
    the next safe session as in step 2. Tell Mikey in one line, and start it.
    Do not wait for an answer. Run until Mikey stops you. Only these change

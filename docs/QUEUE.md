@@ -9,7 +9,7 @@ in `.claude/skills/finish/merge-policy.md`. `docs/README.md` is the map of all
 the docs.
 
 The page from "Phase" to the first item has the same shape as Broken
-Friends' `plan/STATE.md` (decision of 2026-11-30): "Phase", "Next session",
+Friends' `plan/QUEUE.md` (decision of 2026-11-30): "Phase", "Next session",
 "Waits on Mikey", then the work table. Write it again each time; do not add
 to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
@@ -103,13 +103,13 @@ decision.
 
 ## 37. Word albums on `/rank`: one word, "does it fit?"
 
-**On hold: skip it unless the brain's State says otherwise.** The vibes may
+**On hold: skip it unless Bird's-eye's State says otherwise.** The vibes may
 do this job better: Mikey picks a vibe and tells the brain which loops fit.
 
 Mikey's idea (2026-10-11): "Is this playlist heartwarming? Which songs are
 not?" The brain sends a word album, and Mikey answers each track with one
 tap. The pilots, "Heartwarming?" and "Joyful?", went out as plain albums
-(their codes: `docs/ALBUMS.md` at commit f040b5b). **If the brain's State
+(their codes: `docs/ALBUMS.md` at commit f040b5b). **If Bird's-eye's State
 says that the pilot did not work, skip this item.**
 
 - **`rank.html?album=<album code>`** takes the word from the album's title

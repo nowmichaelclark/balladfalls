@@ -45,7 +45,7 @@ commands to type.
    "You are a <type> session for <item>. Read
    `.claude/skills/<type>/SKILL.md` and follow it. Other sessions run at the
    same time: <types and their files>. Do not change their files. Change
-   only your own line of the queue's status. If you need Mikey, ask him in
+   only your own line of the queue's "Work" table. If you need Mikey, ask him in
    your own session."
 5. Wait. When a session ends, check its result yourself: its PR, its CI
    and the merge. A session's own summary is not proof. Tell Mikey in one

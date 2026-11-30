@@ -12,7 +12,7 @@ the work needs now.
 ## Start here, by session type
 
 Mikey starts a session with `/<type>`. Each type is a skill in
-`.claude/skills/`. `/cycle` picks the next type from the queue's status.
+`.claude/skills/`. `/cycle` picks the next type from the queue's "Next session".
 
 | Session | Start at | Then read |
 |---|---|---|

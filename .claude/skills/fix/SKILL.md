@@ -17,7 +17,7 @@ A bug is a thing that is wrong, not a thing that sounds wrong. Taste goes to
 
 ## Read first
 
-Read the queue's status and its "Known issues", and the issue that you
+Read the queue down to "Work", its "Known issues", and the issue that you
 fix. Look at the latest `nightly.yml` run on `main`. A red nightly with a
 reason in the code comes first.
 
@@ -30,7 +30,7 @@ reason in the code comes first.
 3. Fix the cause in one PR. The test of step 1 now passes.
 4. Keep it fixed. Ask why no tool found the issue. If a tool was wrong or
    weak, make it better and write it in `tools/README.md`.
-5. If the fix moves the sound, follow the sound rules of the queue. They
+5. If the fix moves the sound, follow `.claude/skills/build/rules.md`, "The sound". They
    name the baseline, the long pieces and the stored render hashes.
 6. Take the issue out of "Known issues". Follow `/finish` for the rest.
 

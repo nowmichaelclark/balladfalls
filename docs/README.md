@@ -20,14 +20,14 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | Build, Fix, Tune, Hygiene | `docs/QUEUE.md`, "Status" | the skill (`/build`, `/fix`, `/tune`, `/hygiene`); `core/AGENTS.md` if you touch `core/`; the notes of your item in `docs/notes/` |
 | Research | `.claude/skills/research/SKILL.md` | `tools/ears/README.md`; the wiki page "What the ears found" |
 | Bird's-eye | `.claude/skills/birdseye/SKILL.md` | `docs/BRAIN.md`, `docs/DECISIONS.md`, `docs/QUEUE.md`, `ROADMAP.md` |
-| Design | `docs/PAINTER.md` | `design/README.md`, `design/next-picks.md` |
+| Paint (design) | `.claude/skills/paint/SKILL.md` | `docs/PAINTER.md`, `design/README.md`, `design/next-picks.md` |
 
 ## The live docs
 
 | Doc | What it is | Who reads it |
 |---|---|---|
 | `AGENTS.md`, `CLAUDE.md` | What Ballad Falls is, the rules for all work, how Claude talks to Mikey, and the list of skills. `CLAUDE.md` imports `AGENTS.md`. | everyone |
-| `.claude/skills/` | The skills: one for each session type (`cycle`, `build`, `fix`, `tune`, `hygiene`, `research`, `birdseye`) and three helpers (`finish`, `plain-style`, `verify`). `cycle` holds the cycle and the model table. | every session |
+| `.claude/skills/` | The skills: one for each session type (`cycle`, `build`, `fix`, `tune`, `hygiene`, `research`, `paint`, `birdseye`) and three helpers (`finish`, `plain-style`, `verify`). `cycle` holds the cycle and the model table. | every session |
 | `README.md` | The front page: what the app is, how it works, the folders, and how to run it. | everyone |
 | `core/README.md` | How a host drives the core, how the sound is built, and how to add a block. | core sessions |
 | `core/AGENTS.md` | The rules for work in `core/`, and the rules for new sounds. | core sessions |
@@ -45,7 +45,7 @@ Mikey starts a session with `/<type>`. Each type is a skill in
 | `docs/LONGFORM.md` | Long pieces: the design as built, the piece map and how to read it. The history and the pieces to hear are in the wiki. | Build, Bird's-eye |
 | `docs/MOODS.md`, `docs/VIBES.md` | The mood words, and the vibe recipes. The source of the vibes is `data/vibes.txt`. `docs/VIBES.md` says how to edit one. | Bird's-eye, Tune |
 | `docs/ALBUMS.md` | The listening albums that wait for Mikey's answers. | Bird's-eye |
-| `docs/PAINTER.md`, `design/` | What there is to design, the design spec, and the brief for the picks. | design sessions |
+| `docs/PAINTER.md`, `design/` | What there is to design, the design spec, and the brief for the picks. | Paint |
 | `android/README.md` | The Android app: what is in it, how to build it, the ids and the name, releases and their signing, and F-Droid. | Build, Fix |
 | `data/` | The generation data as plain text: profiles, vibes, moods, voices, choices and codes. The core compiles it in, and the page reads it for its labels and ranges. `js/data.js` describes the format. | Build, Bird's-eye (vibes) |
 | `CHANGELOG.md` | What changed for listeners, in plain words, for each release. | everyone |

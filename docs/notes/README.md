@@ -1,13 +1,13 @@
 # Notes from Claude Code
 
-A note is what the hands leave when an item stops at a yardstick, needs a
-decision, or finishes with something the brain must read. It says what was
+A note is what a session leaves when an item stops at a yardstick, needs
+a decision, or finishes with something that Bird's-eye must read. It says what was
 built and where it differs from the brief, what was measured, what is left,
 and what needs a decision. Say in the PR that there is a note.
 
 - **Name** a note `<item>-<short-name>.md` (for example `76-cold-start.md`),
   so that notes sort with their items.
-- **When the note is answered,** the brain writes the answer in the queue
+- **When the note is answered,** Bird's-eye writes the answer in the queue
   or in `docs/DECISIONS.md`, and deletes the note. Git keeps its text. If a
   doc or a comment still points to it, add its path to `docs/archived.txt`.
 - **`for-mikey.md`** is the one live list of what needs Mikey's phone, ears

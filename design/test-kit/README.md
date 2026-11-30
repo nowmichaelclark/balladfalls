@@ -1,4 +1,4 @@
-# Driftloom test kit
+# Design test kit
 
 Playwright scripts for the design spec.
 

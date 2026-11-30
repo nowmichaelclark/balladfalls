@@ -39,6 +39,7 @@ fresh sessions, under Mikey's rules there.
 | `/tune` | Turns Mikey's listening notes into data and defaults | Sonnet 5.5, medium | Tune |
 | `/hygiene` | Docs, tests, CI, tools, weak spots | Sonnet 5.5, medium | Hygiene |
 | `/research` | Wiki articles, research for an item, records measured | Sonnet 5.5, medium | Research |
+| `/paint` | Brings a design into the app (`docs/PAINTER.md`) | Opus 5.5, medium | Paint |
 | `/birdseye` | Checks results, red-teams, builds albums, writes the queue | Opus 5.5, high | none |
 
 The model and the effort are in the `model` and `effort` lines of each
@@ -60,7 +61,8 @@ it.
    results, sorts the inbox and writes the next items.
 
 Research has no fixed place. Run it before an item that needs it, or while
-the cycle waits for Mikey. A session can stop early. Then it writes in the
+the cycle waits for Mikey. Paint has no fixed place either. Run it when
+Mikey brings a design. A session can stop early. Then it writes in the
 queue's status which type is next.
 
 ## Rules of every session

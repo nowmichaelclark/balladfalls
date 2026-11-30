@@ -158,7 +158,7 @@ of its own.
     first chunk includes the lead-in). `Core::served` is where the host
     stands.
   - `estimate(&core, frames)` says how long a chunk will take, in
-    microseconds on the reference host (wasm in Node on the hands' machine).
+    microseconds on the reference host (wasm in Node on the build machine).
     It uses the cost units that the loop's voices held over the last pass. A
     host scales it by what its last chunk took against its estimate.
   - `tools/ahead.mjs` sweeps chunk sizes (`--sweep`), checks the estimate

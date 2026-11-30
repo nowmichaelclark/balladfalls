@@ -1,6 +1,6 @@
 # Albums out for listening
 
-Listening albums the brain has sent Mikey and not yet heard back on. Each
+Listening albums that Bird's-eye has sent Mikey and not yet heard back on. Each
 key is derivable from the album code itself (decode it with
 `share.js decodeAlbum` and read the specs), so no key is written here.
 Write a new album here when it goes out, and take it out when Mikey has

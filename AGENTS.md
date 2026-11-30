@@ -20,7 +20,8 @@ decide if a change to the sound is right.
 2. Use the skill of the session type (the list below). Mikey starts it
    with `/<type>`.
 3. If you touch `core/`, read `core/AGENTS.md` too.
-4. A design session (the look and the screens) starts at `docs/PAINTER.md`.
+4. A Painter session (the look and the screens) starts with `/paint`,
+   which reads `docs/PAINTER.md`.
 5. `docs/README.md` maps all the docs. `tools/README.md` has the toolbox
    and the build and test commands.
 
@@ -91,6 +92,8 @@ Session types. Mikey starts each one. The model and effort are in the skill.
 - `/tune`: turn Mikey's listening notes into data and defaults.
 - `/hygiene`: clean the docs, tests, tools and the inbox.
 - `/research`: write wiki articles, research for an item, measure records.
+- `/paint`: bring a design into the app, or restyle a screen that is
+  built plain.
 - `/birdseye`: look at the whole project, red-team the queue, build
   listening albums, write the queue.
 

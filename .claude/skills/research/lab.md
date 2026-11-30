@@ -32,10 +32,10 @@ none, say so and propose `/research scout`.
 5. **Decide.** The idea wins, loses, waits for Mikey's ears, or needs more.
    A loss is a good result too. Say why in one paragraph, with the numbers.
 6. **Record the result in the wiki**, win or lose, so nobody tries it twice.
-   Write a project article `Ballad Falls/Experiments/<Title>.md` with
-   `~/dev/wiki/.claude/skills/write-article/SKILL.md`. Give the hypothesis,
+   Write a project article `wiki/Ballad Falls/Experiments/<Title>.md` with
+   `~/dev/hub/.claude/skills/write-article/SKILL.md`. Give the hypothesis,
    the method, the commands, the numbers, the decision and where the sketch
-   or the branch is. List it on the page `Ballad Falls/Experiments.md`. If
+   or the branch is. List it on the page `wiki/Ballad Falls/Experiments.md`. If
    that page does not exist, make it, and link it from `Ballad Falls.md`.
 7. **If it wins or waits for ears**, add one line to `docs/inbox.md`:
    `- Lab YYYY-MM-DD: <idea> (<numbers>). Sketch or branch <where>, wiki

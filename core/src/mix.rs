@@ -65,17 +65,22 @@ pub const MAX_RATE: f64 = crate::MAX_RATE;
 const COMB_MAX: f64 = 0.5;
 const PRE_DELAY_MAX: f64 = 0.2;
 const ECHO_MAX: f64 = 2.0;
+// The echo's trim line (`block_lag`): a block at 22,050 Hz less one at
+// 48,000 is 3.1 ms, so 5 ms leaves room.
+const TRIM_MAX: f64 = 0.005;
 
-/// The delay lines' memory: six combs, the pre-delay and the echo, at
-/// `MAX_RATE`, a block longer each (`delay::buffer_len`). All zeros, so it
+/// The delay lines' memory: six combs, the pre-delay, the echo and its trim,
+/// at `MAX_RATE`, a block longer each (`delay::buffer_len`). All zeros, so it
 /// costs nothing in the `.wasm`.
-pub const MEMORY: usize = 6 * (QUANTUM + COMB_FRAMES) + (QUANTUM + PRE_DELAY_FRAMES) + (QUANTUM + ECHO_FRAMES);
+pub const MEMORY: usize =
+    6 * (QUANTUM + COMB_FRAMES) + (QUANTUM + PRE_DELAY_FRAMES) + (QUANTUM + ECHO_FRAMES) + (QUANTUM + TRIM_FRAMES);
 
 // Each line's longest delay in frames at `MAX_RATE`: half a second, a fifth
 // of one, and two (`COMB_MAX`, `PRE_DELAY_MAX`, `ECHO_MAX`).
 const COMB_FRAMES: usize = crate::MAX_FRAMES_A_SECOND / 2;
 const PRE_DELAY_FRAMES: usize = crate::MAX_FRAMES_A_SECOND / 5;
 const ECHO_FRAMES: usize = crate::MAX_FRAMES_A_SECOND * 2;
+const TRIM_FRAMES: usize = crate::MAX_FRAMES_A_SECOND / 200;
 
 /// The channels' gains, sends and order, in the core's channel numbers
 /// (`MELODY` and the rest), as `_build()` sets them; the wash's channel as
@@ -96,6 +101,9 @@ const COMB_FEEDBACK: f64 = 0.8;
 const COMB_LOWPASS: f64 = 2400.0;
 const REVERB_OUT: f64 = 0.8;
 const PRE_DELAY: f64 = 0.02;
+/// The rate the reverb was made and approved at: Chromium's in synth.js,
+/// and the app's own (queue item 75).
+const REFERENCE_RATE: f64 = 48_000.0;
 const ECHO_TIME: f64 = 0.36;
 const ECHO_FEEDBACK: f64 = 0.34;
 const ECHO_LOWPASS: f64 = 2000.0;
@@ -137,6 +145,25 @@ const fn f(x: f64) -> f32 {
     x as f32
 }
 
+/// How much longer a block lasts at 48 kHz than at `rate`, in seconds (zero
+/// at 48 kHz, and for a rate the mix does not run at). Each comb's loop runs
+/// a block longer than its delay (the module's comment), so at another rate
+/// its loop would be a different length in time, and a held tone would land
+/// on a different part of its peaks: a held sine through the chords spread
+/// up to 3.5 dB across rates (queue item 75). Each comb's delay is longer by
+/// this much, so its loop is as long as at 48 kHz; the pre-delay, the mid's
+/// and the side's, is shorter by as much, so the reverb still arrives at
+/// the same time against the dry signal. The echo has no pre-delay, so it
+/// has a short line of its own (`Mix::echo_trim`): in its feedback where a
+/// block is shorter than at 48 kHz, after it where a block is longer.
+fn block_lag(rate: f64) -> f64 {
+    if rate > 0.0 && rate <= MAX_RATE {
+        QUANTUM as f64 / REFERENCE_RATE - QUANTUM as f64 / rate
+    } else {
+        0.0
+    }
+}
+
 pub struct Mix {
     rate: f64,
     ready: bool,
@@ -156,8 +183,17 @@ pub struct Mix {
     /// filters this block.
     comb_last: [Signal; 6],
     pre_delay: Delay,
+    /// The pre-delay at this rate (`block_lag`).
+    pre_time: f32,
     echo: Delay,
     echo_lp: Biquad,
+    /// `block_lag` at this rate. Above 48 kHz the trim line delays the
+    /// echo's feedback by it, so its loop is as long as at 48 kHz; below, the
+    /// echo's delay is that much shorter and the trim line delays its output
+    /// by as much, for the same loop and the same arrival. At 48 kHz it is
+    /// zero and the line is left out.
+    echo_lag: f32,
+    echo_trim: Delay,
     /// The echo's lowpass output from the block before: what its feedback
     /// takes this block.
     echo_last: Signal,
@@ -234,6 +270,8 @@ struct Side {
     allpass_len: [usize; 4],
     allpass_at: usize,
     pre: Delay,
+    /// The pre-delay at this rate, as the mid's (`block_lag`).
+    pre_time: f32,
     memory: [f32; SIDE_MEMORY],
     bus: Signal,
 }
@@ -265,6 +303,7 @@ impl Side {
             allpass_len: [0; 4],
             allpass_at: 0,
             pre: Delay::new(),
+            pre_time: 0.0,
             memory: [0.0; SIDE_MEMORY],
             bus: [0.0; QUANTUM],
         }
@@ -277,6 +316,7 @@ impl Side {
             at = line.place(SWAY_MAX, rate, at);
         }
         self.pre.place(PRE_DELAY_MAX, rate, at);
+        self.pre_time = f(PRE_DELAY - block_lag(rate)).max(0.0).min(self.pre.max);
         self.memory.fill(0.0);
         for ring in &mut self.allpass {
             ring.fill(0.0);
@@ -422,7 +462,7 @@ impl Side {
         }
         self.allpass_at = (self.allpass_at + QUANTUM) % ALLPASS_FRAMES;
         let mut pre = [0.0f32; QUANTUM];
-        let pre_times = [f(PRE_DELAY); QUANTUM];
+        let pre_times = [self.pre_time; QUANTUM];
         self.pre.process(&mut self.memory, &verb, &pre_times, r32, &mut pre);
         for (i, y) in self.bus.iter_mut().enumerate() {
             *y = math::silence(pre[i] * self.tails[i] + pumped[i] + drums[i]);
@@ -452,6 +492,9 @@ impl Mix {
             comb_lps: [const { Biquad::new() }; 6],
             comb_last: [[0.0; QUANTUM]; 6],
             pre_delay: Delay::new(),
+            pre_time: 0.0,
+            echo_lag: 0.0,
+            echo_trim: Delay::new(),
             echo: Delay::new(),
             echo_lp: Biquad::new(),
             echo_last: [0.0; QUANTUM],
@@ -485,6 +528,7 @@ impl Mix {
         self.comb_sum
             .configure(f(0.2 / times.len() as f64), any.0, any.1);
         self.reverb_out.configure(f(REVERB_OUT), any.0, any.1);
+        let lag = block_lag(rate);
         let mut at = 0;
         for ((d, t), &time) in self
             .comb_delays
@@ -493,10 +537,13 @@ impl Mix {
             .zip(times.iter())
         {
             at = d.place(COMB_MAX, rate, at);
-            *t = f(time).max(0.0).min(d.max);
+            *t = f(time + lag).max(0.0).min(d.max);
         }
         at = self.pre_delay.place(PRE_DELAY_MAX, rate, at);
+        self.pre_time = f(PRE_DELAY - lag).max(0.0).min(self.pre_delay.max);
         at = self.echo.place(ECHO_MAX, rate, at);
+        at = self.echo_trim.place(TRIM_MAX, rate, at);
+        self.echo_lag = f(lag).max(-self.echo_trim.max).min(self.echo_trim.max);
         if at > MEMORY {
             self.ready = false;
         }
@@ -713,24 +760,40 @@ impl Mix {
             self.side.reverb_out = g;
         }
         let mut pre = [0.0f32; QUANTUM];
-        let pre_times = [f(PRE_DELAY); QUANTUM];
+        let pre_times = [self.pre_time; QUANTUM];
         self.pre_delay
             .process(&mut self.memory, &comb_sum, &pre_times, r32, &mut pre);
 
         // The echo. Its feedback takes the lowpass's last block, beside
         // echoIn; the delay renders, and the lowpass after it.
+        // Away from 48 kHz the trim line keeps its loop and its arrival
+        // as long in time (`echo_lag`).
         let feedback = f(ECHO_FEEDBACK);
+        let lag = self.echo_lag;
+        let mut trimmed = [0.0f32; QUANTUM];
+        let fed = if lag > 0.0 {
+            self.echo_trim
+                .process(&mut self.memory, &self.echo_last, &[lag; QUANTUM], r32, &mut trimmed);
+            &trimmed
+        } else {
+            &self.echo_last
+        };
         let mut into_echo = [0.0f32; QUANTUM];
         if let Some(lift) = lift {
-            for (((y, &x), &last), &up) in into_echo.iter_mut().zip(echo_in.iter()).zip(self.echo_last.iter()).zip(lift.iter()) {
+            for (((y, &x), &last), &up) in into_echo.iter_mut().zip(echo_in.iter()).zip(fed.iter()).zip(lift.iter()) {
                 *y = x + last * (feedback + up);
             }
         } else {
-            for ((y, &x), &last) in into_echo.iter_mut().zip(echo_in.iter()).zip(self.echo_last.iter()) {
+            for ((y, &x), &last) in into_echo.iter_mut().zip(echo_in.iter()).zip(fed.iter()) {
                 *y = x + last * feedback;
             }
         }
         self.echo_time.fill(block, rate, &mut g);
+        if lag < 0.0 {
+            for t in &mut g {
+                *t = (*t + lag).max(0.0);
+            }
+        }
         let mut echoed = [0.0f32; QUANTUM];
         self.echo
             .process(&mut self.memory, &into_echo, &g, r32, &mut echoed);
@@ -738,12 +801,17 @@ impl Mix {
             *y = self.echo_lp.step(x);
         }
         self.echo_lp.flush();
+        let mut echo_out = self.echo_last;
+        if lag < 0.0 {
+            self.echo_trim
+                .process(&mut self.memory, &self.echo_last, &[-lag; QUANTUM], r32, &mut echo_out);
+        }
 
         // Both tails through one gain, and onto the bus with the rest.
         self.tails.fill(block, rate, &mut g);
         let drums = at(DRUMS_CHANNEL);
         for i in 0..QUANTUM {
-            let tails = (pre[i] + self.echo_last[i]) * g[i];
+            let tails = (pre[i] + echo_out[i]) * g[i];
             self.bus[i] = tails + pumped[i] + drums[i];
         }
         if let Some(side) = side {
@@ -788,7 +856,10 @@ impl Default for Mix {
 #[must_use]
 pub fn memory_for(rate: f64, full: bool) -> usize {
     let combs = if full { 6 } else { 3 };
-    combs * buffer_len(COMB_MAX, rate) + buffer_len(PRE_DELAY_MAX, rate) + buffer_len(ECHO_MAX, rate)
+    combs * buffer_len(COMB_MAX, rate)
+        + buffer_len(PRE_DELAY_MAX, rate)
+        + buffer_len(ECHO_MAX, rate)
+        + buffer_len(TRIM_MAX, rate)
 }
 
 #[cfg(test)]
@@ -913,6 +984,43 @@ mod tests {
         let mut m = boxed(true);
         assert!(!m.param(LAST_PARAM + 1, SET, 1.0, 0.0, 0.0, 0.0));
         assert!(!m.param(PUMP, 9, 1.0, 0.0, 0.0, 0.0));
+    }
+
+    /// Queue item 75: a held tone through the chords' reverb and echo is as
+    /// loud at every rate as at 48 kHz. Before the loops were kept as long in
+    /// time, these two tones spread 3.8 dB (A2 at 22,050 Hz) and 3.7 dB (C5 at
+    /// 96,000 Hz), while the dry channel was the same at every rate.
+    #[test]
+    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    fn a_held_tone_rings_the_loops_the_same_at_every_rate() {
+        let mut m = boxed(true);
+        let level = |m: &mut Mix, rate: f64, hz: f64| -> f64 {
+            m.init(rate, true);
+            let blocks = (3.5 * rate) as usize / QUANTUM;
+            let from = (1.5 * rate) as usize / QUANTUM;
+            let mut ch = [[0.0f32; QUANTUM]; CHANNELS];
+            let (mut sum, mut n) = (0.0f64, 0.0f64);
+            for b in 0..blocks {
+                for (i, x) in ch[CHORDS as usize].iter_mut().enumerate() {
+                    let t = (b * QUANTUM + i) as f64 / rate;
+                    *x = (0.3 * (2.0 * core::f64::consts::PI * hz * t).sin()) as f32;
+                }
+                let out = m.process((b * QUANTUM) as u64, &ch, None, None, None);
+                if b >= from {
+                    sum += out.iter().map(|&y| f64::from(y) * f64::from(y)).sum::<f64>();
+                    n += QUANTUM as f64;
+                }
+            }
+            10.0 * (sum / n).log10()
+        };
+        for hz in [110.0, 523.25] {
+            let at48 = level(&mut m, REFERENCE_RATE, hz);
+            for rate in [22050.0, 44100.0, MAX_RATE] {
+                let d = level(&mut m, rate, hz) - at48;
+                assert!(d.abs() < 0.15, "{hz} Hz at {rate} Hz: {d:+.2} dB against 48 kHz");
+            }
+        }
+        assert_eq!(block_lag(REFERENCE_RATE).to_bits(), 0);
     }
 
     #[test]

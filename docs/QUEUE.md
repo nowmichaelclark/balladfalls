@@ -28,9 +28,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build 75** (the reverb, rate-true for steady tones; low
-  priority). Item 124 (loudness) and K2 (the export plays an asked journey)
-  are done.
+- **Next session: Hygiene**, then the 1.1 release. Item 124 (loudness),
+  K2 (the export plays an asked journey) and item 75 (the reverb and the
+  echo, rate-true for held tones) are done.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -55,7 +55,6 @@ of the table is the order of the work. The session types are the skills in
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
-| 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
@@ -81,25 +80,6 @@ commit of the new history, because 8b9750c is in the old one.
 and native games. Before a port to a small device (the charter's handhelds
 and consoles), an item must trim the generator's frames, with a measured
 aim.
-
-## 75. The reverb, rate-true for steady tones (low priority)
-
-**Model:** Opus 5.5, high (Bird's-eye, 2026-10-20).
-
-**Why:** the reverb's comb filters (feedback 0.8) catch a held tone in a
-different way at each sample rate. A held sine into the chords channel
-spreads 1.1 dB across rates, but the channel itself is the same at every
-rate. Matching the comb loops' lengths in time alone did not fix it (the
-loop's lowpass and the delay's interpolation matter too). The chapel organ,
-a held instrument with a room send, is the first sound that shows it: golden
-16-grove (5 s, the organ) reads +0.29 dB at 44.1 kHz and +0.34 dB at 96 kHz,
-against 48 kHz. So `core/golden/rates.txt` marks it `steady`, and
-`tools/rates.mjs` holds it to 0.4 dB, and every other list to 0.2.
-
-**Aim:** 48 kHz stays bit-identical (goldens and baseline unchanged), and
-every rate list comes back inside 0.2 dB, so that the 0.4 dB tolerance (and
-the `steady` line) can go. If 48 kHz must move, stop and leave a note for a
-decision.
 
 ## 37. Word albums on `/rank`: one word, "does it fit?"
 

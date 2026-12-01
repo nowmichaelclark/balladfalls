@@ -59,6 +59,8 @@ const FILES = [
   // The app's engine on the core's player (queue item 94b), and the core's
   // node into the speakers.
   './js/player.js',
+  './js/level.js',
+  './js/level-worker.js',
   './js/heard.js',
   './js/output.js',
   './js/quality.js',

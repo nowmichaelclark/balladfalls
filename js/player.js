@@ -168,10 +168,10 @@ export class PlayerEngine {
     // The count of loops that the core started, for Diagnostics.
     this.loops = 0;
     // The render ahead (item 124b): each loop's first seconds measured in a
-    // second core, for its trim (js/level.js). Not in the Android app: its
-    // core is native, and a wasm render in the page's Worker beside it held
-    // the page up on the emulator. There each loop plays on its notes'
-    // level (the core's own estimate).
+    // second core, for its trim (js/level.js). Not in the Android app yet:
+    // its core is native, and a wasm render in the page's Worker would take
+    // the phone's processor beside it (docs/inbox.md). There each loop plays
+    // on its notes' level (the core's own estimate).
     this.levels = appBridge() ? null : new Levels((seed, level, peak) => {
       const c = this._core();
       if (c && c.playMeasured) c.playMeasured(seed, level, peak);

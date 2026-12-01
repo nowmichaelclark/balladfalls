@@ -55,9 +55,20 @@ commands to type.
    - When a session opens its PR, start `tools/wait-ci.sh <n>` as a
      background command. You then wake when its CI ends, even if the app
      holds the session's notes.
-   - While a session runs and has no PR yet, keep `sleep 1200` running as
-     a background command. Then you wake at least every 20 minutes. On
-     each wake, look at each session.
+   - While any session runs, keep `sleep 900` running as a background
+     command. Then you wake at least every 15 minutes. On each wake,
+     look at each session.
+   - **A quiet session waits on a prompt.** A permission prompt does not
+     show in the session's transcript, so you cannot see it. On each
+     wake, look for activity in each session's worktree: a new commit
+     (`git -C <worktree> log -1 --format=%cr`), a changed file
+     (`find <worktree> -newermt '-15 minutes' -not -path '*/.git/*' | head -1`)
+     or a running process of the session. If a session shows none for
+     about 15 minutes, tell Mikey at once. Say that it probably waits on
+     a permission prompt, and link the session. Do not
+     investigate further, and do not wait longer. If the prompt is for a
+     safe local command, a `/hygiene` session adds it to the allow list
+     in `.claude/settings.json`. Then it does not stop the next run.
    When a session ends, check its result yourself: its PR, its CI and the
    merge. A session's own summary is not proof. Tell Mikey in one or two
    lines. If a session waits for Mikey, tell him which one.

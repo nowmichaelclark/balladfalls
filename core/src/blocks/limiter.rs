@@ -63,17 +63,20 @@ pub struct Loudness {
     pub release: f64,
     /// The trim (`[loudness trim]`, `trim`): the level every loop plays at,
     /// in LUFS; how far over the ceiling, in dB, the loudest peak may reach
-    /// before the limiter (what it may take off); the trim's range, in dB;
+    /// before the limiter (what it may take off), and for a loop that needs
+    /// more than that, the less it gets; the trim's range, in dB;
     /// the trim before any loop's level arrives; the seconds a render ahead
-    /// measures, the latest a late floor may come in for it to measure from
+    /// measures (at full quality, and on Lite), the latest a late floor may come in for it to measure from
     /// there, and the dB its true peak is taken higher; and the fastest a
     /// level measured late is glided to, in dB a second.
     pub target: f64,
     pub budget: f64,
+    pub held_budget: f64,
     pub low: f64,
     pub high: f64,
     pub rest: f64,
     pub ahead: f64,
+    pub ahead_lite: f64,
     pub open_most: f64,
     pub ahead_margin: f64,
     pub rate: f64,

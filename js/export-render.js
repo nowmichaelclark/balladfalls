@@ -348,11 +348,12 @@ export class Render {
   }
 }
 
-// A render ahead (queue item 124b): this instance plays `seconds` of a loop
-// with the trim off, as the core that plays will play them (the same ask,
-// wander and salt, rate, layout and quality), and reads its meter: its
-// first seconds, or where its late floor comes in soon, from there.
-// `m` is { seed, ask, wander, salt, rate, layout, full, seconds }. Returns
+// A render ahead (queue item 124b): this instance plays some seconds of a
+// loop (`dl_play_ahead_seconds`: more on Lite) with the trim off, as the
+// core that plays will play them (the same ask, wander and salt, rate,
+// layout and quality), and reads its meter: its first seconds, or where its
+// late floor comes in soon, from there. `m` is { seed, ask, wander, salt,
+// rate, layout, full }. Returns
 // { level, peak }: the integrated loudness (LUFS) and the true peak (dBTP)
 // at no trim, for the core that plays (`dl_play_measured`). A mono render's
 // loudness is read as two speakers hear it: its one channel, 3 dB up.
@@ -377,7 +378,7 @@ export function measure(x, m) {
   const from = x.dl_play_ahead_from();
   if (from > 0) play(START + from);
   x.dl_meter_reset();
-  play(m.seconds);
+  play(x.dl_play_ahead_seconds());
   const speakers = m.layout === 2 ? 0 : 10 * Math.log10(2);
   return { level: x.dl_meter(2) + speakers, peak: x.dl_meter(3) };
 }

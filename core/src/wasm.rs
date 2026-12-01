@@ -1242,6 +1242,12 @@ mod player {
         player().set_trim(off != 0);
     }
 
+    /// How many seconds a render ahead measures (`Player::ahead_seconds`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_ahead_seconds() -> f64 {
+        player().ahead_seconds()
+    }
+
     /// Where a render ahead of the loop made measures from, in seconds
     /// from its first step (`Player::ahead_from`).
     #[unsafe(no_mangle)]

@@ -292,7 +292,7 @@ void dl_player_meter_reset(dl_player *player);
    holds the trim back).
    A render ahead: a second player with the trim off makes the loop, renders
    to dl_player_ahead_from seconds after its first step, resets its meter,
-   plays `ahead` seconds more (data/loudness.txt) and reads dl_player_meter's
+   plays dl_player_ahead_seconds more and reads dl_player_meter's
    DL_INTEGRATED (a mono render's 3.01 dB up: as two speakers hear it) and
    DL_TRUE_PEAK; dl_player_measured hands them to the player that plays it,
    before or after it starts. */
@@ -300,6 +300,7 @@ enum { DL_TRIM = 0, DL_TRIM_LEVEL = 1, DL_TRIM_MEASURED = 2, DL_TRIM_AIM = 3, DL
 double dl_player_trim(dl_player *player, uint32_t which);
 void dl_player_trim_off(dl_player *player, uint32_t off);
 double dl_player_ahead_from(dl_player *player);
+double dl_player_ahead_seconds(dl_player *player);
 void dl_player_measured(dl_player *player, uint32_t seed, double level, double peak);
 
 /* Queue item 94a: everything the app does, as a call or an event.

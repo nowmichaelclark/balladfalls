@@ -83,7 +83,7 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
 
 **The standard** (Mikey, 2026-11-30 and 2026-12-01, `docs/DECISIONS.md`):
 
-- Every loop, live and exported, plays at **one level**, {T} LUFS integrated
+- Every loop, live and exported, plays at **one level**, -17.5 LUFS integrated
   (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**. The level
   is the loudest at which the limiter's checks hold (Mikey, 2026-12-01: -14
   left the limiter at work on three loops in four; 124b measured it).
@@ -93,8 +93,10 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
   music. The dynamics inside a loop stay as they are. The arc's build (1.5
   to 2 LU, a decision) stays too.
 - **A limiting budget of 3 dB.** The limiter takes at most 3 dB off the
-  highest peaks. A loop that needs more lands under the target by the
-  difference. This keeps the most dynamic loops dynamic.
+  highest peaks. A loop that needs more gets 2 dB (2026-12-01: on the
+  peakiest loops the limiter worked most of the time and narrowed their
+  loudness range), and lands under the target by the difference. This
+  keeps the most dynamic loops dynamic.
 - Put the target, the ceiling, the budget and the trim's range in a data
   file (`data/*.txt`), not in constants.
 - **What the app plays is what it exports.** The listener's volume comes
@@ -123,7 +125,7 @@ holds their numbers, and `node tools/trim.mjs --check` their checks.
 - Diagnostics shows the loop's level (LUFS), its trim and the limiter's
   reduction.
 - Write in `README.md` and `CHANGELOG.md`, in plain words, what an export
-  is: "48 kHz, 24-bit, {T} LUFS, true peak -1 dBTP". Video makers look for
+  is: "48 kHz, 24-bit, -17.5 LUFS, true peak -1 dBTP". Video makers look for
   this.
 
 **Checks:**

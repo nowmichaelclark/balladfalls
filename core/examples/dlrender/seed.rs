@@ -234,7 +234,7 @@ pub fn render_seed(seed: u32, way: &Way, calls: bool) -> Result<Rendered, String
 /// The render ahead, as the page's Worker makes it (`js/export-render.js`'s
 /// `measure`): a second core and player, the trim off, the loop made, its
 /// late floor waited for where it comes in soon (`Player::ahead_from`),
-/// then `[loudness trim] ahead` seconds metered. Its integrated loudness (a
+/// then `Player::ahead_seconds` metered. Its integrated loudness (a
 /// mono render's as two speakers hear it) and true peak.
 fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), String> {
     use dlcore::blocks::meter::{INTEGRATED_LUFS, TRUE_PEAK_DB};
@@ -257,6 +257,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
         player.ready(&mut host);
     }
     let from = player.ahead_from();
+    let seconds = player.ahead_seconds();
     let mut play = |core: &mut Core, seconds: f64| -> Result<(), String> {
         let frames = (seconds * way.rate).ceil() as usize;
         let mut left = vec![0.0f32; frames];
@@ -274,7 +275,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
         play(&mut core, dlcore::player::START + from)?;
     }
     core.meter_reset();
-    play(&mut core, dlcore::blocks::limiter::LIMITER.ahead)?;
+    play(&mut core, seconds)?;
     let speakers = if way.layout == 2 { 0.0 } else { 10.0 * 2f64.log10() };
     Ok((core.meter(INTEGRATED_LUFS) + speakers, core.meter(TRUE_PEAK_DB)))
 }
@@ -595,7 +596,7 @@ impl Held {
 fn notes_words(player: &Player) -> String {
     let g = player.generator();
     let p = dlcore::generator::level::powers(g.spec(), g.render());
-    let l = dlcore::generator::level::estimate(g.spec(), g.render(), g.settings());
+    let l = dlcore::generator::level::estimate(g.spec(), g.render(), g.settings(), player.ahead_seconds());
     let db = |x: f64| 10.0 * x.max(1e-12).log10();
     let gain = 20.0 * (dlcore::player::synth::VOLUME * g.settings().level.get()).log10();
     // When a late floor is all in (its drums and its bass arrived, and

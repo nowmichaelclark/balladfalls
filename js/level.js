@@ -15,8 +15,6 @@ import { fetchCore } from './core.js';
 import { moduleWorkerUrl } from './worker-blob.js';
 import { askOf } from './request.js';
 
-// The seconds a render ahead plays: data/loudness.txt's `ahead`.
-export const AHEAD = 20;
 // Readings kept, and jobs waiting at most (the oldest go first).
 const KEPT = 16;
 const WAITING = 2;
@@ -50,7 +48,7 @@ export class Levels {
     if (!spec || this.failed) return;
     const seed = spec.seed >>> 0;
     const ask = askOf(spec);
-    const job = { seed, ask, wander: how.wander || 0, salt: how.salt || 0, rate: how.rate, layout: how.layout, full: how.full, seconds: AHEAD };
+    const job = { seed, ask, wander: how.wander || 0, salt: how.salt || 0, rate: how.rate, layout: how.layout, full: how.full };
     // A loop is its seed and all that it asks, as it plays.
     const key = JSON.stringify(job);
     const kept = this.kept.get(key);

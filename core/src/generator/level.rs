@@ -16,7 +16,7 @@
 
 use super::data::LOUDNESS;
 use super::load::Load;
-use crate::blocks::limiter::{ESTIMATE, LIMITER};
+use crate::blocks::limiter::ESTIMATE;
 use super::js;
 use super::render::Render;
 use super::spec::Spec;
@@ -115,17 +115,18 @@ pub struct Level {
     /// In LUFS, as the master's meter reads it with no trim (a mono render
     /// as two speakers hear it); NaN for a loop with no notes.
     pub level: f64,
-    /// What a render ahead's first seconds (`[loudness trim] ahead`) play
-    /// against it, in dB: 0, or less where a late floor leaves them without
-    /// its drums or its bass.
+    /// What a render ahead's first `ahead` seconds play against it, in dB:
+    /// 0, or less where a late floor leaves them without its drums or its
+    /// bass.
     pub early: f64,
     /// Its true peak, in dBTP with no trim, with the margin.
     pub peak: f64,
 }
 
-/// The loop's level by its notes: its layers' powers (`powers`), weighted.
+/// The loop's level by its notes: its layers' powers (`powers`), weighted;
+/// `ahead`, the seconds a render ahead measures from its first step.
 #[must_use]
-pub fn estimate(spec: &Spec, base: &Render, settings: &Load) -> Level {
+pub fn estimate(spec: &Spec, base: &Render, settings: &Load, ahead: f64) -> Level {
     let e = &ESTIMATE;
     let p = powers(spec, base);
     let weighted: [f64; 5] = core::array::from_fn(|l| crate::math::pow(10.0, e.weights[l] / 10.0) * p[l]);
@@ -139,7 +140,7 @@ pub fn estimate(spec: &Spec, base: &Render, settings: &Load) -> Level {
     // A late floor: the share of the window each of its parts plays.
     let early = settings.late.map_or(0.0, |late| {
         let step = 15.0 / spec.bpm;
-        let window = LIMITER.ahead;
+        let window = ahead.max(1.0);
         let share = |arrives: f64| {
             let from = arrives * step + 0.5 * late.fade;
             js::clamp((window - from) / window, 0.0, 1.0)

@@ -12,8 +12,10 @@
 //!   one over the change (`TRIM`'s `tau`).
 //! - **The budget.** The trim keeps the loop's true peak (`TRIM_PEAK`, at no
 //!   trim) within `budget` dB over the limiter's ceiling: the limiter takes
-//!   at most that much off, and a loop that needs more plays under the
-//!   target by the difference (its own target, `TRIM_TARGET`).
+//!   at most that much off. A loop that needs more gets `held_budget` dB
+//!   (on the peakiest loops the limiter worked most of the time, and
+//!   narrowed their loudness range), and plays under the target by the
+//!   difference (its own target, `TRIM_TARGET`).
 //! - **A render ahead that comes late.** Where the loop starts on its notes'
 //!   level and its measured level arrives while it plays (a page's Worker
 //!   on a slow device), the trim glides there once, at `rate` dB a second
@@ -66,6 +68,10 @@ pub struct Trim {
     level: f64,
     measured: bool,
     target: f64,
+    /// The gain of the last still block, and its trim in dB: a trim that
+    /// holds costs no `pow` a block.
+    still_db: f64,
+    still_gain: f32,
 }
 
 impl Trim {
@@ -91,6 +97,8 @@ impl Trim {
             level: 0.0,
             measured: false,
             target: 0.0,
+            still_db: 0.0,
+            still_gain: 0.0,
         }
     }
 
@@ -149,7 +157,8 @@ impl Trim {
 
     /// The trim the loudness `level` and the true peak `peak` (no trim)
     /// ask for: the target's, held to the range and to the budget (a NaN
-    /// peak holds nothing), and the loop's own target that leaves.
+    /// peak holds nothing; a loop the budget holds back gets the held
+    /// budget), and the loop's own target that leaves.
     fn budgeted(level: f64, peak: f64) -> (f64, f64) {
         let wanted = LIMITER.target - level;
         if !wanted.is_finite() {
@@ -157,7 +166,7 @@ impl Trim {
         }
         let free = wanted.clamp(LIMITER.low, LIMITER.high);
         let room = LIMITER.ceiling + LIMITER.budget - peak;
-        let aim = if room < free { room.max(LIMITER.low) } else { free };
+        let aim = if room < free { (LIMITER.ceiling + LIMITER.held_budget - peak).max(LIMITER.low) } else { free };
         (aim, LIMITER.target - (free - aim))
     }
 
@@ -211,12 +220,18 @@ impl Trim {
         // straight in dB).
         let a = self.at_frame(frame);
         let b = self.at_frame(last);
-        let ga = math::pow(10.0, a / 20.0);
         self.db = b;
         if (a - b).abs() < 1e-12 {
-            gains.fill(ga as f32);
+            #[allow(clippy::float_cmp, reason = "the very trim it was worked out for, or not")]
+            let kept = self.still_db == a && self.still_gain > 0.0;
+            if !kept {
+                self.still_db = a;
+                self.still_gain = math::pow(10.0, a / 20.0) as f32;
+            }
+            gains.fill(self.still_gain);
             return;
         }
+        let ga = math::pow(10.0, a / 20.0);
         let k = math::pow(10.0, (b - a) / 20.0 / QUANTUM as f64);
         let mut g = ga;
         for x in gains.iter_mut() {
@@ -326,14 +341,21 @@ mod tests {
     #[test]
     fn the_budget_holds_the_peak() {
         let mut t = built();
-        // A peak 6 dB under the level's +20: at the target it would reach
-        // the ceiling plus budget plus 1.
+        // At the target its peak would reach the ceiling plus the budget
+        // plus 1 dB: it gets the held budget.
         let level = LIMITER.target - 10.0;
         let peak = LIMITER.ceiling + LIMITER.budget + 1.0 - 10.0;
         t.set_peak(peak);
         t.set_loop(level, true, 0.0, 0.0);
         let got = play(&mut t, 0, 10);
-        assert!((got[5] - 9.0).abs() < 1e-4, "{}", got[5]);
-        assert!((t.read(TRIM_TARGET) - (LIMITER.target - 1.0)).abs() < 1e-9);
+        let want = LIMITER.ceiling + LIMITER.held_budget - peak;
+        assert!((got[5] - want).abs() < 1e-4, "{} against {want}", got[5]);
+        assert!((t.read(TRIM_TARGET) - (LIMITER.target - (10.0 - want))).abs() < 1e-9);
+        // A peak that fits the budget is left alone.
+        let mut t = built();
+        t.set_peak(peak - 1.5);
+        t.set_loop(level, true, 0.0, 0.0);
+        let got = play(&mut t, 0, 10);
+        assert!((got[5] - 10.0).abs() < 1e-4, "{}", got[5]);
     }
 }

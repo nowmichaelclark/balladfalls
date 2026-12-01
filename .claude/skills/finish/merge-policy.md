@@ -42,3 +42,11 @@ Mikey decides this section.
   Do not ask Mikey. Say why in a PR comment, for example: "The commits since
   <sha> change only docs. CI was green on <sha>." A change to code, data,
   the core, tools or workflows still waits for its checks.
+- (Mikey, 2026-12-01, "Merge now", PR #50) The common case: the last commit
+  only adds the item's line in `docs/DONE.md` (or another docs change), and
+  the commit before it, with the same code, passed every check. That last
+  commit needs no CI rerun of its own. Do not wait for it (a full rerun takes
+  about an hour). Check it with
+  `gh api repos/<owner>/<repo>/compare/<green>...<head> --jq '.files[].filename'`:
+  merge only if each file it lists is docs (`*.md`, `docs/`). The `docs`
+  workflow on the last commit must still be green.

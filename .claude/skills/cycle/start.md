@@ -64,7 +64,7 @@ commands to type.
      show in the session's transcript, so you cannot see it. On each
      wake, look for activity in each session's worktree: a new commit
      (`git -C <worktree> log -1 --format=%cr`), a changed file
-     (`find <worktree> -newermt '-15 minutes' -not -path '*/.git/*' | head -1`)
+     (`find <worktree> -mmin -15 -not -path '*/.git/*' | head -1`)
      or a running process of the session. If a session shows none for
      about 15 minutes, tell Mikey at once. Say that it probably waits on
      a permission prompt, and link the session. Do not

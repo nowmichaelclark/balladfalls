@@ -11,8 +11,9 @@
 #
 # It waits only for the workflows of the merge policy
 # (.claude/skills/finish/merge-policy.md): core, docs, longform, fdroid
-# and android, where the PR runs them. It does not wait for export or the
-# nightly. Needs gh.
+# and android, and the export workflow's jobs except `long` (its rows), where
+# the PR runs them. It does not wait for export's `long` job or the nightly.
+# Needs gh.
 set -u
 pr=${1:?usage: tools/wait-ci.sh <pr> [minutes]}
 limit=${2:-60}
@@ -22,7 +23,7 @@ rows=
 while :; do
   # gh exits non-zero while checks are pending or red, so read stdout only.
   rows=$(gh pr checks "$pr" --json workflow,name,bucket \
-    --jq ".[] | select(.workflow | test(\"$need\")) | \"\(.bucket)\t\(.workflow) / \(.name)\"" \
+    --jq ".[] | select((.workflow | test(\"$need\")) or (.workflow == \"export\" and .name != \"long\")) | \"\(.bucket)\t\(.workflow) / \(.name)\"" \
     2>/dev/null) || true
   # core and docs run on every PR. Until both show, CI has not started.
   if grep -q $'\tcore / ' <<<"$rows" && grep -q $'\tdocs / ' <<<"$rows" \

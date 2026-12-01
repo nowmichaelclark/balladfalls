@@ -18,7 +18,8 @@ run.
   shards, against the table of `main`. The commands are
   `node tools/longform.mjs --shard`, `--merge` and `--against`.
 - **Tests** (Node 22): `worklet`, `core-host`, `data`, `dials`, `fit`,
-  `golden`, `picks`, `quality` and `player`. Run each as
+  `golden`, `picks`, `quality`, `player` and `asks` (the three asks make
+  the same calls of the core). Run each as
   `node test/<name>.test.mjs`. Some read what the generator decides, and so
   do `stats`, `dials`, `gen-golden` and `octave` (`tools/gen-lib.mjs`).
   They need the tools' build first: `tools/build-core.sh --tools`.

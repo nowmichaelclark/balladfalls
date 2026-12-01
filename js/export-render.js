@@ -92,7 +92,8 @@ const EVENTS_MAX = 256;
 
 const text = (x, at, length) => String.fromCharCode(...new Uint8Array(x.memory.buffer, at, length));
 
-// Hand the core what a loop asks for (js/worklet.js's `ask`, call for call).
+// Hand the core what a loop asks for (js/worklet.js's `ask`, call for call;
+// test/asks.test.mjs holds the three asks to the same calls).
 // Returns how many parts it refused.
 export function ask(x, a) {
   let refused = 0;
@@ -104,6 +105,7 @@ export function ask(x, a) {
   for (const [i, v] of a.pins || []) take(x.dl_play_pin(i, v));
   if (a.theme != null) x.dl_play_theme(a.theme >>> 0);
   if (a.length != null) take(x.dl_play_length(a.length === 'endless' ? Infinity : a.length));
+  if (a.journey) take(x.dl_play_journey(a.journey));
   if (a.keys) take(x.dl_play_keys(a.keys));
   if (a.scales) take(x.dl_play_scales(a.scales));
   if (a.styles) take(x.dl_play_styles(a.styles));

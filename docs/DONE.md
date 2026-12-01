@@ -192,3 +192,9 @@ repository.
   audio thread's mean time rose 4% at most on the emulator. Diagnostics
   in the app shows the loop's level. No ear test (Mikey). Item 124 is
   done.
+- balladfalls #52, K2: the export plays an asked journey (v232; preview
+  <https://claude-k2-export-journey-045a9c-driftloom.nowmichaelclark.workers.dev>).
+  The export's `ask` now sends `dl_play_journey`, as the worklet's does.
+  `test/asks.test.mjs` holds the three asks to the same calls. No ear
+  test: an export of a 128-bar wander (seed 20261009) is the piece that
+  plays.

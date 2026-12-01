@@ -84,11 +84,23 @@ impl Job {
     }
 }
 
+/// How the render ahead's thread shares the processor: it renders `BURST`
+/// seconds of audio, then rests `REST` times as long as that took, so it
+/// takes a sixth of one core at most. Flat out, on CI's emulator, it made
+/// the audio thread's callbacks 16% slower (the caches and the memory are
+/// shared); the item allows 5% (queue item 124d). The reading is the same,
+/// and comes later: about 6 s on the emulator for a loop at full quality.
+const BURST: f64 = 0.5;
+const REST: f64 = 5.0;
+
 /// A second core and player, and the planes they render into.
 pub struct Measurer {
     core: Box<Core>,
     player: Box<Player>,
     planes: Vec<[f32; CHUNK]>,
+    /// Rest between bursts (`REST`), or render straight through (a test's,
+    /// or `NativeCore.measureLine`'s).
+    paced: bool,
 }
 
 impl Default for Measurer {
@@ -111,7 +123,14 @@ impl Measurer {
             ptr::copy_nonoverlapping(&raw const PLAYER.0, player.as_mut_ptr(), 1);
             (core.assume_init(), player.assume_init())
         };
-        Measurer { core, player, planes: vec![[0.0; CHUNK]; 2] }
+        Measurer { core, player, planes: vec![[0.0; CHUNK]; 2], paced: false }
+    }
+
+    /// A measurer that rests between its bursts (`BURST`, `REST`), as the
+    /// render ahead's thread does beside the audio thread.
+    #[must_use]
+    pub fn paced() -> Measurer {
+        Measurer { paced: true, ..Measurer::new() }
     }
 
     /// Measure `job`'s loop: its integrated loudness (LUFS; a mono
@@ -129,7 +148,8 @@ impl Measurer {
             ptr::copy_nonoverlapping(&raw const CORE.0, &raw mut *self.core, 1);
             ptr::copy_nonoverlapping(&raw const PLAYER.0, &raw mut *self.player, 1);
         }
-        let Measurer { core, player, planes } = self;
+        let Measurer { core, player, planes, paced } = self;
+        let paced = *paced;
         let (core, player) = (&mut **core, &mut **player);
         player.start(core, job.rate, job.layout, job.full).map_err(|_| "the core can't play at that rate or layout")?;
         if !core.mixing() {
@@ -148,12 +168,22 @@ impl Measurer {
         let mut play = |core: &mut Core, seconds: f64| -> Result<(), &'static str> {
             #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "seconds of audio in frames, far inside usize")]
             let mut left = (seconds * job.rate).ceil() as usize;
+            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "half a second in frames")]
+            let burst = (BURST * job.rate) as usize;
+            let mut began = Instant::now();
+            let mut done = 0;
             while left > 0 {
                 let n = left.min(CHUNK);
                 let [l, r] = &mut planes[..] else { unreachable!("two planes") };
                 let mut both: [&mut [f32]; 2] = [&mut l[..n], &mut r[..n]];
                 player.render(core, &mut both[..layout]).map_err(|_| "the core would not render")?;
                 left -= n;
+                done += n;
+                if paced && done >= burst {
+                    std::thread::sleep(began.elapsed().mul_f64(REST));
+                    began = Instant::now();
+                    done = 0;
+                }
             }
             Ok(())
         };
@@ -230,7 +260,7 @@ pub fn take() -> Vec<String> {
 /// that draws or plays.
 fn run() {
     lower_priority();
-    let mut m = Measurer::new();
+    let mut m = Measurer::paced();
     loop {
         let (job, page) = {
             let mut q = queue();

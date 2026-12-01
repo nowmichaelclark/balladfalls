@@ -138,8 +138,11 @@ class NativeCoreTest {
         var busiest = 0.0
         var underruns = 0L
         var readings = 0
+        var took = 0.0
         val mean get() = if (seconds > 0) spent / seconds else 0.0
-        override fun toString() = "%.0f s, mean %.4f, busiest %.4f, underruns %d, readings %d".format(seconds, mean, busiest, underruns, readings)
+        override fun toString() = "%.0f s, mean %.4f, busiest %.4f, underruns %d, readings %d%s".format(
+            seconds, mean, busiest, underruns, readings, if (readings > 0) " (%.1f s each)".format(took / readings / 1000) else "",
+        )
     }
 
     /** The render ahead's jobs asked so far, for their numbers. */
@@ -177,6 +180,7 @@ class NativeCoreTest {
             for (a in answers()) {
                 assertEquals("a reading: $a", "measured", a.getString("type"))
                 into.readings++
+                into.took += a.getDouble("took")
                 waiting = false
                 if (measuring) ask()
             }

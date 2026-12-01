@@ -23,18 +23,23 @@ release = 0.1
 # 2026-12-01; `node tools/trim.mjs --check` measured it). The limiter takes
 # at most `budget` dB off the loudest peaks: a loop that needs more plays
 # under the target by the difference. The trim stays within `low` and
-# `high` dB, and is `rest` until the first loop's level arrives. A host
-# measures a loop's first `ahead` seconds with a render ahead (a second
-# core), and the true peak it reads is taken `ahead_margin` dB higher (a
-# loop's loudest peak can come later). A level measured after the loop
+# `high` dB. It is `rest` until the first loop's level arrives: the old
+# ceiling's makeup gain, so that a host that sends no level (a note list,
+# the golden renders, the measure harness) plays as it did. A host
+# measures `ahead` seconds of a loop with a render ahead (a second core):
+# its first, or where its late floor comes in by `open_most` seconds, from
+# there (an opening keeps its build, so the level is the open loop's). The
+# true peak it reads is taken `ahead_margin` dB higher (a loop's loudest
+# peak can come later). A level measured after the loop
 # started is glided to once, at `rate` dB a second at most.
 [loudness trim]
-target = -18.0
+target = -17.0
 budget = 3.0
 low = -12.0
 high = 30.0
-rest = 0.0
+rest = 1.71
 ahead = 20.0
+open_most = 60.0
 ahead_margin = 1.0
 rate = 0.5
 

@@ -64,6 +64,8 @@ export const QUIET_FOR = 0.5;
 const OVERRUN = 1.25;
 const OVERRUN_MIN = 60;
 
+// The player's lead-in before a loop's first step (`player::START`).
+const START = 0.05;
 // The player's event kinds (`Kind::ALL`): the track's end is 6.
 const END = 6;
 const EVENTS_MAX = 256;
@@ -346,9 +348,10 @@ export class Render {
   }
 }
 
-// A render ahead (queue item 124b): this instance plays the first `seconds`
-// of a loop with the trim off, as the core that plays will play them (the
-// same ask, wander and salt, rate, layout and quality), and reads its meter.
+// A render ahead (queue item 124b): this instance plays `seconds` of a loop
+// with the trim off, as the core that plays will play them (the same ask,
+// wander and salt, rate, layout and quality), and reads its meter: its
+// first seconds, or where its late floor comes in soon, from there.
 // `m` is { seed, ask, wander, salt, rate, layout, full, seconds }. Returns
 // { level, peak }: the integrated loudness (LUFS) and the true peak (dBTP)
 // at no trim, for the core that plays (`dl_play_measured`). A mono render's
@@ -364,10 +367,17 @@ export function measure(x, m) {
   ask(x, m.ask);
   x.dl_play_load(m.seed >>> 0, 0);
   x.dl_play_ready();
+  const play = (seconds) => {
+    for (let left = Math.ceil(seconds * m.rate); left > 0; left -= CHUNK) {
+      if (!x.dl_play_render(Math.min(CHUNK, left))) throw new Error('the core would not render');
+    }
+  };
+  // A late floor that comes in soon is waited for: the seconds measured
+  // are the open loop's (`dl_play_ahead_from`; the lead-in, START, first).
+  const from = x.dl_play_ahead_from();
+  if (from > 0) play(START + from);
   x.dl_meter_reset();
-  for (let left = Math.ceil(m.seconds * m.rate); left > 0; left -= CHUNK) {
-    if (!x.dl_play_render(Math.min(CHUNK, left))) throw new Error('the core would not render');
-  }
+  play(m.seconds);
   const speakers = m.layout === 2 ? 0 : 10 * Math.log10(2);
   return { level: x.dl_meter(2) + speakers, peak: x.dl_meter(3) };
 }

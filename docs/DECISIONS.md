@@ -76,6 +76,9 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## Share codes, requests and exports
 
+- 2026-12-01 -- **The loudness target is the loudest at which the limiter's checks hold,** not a fixed -14 LUFS: the limiter takes 3 dB at most, and on the median loop it takes nothing for 95% of the time or more. Measured: {T} LUFS. The ceiling (-1.0 dBTP) and the budget (3 dB) stay. At -14 the limiter worked on the peaks of three loops in four (item 124b).
+- 2026-12-01 -- **The openings stay as they are:** a loop that opens quieter (a late floor, a sparse start) keeps its build. The trim must not make a loop's first 10 seconds quieter against its level than on `main`; it does not lift them (item 124b).
+- 2026-12-01 -- **No listening album for the loudness work:** Claude tests and decides by measurement (item 124b).
 - 2026-11-30 -- **One loudness standard, live and exported:** every loop at -14 LUFS integrated with a true peak of -1 dBTP at most. One fixed trim per loop, never a gain that rides the music. The limiter takes 3 dB at most. Exports are 48 kHz, 24-bit, with WAV as a choice (item 124).
 - 2026-11-30 -- **The loudness work needs no ear test:** Claude checks it by measurement (item 124).
 

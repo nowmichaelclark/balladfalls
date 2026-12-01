@@ -221,7 +221,8 @@ pub const TRACK_GAIN: u32 = TONE_FREQ + 27;
 pub const LEVEL: u32 = TONE_FREQ + 28;
 /// The next loop's true peak, in dBTP with no trim, for the next `TRIM`,
 /// `TRIM_MEASURED` or `TRIM_LATE` (queue item 124b, `trim`): the trim keeps
-/// it within the limiting budget. NaN for none known. `SET` only.
+/// it within the limiting budget. None is known unless one is sent before
+/// each. `SET` only.
 pub const TRIM_PEAK: u32 = TONE_FREQ + 29;
 /// The loop that starts at `time` plays at `value` LUFS with no trim, by
 /// its notes (`generator::level`): the trim glides to the target less

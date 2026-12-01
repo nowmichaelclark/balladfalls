@@ -98,9 +98,6 @@ pub struct Rendered {
     pub line: String,
     pub samples: Vec<f32>,
     pub calls: Option<String>,
-    /// The core's meter at the end: integrated loudness and true peak.
-    pub lufs: f64,
-    pub tp: f64,
 }
 
 /// `tools/measure.mjs`'s fingerprint: FNV-1a over the samples' words.
@@ -230,18 +227,56 @@ pub fn render_seed(seed: u32, way: &Way, calls: bool) -> Result<Rendered, String
     let stack = (std::mem::size_of::<Core>() + std::mem::size_of::<Player>()) * 4 + (16 << 20);
     // A render ahead (`--ahead`): a second core plays the loop's first
     // seconds with no trim, and its meter's reading goes to the player.
-    let measured = if way.ahead {
-        let first = Way { seconds: dlcore::blocks::limiter::LIMITER.ahead, trim_off: true, ahead: false, meter: false, track: None, ..way.clone() };
-        let n = (first.seconds * first.rate).ceil() as usize;
-        let r = crate::notelist::roomy(stack, || render_on(seed, &first, &request, n, false, None))?;
-        // (A mono render's loudness as two speakers hear it, as the page
-        // reads it.)
-        let speakers = if way.layout == 2 { 0.0 } else { 10.0 * 2f64.log10() };
-        Some((r.lufs + speakers, r.tp))
-    } else {
-        None
-    };
+    let measured = if way.ahead { Some(crate::notelist::roomy(stack, || measure_ahead(seed, way, &request))?) } else { None };
     crate::notelist::roomy(stack, || render_on(seed, way, &request, frames, calls, measured))
+}
+
+/// The render ahead, as the page's Worker makes it (`js/export-render.js`'s
+/// `measure`): a second core and player, the trim off, the loop made, its
+/// late floor waited for where it comes in soon (`Player::ahead_from`),
+/// then `[loudness trim] ahead` seconds metered. Its integrated loudness (a
+/// mono render's as two speakers hear it) and true peak.
+fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), String> {
+    use dlcore::blocks::meter::{INTEGRATED_LUFS, TRUE_PEAK_DB};
+    let mut core = Box::new(Core::new());
+    let mut player = Box::new(Player::new());
+    let mut lines = String::new();
+    core.init(way.rate);
+    core.quality(way.full);
+    if way.layout == 2 {
+        core.set_layout(2);
+    }
+    player.set_wander(way.wander);
+    player.set_wander_salt(way.salt);
+    way.clip.apply(&mut core, &mut player)?;
+    {
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
+        player.attach(&mut host, way.rate, way.full);
+        player.set_trim(true);
+        player.load(seed, request);
+        player.ready(&mut host);
+    }
+    let from = player.ahead_from();
+    let mut play = |core: &mut Core, seconds: f64| -> Result<(), String> {
+        let frames = (seconds * way.rate).ceil() as usize;
+        let mut left = vec![0.0f32; frames];
+        let mut right = vec![0.0f32; if way.layout == 2 { frames } else { 0 }];
+        let mut out: Vec<&mut [f32]> = if way.layout == 2 { vec![&mut left, &mut right] } else { vec![&mut left] };
+        let mut block = String::new();
+        core.render_with(&mut out, |core| {
+            block.clear();
+            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
+            player.decide(&mut host);
+        })
+        .map_err(|e| e.message().to_string())
+    };
+    if from > 0.0 {
+        play(&mut core, dlcore::player::START + from)?;
+    }
+    core.meter_reset();
+    play(&mut core, dlcore::blocks::limiter::LIMITER.ahead)?;
+    let speakers = if way.layout == 2 { 0.0 } else { 10.0 * 2f64.log10() };
+    Ok((core.meter(INTEGRATED_LUFS) + speakers, core.meter(TRUE_PEAK_DB)))
 }
 
 #[allow(clippy::too_many_lines)] // one render, as the web host plays it, step by step
@@ -374,8 +409,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         }
         let _ = write!(line, " choices={}", if drawn.is_empty() { "-".to_string() } else { drawn.join(",") });
     }
-    let (lufs, tp) = (core.meter(dlcore::blocks::meter::INTEGRATED_LUFS), core.meter(dlcore::blocks::meter::TRUE_PEAK_DB));
-    Ok(Rendered { line, samples, calls: calls.then_some(lines), lufs, tp })
+    Ok(Rendered { line, samples, calls: calls.then_some(lines) })
 }
 
 /// The WAV of a render.

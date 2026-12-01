@@ -1158,7 +1158,7 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     let release = limiter.num("release").unwrap_or_else(|| panic!("{}: missing", limiter.at("release")));
     assert!((0.01..=2.0).contains(&release), "{}: a release from 0.01 to 2 seconds", limiter.at("release"));
     let trim = find("trim");
-    trim.only(&["target", "budget", "low", "high", "rest", "ahead", "ahead_margin", "rate"]);
+    trim.only(&["target", "budget", "low", "high", "rest", "ahead", "open_most", "ahead_margin", "rate"]);
     let num = |key: &str, range: core::ops::RangeInclusive<f64>, what: &str| {
         let x = trim.num(key).unwrap_or_else(|| panic!("{}: missing", trim.at(key)));
         assert!(range.contains(&x), "{}: {what}", trim.at(key));
@@ -1170,6 +1170,7 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     let high = num("high", 0.0..=40.0, "a highest trim from 0 to 40 dB");
     let rest = num("rest", low..=high, "a trim at rest within low and high");
     let ahead = num("ahead", 1.0..=120.0, "a render ahead from 1 to 120 seconds");
+    let open_most = num("open_most", 0.0..=600.0, "a wait from 0 to 600 seconds");
     let ahead_margin = num("ahead_margin", 0.0..=6.0, "a margin from 0 to 6 dB");
     let rate = num("rate", 0.01..=10.0, "a glide from 0.01 to 10 dB a second");
     let estimate = find("estimate");
@@ -1198,7 +1199,7 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     );
     let _ = writeln!(
         out,
-        "/// The master's limiter and trim (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, target: {}, budget: {}, low: {}, high: {}, rest: {}, ahead: {}, ahead_margin: {}, rate: {} }};",
+        "/// The master's limiter and trim (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, target: {}, budget: {}, low: {}, high: {}, rest: {}, ahead: {}, open_most: {}, ahead_margin: {}, rate: {} }};",
         f(ceiling),
         f(margin),
         f(release),
@@ -1208,6 +1209,7 @@ fn loudness(out: &mut String, blocks: &[Block]) {
         f(high),
         f(rest),
         f(ahead),
+        f(open_most),
         f(ahead_margin),
         f(rate)
     );

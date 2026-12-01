@@ -626,6 +626,13 @@ pub extern "C" fn dl_player_trim_off(player: *mut Engine, off: u32) {
     }
 }
 
+/// Where a render ahead of the loop made measures from, in seconds from
+/// its first step (`Player::ahead_from`). NaN for no player.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_ahead_from(player: *mut Engine) -> f64 {
+    engine(player).map_or(f64::NAN, |e| e.player.ahead_from())
+}
+
 /// A render ahead's reading of the loop of `seed`: its first seconds'
 /// integrated loudness (LUFS) and true peak (dBTP), read with no trim by a
 /// second player (`Player::set_measured`).

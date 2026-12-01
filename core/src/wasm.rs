@@ -1242,6 +1242,13 @@ mod player {
         player().set_trim(off != 0);
     }
 
+    /// Where a render ahead of the loop made measures from, in seconds
+    /// from its first step (`Player::ahead_from`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_ahead_from() -> f64 {
+        player().ahead_from()
+    }
+
     /// A render ahead's reading of the loop of `seed`: its first seconds'
     /// integrated loudness and true peak at no trim
     /// (`Player::set_measured`).

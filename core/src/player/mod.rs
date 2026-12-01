@@ -1680,9 +1680,13 @@ impl Player {
     /// `start`, the trim gliding there over `glide` seconds: its peak
     /// (`TRIM_PEAK`), then its level. A render ahead's, where one was made
     /// for this loop (`TRIM_MEASURED`), else its notes' (`TRIM`,
-    /// `generator::level::estimate`). Nothing where the trim is left out.
+    /// `generator::level::estimate`). Where the trim is left out, 0 dB.
     fn send_level<H: Host>(&mut self, host: &mut H, start: f64, glide: f64) {
         if self.trim_off {
+            // No trim at all: 0 dB, the target's own level asked for.
+            let target = crate::blocks::limiter::LIMITER.target;
+            host.param(crate::TRIM, crate::mix::SET, target, start, glide);
+            self.by_notes = false;
             return;
         }
         let seed = self.generator.spec().seed;
@@ -1700,28 +1704,45 @@ impl Player {
         }
     }
 
-    /// The whole loop's level and true peak, from its first seconds
-    /// measured ahead (`[loudness trim] ahead`): the level read against what
-    /// its notes say those seconds play (a late floor's), the peak taken
-    /// `ahead_margin` dB higher, and where a late floor leaves the drums or
-    /// the bass out of those seconds, no lower than its notes' peak.
+    /// The whole loop's level and true peak, from the seconds measured ahead
+    /// (`ahead_from`): the level read against what its notes say those
+    /// seconds play (a late floor that comes in after `open_most`), the peak
+    /// taken `ahead_margin` dB higher, and where a late floor leaves the
+    /// drums or the bass out of those seconds, no lower than its notes'
+    /// peak.
     fn whole(&self, level: f64, peak: f64) -> (f64, f64) {
         let g = &self.generator;
         let l = crate::generator::level::estimate(g.spec(), g.render(), g.settings());
+        // Measured from where the floor is in: those seconds are the open
+        // loop's own.
+        let early = if self.ahead_from() > 0.0 { 0.0 } else { l.early };
         let measured = peak + crate::blocks::limiter::LIMITER.ahead_margin;
-        let peak = if l.early < 0.0 && l.peak > measured { l.peak } else { measured };
-        (level - l.early, peak)
+        let peak = if early < 0.0 && l.peak > measured { l.peak } else { measured };
+        (level - early, peak)
     }
 
-    /// Leave the trim out (`off`), or not: a host's second core that
-    /// measures a loop ahead plays it with no trim (`set_measured`).
+    /// Where a render ahead of the loop made measures from, in seconds from
+    /// its first step: where its late floor is all in (its drums and its
+    /// bass arrived and faded in), if that is by `[loudness trim]
+    /// open_most`; else 0, its first step. The host renders that far, starts
+    /// its meter again (`Core::meter_reset`), and measures `ahead` seconds.
+    #[must_use]
+    pub fn ahead_from(&self) -> f64 {
+        let g = &self.generator;
+        let opens = g.settings().late.map_or(0.0, |l| js::max(l.drums, l.bass) * 15.0 / g.spec().bpm + l.fade);
+        if opens > 0.0 && opens <= crate::blocks::limiter::LIMITER.open_most { opens } else { 0.0 }
+    }
+
+    /// Leave the trim out (`off`: every loop at 0 dB), or not: a host's
+    /// second core that measures a loop ahead plays it with no trim
+    /// (`set_measured`).
     pub fn set_trim(&mut self, off: bool) {
         self.trim_off = off;
     }
 
     /// A render ahead's reading of the loop of `seed` (queue item 124b): a
-    /// second core played its first `[loudness trim] ahead` seconds with no
-    /// trim (`set_trim`) and read `level` LUFS integrated (a mono render's as
+    /// second core played `[loudness trim] ahead` seconds of it, from
+    /// `ahead_from`, with no trim (`set_trim`) and read `level` LUFS integrated (a mono render's as
     /// two speakers hear it, 3.01 dB over its one channel) and a true peak of
     /// `peak` dBTP. The loop of that seed takes its level from it when it
     /// starts; if it plays already on its notes' level, the trim glides to

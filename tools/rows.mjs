@@ -1682,7 +1682,7 @@ async function main() {
       // The format keys (the loop or album keys above them are an
       // album's: the album rows hold them).
       const keys = await ev(() => [...document.querySelectorAll('#exportChoose button')].filter((b) => !b.hidden && !b.closest('#exportScope')).map((b) => b.textContent.trim()).join());
-      row('share: album from seed and export audio open their views; Export is a key a format, export midi among them', seed && back && /^flac,(opus,)?midi$/.test(keys), `seed ${seed}, back ${back}, ${keys}`);
+      row('share: album from seed and export audio open their views; Export is a key a format, export midi among them', seed && back && /^flac,wav,(opus,)?midi$/.test(keys), `seed ${seed}, back ${back}, ${keys}`);
     }
     // Export MIDI and a share code.
     await clickId('exportMidi');

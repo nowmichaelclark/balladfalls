@@ -59,6 +59,7 @@ pub mod heard;
 pub mod js;
 pub mod kit;
 pub mod layers;
+pub mod level;
 pub mod list;
 pub mod load;
 pub mod longform;

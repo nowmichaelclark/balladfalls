@@ -284,6 +284,15 @@ enum { DL_MOMENTARY = 0, DL_SHORT_TERM = 1, DL_INTEGRATED = 2, DL_TRUE_PEAK = 3,
 double dl_player_meter(dl_player *player, uint32_t which);
 void dl_player_meter_reset(dl_player *player);
 
+/* Queue item 124b: the loop's trim, the one fixed gain before the limiter
+   that puts every loop at -14 LUFS. A reading by number: the trim now, in
+   dB; the loop's level by its notes, in LUFS with no trim; its first
+   minute as measured, the same (NaN until the one correction); the trim it
+   glides to, in dB; and the loop's own target, in LUFS (-14, or lower
+   where the limiting budget holds the trim back). */
+enum { DL_TRIM = 0, DL_TRIM_ESTIMATE = 1, DL_TRIM_MEASURED = 2, DL_TRIM_AIM = 3, DL_TRIM_TARGET = 4 };
+double dl_player_trim(dl_player *player, uint32_t which);
+
 /* Queue item 94a: everything the app does, as a call or an event.
  *
  * A share code's edits, for the next load, change or re-roll (with the

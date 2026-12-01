@@ -674,6 +674,14 @@ pub extern "C" fn dl_player_meter_reset(player: *mut Engine) {
     }
 }
 
+/// A reading of the loop's trim (queue item 124b; `Core::trim`;
+/// `DL_TRIM` and the rest): dB or LUFS. NaN for no player or no such
+/// reading.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_trim(player: *mut Engine, which: u32) -> f64 {
+    engine(player).map_or(f64::NAN, |e| e.core.trim(which))
+}
+
 /// Layer `layer`'s seed set to `seed` for the next load, change or re-roll,
 /// re-rolled (always played) with `rolled` not 0 (`Request::with_layer_seed`;
 /// a code's edit): null if it can be met, else why not.

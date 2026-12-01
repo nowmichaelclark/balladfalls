@@ -1563,6 +1563,10 @@ impl Player {
             self.synth.budget.end_by(start);
         }
         self.seq.next_step_time = start;
+        // The loop's level by its notes, for the trim (queue item 124b): at
+        // once on a first load, over the change after a loop that played.
+        let glide = if self.was_playing { fade.unwrap_or(change::CROSSFADE) } else { 0.0 };
+        self.send_level(host, start, glide);
         // A new loop's work is its own: nothing measured yet.
         self.pass_held = self.synth.budget.held();
         self.pass_from = start;
@@ -1630,6 +1634,9 @@ impl Player {
         }
         self.seq.next_step_time = start;
         self.lead_in = false;
+        // The loop made again may play louder or softer: its trim glides
+        // there as over a crossfade.
+        self.send_level(host, start, change::CROSSFADE);
         self.pass_held = self.synth.budget.held();
         self.pass_from = start;
         self.units.set(-1.0);
@@ -1646,6 +1653,18 @@ impl Player {
         }
         self.events.push(Event { time: start, kind: Kind::Revised, number: u64::from(self.generator.spec().seed), step: self.seq.abs_step });
         self.state = State::Playing;
+    }
+
+    /// The loop's level by its notes (`generator::level::estimate`) sent to
+    /// the trim, for the loop that starts at `start`, the trim gliding there
+    /// over `glide` seconds: what its first seconds play against the whole
+    /// (`TRIM_EARLY`), its peak (`TRIM_PEAK`), then the level (`TRIM`).
+    fn send_level<H: Host>(&mut self, host: &mut H, start: f64, glide: f64) {
+        let g = &self.generator;
+        let l = crate::generator::level::estimate(g.spec(), g.render(), g.settings());
+        host.param(crate::TRIM_EARLY, crate::mix::SET, l.early, start, 0.0);
+        host.param(crate::TRIM_PEAK, crate::mix::SET, l.peak, start, 0.0);
+        host.param(crate::TRIM, crate::mix::SET, l.level, start, glide);
     }
 
     /// When step `target` (from the load) of the loop playing falls, at its

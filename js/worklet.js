@@ -288,6 +288,12 @@ class DriftloomCore extends AudioWorkletProcessor {
           reduction: core ? [core.dl_reduction(0), core.dl_reduction(1)] : [0, 0],
           // And the most each one has taken off since the last ping.
           deepest: core ? [core.dl_deepest(0), core.dl_deepest(1)] : [0, 0],
+          // The loop's level (item 124b): the trim now, the loop's level by
+          // its notes and its first minute measured (LUFS at no trim), the
+          // trim it glides to and the loop's own target; then the meter on
+          // what leaves the limiter (momentary, short-term, integrated,
+          // true peak). Diagnostics shows them (item 124c).
+          loudness: core ? { trim: [0, 1, 2, 3, 4].map((k) => core.dl_trim(k)), meter: [0, 1, 2, 3].map((k) => core.dl_meter(k)) } : null,
           // The core's player: where it is (0 idle, 1 making a loop, 2 its
           // first pass, 3 playing), and the step it decides next.
           player: core ? { state: core.dl_play_state(), step: core.dl_play_step(), time: core.dl_play_time() } : null,

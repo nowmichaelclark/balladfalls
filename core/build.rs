@@ -1157,17 +1157,57 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     assert!((0.0..=1.0).contains(&margin), "{}: a margin from 0 to 1 dB", limiter.at("margin"));
     let release = limiter.num("release").unwrap_or_else(|| panic!("{}: missing", limiter.at("release")));
     assert!((0.01..=2.0).contains(&release), "{}: a release from 0.01 to 2 seconds", limiter.at("release"));
-    let level = find("level");
-    level.only(&["makeup"]);
-    let makeup = level.num("makeup").unwrap_or_else(|| panic!("{}: missing", level.at("makeup")));
-    assert!((-12.0..=12.0).contains(&makeup), "{}: a gain from -12 to 12 dB", level.at("makeup"));
+    let trim = find("trim");
+    trim.only(&["target", "budget", "low", "high", "rest", "window", "rate"]);
+    let num = |key: &str, range: core::ops::RangeInclusive<f64>, what: &str| {
+        let x = trim.num(key).unwrap_or_else(|| panic!("{}: missing", trim.at(key)));
+        assert!(range.contains(&x), "{}: {what}", trim.at(key));
+        x
+    };
+    let target = num("target", -40.0..=0.0, "a target from -40 to 0 LUFS");
+    let budget = num("budget", 0.0..=12.0, "a budget from 0 to 12 dB");
+    let low = num("low", -40.0..=0.0, "a lowest trim from -40 to 0 dB");
+    let high = num("high", 0.0..=40.0, "a highest trim from 0 to 40 dB");
+    let rest = num("rest", low..=high, "a trim at rest within low and high");
+    let window = num("window", 1.0..=64.0, "a window from 1 to 64 seconds");
+    let rate = num("rate", 0.01..=10.0, "a glide from 0.01 to 10 dB a second");
+    let estimate = find("estimate");
+    estimate.only(&["drums", "bass", "chords", "melody", "texture", "offset", "space", "peak", "peak_drums", "peak_bass", "peak_chords", "peak_melody", "margin"]);
+    let weight = |key: &str| {
+        let x = estimate.num(key).unwrap_or_else(|| panic!("{}: missing", estimate.at(key)));
+        assert!((-60.0..=60.0).contains(&x), "{}: a number from -60 to 60 dB", estimate.at(key));
+        f(x)
+    };
     let _ = writeln!(
         out,
-        "/// The master's limiter and level (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, makeup: {} }};",
+        "/// A loop's level from its notes (`data/loudness.txt`, `[loudness estimate]`).\npub static ESTIMATE: Estimate = Estimate {{ weights: [{}, {}, {}, {}, {}], offset: {}, space: {}, peak: {}, peaks: [{}, {}, {}, {}], margin: {} }};",
+        weight("drums"),
+        weight("bass"),
+        weight("chords"),
+        weight("melody"),
+        weight("texture"),
+        weight("offset"),
+        weight("space"),
+        weight("peak"),
+        weight("peak_drums"),
+        weight("peak_bass"),
+        weight("peak_chords"),
+        weight("peak_melody"),
+        weight("margin")
+    );
+    let _ = writeln!(
+        out,
+        "/// The master's limiter and trim (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, target: {}, budget: {}, low: {}, high: {}, rest: {}, window: {}, rate: {} }};",
         f(ceiling),
         f(margin),
         f(release),
-        f(makeup)
+        f(target),
+        f(budget),
+        f(low),
+        f(high),
+        f(rest),
+        f(window),
+        f(rate)
     );
 }
 

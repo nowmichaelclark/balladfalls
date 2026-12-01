@@ -1,6 +1,6 @@
 # Loudness (queue item 124; Mikey, 2026-11-30, docs/DECISIONS.md): the
 # master's last stage and the level of a loop. The core alone reads this
-# file (core/build.rs compiles it in; core/src/master.rs and
+# file (core/build.rs compiles it in; core/src/master.rs, core/src/trim.rs and
 # core/src/blocks/limiter.rs play by it); the page does not.
 
 # The limiter after everything that shapes the sound (124a): it holds the
@@ -16,9 +16,48 @@ ceiling = -1.0
 margin = 0.1
 release = 0.1
 
-# The level before the limiter, in dB over the master gain (0.85): the old
-# ceiling's makeup gain, (1 / curve(1)) ^ 0.6 of a -3 dB, 20:1 compressor,
-# which it added to everything. Kept so that a loop plays at the level it
-# had until the trim (124b) sets every loop's level.
-[loudness level]
-makeup = 1.71
+# The trim (124b): one fixed gain a loop, after the bus compressor and
+# before the limiter (core/src/trim.rs). Every loop plays at `target` LUFS
+# integrated (ITU-R BS.1770-4), a mono render as two speakers hear it. The
+# limiter takes at most `budget` dB off the loudest peaks: a loop that
+# needs more plays under the target by the difference. The trim stays
+# within `low` and `high` dB, and is `rest` until the first loop's level
+# arrives. The core meters a loop's first `window` seconds and corrects the
+# trim once, gliding at `rate` dB a second at most; then the trim holds.
+[loudness trim]
+target = -14.0
+budget = 3.0
+low = -12.0
+high = 30.0
+rest = 0.0
+window = 60.0
+rate = 0.5
+
+# A loop's level from its notes, at load (124b; core/src/generator/level.rs):
+# each layer's mean power over its cycle, from its voices' loudness over a
+# note's life (data/longform.txt, `[longform loudness]`), weighted by its
+# layer (dB), summed; then `offset` dB,
+# `space` dB a whole unit of the tone's space, and the loop's level (the
+# master gain times the profile's) give LUFS at no trim. Fitted by least
+# squares on 329 corpus loops (corpus seeds 1 to 6, 60 loops each, 60 s,
+# stereo, full quality, no late floor), never on the checks' corpus
+# (20261009): `node tools/trim.mjs --fit` writes these lines.
+[loudness estimate]
+drums = 1.07
+bass = 2.69
+chords = -2.88
+melody = -3.5
+texture = 2.64
+offset = 2.23
+space = 0.57
+# The loop's true peak against its level (the peak-to-loudness ratio, dB):
+# `peak`, plus `peak_drums` and the rest times each layer's share of the
+# weighted power (the texture's share counts nothing). The trim at load
+# keeps that peak, `margin` dB higher, within the limiting budget. Fitted
+# with the weights above (residual 1.5 dB; 95% of loops within 2.5 dB).
+peak = 13.44
+peak_drums = 4.77
+peak_bass = -1.54
+peak_chords = 2.74
+peak_melody = 0.92
+margin = 2.0

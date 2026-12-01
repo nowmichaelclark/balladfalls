@@ -293,6 +293,14 @@ pub extern "C" fn dl_meter_reset() {
     core().meter_reset();
 }
 
+/// A reading of the loop's trim (queue item 124b; `Core::trim`,
+/// `trim::TRIM_DB` and the rest): the trim now and where it glides, in dB,
+/// the loop's level by its notes and as measured, in LUFS at no trim.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_trim(which: u32) -> f64 {
+    core().trim(which)
+}
+
 /// Render the block that starts at frame `block` and return where its
 /// channels are (the output is at `dl_out`).
 #[unsafe(no_mangle)]

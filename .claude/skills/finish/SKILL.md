@@ -31,7 +31,10 @@ description: Use at the end of every queue item, before the final summary. Runs 
    slow holds a merge: not the nightly, not the `long` job of `export`.
    Claude Code can warn "merge without review". The merge policy is the
    answer. If a check is red or not finished, do not merge. Say what is
-   failing.
+   failing. One exception: CI was green on an earlier commit, and the
+   commits since then change only docs. Then merge now, and say why in
+   the PR (the merge policy, "a check that does not apply"). Do not ask
+   Mikey.
    **Wait for CI in the background.** Start `tools/wait-ci.sh <n>` as a
    background command (Bash with `run_in_background`). It waits only for
    the checks of the merge policy, and the session wakes when they end.

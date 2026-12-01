@@ -33,3 +33,12 @@ Mikey decides this section.
   nightly's renders, not the export workflow's `long` job, and not its ten
   rows. A merge waits for the gate (`core`, `docs`) and, on a PR that touches
   them, the `fdroid` and `android` workflows.
+- (Mikey, 2026-11-30 and 2026-12-01) Do not wait for a check that does not
+  apply to the change. A docs-only PR waits only for the `docs` workflow.
+  If CI was green on an earlier commit of the PR, look at the commits since
+  then. If each one changes only docs (`*.md`, `docs/`), or only files that
+  no pending check covers, merge now. A check covers a file when its
+  workflow's `paths` list matches it, or the workflow has no `paths` list.
+  Do not ask Mikey. Say why in a PR comment, for example: "The commits since
+  <sha> change only docs. CI was green on <sha>." A change to code, data,
+  the core, tools or workflows still waits for its checks.

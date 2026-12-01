@@ -28,10 +28,11 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build 124b** (loudness, first and expedited, Mikey,
-  2026-11-30; 124a merged). Then 124c as soon as 124b merges.
-  `/cycle start build` runs them one after another. Then Fix for K2, then
-  item 75 (low priority).
+- **Next session: Fix for K2** (it does not touch the trim). Build 124b
+  stopped at its checks and waits on two decisions of Mikey's
+  (`docs/notes/124-trim.md`; the code is in a draft PR). A Bird's-eye
+  session can build a short album at -14 and at -16 LUFS for his call.
+  Then 124b again, then 124c. Then item 75 (low priority).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -43,7 +44,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
 | For your eyes | any device | a few minutes each | nothing |
 | For your ears | headphones | when you like | nothing |
-| Small calls | a few words | a minute each | nothing |
+| Small calls | a few words | a minute each | item 124b (loudness: two calls) |
 | The old address | the phone with the old app | once | nothing |
 
 ## Work
@@ -55,9 +56,9 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | **ready**: first, expedited |
+| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | **waits on Mikey**: two decisions (`docs/notes/124-trim.md`); the code is in a draft PR |
 | 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | after 124b merges |
-| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
+| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready** |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |

@@ -69,6 +69,13 @@ with no dependencies):
   into the worklet's messages. `src/json.rs` reads them.
 - `src/aaudio.rs`: the audio stream.
 - `src/jni.rs`: five JVM calls, written by hand.
+- `src/ahead.rs`: the render ahead (item 124d). A second core and player
+  play a loop's first seconds with the trim off, on a thread of their own
+  at the background's priority, and read the meter. The page asks for it
+  (`measure`) and hands the reading to the core that plays, as it does with
+  its Worker in a browser (`js/level.js`). It reads what `dlrender --ahead`
+  reads, to three decimals (`ahead-lines.sh`, held in CI here and on the
+  emulator).
 - `src/watch.rs`: what a phone can report about a crackle, for Diagnostics.
 - `src/lib.rs`: the bridge's functions.
 - `build.sh`: builds `libdriftloom.so` for each ABI. `abi-check.c` checks the
@@ -82,8 +89,10 @@ with no dependencies):
   its deadline, and late notes. "Check the samples" renders it offline and
   says if its hash matches the web's.
 - `app/src/androidTest/`: the instrumented tests (`NativeCoreTest.kt`): the
-  samples against the golden line and `js/dlplayer.wasm`'s, a device change,
-  and five minutes of play with no underrun and nothing late.
+  render ahead against `dlrender --ahead`'s readings, the samples against
+  the golden line and `js/dlplayer.wasm`'s, a device change, five minutes
+  of play with no underrun and nothing late, and the audio thread with the
+  render ahead idle and measuring, on full and on Lite.
 - `smoke.mjs`, `emulator-smoke.sh`: the smoke test. The page plays on the
   native core, and the music plays on while the page's main thread is
   blocked for 5 s.

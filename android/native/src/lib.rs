@@ -21,6 +21,7 @@
 //! message from the page, `drain` what is due back to it, and `pageGone`
 //! when it goes.
 
+mod ahead;
 mod bridge;
 mod engine;
 mod json;
@@ -346,6 +347,26 @@ pub unsafe extern "system" fn Java_app_loops_NativeCore_renderLine(env: Env, _cl
     unsafe { jni::new_string(env, &out) }
 }
 
+/// `NativeCore.measureLine(line)`: the loop a line of `dlrender --corpus
+/// ... --ahead --meter` names, measured by the render ahead here, on this
+/// thread (queue item 124d): `ahead=LEVEL,PEAK`, as dlrender's own word
+/// says it. "error: ..." if it can't be.
+///
+/// # Safety
+///
+/// The JVM's call, with its own `env` (and a string or null).
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn Java_app_loops_NativeCore_measureLine(env: Env, _class: Object, line: Object) -> Object {
+    // SAFETY: the call's env and its string.
+    let line = unsafe { jni::string(env, line) }.unwrap_or_default();
+    let out = match ahead::Job::of_line(&line) {
+        None => "error: not a dlrender line".to_owned(),
+        Some(job) => ahead::Measurer::new().measure(&job).map_or_else(|why| format!("error: {why}"), ahead::words),
+    };
+    // SAFETY: the call's env.
+    unsafe { jni::new_string(env, &out) }
+}
+
 /// The page's side of the bridge: its refusals and what waits
 /// to be posted to it. Only the app's bridge thread calls in, one call at a
 /// time; the mutex is never the audio thread's.
@@ -430,6 +451,12 @@ pub unsafe extern "system" fn Java_app_loops_NativeCore_send(env: Env, _class: O
                         }
                     },
                 }
+            } else if m.get("type").str() == Some("measure") {
+                // The render ahead (queue item 124d): on its own thread
+                // and core, never the engine's. Its answer comes back with
+                // a later batch.
+                let job = ahead::Job::of(m.get("job"));
+                if ahead::ask(&job) { None } else { Some(format!("[{}]", ahead::refused(&job))) }
             } else {
                 if let Some(e) = output::engine() {
                     b.receive(e, &m);
@@ -455,7 +482,11 @@ pub unsafe extern "system" fn Java_app_loops_NativeCore_send(env: Env, _class: O
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn Java_app_loops_NativeCore_drain(env: Env, _class: Object) -> Object {
     let Some(e) = output::engine() else { return ptr::null_mut() };
-    let batch = BRIDGE.lock().unwrap_or_else(PoisonError::into_inner).drain(e, &figures(e), Instant::now());
+    let mut b = BRIDGE.lock().unwrap_or_else(PoisonError::into_inner);
+    // The render ahead's answers go with the batch.
+    b.reply(ahead::take());
+    let batch = b.drain(e, &figures(e), Instant::now());
+    drop(b);
     match batch {
         None => ptr::null_mut(),
         // SAFETY: the call's env.
@@ -471,5 +502,6 @@ pub extern "system" fn Java_app_loops_NativeCore_pageGone(_env: Env, _class: Obj
     if let Some(e) = output::engine() {
         e.send(&Command::Dispose);
     }
+    ahead::forget();
     BRIDGE.lock().unwrap_or_else(PoisonError::into_inner).begin();
 }

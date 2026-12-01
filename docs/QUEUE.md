@@ -15,7 +15,7 @@ to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
 ## Phase
 
-Updated 2026-11-30. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+Updated 2026-12-01. **1.0 is out** (2026-11-25): balladfalls.com, the signed
 APK on the release, the old address forwarding, and driftloom archived. The
 history started fresh on 2026-11-26: `main` begins at one commit (108e4c5),
 and the `v1.0` tag is on it. A short hash in a doc names the old history
@@ -28,9 +28,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build 124d** (loudness, first and expedited, Mikey,
-  2026-11-30; 124a, 124b and 124c merged). `/cycle start build` runs it.
-  Then Fix for K2, then item 75 (low priority).
+- **Next session: Fix K2** (the export plays an asked journey). Item 124
+  (loudness) is done: 124a to 124d merged. Then item 75 (low priority).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -54,104 +53,10 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 124d | Android: the app measures each loop's level | Build | Opus 5.5, high | **ready**: first, expedited |
 | K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 124. Loudness: every loop at one level, ready to upload (first, expedited)
-
-**Why** (Mikey, 2026-11-30). The exports are far too quiet, and the level
-jumps from loop to loop. Three kinds of user must be happy with no knobs:
-
-1. Listeners who set the volume once and press next, as in Spotify.
-2. People who upload exports to YouTube, Spotify and the like as they are.
-3. Video makers. They turn music down, but they never want to turn it up.
-
-**Measured on `main` (1cd19fe):** `dlrender --corpus 20261009:24 --seconds
-60 --stereo --wav DIR`, then `ffmpeg -af ebur128=peak=true` on each file.
-
-- Integrated loudness: -34.9 to -17.1 LUFS, median about -21. That is a
-  spread of 18 LU.
-- True peak: -19.9 to -1.2 dBTP. The ceiling (`CEILING` in
-  `core/src/master.rs`) is a -3 dB, 20:1 compressor, not a limiter. It
-  holds most peaks near -3.5 dBTP, but fast ones get past it (-1.2 dBTP on
-  7-sheim-gling).
-- Peak-to-loudness ratio (true peak minus integrated): 11.2 to 18.7 dB,
-  median about 15.5.
-
-**The standard** (Mikey, 2026-11-30 and 2026-12-01, `docs/DECISIONS.md`):
-
-- Every loop plays live at **one level**, -17.5 LUFS integrated
-  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**. For live
-  playback, the level is the loudest at which the limiter's checks hold
-  (Mikey, 2026-12-01: -14 left the limiter at work on three loops in four;
-  124b measured it).
-- **Exports play at -14 LUFS** (Mikey, 2026-12-01: "Yes, -14 for
-  exports"), true peak -1.0 dBTP at most, from a first pass (one exact
-  trim a file), with a limiter budget of their own (`[loudness export]`,
-  2 dB: when loudness and dynamics conflict, dynamics win). An export is
-  up to about 3.5 dB louder than the app plays it.
-- **The openings stay as they are** (Mikey, 2026-12-01). A loop that opens
-  quieter (a late floor, a sparse start) keeps its build.
-- **One fixed gain per loop** (the trim), never a gain that rides the
-  music. The dynamics inside a loop stay as they are. The arc's build (1.5
-  to 2 LU, a decision) stays too.
-- **A limiting budget of 3 dB.** The limiter takes at most 3 dB off the
-  highest peaks. A loop that needs more gets 2 dB (2026-12-01: on the
-  peakiest loops the limiter worked most of the time and narrowed their
-  loudness range), and lands under the target by the difference. This
-  keeps the most dynamic loops dynamic.
-- Put the target, the ceiling, the budget and the trim's range in a data
-  file (`data/*.txt`), not in constants.
-- **The listener's volume comes after the limiter,** so it never changes
-  the sound.
-- **No ear test.** Mikey decided that Claude checks this work by
-  measurement. Add no line for his ears. The checks below are the gate.
-
-The parts run one after another. Each part is its own PR and merges
-before the next part starts. 124a (the meter and the limiter, PR #44),
-124b (the trim, from a render ahead; PR #46) and 124c (exports at -14
-LUFS, WAV, Diagnostics) are merged: `data/loudness.txt` holds their
-numbers, `node tools/trim.mjs --check` holds 124b's checks, and
-`node tools/export.mjs --level 10` 124c's.
-
-### 124d. The Android app measures each loop's level
-
-Build, Opus 5.5, high (124b ran at medium and said that was low).
-
-**Why:** since 124b, the web measures each loop with a render ahead. The
-Android app plays every loop at its notes' level, about 1 dB off (sd), and
-some loops more. Listeners who press next on a phone (Mikey's Moto and
-tablet) should get the same steady level as the web.
-
-- A second core instance in the native engine (`android/native`) renders
-  the loop's first 20 s (60 s on Lite), with the trim off, on a
-  low-priority thread. It reads the meter, then sends the reading through
-  the existing path (`playMeasured`, `Player::set_measured`): the same
-  reading that `dlrender --ahead` and the page's Worker make.
-- The armed next loop is measured while the current one plays, as on the
-  web.
-- The audio thread is never blocked or starved. The second core allocates
-  nothing on the audio thread and shares no lock with it.
-
-**Checks:**
-
-- On the emulator, the native reading equals `dlrender --ahead`'s reading
-  to three decimals, on at least two corpus loops.
-- The audio thread's busy reports and underruns stay within 5% of main's,
-  on full quality and on Lite (the tablet's margin). Use the android
-  workflow's emulator rows.
-- The android and fdroid workflows are green, and the release builds are
-  still the same bytes.
-- 124b's level checks (`node tools/trim.mjs --check`) hold for the native
-  path: within 1.0 LU of the target for 95% of loops.
-- Say whether the Android export uses the page's Worker (124c's first
-  pass) or the native core, and that it reaches 124c's -14 LUFS export
-  target.
-
-No ear test (item 124).
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

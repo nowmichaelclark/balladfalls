@@ -358,7 +358,7 @@ const HOOK = `(() => {
 // every batch it posts back; any audio context the page makes (none should
 // be); and a way to hand the page's own listener a batch, as the core would.
 const HOOK_APP = `(() => {
-  const R = window.__rows = { nodes: [], events: [], posts: [], kills: [], probes: new Map(), id: 0, clip: null, blobs: [], native: null, contexts: 0, listeners: [], app: true };
+  const R = window.__rows = { nodes: [], events: [], posts: [], kills: [], probes: new Map(), id: 0, clip: null, blobs: [], native: null, contexts: 0, listeners: [], app: true, measured: [] };
   for (const name of ['AudioContext', 'webkitAudioContext']) {
     const Real = window[name];
     if (typeof Real !== 'function') continue;
@@ -372,6 +372,7 @@ const HOOK_APP = `(() => {
       if (m.type === 'native') R.native = m;
       if (m.type === 'events') R.events.push({ node: R.nodes.length - 1, at: 0, events: m.events, grids: m.grids || [] });
       if (m.type === 'probe' && R.probes.has(m.id)) { R.probes.get(m.id)(m); R.probes.delete(m.id); }
+      if (m.type === 'measured' || m.type === 'unmeasured') R.measured.push(m);
     }
   };
   let hooked = false;
@@ -1015,6 +1016,22 @@ async function appRows({ ev, diag, clickId, level, probe }) {
     const seen = await ev(() => ({ contexts: window.__rows.contexts, audio: document.querySelectorAll('audio').length }));
     const keep = line(await diag(), 'keepalive');
     row('app: the WebView plays no audio of its own (no audio context, no keepalive element)', seen.contexts === 0 && seen.audio === 0 && /native/.test(keep), `${seen.contexts} contexts, ${seen.audio} audio elements; ${keep}`);
+  }
+  {
+    // The render ahead (item 124d): the native core's second core measures
+    // each loop, and the loop playing takes its trim from that reading.
+    const shown = () => ev(() => document.getElementById('diagOut').textContent);
+    let lvl = '';
+    for (let i = 0; i < 30 && !/measured ahead/.test(lvl); i++) {
+      await diag();
+      await sleep(1000);
+      lvl = line(await shown(), 'level');
+    }
+    const got = await ev(() => window.__rows.measured.slice());
+    const ok = got.filter((m) => m.type === 'measured' && Number.isFinite(m.level) && Number.isFinite(m.peak));
+    const m = ok[ok.length - 1];
+    row('app: the native core measures each loop ahead, and the loop playing takes its trim from it (item 124d)', ok.length > 0 && ok.length === got.length && /measured ahead/.test(lvl),
+      `${ok.length} of ${got.length} readings${m ? `, the last seed ${m.seed}: ${m.level.toFixed(3)} LUFS, ${m.peak.toFixed(3)} dBTP in ${Math.round(m.took)} ms` : ''}; ${lvl}`);
   }
   {
     const t = await diag();

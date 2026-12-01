@@ -371,6 +371,12 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         line.push_str(&trim_words);
         line.push_str(&notes_words(&player));
     }
+    // The render ahead's reading (`--ahead`): the level and true peak a
+    // second core measured, as the app's native core must read them too
+    // (queue item 124d).
+    if let Some((lufs, tp)) = measured {
+        let _ = write!(line, " ahead={lufs:.3},{tp:.3}");
+    }
     if way.choices {
         // The options the loop drew other than today's, as the old
         // index listed them: `lateFloor`, or `kick:soft`.

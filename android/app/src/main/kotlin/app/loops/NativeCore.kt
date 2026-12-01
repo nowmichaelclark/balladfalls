@@ -65,6 +65,12 @@ object NativeCore {
     @JvmStatic external fun renderLine(line: String, chunk: Int): String
 
     /**
+     * The loop a line of `dlrender --corpus ... --ahead --meter` names, measured by the render ahead (queue
+     * item 124d) on this thread: `ahead=LEVEL,PEAK`, as the line's own `ahead=` word says it, or "error: ...".
+     */
+    @JvmStatic external fun measureLine(line: String): String
+
+    /**
      * A message from the page (js/core.js's, as the worklet takes it; `init` starts the stream and the
      * page's player). Null, or a batch to post back at once (the `failed` message).
      */

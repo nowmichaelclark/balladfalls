@@ -113,8 +113,24 @@ export class NativeContext extends EventTarget {
     if (!Array.isArray(batch)) batch = [batch];
     for (const m of batch) {
       if (m && m.type === 'native') this._native(m);
-      else if (m && this.port.onmessage) this.port.onmessage({ data: m });
+      else if (m && (m.type === 'measured' || m.type === 'unmeasured')) {
+        if (this._measurer && this._measurer.onmessage) this._measurer.onmessage({ data: m });
+      } else if (m && this.port.onmessage) this.port.onmessage({ data: m });
     }
+  }
+
+  // The render ahead's port (item 124d; js/level.js): a Worker's shape, to
+  // the native core's second core (android/native/src/ahead.rs). It takes
+  // `{ type: 'measure', job }` and answers `measured` or `unmeasured` with
+  // a later batch. Its thread is the app's own, at a low priority, never
+  // the audio thread.
+  measurer() {
+    this._measurer = {
+      onmessage: null,
+      postMessage: (m) => this.bridge.postMessage(JSON.stringify({ type: 'measure', job: m.job })),
+      terminate: () => { this._measurer = null; },
+    };
+    return this._measurer;
   }
 
   _native(m) {

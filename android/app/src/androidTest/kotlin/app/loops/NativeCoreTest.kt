@@ -19,7 +19,10 @@ import org.junit.runners.MethodSorters
  *
  * Arguments (`am instrument -e NAME VALUE`): `wasm`, a line
  * tools/player-wasm.mjs printed for js/dlplayer.wasm (spaces as `_`), held
- * as the golden line is; `seconds`, how long the play test plays (300).
+ * as the golden line is; `ahead`, lines android/ahead-lines.sh printed
+ * (spaces as `_`, lines apart by `@`), each loop's render ahead read here as
+ * dlrender read it; `seconds`, how long the play test plays (300);
+ * `phase`, the seconds of each phase of the render ahead's test (20).
  * Each test reports its figures as instrumentation status (`report`), which
  * the CI script copies into the run's summary.
  */
@@ -35,6 +38,22 @@ class NativeCoreTest {
     }
 
     private fun seedOf(line: String): Long = line.split(' ').first { it.startsWith("seed=") }.substringAfter('=').toLong()
+
+    /**
+     * The render ahead (queue item 124d): each loop dlrender measured with `--ahead`, measured again by the
+     * native core's second core, reads the same to three decimals (level and true peak).
+     */
+    @Test
+    fun a_theRenderAheadReadsAsDlrender() {
+        val lines = args.getString("ahead")?.split('@')?.map { it.replace('_', ' ') }?.filter { "ahead=" in it } ?: return
+        for ((i, line) in lines.withIndex()) {
+            val want = line.split(' ').first { it.startsWith("ahead=") }
+            val got = NativeCore.measureLine(line)
+            report("ahead$i", "${line.split(' ').filter { it.startsWith("seed=") || it.startsWith("quality=") || it.startsWith("layout=") || it.startsWith("rate=") }.joinToString(" ")}: native $got, dlrender $want")
+            assertEquals(line, want, got)
+        }
+        assertTrue("at least two loops", lines.size >= 2)
+    }
 
     /**
      * The golden loop, and the web's own line if CI gave one, rendered
@@ -110,5 +129,102 @@ class NativeCoreTest {
         assertEquals("dropped notes", before.dropped, after.dropped)
         assertEquals("collisions", 0L, after.collisions)
         assertEquals("playing at the end", 3, after.state)
+    }
+
+    /** What the audio thread did over phases of one kind: its time, its mean share and busiest, its underruns. */
+    private class Phases {
+        var seconds = 0.0
+        var spent = 0.0
+        var busiest = 0.0
+        var underruns = 0L
+        var readings = 0
+        val mean get() = if (seconds > 0) spent / seconds else 0.0
+        override fun toString() = "%.0f s, mean %.4f, busiest %.4f, underruns %d, readings %d".format(seconds, mean, busiest, underruns, readings)
+    }
+
+    /** The render ahead's jobs asked so far, for their numbers. */
+    private var jobs = 0
+
+    /** The render ahead's answers in what the bridge has for the page (`measured`, `unmeasured`). */
+    private fun answers(): List<org.json.JSONObject> {
+        val batch = NativeCore.drain() ?: return emptyList()
+        val a = org.json.JSONArray(batch)
+        return (0 until a.length()).map { a.getJSONObject(it) }.filter { it.optString("type") in setOf("measured", "unmeasured") }
+    }
+
+    /**
+     * One phase of [ms]: the audio thread's figures from a reset, with the render ahead measuring loop after
+     * loop the whole time through the page's own message (`measuring`), or idle. The job in hand at the end is
+     * waited out after the figures are read, so the next phase starts idle.
+     */
+    private fun phase(ms: Long, measuring: Boolean, full: Boolean, into: Phases) {
+        val seeds = listOf(1068550449L, 1794724683L, 176315227L)
+        val rate = NativeCore.figures().rate
+        var waiting = false
+        val ask = {
+            val id = ++jobs
+            val seed = seeds[id % seeds.size]
+            NativeCore.send("""{"type":"measure","job":{"id":$id,"seed":$seed,"ask":null,"wander":1,"salt":0,"rate":$rate,"layout":2,"full":$full}}""")
+            waiting = true
+        }
+        assertTrue(NativeCore.resetBusiest())
+        Thread.sleep(200)
+        val before = NativeCore.figures()
+        val began = System.nanoTime()
+        if (measuring) ask()
+        while (System.nanoTime() - began < ms * 1_000_000) {
+            Thread.sleep(50)
+            for (a in answers()) {
+                assertEquals("a reading: $a", "measured", a.getString("type"))
+                into.readings++
+                waiting = false
+                if (measuring) ask()
+            }
+        }
+        val after = NativeCore.figures()
+        val played = (after.frames - before.frames).toDouble() / after.rate
+        into.seconds += played
+        into.spent += after.meanShare * played
+        into.busiest = maxOf(into.busiest, after.busiestShare)
+        into.underruns += after.underruns - before.underruns
+        val until = System.nanoTime() + 120_000_000_000L
+        while (waiting && System.nanoTime() < until) {
+            Thread.sleep(50)
+            if (answers().isNotEmpty()) waiting = false
+        }
+        assertTrue("the last reading came", !waiting)
+    }
+
+    /**
+     * The render ahead leaves the audio thread as it was (queue item 124d): a loop plays on full and on Lite,
+     * in phases with the render ahead idle and measuring, one after the other, three of each. The underruns are
+     * no more than 5% over the idle phases', and the audio thread's mean time against its deadline is within 5%
+     * of the idle phases'. On an emulator, its figures say nothing about a phone's, but the second core competes
+     * for the same processors.
+     */
+    @Test
+    fun d_theRenderAheadLeavesTheAudioThreadAsItWas() {
+        val ms = (args.getString("phase")?.toLongOrNull() ?: 20L) * 1_000
+        assertNull(NativeCore.start(true))
+        for (full in listOf(true, false)) {
+            val quality = if (full) "full" else "lite"
+            NativeCore.send("""{"type":"init","quality":"$quality","layout":2}""")
+            assertNull(NativeCore.load(seedOf(BuildConfig.GOLDEN_LINE), ""))
+            Thread.sleep(5_000)
+            answers()
+            val idle = Phases()
+            val measuring = Phases()
+            repeat(3) {
+                phase(ms, false, full, idle)
+                phase(ms, true, full, measuring)
+            }
+            report("idle-$quality", idle.toString())
+            report("measuring-$quality", measuring.toString())
+            assertTrue("$quality: readings made", measuring.readings >= 3)
+            assertTrue("$quality: underruns, idle $idle, measuring $measuring", measuring.underruns <= idle.underruns + idle.underruns / 20)
+            assertTrue("$quality: the mean share, idle $idle, measuring $measuring", measuring.mean <= idle.mean * 1.05)
+        }
+        NativeCore.pageGone()
+        NativeCore.stop()
     }
 }

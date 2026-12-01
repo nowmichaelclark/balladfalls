@@ -133,6 +133,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Measure the info card in every view | `node tools/card.mjs` | Chromium (Playwright) |
 | Check accessibility and every control's name | `node tools/a11y.mjs`, `node tools/names.mjs` | Chromium (Playwright); takes minutes; not the gate |
 | Check the audio export, short and long | `node tools/export.mjs`, `node tools/export-long.mjs` | the long one is export's `long` job; it holds no merge |
+| Hold item 124c's export level: FLAC and WAV at -14 LUFS (or the budget's level), true peak, the loudness range against the live app, mono, an album, 20 minutes | `node tools/export.mjs --level 10 [--level-json F]` | needs ffmpeg; `--level 100` is the budget's corpus (about 40 minutes on four cores) |
 | Check the move from the old address | `node tools/old-address.mjs` | Chromium (Playwright) |
 
 ### Records (Research sessions, the ears' work)

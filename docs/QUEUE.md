@@ -28,9 +28,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build 124c** (loudness, first and expedited, Mikey,
-  2026-11-30; 124a and 124b merged). `/cycle start build` runs it. Then
-  Fix for K2, then item 75 (low priority).
+- **Next session: Build 124d** (loudness, first and expedited, Mikey,
+  2026-11-30; 124a, 124b and 124c merged). `/cycle start build` runs it.
+  Then Fix for K2, then item 75 (low priority).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -54,7 +54,7 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | **ready**: first, expedited |
+| 124d | Android: the app measures each loop's level | Build | Opus 5.5, high | **ready**: first, expedited |
 | K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
@@ -83,10 +83,16 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
 
 **The standard** (Mikey, 2026-11-30 and 2026-12-01, `docs/DECISIONS.md`):
 
-- Every loop, live and exported, plays at **one level**, -17.5 LUFS integrated
-  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**. The level
-  is the loudest at which the limiter's checks hold (Mikey, 2026-12-01: -14
-  left the limiter at work on three loops in four; 124b measured it).
+- Every loop plays live at **one level**, -17.5 LUFS integrated
+  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**. For live
+  playback, the level is the loudest at which the limiter's checks hold
+  (Mikey, 2026-12-01: -14 left the limiter at work on three loops in four;
+  124b measured it).
+- **Exports play at -14 LUFS** (Mikey, 2026-12-01: "Yes, -14 for
+  exports"), true peak -1.0 dBTP at most, from a first pass (one exact
+  trim a file), with a limiter budget of their own (`[loudness export]`,
+  2 dB: when loudness and dynamics conflict, dynamics win). An export is
+  up to about 3.5 dB louder than the app plays it.
 - **The openings stay as they are** (Mikey, 2026-12-01). A loop that opens
   quieter (a late floor, a sparse start) keeps its build.
 - **One fixed gain per loop** (the trim), never a gain that rides the
@@ -99,47 +105,53 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
   keeps the most dynamic loops dynamic.
 - Put the target, the ceiling, the budget and the trim's range in a data
   file (`data/*.txt`), not in constants.
-- **What the app plays is what it exports.** The listener's volume comes
-  after the limiter, so it never changes the sound.
+- **The listener's volume comes after the limiter,** so it never changes
+  the sound.
 - **No ear test.** Mikey decided that Claude checks this work by
   measurement. Add no line for his ears. The checks below are the gate.
 
-The three parts run one after another. Each part is its own PR and merges
-before the next part starts. 124a (the meter and the limiter, PR #44) and
-124b (the trim, from a render ahead; PR #46) are merged: `data/loudness.txt`
-holds their numbers, and `node tools/trim.mjs --check` their checks.
+The parts run one after another. Each part is its own PR and merges
+before the next part starts. 124a (the meter and the limiter, PR #44),
+124b (the trim, from a render ahead; PR #46) and 124c (exports at -14
+LUFS, WAV, Diagnostics) are merged: `data/loudness.txt` holds their
+numbers, `node tools/trim.mjs --check` holds 124b's checks, and
+`node tools/export.mjs --level 10` 124c's.
 
-### 124c. The app: exports ready to upload, and Diagnostics
+### 124d. The Android app measures each loop's level
 
-- **The lossless export:** 48 kHz, 24-bit, stereo (mono when the Mono
-  switch is on). FLAC stays the default. Add WAV as a choice, beside FLAC
-  and Small. A WAV over 4 GB (about 4 hours at this rate) uses RF64, or
-  the length is capped and the view says so. Small (Opus) stays at 48 kHz.
-- **The level:** the export measures the piece in a first pass, then
-  writes the whole file with that exact trim. The core gives the same
-  samples each time. For a piece over 30 minutes, the first pass measures
-  the first 30 minutes. Each track of an album gets its own trim. The
-  fades and the tails stay.
-- The size estimates and the free-space check follow the new rate and
-  depth (`BYTES_PER_SECOND` in `js/export.js`).
-- Diagnostics shows the loop's level (LUFS), its trim and the limiter's
-  reduction.
-- Write in `README.md` and `CHANGELOG.md`, in plain words, what an export
-  is: "48 kHz, 24-bit, -17.5 LUFS, true peak -1 dBTP". Video makers look for
-  this.
+Build, Opus 5.5, high (124b ran at medium and said that was low).
+
+**Why:** since 124b, the web measures each loop with a render ahead. The
+Android app plays every loop at its notes' level, about 1 dB off (sd), and
+some loops more. Listeners who press next on a phone (Mikey's Moto and
+tablet) should get the same steady level as the web.
+
+- A second core instance in the native engine (`android/native`) renders
+  the loop's first 20 s (60 s on Lite), with the trim off, on a
+  low-priority thread. It reads the meter, then sends the reading through
+  the existing path (`playMeasured`, `Player::set_measured`): the same
+  reading that `dlrender --ahead` and the page's Worker make.
+- The armed next loop is measured while the current one plays, as on the
+  web.
+- The audio thread is never blocked or starved. The second core allocates
+  nothing on the audio thread and shares no lock with it.
 
 **Checks:**
 
-- With ffmpeg `ebur128=peak=true`, every file reads within 0.5 LU of its
-  target and at most -1.0 dBTP. Test 10 corpus loops, one album and one
-  long piece of 20 minutes, in FLAC and WAV (extend `tools/export.mjs`).
-- `ffprobe` shows 48000 Hz, 24 bits and 2 channels. The WAV and the FLAC
-  of one loop decode to the same samples.
-- A mono file reads the target when played on two speakers (`ffmpeg -ac 2`).
-- The live app and its export of the same loop differ by 1 LU at most
-  (Diagnostics against the file).
-- Report how much longer an export takes with the first pass.
-- The export's tests pass three times.
+- On the emulator, the native reading equals `dlrender --ahead`'s reading
+  to three decimals, on at least two corpus loops.
+- The audio thread's busy reports and underruns stay within 5% of main's,
+  on full quality and on Lite (the tablet's margin). Use the android
+  workflow's emulator rows.
+- The android and fdroid workflows are green, and the release builds are
+  still the same bytes.
+- 124b's level checks (`node tools/trim.mjs --check`) hold for the native
+  path: within 1.0 LU of the target for 95% of loops.
+- Say whether the Android export uses the page's Worker (124c's first
+  pass) or the native core, and that it reaches 124c's -14 LUFS export
+  target.
+
+No ear test (item 124).
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

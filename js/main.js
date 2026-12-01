@@ -16,7 +16,7 @@ import * as share from './share.js';
 // Build stamp. Shown in Diagnostics so that after a deploy you can confirm
 // in one glance which version you are actually running, rather than
 // guessing whether a change landed. Bump it with CACHE in sw.js.
-const BUILD = 'v229';
+const BUILD = 'v230';
 // The version the listener reads (1.0 since 2026-11-25). It is the last
 // line of Advanced and the first of Diagnostics. The APK's versionName
 // (android/gradle.properties) is the same, and android/fdroid/check-metadata.mjs
@@ -2608,7 +2608,23 @@ function wire() {
   });
   ui.el('importBtn').addEventListener('click', () => ui.el('importFile').click());
 
-  const renderDiag = () => {
+  // The loop's level in Diagnostics (queue item 124c), from the worklet's
+  // pong: its loudness now and its target, the trim and where it reads its
+  // level, the limiter's reduction now and its most since the last look.
+  const levelLine = (seen) => {
+    const l = seen && seen.loudness;
+    if (!l) return 'not read yet (refresh)';
+    const n = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '-');
+    const [trim, read, measured, aim, target] = l.trim;
+    const [, short, integrated, peak] = l.meter;
+    const red = seen.reduction ? Math.abs(seen.reduction[1]) : NaN;
+    const most = seen.deepest ? Math.abs(seen.deepest[1]) : NaN;
+    return `${n(short)} LUFS short-term, ${n(integrated)} integrated, ${n(peak)} dBTP (target ${n(target)}); `
+      + `trim ${n(trim)} dB (to ${n(aim)}) from ${n(read)} LUFS, ${Number.isFinite(measured) ? 'measured ahead' : 'by its notes'}; `
+      + `limiter ${n(red)} dB now, ${n(most)} most`;
+  };
+
+  const renderDiag = (asked) => {
     const lines = [];
     const push = (o) => { for (const [k, v] of Object.entries(o)) lines.push(`${k}: ${v}`); };
     lines.push(`version: ${VERSION}`);
@@ -2659,6 +2675,10 @@ function wire() {
     // What the core's render costs this device, for each layout
     // (docs/CORE.md, promise 9: stereo must not double it).
     if (host) lines.push(`render: ${host.costReport()}`);
+    // The loop's level (queue item 124c): the core's trim and meter, as of
+    // the last refresh (a ping to the worklet; refresh again for now's).
+    lines.push(`level: ${levelLine(state.loudnessSeen)}`);
+    lines.push(`export level: ${state.audioExport ? state.audioExport.levelReport() : 'none yet'}`);
     // One loop in thirty is a deliberate doubling. Without this line, only
     // the ear can tell if a loop is one of them, and that is no use when the
     // question is whether it fired.
@@ -2671,6 +2691,13 @@ function wire() {
     lines.push(...pageLog());
     lines.push(...viewsReport());
     ui.el('diagOut').textContent = lines.join('\n');
+    // The level's readings come from the worklet: asked once, then shown.
+    if (asked !== true && host && typeof host.flush === 'function') {
+      host.flush().then((m) => {
+        state.loudnessSeen = m ? { loudness: m.loudness, reduction: m.reduction, deepest: m.deepest } : null;
+        renderDiag(true);
+      }).catch(() => {});
+    }
   };
 
   ui.el('diagRefresh').addEventListener('click', renderDiag);

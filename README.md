@@ -85,7 +85,10 @@ next, Library, Save and Share, and Now playing.
   and **Drift** ("let the loop wander"). Drift varies the loop as it
   repeats, and always comes back to the loop that you saved.
 - **Save** keeps the loop in an album. **Share** copies a code or a link,
-  and exports audio: FLAC (lossless), Opus (small) or MIDI.
+  and exports audio: FLAC or WAV (lossless), Opus (small) or MIDI. A
+  lossless export is 48 kHz, 24-bit, -14 LUFS, true peak -1 dBTP: ready to
+  upload to YouTube or Spotify, or to put under a video, as it is. The
+  punchiest loops stay a little under -14, to keep their dynamics.
 - **Library** holds the albums and every loop. Under More, it has backups,
   **Lite** (lighter on the processor, for older phones) and Diagnostics.
 

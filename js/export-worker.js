@@ -35,8 +35,14 @@
 // The page can move a running export to gentle when the audio thread gets
 // busy.
 //
-// The job's `format` is one of two:
+// The level (queue item 124c): the export measures the piece first
+// (js/export-render.js's `Measure`, paced as the file is), then writes it
+// with that one trim. Progress covers both passes.
+//
+// The job's `format` is one of three:
 // - 'flac': the core's own writer.
+// - 'wav': 24-bit PCM, the FLAC's very samples (js/export-render.js). It has
+//   no tags.
 // - 'opus': the browser's AudioEncoder (js/export-opus.js), written into Ogg
 //   by js/ogg.js. js/export-opus.js also tells the Worker if this browser
 //   can encode Opus at all.
@@ -62,14 +68,14 @@
 // Out: { type: 'hello', private, opus } (whether the private file system
 // works here, and whether Opus can be encoded); { type: 'progress', frames,
 // expected, bytes }; { type: 'done', file (private and memory), bytes,
-// frames, seconds, took, counts, format }; { type:
+// frames, seconds, took, counts, format, level (the file's: js/export.js) }; { type:
 // 'cancelled' }; { type: 'failed', why ('space', 'write', 'render',
 // 'memory', 'large'), message }; { type: 'relay', id, op ('write', 'header',
 // 'close', 'abort'), data, at } (the app sink's, for the page to pass on);
 // { type: 'zip-open' }, { type: 'zip-done', file, bytes }, { type:
 // 'zip-gone' }.
 
-import { Render } from './export-render.js';
+import { Render, Measure, WAV_HEAD } from './export-render.js';
 import { OpusMaker, opusWorks } from './export-opus.js';
 import { toBase64 } from './app.js';
 import { flacBlocks, opusComments } from './tags.js';
@@ -359,8 +365,9 @@ let album = null;
 // added, FLAC's finished header written again inside it, and the entry
 // listed when it closes (left out if it is removed).
 class EntrySink {
-  constructor(open, name) {
+  constructor(open, name, head) {
     this.zip = open.zip;
+    this.head = head;
     this.keeps = open.sink.keeps;
     this.name = name;
     this.first = null;
@@ -371,8 +378,9 @@ class EntrySink {
   }
 
   async write(bytes) {
-    // The first 42 bytes are the core's header, which comes again at the end.
-    if (!this.first) this.first = bytes.slice(0, 42);
+    // The first bytes are the file's header (FLAC's 42, WAV's 80), which
+    // comes again at the end.
+    if (!this.first) this.first = bytes.slice(0, this.head);
     await this.zip.add(bytes);
   }
 
@@ -440,16 +448,30 @@ async function abortZip() {
 async function run(m) {
   const started = performance.now();
   const opus = m.job.format === 'opus';
-  const sink = m.entry != null && album ? new EntrySink(album, m.entry) : sinkOf(m, opus ? 'audio/ogg' : 'audio/flac');
+  const wav = m.job.format === 'wav';
+  const sink = m.entry != null && album ? new EntrySink(album, m.entry, wav ? WAV_HEAD : 42) : sinkOf(m, opus ? 'audio/ogg' : wav ? 'audio/wav' : 'audio/flac');
   const tags = m.tags || [];
   const picture = m.picture || null;
   job = { cancelled: false, pace: m.pace, sink };
   let render;
   let maker = null;
+  let level = null;
   try {
     const module = await WebAssembly.compile(m.bytes);
+    // The first pass: the piece measured, paced as the file is.
+    const measure = new Measure(() => new WebAssembly.Instance(module, {}).exports, m.job);
+    let posted = 0;
+    await paced(() => measure.step(), () => {
+      const now = performance.now();
+      if (now - posted < PROGRESS_EVERY) return;
+      posted = now;
+      const e = measure.expectedFrames;
+      // The first pass is about half the work: it fills the first half.
+      self.postMessage({ type: 'progress', frames: e == null ? measure.frames : Math.min(measure.frames, e), expected: e == null ? null : 2 * e, bytes: 0 });
+    });
+    level = { ...measure.reading(), measured: measure.level, passes: measure.tries.length + 1, capped: measure.capped, took: (performance.now() - started) / 1000 };
     const x = (await WebAssembly.instantiate(module, {})).exports;
-    render = new Render(x, m.job);
+    render = new Render(x, { ...m.job, level: level.level, peak: level.peak });
     if (opus) {
       maker = new OpusMaker(render, { comments: tags.length ? opusComments(tags, picture) : null, title: m.title || '' });
       await maker.open();
@@ -458,7 +480,8 @@ async function run(m) {
     }
   } catch (err) {
     if (maker) maker.close();
-    self.postMessage({ type: 'failed', why: 'render', message: String((err && err.message) || err) });
+    if (err instanceof Cancelled) self.postMessage({ type: 'cancelled' });
+    else self.postMessage({ type: 'failed', why: 'render', message: String((err && err.message) || err) });
     job = null;
     return;
   }
@@ -491,7 +514,10 @@ async function run(m) {
       const now = performance.now();
       if (now - posted >= PROGRESS_EVERY) {
         posted = now;
-        self.postMessage({ type: 'progress', frames: render.frames, expected: render.expectedFrames, bytes: out.total });
+        // The second half of the progress: the file (the first pass was
+        // the first half).
+        const e = render.expectedFrames;
+        self.postMessage({ type: 'progress', frames: e == null ? render.frames : e + render.frames, expected: e == null ? null : 2 * e, bytes: out.total });
       }
       // The encoder's outputs come between slices; it is not let to queue
       // more than a few chunks.
@@ -509,6 +535,13 @@ async function run(m) {
     self.postMessage({
       type: 'done', file, format: render.format, bytes: out.total, frames: render.frames, seconds: render.frames / render.rate,
       took: (performance.now() - started) / 1000, counts: render.counts(), lateEnd: render.lateEnd,
+      // The file's level (Diagnostics): the first pass's reading and its
+      // time; the trim, the limiter's most and the file's loudness and true
+      // peak as the core played it.
+      level: {
+        ...level, trim: render.x.dl_trim(0), own: render.x.dl_trim(4), limited: Math.abs(render.x.dl_deepest(1)),
+        file: render.x.dl_meter(2) + (render.lanes === 2 ? 0 : 10 * Math.log10(2)), filePeak: render.x.dl_meter(3),
+      },
       // Where the core was told to stop, and where the tail's fade began:
       // what a straight render needs to null the file (tools/export.mjs).
       stop: render.stopFrame == null ? null : { frame: render.stopFrame, time: render.endTime }, fade: render.fadeFrom,
@@ -525,6 +558,28 @@ async function run(m) {
 }
 
 class Cancelled extends Error {}
+
+// Run `step` (false once done) in slices, paced as the job asks, and hear
+// Cancel between them; `between` after each slice.
+async function paced(step, between) {
+  let more = true;
+  while (more) {
+    const t0 = performance.now();
+    while (performance.now() - t0 < SLICE) {
+      if (!step()) {
+        more = false;
+        break;
+      }
+    }
+    if (job.cancelled) throw new Cancelled();
+    if (between) await between();
+    if (more) {
+      if (job.pace === 'gentle') await rest(REST * (performance.now() - t0));
+      else await yieldNow();
+      if (job.cancelled) throw new Cancelled();
+    }
+  }
+}
 
 // What is taken in order: one thing at a time, each after the last is done
 // (a track starts only once the zip is open, the zip ends after its last).

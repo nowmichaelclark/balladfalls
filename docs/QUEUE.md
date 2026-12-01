@@ -28,8 +28,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix K2** (the export plays an asked journey). Item 124
-  (loudness) is done: 124a to 124d merged. Then item 75 (low priority).
+- **Next session: Build 75** (the reverb, rate-true for steady tones; low
+  priority). Item 124 (loudness) and K2 (the export plays an asked journey)
+  are done.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -53,7 +54,6 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -136,13 +136,6 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
-- **The export drops an asked journey** (found 2026-11-29, in the fix for
-  K1). `ask` in `js/export-render.js` sends no `dl_play_journey`, but the
-  worklet's `ask` does. So a long piece asked to wander exports as another
-  piece: on seed 20261009 with `length: 128, journey: 'wander'`, the
-  section marks differ (an arc journey happens to match). The fix sends
-  it, and a test holds the three asks (`js/gen.js`, `js/worklet.js`,
-  `js/export-render.js`) to the same calls.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

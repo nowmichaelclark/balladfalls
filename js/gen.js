@@ -78,25 +78,26 @@ const fromUtf8 = new TextDecoder();
 
 // Give the core what is asked of the next loop, call by call. Use the same
 // calls in the same order as `ask` in js/worklet.js makes for the core that
-// plays. Returns true if the core took every part.
-function ask(a) {
+// plays (test/asks.test.mjs holds the three to the same calls). `core` is
+// the generator's instance, or a test's. Returns true if it took every part.
+export function ask(a, core = x) {
   let ok = true;
   const take = (taken) => { if (!taken) ok = false; };
-  if (a.version != null) take(x.dl_play_version(a.version));
-  for (const [i, w] of a.vibes || []) take(w == null ? x.dl_play_vibe(i) : x.dl_play_weight(i, w));
-  if (a.tempo) take(x.dl_play_ask_tempo(a.tempo[0], a.tempo[1]));
-  for (const [i, v] of a.pins || []) take(x.dl_play_pin(i, v));
-  if (a.theme != null) x.dl_play_theme(a.theme >>> 0);
-  if (a.length != null) take(x.dl_play_length(a.length === 'endless' ? Infinity : a.length));
-  if (a.journey) take(x.dl_play_journey(a.journey));
-  if (a.keys) take(x.dl_play_keys(a.keys));
-  if (a.scales) take(x.dl_play_scales(a.scales));
-  if (a.styles) take(x.dl_play_styles(a.styles));
-  (a.voices || []).forEach((mask, layer) => { if (mask) take(x.dl_play_voices(layer, mask)); });
-  (a.layers || []).forEach((state, layer) => { if (state) take(x.dl_play_layer(layer, state)); });
-  for (const [layer, seed, rolled] of a.seeds || []) take(x.dl_play_seed(layer, seed >>> 0, rolled ? 1 : 0));
-  (a.tone || []).forEach((v, which) => { if (v != null) take(x.dl_play_edit_tone(which, v)); });
-  if (a.bpm != null) take(x.dl_play_edit_bpm(a.bpm));
+  if (a.version != null) take(core.dl_play_version(a.version));
+  for (const [i, w] of a.vibes || []) take(w == null ? core.dl_play_vibe(i) : core.dl_play_weight(i, w));
+  if (a.tempo) take(core.dl_play_ask_tempo(a.tempo[0], a.tempo[1]));
+  for (const [i, v] of a.pins || []) take(core.dl_play_pin(i, v));
+  if (a.theme != null) core.dl_play_theme(a.theme >>> 0);
+  if (a.length != null) take(core.dl_play_length(a.length === 'endless' ? Infinity : a.length));
+  if (a.journey) take(core.dl_play_journey(a.journey));
+  if (a.keys) take(core.dl_play_keys(a.keys));
+  if (a.scales) take(core.dl_play_scales(a.scales));
+  if (a.styles) take(core.dl_play_styles(a.styles));
+  (a.voices || []).forEach((mask, layer) => { if (mask) take(core.dl_play_voices(layer, mask)); });
+  (a.layers || []).forEach((state, layer) => { if (state) take(core.dl_play_layer(layer, state)); });
+  for (const [layer, seed, rolled] of a.seeds || []) take(core.dl_play_seed(layer, seed >>> 0, rolled ? 1 : 0));
+  (a.tone || []).forEach((v, which) => { if (v != null) take(core.dl_play_edit_tone(which, v)); });
+  if (a.bpm != null) take(core.dl_play_edit_bpm(a.bpm));
   return ok;
 }
 

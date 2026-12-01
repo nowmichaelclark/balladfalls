@@ -34,7 +34,12 @@ sounds.
    clean and its commits are on `main`
    (`git merge-base --is-ancestor <commit> origin/main`). Then run
    `git worktree remove <path>` and `git branch -d <branch>`. Never force.
-9. Make one docs-only PR. A docs-only PR needs no `BUILD` bump.
+9. A permission prompt stopped a session, and Mikey or the conductor
+   names its command (`/cycle start`, step 5)? If the command is safe and
+   local, add it to the allow list in `.claude/settings.json`. Safe means
+   that it reads, or runs the repo's own checks, tests or preview server.
+   Never add a merge, a force push or a delete. Mikey's report is his yes.
+10. Make one docs-only PR. A docs-only PR needs no `BUILD` bump.
 
 ## Rules
 

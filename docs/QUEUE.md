@@ -28,9 +28,10 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Hygiene**, then the 1.1 release. Item 124 (loudness),
+- **Next session: Fix** for K3 (the noisy audio-thread test). Hygiene
+  (#56) and the 1.1 release (#55) are done, as are item 124 (loudness),
   K2 (the export plays an asked journey) and item 75 (the reverb and the
-  echo, rate-true for held tones) are done.
+  echo, rate-true for held tones).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -54,8 +55,32 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
+| K3 | The render ahead on Lite: real cost or emulator noise? | Fix | Opus 5.5, medium | ready |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
+
+## K3. The render ahead on Lite: real cost or emulator noise?
+
+From the `/cycle start` run of 2026-12-01. The `android` test
+`d_theRenderAheadLeavesTheAudioThreadAsItWas`
+(`android/app/src/androidTest/kotlin/app/loops/NativeCoreTest.kt`, item
+124d) failed on the first try on K2's PR (+5.1%) and on the 1.1 release PR
+(+5.5%). Its limit is 5% on the audio thread's mean share on Lite. Both
+times there were 0 underruns, and the re-runs passed. Until K3 is done, the
+merge policy lists it as a known noisy check.
+
+- **Measure idle against idle** on the emulator: the same phases, with the
+  render ahead idle in both. The spread of that ratio is the emulator's
+  noise. Also measure idle against measuring several times on Lite and on
+  full.
+- **Then decide by the measurement.** If the render ahead really costs
+  about 5% on Lite, say so and find out why. If the limit is inside the
+  noise, set the limit above the noise (or more phases), and say the
+  numbers in the PR. Do not loosen the underrun check.
+- When K3 is done, take the line out of "Known noisy checks" in
+  `.claude/skills/finish/merge-policy.md`.
+- **Checks:** the `android` workflow is green three times in a row on the
+  PR; the PR gives the idle-against-idle spread.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

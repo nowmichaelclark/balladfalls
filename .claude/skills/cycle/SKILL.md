@@ -103,7 +103,8 @@ queue's "Next session" which type is next.
   the loop and the wait never ends. This cost item 124c almost two hours.
   Give every wait loop a time limit.
 - Do not change the permission settings. If many prompts slow the work,
-  tell Mikey which commands repeat, and let him decide.
+  tell Mikey which commands repeat, and let him decide. Only `/hygiene`
+  adds a safe command that stopped a session (its step 9).
 - The docs stay small. `node tools/check-docs.mjs` gives each doc a size
   limit. If a doc is over its limit, take out the finished parts. Do not
   raise the limit.

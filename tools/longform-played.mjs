@@ -53,10 +53,15 @@ const GLIDE = Number(fs.readFileSync(path.join(ROOT, 'data', 'longform.txt'), 'u
 // `share` of its unit; a breath `breath` of that.
 const JOIN = Object.fromEntries(['bars', 'share', 'breath'].map((k) => [k, Number(fs.readFileSync(path.join(ROOT, 'data', 'longform.txt'), 'utf8').split('[longform joins]')[1].match(new RegExp(`^${k} = (\\S+)`, 'm'))[1])]));
 const LAND = Number(fs.readFileSync(path.join(ROOT, 'data', 'longform.txt'), 'utf8').match(/^land = (\S+)/m)?.[1] ?? 4);
-/** The catalog's spread of loudness: test/core-baseline.json's loops, from the tenth to the ninetieth. */
+/**
+ * The catalog's spread of loudness: test/core-baseline.json's loops, from
+ * the tenth to the ninetieth, each at its own level, its trim taken off
+ * (item 124b puts every loop at one level; how much the loops differ by
+ * themselves is the measure of a piece's own movement).
+ */
 const SPREAD = (() => {
   const b = JSON.parse(fs.readFileSync(path.join(ROOT, 'test', 'core-baseline.json'), 'utf8'));
-  const v = Object.values(b.loops.full).map((l) => l.lufs).sort((x, y) => x - y);
+  const v = Object.values(b.loops.full).map((l) => l.lufs - (l.trim ?? 0)).sort((x, y) => x - y);
   return v[Math.floor(0.9 * (v.length - 1))] - v[Math.floor(0.1 * (v.length - 1))];
 })();
 

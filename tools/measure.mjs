@@ -244,7 +244,7 @@ function playLoop(loop, opts, gains) {
   if (out.length === 2) { hashes.left = hashOf(out[0]); hashes.right = hashOf(out[1]); } else hashes.out = hashOf(mono);
   return { name: about.name, seed: loop.seed, profile: about.profile, mood: about.mood, bpm: about.bpm, bars: about.bars, metre: about.metre, seconds, frames,
     lufs: l.integrated, lra: l.lra, peak, momentaryMax: l.momentaryMax, shortTermMax: l.shortTermMax,
-    comp: x.dl_deepest(0), ceiling: x.dl_deepest(1), layers, hashes, out };
+    comp: x.dl_deepest(0), ceiling: x.dl_deepest(1), trim: x.dl_trim(0), layers, hashes, out };
 }
 
 // A stereo loop against its mono render: whether each side

@@ -22,8 +22,9 @@
 //! - **comp**: Chromium's `DynamicsCompressorNode` (`compressor`) at
 //!   -10 dB, a 10 dB knee, 3:1, attack 6 ms, release 0.25 s.
 //! - **level**: a gain at 0.85 that `setCharacterLevel` glides (the
-//!   player sends 0.85 times the profile's level, `LEVEL`), times the old
-//!   ceiling's makeup gain (`data/loudness.txt`, until 124b's trim);
+//!   player sends 0.85 times the profile's level, `LEVEL`); **trim**: the
+//!   loop's one fixed gain that puts every loop at one level (`crate::trim`,
+//!   queue item 124b, `TRIM`);
 //!   **kill**: a gain at 1 that `silence` ramps to 0 in 60 ms and
 //!   `unsilence` back in 20 ms (`HOLD` first holds it where it is, as
 //!   `setValueAtTime(g.value, when)` does); **track**: a gain at 1 the
@@ -75,7 +76,7 @@ use crate::block::Signal;
 use crate::math;
 use crate::blocks::arc::{self, Arc};
 use crate::blocks::compressor::{Compressor, Settings};
-use crate::blocks::limiter::{self, LIMITER, Limiter};
+use crate::blocks::limiter::{self, Limiter};
 use crate::blocks::meter::Meter;
 use crate::blocks::width::{self, Width};
 use crate::delay::{Delay, buffer_len};
@@ -83,6 +84,7 @@ use crate::blocks::filter::{Biquad, Kind};
 use crate::blocks::osc::TableOsc;
 use crate::resample::{Down, Up};
 use crate::timeline::Timeline;
+use crate::trim::Trim;
 use crate::wave::Waves;
 use crate::QUANTUM;
 
@@ -206,10 +208,9 @@ pub struct Master {
     /// mid.
     comp: Compressor<1>,
     comp2: Compressor<2>,
-    /// The level before the limiter (`LEVEL`), and the makeup gain it is
-    /// multiplied by (`data/loudness.txt`).
+    /// The level before the limiter (`LEVEL`), and the loop's trim.
     level: Timeline<VOLUME_EVENTS>,
-    makeup: f32,
+    trim: Trim,
     kill: Timeline<EVENTS>,
     /// The track's fades (`TRACK_GAIN`).
     track: Timeline<EVENTS>,
@@ -263,7 +264,7 @@ impl Master {
             comp: Compressor::new(),
             comp2: Compressor::new(),
             level: Timeline::new(0.0, 0.0, 0.0),
-            makeup: 0.0,
+            trim: Trim::new(),
             kill: Timeline::new(0.0, 0.0, 0.0),
             track: Timeline::new(0.0, 0.0, 0.0),
             width: Width::new(),
@@ -338,7 +339,7 @@ impl Master {
         }
         self.warm(rate);
         self.level.configure(f(MASTER), any.0, any.1);
-        self.makeup = math::pow(10.0, LIMITER.makeup / 20.0) as f32;
+        self.trim.init(rate);
         self.kill.configure(1.0, any.0, any.1);
         self.track.configure(1.0, 0.0, 1.0);
         self.width.ready(&width::REST, rate);
@@ -481,6 +482,17 @@ impl Master {
     /// Start the meter again from nothing.
     pub fn meter_reset(&mut self) {
         self.meter.reset();
+    }
+
+    /// The loop's trim (`crate::trim`).
+    #[must_use]
+    pub fn trim(&self) -> &Trim {
+        &self.trim
+    }
+
+    /// The loop's trim, to send it a loop's level (`TRIM` and the rest).
+    pub fn trim_mut(&mut self) -> &mut Trim {
+        &mut self.trim
     }
 
     /// The kill gain (`silence`, `unsilence`).
@@ -653,10 +665,11 @@ impl Master {
         }
         let mut g = [0.0f32; QUANTUM];
         self.level.fill(block, rate, &mut g);
-        let makeup = self.makeup;
+        let mut t = [0.0f32; QUANTUM];
+        self.trim.fill(block, &mut t);
         for lane in pressed.iter_mut().take(n) {
-            for (y, &k) in lane.iter_mut().zip(g.iter()) {
-                *y *= k * makeup;
+            for ((y, &k), &u) in lane.iter_mut().zip(g.iter()).zip(t.iter()) {
+                *y *= k * u;
             }
         }
         self.kill.fill(block, rate, &mut g);

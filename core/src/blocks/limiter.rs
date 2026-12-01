@@ -52,7 +52,7 @@ pub struct Settings {
     pub cheap: bool,
 }
 
-/// The master's limiter and level (`data/loudness.txt`, queue item 124).
+/// The master's limiter and trim (`data/loudness.txt`, queue item 124).
 #[derive(Clone, Copy, Debug)]
 pub struct Loudness {
     /// The limiter's ceiling, in dBTP (`[loudness limiter]`), and how far
@@ -61,10 +61,43 @@ pub struct Loudness {
     pub margin: f64,
     /// The limiter's release, its time constant in seconds.
     pub release: f64,
-    /// The gain before the limiter, in dB over the master gain
-    /// (`[loudness level] makeup`): the old ceiling's makeup gain, until
-    /// the trim sets each loop's level.
-    pub makeup: f64,
+    /// The trim (`[loudness trim]`, `trim`): the level every loop plays at,
+    /// in LUFS; how far over the ceiling, in dB, the loudest peak may reach
+    /// before the limiter (what it may take off), and for a loop that needs
+    /// more than that, the less it gets; the trim's range, in dB;
+    /// the trim before any loop's level arrives; the seconds a render ahead
+    /// measures (at full quality, and on Lite), the latest a late floor may come in for it to measure from
+    /// there, and the dB its true peak is taken higher; and the fastest a
+    /// level measured late is glided to, in dB a second.
+    pub target: f64,
+    pub budget: f64,
+    pub held_budget: f64,
+    pub low: f64,
+    pub high: f64,
+    pub rest: f64,
+    pub ahead: f64,
+    pub ahead_lite: f64,
+    pub open_most: f64,
+    pub ahead_margin: f64,
+    pub rate: f64,
+}
+
+/// A loop's level from its notes (`[loudness estimate]`,
+/// `generator::level::estimate`): each layer's weight in dB, in the
+/// generator's layer order (drums, bass, chords, melody, texture), then
+/// the offset in dB to LUFS at no trim, and the dB a whole unit of the
+/// tone's space adds; the true peak over the level, in dB, and what each
+/// of the drums', the bass's, the chords' and the tune's share of the
+/// power adds to it; and the margin over that peak the trim at load
+/// keeps within the budget.
+#[derive(Clone, Copy, Debug)]
+pub struct Estimate {
+    pub weights: [f64; 5],
+    pub offset: f64,
+    pub space: f64,
+    pub peak: f64,
+    pub peaks: [f64; 4],
+    pub margin: f64,
 }
 
 /// A number from its bits, as build.rs writes every number.
@@ -75,10 +108,10 @@ const fn f(bits: u64) -> f64 {
 // The table, written by build.rs: every number by its bits.
 #[allow(clippy::unreadable_literal)]
 mod table {
-    use super::{Loudness, f};
+    use super::{Estimate, Loudness, f};
     include!(concat!(env!("OUT_DIR"), "/gen_loudness.rs"));
 }
-pub use table::LIMITER;
+pub use table::{ESTIMATE, LIMITER};
 
 /// The settings the master starts with (`data/loudness.txt`).
 pub const REST: Settings = Settings { ceiling: LIMITER.ceiling, margin: LIMITER.margin, release: LIMITER.release, cheap: false };

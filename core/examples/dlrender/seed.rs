@@ -25,6 +25,7 @@ use crate::notelist::{Fnv, wav, wav_channels};
 
 /// How a loop is rendered.
 #[derive(Clone)]
+#[allow(clippy::struct_excessive_bools)] // each a switch of its own on the command line
 pub struct Way {
     pub seconds: f64,
     pub rate: f64,
@@ -54,6 +55,12 @@ pub struct Way {
     /// The level before the limiter raised by this factor (`--hot DB`), to
     /// drive the limiter on real loops: 1 for the loop as it is.
     pub hot: f64,
+    /// The trim held at rest (`--trim-off`): the loop's level with no
+    /// trim, as `tools/trim-fit.py` fits the estimate on.
+    pub trim_off: bool,
+    /// The loop's first seconds measured first by a second core, as the
+    /// app's page does (`--ahead`; `Player::set_measured`).
+    pub ahead: bool,
 }
 
 impl Way {
@@ -218,10 +225,19 @@ pub fn render_seed(seed: u32, way: &Way, calls: bool) -> Result<Rendered, String
     // A core and a player are megabytes each: built in a thread with room
     // for them on its stack, as the test host builds a core.
     let stack = (std::mem::size_of::<Core>() + std::mem::size_of::<Player>()) * 4 + (16 << 20);
-    crate::notelist::roomy(stack, || render_on(seed, way, &request, frames, calls))
+    // A render ahead (`--ahead`): a second core plays the loop's first
+    // seconds with no trim, and its meter's reading goes to the player.
+    let measured = if way.ahead { Some(crate::notelist::roomy(stack, || measure_ahead(seed, way, &request))?) } else { None };
+    crate::notelist::roomy(stack, || render_on(seed, way, &request, frames, calls, measured))
 }
 
-fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool) -> Result<Rendered, String> {
+/// The render ahead, as the page's Worker makes it (`js/export-render.js`'s
+/// `measure`): a second core and player, the trim off, the loop made, its
+/// late floor waited for where it comes in soon (`Player::ahead_from`),
+/// then `Player::ahead_seconds` metered. Its integrated loudness (a
+/// mono render's as two speakers hear it) and true peak.
+fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), String> {
+    use dlcore::blocks::meter::{INTEGRATED_LUFS, TRUE_PEAK_DB};
     let mut core = Box::new(Core::new());
     let mut player = Box::new(Player::new());
     let mut lines = String::new();
@@ -236,6 +252,54 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     {
         let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
         player.attach(&mut host, way.rate, way.full);
+        player.set_trim(true);
+        player.load(seed, request);
+        player.ready(&mut host);
+    }
+    let from = player.ahead_from();
+    let seconds = player.ahead_seconds();
+    let mut play = |core: &mut Core, seconds: f64| -> Result<(), String> {
+        let frames = (seconds * way.rate).ceil() as usize;
+        let mut left = vec![0.0f32; frames];
+        let mut right = vec![0.0f32; if way.layout == 2 { frames } else { 0 }];
+        let mut out: Vec<&mut [f32]> = if way.layout == 2 { vec![&mut left, &mut right] } else { vec![&mut left] };
+        let mut block = String::new();
+        core.render_with(&mut out, |core| {
+            block.clear();
+            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
+            player.decide(&mut host);
+        })
+        .map_err(|e| e.message().to_string())
+    };
+    if from > 0.0 {
+        play(&mut core, dlcore::player::START + from)?;
+    }
+    core.meter_reset();
+    play(&mut core, seconds)?;
+    let speakers = if way.layout == 2 { 0.0 } else { 10.0 * 2f64.log10() };
+    Ok((core.meter(INTEGRATED_LUFS) + speakers, core.meter(TRUE_PEAK_DB)))
+}
+
+#[allow(clippy::too_many_lines)] // one render, as the web host plays it, step by step
+fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool, measured: Option<(f64, f64)>) -> Result<Rendered, String> {
+    let mut core = Box::new(Core::new());
+    let mut player = Box::new(Player::new());
+    let mut lines = String::new();
+    core.init(way.rate);
+    core.quality(way.full);
+    if way.layout == 2 {
+        core.set_layout(2);
+    }
+    player.set_wander(way.wander);
+    player.set_wander_salt(way.salt);
+    way.clip.apply(&mut core, &mut player)?;
+    {
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
+        player.attach(&mut host, way.rate, way.full);
+        player.set_trim(way.trim_off);
+        if let Some((lufs, tp)) = measured {
+            player.set_measured(&mut host, seed, lufs, tp);
+        }
         // The track's end handed over as the app's is: the
         // core makes its own next loop there, from seeds of its own.
         if let Some(track) = way.track {
@@ -246,6 +310,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         player.ready(&mut host);
     }
     let channels = if way.clip.stem.is_some() { 1 } else { way.layout as usize };
+    let mut trim_words = String::new();
     let mut left = vec![0.0f32; frames];
     let mut right = vec![0.0f32; if channels == 2 { frames } else { 0 }];
     if let Some(stem) = way.clip.stem {
@@ -267,7 +332,11 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     } else {
         let mut out: Vec<&mut [f32]> = if channels == 2 { vec![&mut left, &mut right] } else { vec![&mut left] };
         let mut block = String::new();
+        let mut held = Held::new(way.rate);
         core.render_with(&mut out, |core| {
+            if way.meter {
+                held.block(core);
+            }
             let frame = core.next_frame();
             block.clear();
             let decided = {
@@ -281,6 +350,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
             lines.push_str(&block);
         })
         .map_err(|e| e.message().to_string())?;
+        trim_words = held.words();
     }
     if player.budget_full() > 0 {
         return Err(format!("the voice budget's list ran out of room ({} holds refused)", player.budget_full()));
@@ -297,6 +367,10 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     let mut h = Fnv::new();
     h.samples(&samples);
     let _ = write!(line, " hash={}{}", h.hex(), if way.meter { meter_words(&mut core) } else { String::new() });
+    if way.meter {
+        line.push_str(&trim_words);
+        line.push_str(&notes_words(&player));
+    }
     if way.choices {
         // The options the loop drew other than today's, as the old
         // index listed them: `lateFloor`, or `kick:soft`.
@@ -450,15 +524,93 @@ pub fn cost_seed(seed: u32, way: &Way, runs: usize) -> Result<Costs, String> {
 
 /// The core's loudness meter, as words for the line (`--meter`):
 /// integrated, last and loudest short-term loudness, the true peak, and the
-/// most the limiter took off since the start.
+/// most the limiter took off since the start; then the trim (queue item
+/// 124b): the trim at the end, the loop's level it reads and that level if
+/// a render ahead measured it (LUFS at no trim), and the loop's own
+/// target.
 fn meter_words(core: &mut Core) -> String {
     use dlcore::blocks::meter::{INTEGRATED_LUFS, SHORT_LUFS, SHORT_MAX_LUFS, TRUE_PEAK_DB};
+    use dlcore::trim::{TRIM_DB, TRIM_LEVEL, TRIM_MEASURED, TRIM_TARGET};
     format!(
-        " lufs={:.3} short={:.3} shortmax={:.3} tp={:.3} limit={:.3}",
+        " lufs={:.3} short={:.3} shortmax={:.3} tp={:.3} limit={:.3} trim={:.3} level={:.3} measured={:.3} target={:.3}",
         core.meter(INTEGRATED_LUFS),
         core.meter(SHORT_LUFS),
         core.meter(SHORT_MAX_LUFS),
         core.meter(TRUE_PEAK_DB),
-        core.deepest(1)
+        core.deepest(1),
+        core.trim(TRIM_DB),
+        core.trim(TRIM_LEVEL),
+        core.trim(TRIM_MEASURED),
+        core.trim(TRIM_TARGET)
+    )
+}
+
+/// The trim and the limiter as they play (`--meter`): the trim read every
+/// half second, and the blocks the limiter took anything off.
+struct Held {
+    every: usize,
+    seconds: f64,
+    blocks: usize,
+    limited: usize,
+    last: f64,
+    fastest: f64,
+}
+
+impl Held {
+    fn new(rate: f64) -> Self {
+        let every = ((rate / 2.0) / dlcore::QUANTUM as f64).round().max(1.0) as usize;
+        Held { every, seconds: (every * dlcore::QUANTUM) as f64 / rate, blocks: 0, limited: 0, last: f64::NAN, fastest: 0.0 }
+    }
+
+    /// Before each block: the last block's limiter, and every half second
+    /// the trim, once the loop's level has arrived.
+    fn block(&mut self, core: &Core) {
+        if self.blocks > 0 && core.reduction(1) < -0.001 {
+            self.limited += 1;
+        }
+        // (Before the first loop's level arrives, the trim is at rest: its
+        // step to the loop's is in the silence before its first note.)
+        if self.blocks.is_multiple_of(self.every) && core.trim(dlcore::trim::TRIM_LEVEL).is_finite() {
+            let t = core.trim(dlcore::trim::TRIM_DB);
+            if self.last.is_finite() && t.is_finite() {
+                self.fastest = self.fastest.max((t - self.last).abs() / self.seconds);
+            }
+            self.last = t;
+        }
+        self.blocks += 1;
+    }
+
+    /// The share of blocks the limiter took anything off, and the trim's
+    /// fastest move, in dB a second.
+    fn words(&self) -> String {
+        format!(" limited={:.4} trimrate={:.3}", self.limited as f64 / self.blocks.max(1) as f64, self.fastest)
+    }
+}
+
+/// The loop's notes as the trim's estimate reads them
+/// (`generator::level`): each layer's mean power in dB (drums, bass,
+/// chords, melody, texture), its level's gain in dB, its space, what a
+/// render ahead's seconds play against it, its peak by its notes, and when
+/// a late floor is all in. `tools/trim-fit.py` fits `[loudness estimate]`
+/// from these; `tools/trim.mjs` reads a loop's level from `opens` on.
+fn notes_words(player: &Player) -> String {
+    let g = player.generator();
+    let p = dlcore::generator::level::powers(g.spec(), g.render());
+    let l = dlcore::generator::level::estimate(g.spec(), g.render(), g.settings(), player.ahead_seconds());
+    let db = |x: f64| 10.0 * x.max(1e-12).log10();
+    let gain = 20.0 * (dlcore::player::synth::VOLUME * g.settings().level.get()).log10();
+    // When a late floor is all in (its drums and its bass arrived, and
+    // faded in), in seconds from the loop's first step; 0 for none.
+    let opens = g.settings().late.map_or(0.0, |l| l.drums.max(l.bass) * 15.0 / g.spec().bpm + l.fade);
+    format!(
+        " notes={:.2},{:.2},{:.2},{:.2},{:.2} gain={gain:.3} space={:.3} early={:.3} peak={:.3} opens={opens:.2}",
+        db(p[0]),
+        db(p[1]),
+        db(p[2]),
+        db(p[3]),
+        db(p[4]),
+        g.spec().tone[1],
+        l.early,
+        l.peak
     )
 }

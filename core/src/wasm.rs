@@ -293,6 +293,14 @@ pub extern "C" fn dl_meter_reset() {
     core().meter_reset();
 }
 
+/// A reading of the loop's trim (queue item 124b; `Core::trim`,
+/// `trim::TRIM_DB` and the rest): the trim now and where it glides, in dB,
+/// the loop's level by its notes and as measured, in LUFS at no trim.
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_trim(which: u32) -> f64 {
+    core().trim(which)
+}
+
 /// Render the block that starts at frame `block` and return where its
 /// channels are (the output is at `dl_out`).
 #[unsafe(no_mangle)]
@@ -1225,6 +1233,34 @@ mod player {
     #[unsafe(no_mangle)]
     pub extern "C" fn dl_play_volume(volume: f64) {
         player().set_volume(core(), volume);
+    }
+
+    /// Leave the trim out (`off` not 0), or not (`Player::set_trim`): a
+    /// second core that measures a loop ahead (queue item 124b).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_trim(off: u32) {
+        player().set_trim(off != 0);
+    }
+
+    /// How many seconds a render ahead measures (`Player::ahead_seconds`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_ahead_seconds() -> f64 {
+        player().ahead_seconds()
+    }
+
+    /// Where a render ahead of the loop made measures from, in seconds
+    /// from its first step (`Player::ahead_from`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_ahead_from() -> f64 {
+        player().ahead_from()
+    }
+
+    /// A render ahead's reading of the loop of `seed`: its first seconds'
+    /// integrated loudness and true peak at no trim
+    /// (`Player::set_measured`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_measured(seed: u32, level: f64, peak: f64) {
+        player().set_measured(core(), seed, level, peak);
     }
 
     /// Where the player is: 0 idle, 1 making a loop, 2 drawing its first

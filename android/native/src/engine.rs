@@ -110,6 +110,10 @@ pub enum Command {
     Next,
     /// The listener's volume, 0 to 1 (`Player::set_volume`).
     Volume(f64),
+    /// A render ahead's reading of the loop of `seed` (queue item 124b;
+    /// `Player::set_measured`): its first seconds' loudness and true peak
+    /// at no trim, measured by the page's second core.
+    Measured { seed: u32, level: f64, peak: f64 },
     /// How far each pass wanders (`Player::set_wander`).
     Wander(f64),
     /// The seed the core's own loops are drawn from (`Player::set_draws`).
@@ -965,6 +969,7 @@ impl Engine {
                 player.next(Moment::Now, Handover::Crossfade(CROSSFADE));
             }
             Command::Volume(v) => player.set_volume(core, v),
+            Command::Measured { seed, level, peak } => player.set_measured(core, seed, level, peak),
             Command::Burn(us) => *burn = us,
             Command::Wander(a) => player.set_wander(a),
             Command::Draws(seed) => player.set_draws(seed),
@@ -1461,6 +1466,7 @@ mod tests {
             ("pause", Command::Pause),
             ("next", Command::Next),
             ("volume", Command::Volume(0.6)),
+            ("measured", Command::Measured { seed: 7, level: -24.0, peak: -8.0 }),
             ("wander", Command::Wander(1.5)),
             ("draws", Command::Draws(5)),
             ("reset busiest", Command::ResetBusiest),
@@ -1492,7 +1498,7 @@ mod tests {
         for (_, c) in &all {
             match c {
                 Command::Load { .. } | Command::Ready | Command::Play | Command::Pause | Command::Next | Command::Volume(_) | Command::Wander(_) | Command::Draws(_)
-                | Command::ResetBusiest | Command::Init { .. } | Command::Dispose | Command::Layout(_) | Command::Cancel(_) | Command::Param { .. }
+                | Command::Measured { .. } | Command::ResetBusiest | Command::Init { .. } | Command::Dispose | Command::Layout(_) | Command::Cancel(_) | Command::Param { .. }
                 | Command::LoadAt { .. } | Command::Change { .. } | Command::Revise { .. } | Command::Track { .. } | Command::Arm(_) | Command::Picks { .. }
                 | Command::NextAt { .. } | Command::Jump(_) | Command::Tone(_) | Command::Probe(_) | Command::Stop | Command::Resume(_)
                 | Command::WanderSalted { .. } | Command::Mute { .. } | Command::Tempo(_) | Command::Ping(_) | Command::Burn(_) => {}

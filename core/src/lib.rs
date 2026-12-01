@@ -61,6 +61,7 @@ pub mod resample;
 pub mod rng;
 pub mod space;
 pub mod timeline;
+pub mod trim;
 #[cfg(feature = "sketch")] pub mod levers;
 #[cfg(feature = "sketch")] pub mod tuning;
 pub mod wave;
@@ -218,6 +219,21 @@ pub const TRACK_GAIN: u32 = TONE_FREQ + 27;
 /// profile's level (`setCharacterLevel`), which the player sets (queue
 /// item 124a). Any `op`.
 pub const LEVEL: u32 = TONE_FREQ + 28;
+/// The next loop's true peak, in dBTP with no trim, for the next `TRIM`,
+/// `TRIM_MEASURED` or `TRIM_LATE` (queue item 124b, `trim`): the trim keeps
+/// it within the limiting budget. None is known unless one is sent before
+/// each. `SET` only.
+pub const TRIM_PEAK: u32 = TONE_FREQ + 29;
+/// The loop that starts at `time` plays at `value` LUFS with no trim, by
+/// its notes (`generator::level`): the trim glides to the target less
+/// that over `tau` seconds from `time`. `SET` only.
+pub const TRIM: u32 = TONE_FREQ + 30;
+/// The same, measured by a render ahead (`player::Player::set_measured`).
+pub const TRIM_MEASURED: u32 = TONE_FREQ + 31;
+/// The loop playing measured late, `value` LUFS with no trim (a render
+/// ahead that came after its first step): the trim glides there once at
+/// `[loudness trim] rate`. `SET` only.
+pub const TRIM_LATE: u32 = TONE_FREQ + 32;
 
 /// How long a layout changed while the core plays takes
 /// (`Core::set_layout`), in seconds: the side fades in over it, or out
@@ -947,6 +963,7 @@ impl Core {
     /// block). All take any `op`. The `ARC_` ones aren't either: they set
     /// up the next arc (`blocks::arc`), and `ARC_PERIOD` starts it at
     /// `time`.
+    #[allow(clippy::too_many_lines)] // one arm a parameter, read as a table
     pub fn param(&mut self, id: u32, op: u32, value: f64, time: f64, tau: f64) -> bool {
         if !(value.is_finite() && time.is_finite() && tau.is_finite()) || self.rate <= 0.0 {
             return false;
@@ -973,6 +990,20 @@ impl Core {
             KILL => mix::apply(self.master.kill(), op, v, time, tau, now),
             TRACK_GAIN => mix::apply(self.master.track(), op, v, time, tau, now),
             LEVEL => mix::apply(self.master.level(), op, v, time, tau, now),
+            TRIM_PEAK => {
+                self.master.trim_mut().set_peak(value);
+                true
+            }
+            TRIM | TRIM_MEASURED => {
+                self.master.trim_mut().set_loop(value, id == TRIM_MEASURED, time, tau);
+                true
+            }
+            TRIM_LATE => {
+                let t = self.master.trim_mut();
+                let peak = t.take_peak();
+                t.set_late(value, peak);
+                true
+            }
             BYPASS => {
                 self.master.set_bypass(value != 0.0);
                 true
@@ -1085,6 +1116,15 @@ impl Core {
     #[must_use]
     pub fn meter(&self, which: u32) -> f64 {
         self.master.meter().read(which)
+    }
+
+    /// A reading of the loop's trim (queue item 124b), by number
+    /// (`trim::TRIM_DB` and the rest): the trim now and where it glides,
+    /// in dB, the loop's level by its notes and as measured, in LUFS at no
+    /// trim; NaN for none.
+    #[must_use]
+    pub fn trim(&self, which: u32) -> f64 {
+        self.master.trim().read(which)
     }
 
     /// Start the loudness meter again from nothing.

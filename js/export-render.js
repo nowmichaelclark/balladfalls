@@ -64,6 +64,8 @@ export const QUIET_FOR = 0.5;
 const OVERRUN = 1.25;
 const OVERRUN_MIN = 60;
 
+// The player's lead-in before a loop's first step (`player::START`).
+const START = 0.05;
 // The player's event kinds (`Kind::ALL`): the track's end is 6.
 const END = 6;
 const EVENTS_MAX = 256;
@@ -344,4 +346,39 @@ export class Render {
     const x = this.x;
     return { late: x.dl_late(), missed: x.dl_missed(), dropped: x.dl_dropped() };
   }
+}
+
+// A render ahead (queue item 124b): this instance plays some seconds of a
+// loop (`dl_play_ahead_seconds`: more on Lite) with the trim off, as the
+// core that plays will play them (the same ask, wander and salt, rate,
+// layout and quality), and reads its meter: its first seconds, or where its
+// late floor comes in soon, from there. `m` is { seed, ask, wander, salt,
+// rate, layout, full }. Returns
+// { level, peak }: the integrated loudness (LUFS) and the true peak (dBTP)
+// at no trim, for the core that plays (`dl_play_measured`). A mono render's
+// loudness is read as two speakers hear it: its one channel, 3 dB up.
+export function measure(x, m) {
+  x.dl_init(m.rate);
+  if (!x.dl_quality(m.full ? 1 : 0)) throw new Error(`no mix at ${m.rate} Hz`);
+  if (m.layout === 2 && !x.dl_layout(2)) throw new Error('no stereo render');
+  x.dl_play_attach(m.full ? 1 : 0);
+  x.dl_play_trim(1);
+  x.dl_play_wander(m.wander || 0);
+  x.dl_play_wander_salt((m.salt || 0) >>> 0);
+  ask(x, m.ask);
+  x.dl_play_load(m.seed >>> 0, 0);
+  x.dl_play_ready();
+  const play = (seconds) => {
+    for (let left = Math.ceil(seconds * m.rate); left > 0; left -= CHUNK) {
+      if (!x.dl_play_render(Math.min(CHUNK, left))) throw new Error('the core would not render');
+    }
+  };
+  // A late floor that comes in soon is waited for: the seconds measured
+  // are the open loop's (`dl_play_ahead_from`; the lead-in, START, first).
+  const from = x.dl_play_ahead_from();
+  if (from > 0) play(START + from);
+  x.dl_meter_reset();
+  play(x.dl_play_ahead_seconds());
+  const speakers = m.layout === 2 ? 0 : 10 * Math.log10(2);
+  return { level: x.dl_meter(2) + speakers, peak: x.dl_meter(3) };
 }

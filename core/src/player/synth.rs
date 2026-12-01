@@ -435,6 +435,12 @@ impl Synth {
         host.param(crate::VOLUME, SET, self.volume.get(), 0.0, 0.0);
     }
 
+    /// Whether it plays on Lite.
+    #[must_use]
+    pub fn lite(&self) -> bool {
+        self.lite
+    }
+
     /// The level before the limiter: the master gain times the profile's.
     fn gain(&self) -> f64 {
         VOLUME * self.level.get()

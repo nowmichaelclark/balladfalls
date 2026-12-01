@@ -104,6 +104,8 @@ The "Limits" column says what a tool cannot do, or what it needs.
 |---|---|---|
 | Measure loudness, a voice, refusals and endings on the player | `node tools/measure.mjs` (`--voice`, `--profile <id>`) | the player in Node, not a browser |
 | Measure corpus loops' loudness and true peak three ways (the core's meter, ffmpeg, `meter.mjs`), and hold item 124's checks | `node tools/loudness.mjs [--check] [--against MAIN.json] [--hot DB] [--lite] [--mono] [--rate HZ]` | needs ffmpeg; renders with native dlrender, not the wasm player |
+| Hold item 124b's checks: every loop at one level (the trim, from a render ahead), the openings against `main`, the limiter, the loudness range, the trim's glide | `node tools/trim.mjs [--check] [--against MAIN.json] [--lite] [--mono] [--notes] [--plain --json MAIN.json]` | needs ffmpeg; native dlrender; 100 loops of 2 minutes take about 6 minutes on four cores; `--against` needs a `--plain` run of `main`'s dlrender |
+| Fit the trim's estimate (`[loudness estimate]`) from the notes | `python3 -P tools/trim-fit.py` | numpy and scipy; renders 360 loops of a minute, never the checks' corpus |
 | Hold each voice's loudness over a note's life | `node tools/voice-loudness.mjs [--check]` | a new voice needs its line in `[longform loudness]` |
 | Compare what the layers draw with what each layer sounds | `node tools/heard.mjs` | note by note |
 | Make listening clips with a sketch's levers | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them |

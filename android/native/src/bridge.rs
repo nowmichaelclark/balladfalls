@@ -310,6 +310,7 @@ impl Bridge {
             }
             "playTempo" => Command::Tempo(num("bpm")),
             "playVolume" => Command::Volume(num("volume")),
+            "playMeasured" => Command::Measured { seed: seed(), level: num("level"), peak: num("peak") },
             "ping" => Command::Ping(num("id")),
             _ => return None,
         })

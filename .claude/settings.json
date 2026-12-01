@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server:*)",
+      "Bash(node test/:*)",
+      "Bash(node tools/:*)",
+      "Bash(tools/gate.sh:*)",
+      "Bash(tools/build-core.sh:*)",
+      "Bash(tools/golden.sh:*)",
+      "Bash(git fetch:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(tools/wait-ci.sh:*)",
+      "Bash(python3 .claude/skills/plain-style/scan.py:*)",
+      "Bash(cargo test:*)"
+    ]
+  }
+}

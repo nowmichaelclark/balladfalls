@@ -168,7 +168,7 @@ repository.
   --check` holds item 124's checks. No ear test (Mikey). Loops that were
   quiet are much louder now: corpus 20261009 #2 tui-doask at 1:30 (+12 dB
   over 2 minutes against `main`), #0 gluith-vuisk at 0:30 (+4.4 dB).
-- balladfalls #PR, item 124c: exports ready to upload (v230; preview
+- balladfalls #48, item 124c: exports ready to upload (v230; preview
   <https://claude-124c-export-driftloom.nowmichaelclark.workers.dev>).
   FLAC and the new WAV are 48 kHz, 24-bit; Opus stays 48 kHz. Each file
   is measured first (its first 30 minutes at most, then up to three

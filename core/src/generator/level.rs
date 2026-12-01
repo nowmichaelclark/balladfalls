@@ -108,7 +108,7 @@ pub fn powers(spec: &Spec, base: &Render) -> [f64; 5] {
 }
 
 /// The loop's level by its notes (`[loudness estimate]`, fitted by
-/// `tools/trim.mjs`), as the trim takes it (`TRIM`, `TRIM_EARLY`,
+/// `tools/trim-fit.py`), as the trim takes it (`TRIM`, `TRIM_EARLY`,
 /// `TRIM_PEAK`).
 #[derive(Clone, Copy, Debug)]
 pub struct Level {

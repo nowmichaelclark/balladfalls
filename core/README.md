@@ -95,9 +95,9 @@ many lanes the last block rendered.
 1. the tape wobble, the saturator, the tone lowpass (and the arc) and the
    highpass;
 2. the bus compressor;
-3. the level (`LEVEL`: 0.85 times the profile's level, and the old
-   ceiling's makeup gain from `data/loudness.txt`), the kill gain
-   (`silence`) and the track's fades;
+3. the level (`LEVEL`: 0.85 times the profile's level), the trim
+   (`src/trim.rs`: one fixed gain a loop that puts it at -14 LUFS), the
+   kill gain (`silence`) and the track's fades;
 4. in stereo, the width ceiling;
 5. the limiter (`blocks::limiter`): the true peak at -1.0 dBTP at most,
    with 6 ms of lookahead (`data/loudness.txt`);
@@ -107,6 +107,15 @@ many lanes the last block rendered.
 
 The volume comes last, so it never changes the sound. What the meter reads
 is what an export writes.
+
+**The trim** (queue item 124b). At each loop's first step the player
+sends the loop's level from its notes (`generator::level`, `TRIM`, with
+`TRIM_EARLY` and `TRIM_PEAK` first). The trim is -14 LUFS less that, within
+the limiting budget, from the loop's first step, or gliding over a change.
+The core meters the loop's first 60 seconds and corrects the trim once, at
+0.5 dB a second at most; then it holds. All its numbers are in
+`data/loudness.txt`. `Core::trim` (`dl_trim`, `dl_player_trim`) reads the
+trim, the estimate, the first minute measured and the loop's own target.
 
 ### The hosts
 

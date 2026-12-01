@@ -189,12 +189,13 @@ impl Trim {
         if aim.is_finite() { aim.clamp(LIMITER.low, LIMITER.high) } else { LIMITER.rest }
     }
 
-    /// Where the glide has the trim at `frame`.
+    /// Where the glide has the trim at `frame`. A glide of no frames is a
+    /// step at its frame: the block it falls in moves across its frames.
     fn at_frame(&self, frame: u64) -> f64 {
-        if frame >= self.end || self.end <= self.start {
-            self.to
-        } else if frame <= self.start {
+        if frame <= self.start && (frame < self.start || self.end > self.start) {
             self.from
+        } else if frame >= self.end {
+            self.to
         } else {
             let k = (frame - self.start) as f64 / (self.end - self.start) as f64;
             self.from + (self.to - self.from) * k
@@ -302,7 +303,8 @@ impl Trim {
         let (aim, target) = Self::budgeted(whole, peak);
         self.target = target;
         let now = self.at_frame(frame);
-        let frames = self.frame((aim - now).abs() / LIMITER.rate);
+        // (Rounded up, so the glide is never faster than `rate`.)
+        let frames = math::ceil((aim - now).abs() / LIMITER.rate * self.rate) as u64;
         self.glide(frame, aim, frames);
     }
 
@@ -327,5 +329,129 @@ impl Trim {
 impl Default for Trim {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const RATE: f64 = 48_000.0;
+
+    fn built() -> Box<Trim> {
+        let mut t = Box::new(Trim::new());
+        t.init(RATE);
+        t
+    }
+
+    fn db(g: f32) -> f64 {
+        20.0 * f64::from(g).log10()
+    }
+
+    /// Run `t` over `blocks` blocks from `from`, its meter reading a steady
+    /// `lufs` (at no trim: what it plays at is that plus the trim) with a
+    /// sample peak `peak_db` at no trim; the trim at each block's start.
+    fn play(t: &mut Trim, from: u64, blocks: u64, lufs: f64, peak_db: f64) -> Vec<f64> {
+        let hop = (RATE / 10.0).round() as u64;
+        let mut out = Vec::new();
+        let mut g = [0.0f32; QUANTUM];
+        for b in 0..blocks {
+            let frame = from + b * QUANTUM as u64;
+            t.fill(frame, &mut g);
+            out.push(db(g[0]));
+            let gain = f64::from(g[QUANTUM - 1]);
+            let z = 10f64.powf((lufs + 0.691) / 10.0) * gain * gain;
+            let hops = (frame + QUANTUM as u64) / hop;
+            let peak = (10f64.powf(peak_db / 20.0) * gain) as f32;
+            t.observe(frame, peak, hops, z, 2);
+        }
+        out
+    }
+
+    #[test]
+    fn at_rest_until_a_loop_arrives() {
+        let mut t = built();
+        let got = play(&mut t, 0, 10, -30.0, -20.0);
+        assert!(got.iter().all(|&d| (d - LIMITER.rest).abs() < 1e-6));
+        assert!(t.read(TRIM_ESTIMATE).is_nan());
+    }
+
+    #[test]
+    fn a_loop_takes_its_trim_on_its_first_step() {
+        let mut t = built();
+        t.set_loop(-24.0, 0.5, 0.0);
+        let got = play(&mut t, 0, 400, -24.0, -20.0);
+        let start = (0.5 * RATE / QUANTUM as f64).ceil() as usize;
+        assert!((got[start - 1] - LIMITER.rest).abs() < 1e-6, "before its first step: {}", got[start - 1]);
+        assert!((got[start + 1] - 10.0).abs() < 1e-4, "after it: {}", got[start + 1]);
+        assert!((t.read(TRIM_TARGET) - LIMITER.target).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_change_glides_straight_in_db() {
+        let mut t = built();
+        t.set_loop(-24.0, 0.0, 0.0);
+        play(&mut t, 0, 10, -24.0, -20.0);
+        t.set_loop(-20.0, 10.0 * QUANTUM as f64 / RATE, 2.0);
+        let got = play(&mut t, 10 * QUANTUM as u64, 1000, -20.0, -20.0);
+        let per_block = 4.0 * QUANTUM as f64 / (2.0 * RATE);
+        for w in got.windows(2).take(740) {
+            assert!(w[1] <= w[0] + 1e-9 && w[0] - w[1] <= per_block + 1e-6, "{} to {}", w[0], w[1]);
+        }
+        assert!((got[999] - 6.0).abs() < 1e-4, "it ends at 6 dB: {}", got[999]);
+    }
+
+    #[test]
+    fn the_window_corrects_once_at_half_a_db_a_second() {
+        let mut t = built();
+        // The notes said -24; the loop plays at -27.
+        t.set_loop(-24.0, 0.0, 0.0);
+        let seconds = LIMITER.window + 20.0;
+        let blocks = (seconds * RATE / QUANTUM as f64) as u64;
+        let got = play(&mut t, 0, blocks, -27.0, -20.0);
+        assert!((t.read(TRIM_MEASURED) + 27.0).abs() < 0.01, "measured {}", t.read(TRIM_MEASURED));
+        // Over each second (a block's step is near the gain's f32 grain).
+        let second = (RATE / QUANTUM as f64) as usize;
+        let fastest = got.windows(second + 1).map(|w| (w[second] - w[0]).abs()).fold(0.0, f64::max) * RATE / (second * QUANTUM) as f64;
+        assert!(fastest <= LIMITER.rate + 1e-6, "{fastest} dB a second");
+        assert!((got[got.len() - 1] - 13.0).abs() < 1e-3, "it ends at 13 dB: {}", got[got.len() - 1]);
+        // Once corrected, it holds.
+        let held = play(&mut t, blocks * QUANTUM as u64, 1000, -35.0, -20.0);
+        assert!(held.iter().all(|&d| (d - 13.0).abs() < 1e-3));
+    }
+
+    #[test]
+    fn the_budget_holds_the_loudest_peak() {
+        let mut t = built();
+        // A peak 4 dB under the loudness's +16: at -14 it would reach
+        // +3 dBTP, a dB over the budget's reach.
+        t.set_loop(-24.0, 0.0, 0.0);
+        let blocks = ((LIMITER.window + 30.0) * RATE / QUANTUM as f64) as u64;
+        let got = play(&mut t, 0, blocks, -24.0, -7.0);
+        let want = LIMITER.ceiling + LIMITER.budget + 7.0;
+        assert!((got[got.len() - 1] - want).abs() < 1e-3, "{} against {want}", got[got.len() - 1]);
+        assert!((t.read(TRIM_TARGET) - (LIMITER.target - (10.0 - want))).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_late_floor_is_read_against_the_whole() {
+        let mut t = built();
+        // The window plays 3 dB under the whole loop, by its notes; the
+        // loop plays as its notes say.
+        t.set_early(-3.0);
+        t.set_loop(-24.0, 0.0, 0.0);
+        let blocks = ((LIMITER.window + 30.0) * RATE / QUANTUM as f64) as u64;
+        let got = play(&mut t, 0, blocks, -27.0, -20.0);
+        assert!((got[got.len() - 1] - 10.0).abs() < 1e-3, "{}", got[got.len() - 1]);
+    }
+
+    #[test]
+    fn a_peak_by_the_notes_holds_the_trim_at_load() {
+        let mut t = built();
+        t.set_peak(-6.0);
+        t.set_loop(-24.0, 0.0, 0.0);
+        let got = play(&mut t, 0, 10, -24.0, -20.0);
+        let want = LIMITER.ceiling + LIMITER.budget + 6.0;
+        assert!((got[5] - want).abs() < 1e-4, "{} against {want}", got[5]);
     }
 }

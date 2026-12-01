@@ -41,7 +41,7 @@ rate = 0.5
 # master gain times the profile's) give LUFS at no trim. Fitted by least
 # squares on 329 corpus loops (corpus seeds 1 to 6, 60 loops each, 60 s,
 # stereo, full quality, no late floor), never on the checks' corpus
-# (20261009): `node tools/trim.mjs --fit` writes these lines.
+# (20261009): `python3 -P tools/trim-fit.py` prints these lines.
 [loudness estimate]
 drums = 1.07
 bass = 2.69

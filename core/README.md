@@ -96,7 +96,8 @@ many lanes the last block rendered.
    highpass;
 2. the bus compressor;
 3. the level (`LEVEL`: 0.85 times the profile's level), the trim
-   (`src/trim.rs`: one fixed gain a loop that puts it at -14 LUFS), the
+   (`src/trim.rs`: one fixed gain a loop that puts every loop at one
+   level), the
    kill gain (`silence`) and the track's fades;
 4. in stereo, the width ceiling;
 5. the limiter (`blocks::limiter`): the true peak at -1.0 dBTP at most,
@@ -109,13 +110,19 @@ The volume comes last, so it never changes the sound. What the meter reads
 is what an export writes.
 
 **The trim** (queue item 124b). At each loop's first step the player
-sends the loop's level from its notes (`generator::level`, `TRIM`, with
-`TRIM_EARLY` and `TRIM_PEAK` first). The trim is -14 LUFS less that, within
-the limiting budget, from the loop's first step, or gliding over a change.
-The core meters the loop's first 60 seconds and corrects the trim once, at
-0.5 dB a second at most; then it holds. All its numbers are in
-`data/loudness.txt`. `Core::trim` (`dl_trim`, `dl_player_trim`) reads the
-trim, the estimate, the first minute measured and the loop's own target.
+sends the loop's level to the trim (`TRIM_PEAK`, then `TRIM_MEASURED` or
+`TRIM`). The level comes from a render ahead where the host made one: a
+second core plays the loop's first 20 seconds with the trim off
+(`Player::set_trim`) and reads its meter, and the host hands the reading
+over (`Player::set_measured`; `dl_play_measured`, `dl_player_measured`).
+Else it comes from the notes (`generator::level`). The trim is the target
+less the level, within the limiting budget, from the loop's first step, or
+gliding over a change. A reading that comes after the loop started is
+glided to once, at 0.5 dB a second at most (`TRIM_LATE`); then the trim
+holds. All its numbers are in `data/loudness.txt`. `Core::trim` (`dl_trim`,
+`dl_player_trim`) reads the trim, the level, whether it was measured, the
+aim and the loop's own target. `dlrender --ahead` renders ahead as the page
+does.
 
 ### The hosts
 

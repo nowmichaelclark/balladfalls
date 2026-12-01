@@ -219,19 +219,20 @@ pub const TRACK_GAIN: u32 = TONE_FREQ + 27;
 /// profile's level (`setCharacterLevel`), which the player sets (queue
 /// item 124a). Any `op`.
 pub const LEVEL: u32 = TONE_FREQ + 28;
-/// What the next loop's first seconds play against the whole loop, by its
-/// notes, in dB (0 or less; a late floor's), for the next `TRIM` (queue
-/// item 124b, `trim`). `SET` only.
-pub const TRIM_EARLY: u32 = TONE_FREQ + 29;
+/// The next loop's true peak, in dBTP with no trim, for the next `TRIM`,
+/// `TRIM_MEASURED` or `TRIM_LATE` (queue item 124b, `trim`): the trim keeps
+/// it within the limiting budget. NaN for none known. `SET` only.
+pub const TRIM_PEAK: u32 = TONE_FREQ + 29;
 /// The loop that starts at `time` plays at `value` LUFS with no trim, by
 /// its notes (`generator::level`): the trim glides to the target less
-/// that over `tau` seconds from `time`, then meters the loop and corrects
-/// itself once (`trim`). `SET` only.
+/// that over `tau` seconds from `time`. `SET` only.
 pub const TRIM: u32 = TONE_FREQ + 30;
-/// The next loop's true peak by its notes, in dBTP with no trim (with a
-/// margin), for the next `TRIM`: the trim at load keeps it within the
-/// limiting budget. `SET` only.
-pub const TRIM_PEAK: u32 = TONE_FREQ + 31;
+/// The same, measured by a render ahead (`player::Player::set_measured`).
+pub const TRIM_MEASURED: u32 = TONE_FREQ + 31;
+/// The loop playing measured late, `value` LUFS with no trim (a render
+/// ahead that came after its first step): the trim glides there once at
+/// `[loudness trim] rate`. `SET` only.
+pub const TRIM_LATE: u32 = TONE_FREQ + 32;
 
 /// How long a layout changed while the core plays takes
 /// (`Core::set_layout`), in seconds: the side fades in over it, or out
@@ -988,16 +989,18 @@ impl Core {
             KILL => mix::apply(self.master.kill(), op, v, time, tau, now),
             TRACK_GAIN => mix::apply(self.master.track(), op, v, time, tau, now),
             LEVEL => mix::apply(self.master.level(), op, v, time, tau, now),
-            TRIM_EARLY => {
-                self.master.trim_mut().set_early(value);
-                true
-            }
             TRIM_PEAK => {
                 self.master.trim_mut().set_peak(value);
                 true
             }
-            TRIM => {
-                self.master.trim_mut().set_loop(value, time, tau);
+            TRIM | TRIM_MEASURED => {
+                self.master.trim_mut().set_loop(value, id == TRIM_MEASURED, time, tau);
+                true
+            }
+            TRIM_LATE => {
+                let t = self.master.trim_mut();
+                let peak = t.take_peak();
+                t.set_late(value, peak);
                 true
             }
             BYPASS => {

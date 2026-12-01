@@ -247,14 +247,7 @@ Each is a few minutes. Say a step's number if something is wrong.
   pick). If a very quiet fade-out ever sounds grainy on headphones, say so and a
   seeded dither is a small change.
 
-## Small calls (nothing waits on them, except 124b)
-
-- **Loudness, 124b waits on you** (`docs/notes/124-trim.md`). At -14 LUFS
-  the limiter takes up to 3 dB off the peaks of three loops in four. Do you
-  want that, or a lower target (-16) so that it rests more often? And may a
-  loop open quieter than it plays later (a late floor, a sparse start), as
-  now? A Bird's-eye session can build a short album at -14 and at -16 for
-  your ears.
+## Small calls (nothing waits on them)
 
 - **Text stops at 1.5x in the views that don't scroll** (the card, the keys, the
   pickers), as since Painter 5, so they fit; browser zoom still takes them to

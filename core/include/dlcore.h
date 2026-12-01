@@ -285,13 +285,20 @@ double dl_player_meter(dl_player *player, uint32_t which);
 void dl_player_meter_reset(dl_player *player);
 
 /* Queue item 124b: the loop's trim, the one fixed gain before the limiter
-   that puts every loop at -14 LUFS. A reading by number: the trim now, in
-   dB; the loop's level by its notes, in LUFS with no trim; its first
-   minute as measured, the same (NaN until the one correction); the trim it
-   glides to, in dB; and the loop's own target, in LUFS (-14, or lower
-   where the limiting budget holds the trim back). */
-enum { DL_TRIM = 0, DL_TRIM_ESTIMATE = 1, DL_TRIM_MEASURED = 2, DL_TRIM_AIM = 3, DL_TRIM_TARGET = 4 };
+   that puts every loop at one level. A reading by number: the trim now, in
+   dB; the loop's level it reads, in LUFS with no trim; that level if a
+   render ahead measured it (NaN if it is the notes'); the trim it glides to,
+   in dB; and the loop's own target, in LUFS (lower where the limiting budget
+   holds the trim back).
+   A render ahead: a second player with the trim off plays a loop's first
+   seconds (data/loudness.txt, `ahead`) and reads dl_player_meter's
+   DL_INTEGRATED (a mono render's 3.01 dB up: as two speakers hear it) and
+   DL_TRUE_PEAK; dl_player_measured hands them to the player that plays it,
+   before or after it starts. */
+enum { DL_TRIM = 0, DL_TRIM_LEVEL = 1, DL_TRIM_MEASURED = 2, DL_TRIM_AIM = 3, DL_TRIM_TARGET = 4 };
 double dl_player_trim(dl_player *player, uint32_t which);
+void dl_player_trim_off(dl_player *player, uint32_t off);
+void dl_player_measured(dl_player *player, uint32_t seed, double level, double peak);
 
 /* Queue item 94a: everything the app does, as a call or an event.
  *

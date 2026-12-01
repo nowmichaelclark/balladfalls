@@ -436,20 +436,6 @@ impl Meter {
         if count == 0 { f64::NEG_INFINITY } else { lufs(sum / count as f64) }
     }
 
-    /// The 100 ms hops read since the start: a reader that keeps the
-    /// count knows when a new 400 ms block has ended.
-    #[must_use]
-    pub fn hops(&self) -> u64 {
-        self.done
-    }
-
-    /// The newest 400 ms block's mean square, K-weighted and summed over
-    /// the channels (its momentary loudness, as energy).
-    #[must_use]
-    pub fn momentary_energy(&self) -> f64 {
-        self.momentary
-    }
-
     /// The true peak so far, in dBTP (`-inf` for silence).
     #[must_use]
     pub fn true_peak_db(&self) -> f64 {

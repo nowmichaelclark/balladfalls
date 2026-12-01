@@ -122,6 +122,8 @@ export class CoreHost {
   constructor(ctx, core, { quality = 'full', layout = 1, burn = 0 } = {}) {
     this.ctx = ctx;
     this.layout = layout === 2 ? 2 : 1;
+    // The quality it plays at, for a render ahead (js/level.js).
+    this.quality = quality;
     // Called once if the core does not run (for example, too old a browser).
     this.onfail = null;
     // What the core reports about its own notes: the notes it took late,
@@ -282,6 +284,12 @@ export class CoreHost {
 
   playTempo(bpm) {
     this.port.postMessage({ type: 'playTempo', bpm });
+  }
+
+  // A render ahead's reading of the loop of `seed` (js/level.js): its
+  // first seconds' loudness and true peak, at no trim.
+  playMeasured(seed, level, peak) {
+    this.port.postMessage({ type: 'playMeasured', seed: seed >>> 0, level, peak });
   }
 
   playVolume(volume) {

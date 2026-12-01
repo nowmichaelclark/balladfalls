@@ -23,8 +23,8 @@
 //!   -10 dB, a 10 dB knee, 3:1, attack 6 ms, release 0.25 s.
 //! - **level**: a gain at 0.85 that `setCharacterLevel` glides (the
 //!   player sends 0.85 times the profile's level, `LEVEL`); **trim**: the
-//!   loop's one fixed gain that puts it at -14 LUFS (`crate::trim`, queue
-//!   item 124b, `TRIM`);
+//!   loop's one fixed gain that puts every loop at one level (`crate::trim`,
+//!   queue item 124b, `TRIM`);
 //!   **kill**: a gain at 1 that `silence` ramps to 0 in 60 ms and
 //!   `unsilence` back in 20 ms (`HOLD` first holds it where it is, as
 //!   `setValueAtTime(g.value, when)` does); **track**: a gain at 1 the
@@ -490,7 +490,7 @@ impl Master {
         &self.trim
     }
 
-    /// The loop's trim, to send it a loop's level (`TRIM`, `TRIM_EARLY`).
+    /// The loop's trim, to send it a loop's level (`TRIM` and the rest).
     pub fn trim_mut(&mut self) -> &mut Trim {
         &mut self.trim
     }
@@ -693,12 +693,10 @@ impl Master {
         if stereo {
             self.width.process(&mut pressed);
         }
-        let peak = pressed.iter().take(n).flatten().fold(0.0f32, |a, &x| a.max(x.abs()));
         if !self.bypass {
             self.limiter.process(&mut pressed, n);
         }
         self.meter.process(&pressed, n);
-        self.trim.observe(block, peak, self.meter.hops(), self.meter.momentary_energy(), n);
         // The listener's volume: nothing to do while it rests at 1.
         #[allow(clippy::float_cmp)]
         let full = self.volume.idle() && self.volume.value() == 1.0;

@@ -1235,6 +1235,21 @@ mod player {
         player().set_volume(core(), volume);
     }
 
+    /// Leave the trim out (`off` not 0), or not (`Player::set_trim`): a
+    /// second core that measures a loop ahead (queue item 124b).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_trim(off: u32) {
+        player().set_trim(off != 0);
+    }
+
+    /// A render ahead's reading of the loop of `seed`: its first seconds'
+    /// integrated loudness and true peak at no trim
+    /// (`Player::set_measured`).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_measured(seed: u32, level: f64, peak: f64) {
+        player().set_measured(core(), seed, level, peak);
+    }
+
     /// Where the player is: 0 idle, 1 making a loop, 2 drawing its first
     /// pass, 3 playing.
     #[unsafe(no_mangle)]

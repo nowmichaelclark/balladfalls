@@ -28,11 +28,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix for K2** (it does not touch the trim). Build 124b
-  stopped at its checks and waits on two decisions of Mikey's
-  (`docs/notes/124-trim.md`; the code is in a draft PR). A Bird's-eye
-  session can build a short album at -14 and at -16 LUFS for his call.
-  Then 124b again, then 124c. Then item 75 (low priority).
+- **Next session: Build 124c** (loudness, first and expedited, Mikey,
+  2026-11-30; 124a and 124b merged). `/cycle start build` runs it. Then
+  Fix for K2, then item 75 (low priority).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -44,7 +42,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
 | For your eyes | any device | a few minutes each | nothing |
 | For your ears | headphones | when you like | nothing |
-| Small calls | a few words | a minute each | item 124b (loudness: two calls) |
+| Small calls | a few words | a minute each | nothing |
 | The old address | the phone with the old app | once | nothing |
 
 ## Work
@@ -56,9 +54,8 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 124b | Loudness: the trim, every loop at -14 LUFS | Build | Opus 5.5, high | **waits on Mikey**: two decisions (`docs/notes/124-trim.md`); the code is in a draft PR |
-| 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | after 124b merges |
-| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready** |
+| 124c | Loudness: exports ready to upload (48 kHz, 24-bit, WAV), Diagnostics | Build | Opus 5.5, medium | **ready**: first, expedited |
+| K2 | The export plays an asked journey (known issue "The export drops an asked journey") | Fix | Opus 5.5, medium | **ready**: after 124 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 75 | The reverb, rate-true for steady tones | Build | Opus 5.5, high | **ready**, low priority |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -84,17 +81,20 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
 - Peak-to-loudness ratio (true peak minus integrated): 11.2 to 18.7 dB,
   median about 15.5.
 
-**The standard** (Mikey, 2026-11-30, `docs/DECISIONS.md`):
+**The standard** (Mikey, 2026-11-30 and 2026-12-01, `docs/DECISIONS.md`):
 
-- Every loop, live and exported, plays at **-14 LUFS integrated**
-  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**.
+- Every loop, live and exported, plays at **one level**, {T} LUFS integrated
+  (ITU-R BS.1770-4), with a **true peak of -1.0 dBTP at most**. The level
+  is the loudest at which the limiter's checks hold (Mikey, 2026-12-01: -14
+  left the limiter at work on three loops in four; 124b measured it).
+- **The openings stay as they are** (Mikey, 2026-12-01). A loop that opens
+  quieter (a late floor, a sparse start) keeps its build.
 - **One fixed gain per loop** (the trim), never a gain that rides the
   music. The dynamics inside a loop stay as they are. The arc's build (1.5
   to 2 LU, a decision) stays too.
 - **A limiting budget of 3 dB.** The limiter takes at most 3 dB off the
-  highest peaks. A loop that needs more lands under -14 by the difference.
-  With today's ratios, 8 loops in 24 land 0.2 to 2.7 LU under. This keeps
-  the most dynamic loops dynamic.
+  highest peaks. A loop that needs more lands under the target by the
+  difference. This keeps the most dynamic loops dynamic.
 - Put the target, the ceiling, the budget and the trim's range in a data
   file (`data/*.txt`), not in constants.
 - **What the app plays is what it exports.** The listener's volume comes
@@ -103,49 +103,9 @@ jumps from loop to loop. Three kinds of user must be happy with no knobs:
   measurement. Add no line for his ears. The checks below are the gate.
 
 The three parts run one after another. Each part is its own PR and merges
-before the next part starts.
-
-### 124b. The core: the trim, every loop at -14 LUFS
-
-- **From 124a** (PR #44): the meter (`Core::meter`, `dl_player_meter`),
-  the limiter (`blocks::limiter`) and `node tools/loudness.mjs`. The tool
-  compares the core's meter, ffmpeg and `meter.mjs`, and `--hot DB` drives
-  the limiter. The trim replaces `[loudness level] makeup` in
-  `data/loudness.txt`, the old ceiling's gain.
-- The trim comes after the bus compressor and before the limiter. So the
-  compressor works as it does now.
-- **At load,** the trim comes from an estimate of the loop's loudness.
-  Make the estimate from what the generator knows (the voices, their
-  levels, the velocities and the density). If that is too rough, a short
-  render ahead in a second core instance can make it (the export Worker
-  already runs one).
-- **While it plays,** the core meters the first 60 seconds and makes one
-  correction. The correction glides at 0.5 dB per second at most. After
-  that, the trim holds for the rest of the loop, so long pieces and Endless
-  keep their arcs and movements.
-- **A loop change** glides from the old trim to the new one during the
-  change.
-- Show the trim, the estimate, the meter and the limiter's reduction to
-  the page (Diagnostics shows them in 124c).
-
-**Checks**, on 100 corpus loops (seed 20261009, 2 minutes each, stereo,
-full quality), and on 20 of them on Lite:
-
-- Integrated loudness is within 1.0 LU of the loop's target for 95% of the
-  loops, and within 2 LU for all of them. A loop's target is -14 LUFS, or
-  lower where the budget limits it.
-- In the first 10 seconds, the mean short-term loudness is within 2 LU of
-  the loop's final level for 90% of the loops. This check is for the
-  listener who presses next.
-- The limiter takes 3 dB at most. On the median loop it takes nothing for
-  95% of the time or more. Report the five worst loops.
-- Each loop's loudness range (LRA) is within 0.5 LU of `main`'s. The long
-  pieces' arc build is within 0.2 LU of `main`'s.
-- The trim never moves faster than 0.5 dB per second. Measure this.
-- What a loop plays does not move. `stats.mjs --check` holds, and the long
-  pieces' checks hold. Only the level hashes move.
-- If the estimate cannot meet the 10-second check, stop. Leave a note
-  with the numbers (`124-trim.md` in the notes folder).
+before the next part starts. 124a (the meter and the limiter, PR #44) and
+124b (the trim, from a render ahead; PR #46) are merged: `data/loudness.txt`
+holds their numbers, and `node tools/trim.mjs --check` their checks.
 
 ### 124c. The app: exports ready to upload, and Diagnostics
 
@@ -163,7 +123,7 @@ full quality), and on 20 of them on Lite:
 - Diagnostics shows the loop's level (LUFS), its trim and the limiter's
   reduction.
 - Write in `README.md` and `CHANGELOG.md`, in plain words, what an export
-  is: "48 kHz, 24-bit, -14 LUFS, true peak -1 dBTP". Video makers look for
+  is: "48 kHz, 24-bit, {T} LUFS, true peak -1 dBTP". Video makers look for
   this.
 
 **Checks:**
@@ -173,7 +133,7 @@ full quality), and on 20 of them on Lite:
   long piece of 20 minutes, in FLAC and WAV (extend `tools/export.mjs`).
 - `ffprobe` shows 48000 Hz, 24 bits and 2 channels. The WAV and the FLAC
   of one loop decode to the same samples.
-- A mono file reads -14 LUFS when played on two speakers (`ffmpeg -ac 2`).
+- A mono file reads the target when played on two speakers (`ffmpeg -ac 2`).
 - The live app and its export of the same loop differ by 1 LU at most
   (Diagnostics against the file).
 - Report how much longer an export takes with the first pass.

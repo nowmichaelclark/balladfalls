@@ -617,6 +617,25 @@ pub extern "C" fn dl_player_volume(player: *mut Engine, volume: f64) {
     }
 }
 
+/// Leave the trim out (`off` not 0), or not (`Player::set_trim`): a
+/// second player that measures a loop ahead (queue item 124b).
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_trim_off(player: *mut Engine, off: u32) {
+    if let Some(e) = engine(player) {
+        e.player.set_trim(off != 0);
+    }
+}
+
+/// A render ahead's reading of the loop of `seed`: its first seconds'
+/// integrated loudness (LUFS) and true peak (dBTP), read with no trim by a
+/// second player (`Player::set_measured`).
+#[unsafe(no_mangle)]
+pub extern "C" fn dl_player_measured(player: *mut Engine, seed: u32, level: f64, peak: f64) {
+    if let Some(e) = engine(player) {
+        e.player.set_measured(&mut e.core, seed, level, peak);
+    }
+}
+
 /// Where the player is: `DL_IDLE`, `DL_LOADING`, `DL_WANDERING` (its first
 /// pass being drawn) or `DL_PLAYING`.
 #[unsafe(no_mangle)]

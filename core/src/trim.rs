@@ -1,29 +1,24 @@
 //! The trim (queue item 124b): one fixed gain a loop, after the bus
-//! compressor and before the limiter, that puts the loop at -14 LUFS
+//! compressor and before the limiter, that puts every loop at one level
 //! (`data/loudness.txt`, `[loudness trim]`). It never rides the music: the
 //! dynamics inside a loop stay as they are.
 //!
-//! - **At load** the player sends the loop's level from its notes
-//!   (`generator::level`, `TRIM`): the loudness it will play at with no
-//!   trim. The trim is the target less that, held to its range, from the
+//! - **A loop's level** is the loudness it plays at with no trim, in LUFS.
+//!   The player sends it at the loop's first step (`TRIM`): its first
+//!   seconds measured by a render ahead, where the host made one (a second
+//!   core, `player::Player::set_measured`), else its level by its notes
+//!   (`generator::level`). The trim is the target less that, from the
 //!   loop's first step. A loop change glides from the old trim to the new
 //!   one over the change (`TRIM`'s `tau`).
-//! - **The correction.** The trim meters the first `window` seconds of the
-//!   loop as it leaves the limiter (the meter's 400 ms blocks, gated as
-//!   BS.1770-4 gates them, each block divided by the trim it was played
-//!   at), and makes one correction: the loop's level, measured, in place
-//!   of its estimate. The correction glides at `rate` dB a second at most.
-//!   After it the trim holds for the rest of the loop, so long pieces and
-//!   Endless keep their arcs.
-//! - **The budget.** The correction keeps the loudest peak of the window
-//!   (its sample peak, before the limiter, with no trim) within `budget` dB
-//!   over the limiter's ceiling: the limiter takes at most that much off,
-//!   and a loop that needs more plays under the target by the difference.
-//! - **What the window plays.** A loop whose floor comes in late
-//!   (lateFloor) plays its window without it. The player sends what the
-//!   notes say the window plays against the whole loop (`TRIM_EARLY`), and
-//!   the correction reads the window against that, so the trim is the
-//!   whole loop's.
+//! - **The budget.** The trim keeps the loop's true peak (`TRIM_PEAK`, at no
+//!   trim) within `budget` dB over the limiter's ceiling: the limiter takes
+//!   at most that much off, and a loop that needs more plays under the
+//!   target by the difference (its own target, `TRIM_TARGET`).
+//! - **A render ahead that comes late.** Where the loop starts on its notes'
+//!   level and its measured level arrives while it plays (a page's Worker
+//!   on a slow device), the trim glides there once, at `rate` dB a second
+//!   at most (`TRIM_LATE`). Then it holds for the rest of the loop, so long
+//!   pieces and Endless keep their arcs.
 //!
 //! The readings (`TRIM_DB` and the rest) go to the page (Diagnostics, item
 //! 124c). It allocates nothing.
@@ -35,27 +30,15 @@ use crate::blocks::limiter::LIMITER;
 use crate::math;
 use crate::QUANTUM;
 
-/// The most 400 ms blocks the window holds: one a 100 ms hop, for up to 64
-/// seconds.
-const BLOCKS: usize = 640;
-/// The meter's gates: absolute (LUFS) and relative (LU).
-const GATE: f64 = -70.0;
-const RELATIVE: f64 = -10.0;
-
 /// What the trim reads out (`Core::trim`, the hosts').
 pub const TRIM_DB: u32 = 0;
-pub const TRIM_ESTIMATE: u32 = 1;
+pub const TRIM_LEVEL: u32 = 1;
 pub const TRIM_MEASURED: u32 = 2;
 pub const TRIM_AIM: u32 = 3;
 pub const TRIM_TARGET: u32 = 4;
 
-/// LUFS from a mean square (`-0.691 + 10 log10 z`).
-fn lufs(z: f64) -> f64 {
-    if z > 0.0 { -0.691 + 10.0 * math::log10(z) } else { f64::NEG_INFINITY }
-}
-
 /// The trim. All zeros, as the master that holds it; `init` builds it.
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub struct Trim {
     rate: f64,
     /// The trim now, in dB, and the glide it is on: from `from` at frame
@@ -65,33 +48,23 @@ pub struct Trim {
     to: f64,
     start: u64,
     end: u64,
-    /// A loop's level sent ahead of its first step: its frame, its
-    /// estimate, its window against the whole, and its glide in frames.
+    /// A loop's level sent ahead of its first step: its frame, its level,
+    /// its peak and its glide in frames.
     pending: bool,
     at: u64,
-    next_estimate: f64,
-    next_early: f64,
-    next_glide: u64,
+    next_level: f64,
     next_peak: f64,
-    early: f64,
+    next_glide: u64,
+    /// The peak for the next `set_loop`.
     peak_ahead: f64,
-    /// The loop playing: its estimate and its window against the whole,
-    /// in dB.
-    estimate: f64,
-    window_early: f64,
-    /// The window: from frame `window_from`, its blocks' mean squares at
-    /// no trim, how many, and its loudest sample before the limiter at no
-    /// trim; whether it is still being read, and what it read.
-    window_from: u64,
-    energies: [f32; BLOCKS],
-    count: usize,
-    peak: f32,
-    measuring: bool,
-    measured: f64,
-    /// The meter's hops seen.
-    hops: u64,
-    /// The loop's own target, in LUFS: the target, or under it by what the
-    /// budget holds back.
+    /// A measured level that came while the loop plays, for the next block.
+    late: bool,
+    late_level: f64,
+    late_peak: f64,
+    /// The loop playing: the level the trim reads, whether it was measured,
+    /// and its own target.
+    level: f64,
+    measured: bool,
     target: f64,
 }
 
@@ -108,21 +81,15 @@ impl Trim {
             end: 0,
             pending: false,
             at: 0,
-            next_estimate: 0.0,
-            next_early: 0.0,
-            next_glide: 0,
+            next_level: 0.0,
             next_peak: 0.0,
-            early: 0.0,
+            next_glide: 0,
             peak_ahead: 0.0,
-            estimate: 0.0,
-            window_early: 0.0,
-            window_from: 0,
-            energies: [0.0; BLOCKS],
-            count: 0,
-            peak: 0.0,
-            measuring: false,
-            measured: 0.0,
-            hops: 0,
+            late: false,
+            late_level: 0.0,
+            late_peak: 0.0,
+            level: 0.0,
+            measured: false,
             target: 0.0,
         }
     }
@@ -135,58 +102,63 @@ impl Trim {
         self.db = LIMITER.rest;
         self.from = self.db;
         self.to = self.db;
-        self.estimate = f64::NAN;
-        self.measured = f64::NAN;
+        self.level = f64::NAN;
         self.peak_ahead = f64::NAN;
         self.target = LIMITER.target;
     }
 
     /// The loop starting at `time` (seconds on the core's clock) plays at
-    /// `estimate` LUFS with no trim, by its notes; its window at `early`
-    /// dB against that (`set_early`, sent first). The trim glides there
-    /// over `glide` seconds from `time`, and the window starts at `time`.
-    pub fn set_loop(&mut self, estimate: f64, time: f64, glide: f64) {
+    /// `level` LUFS with no trim; `measured` if a render ahead read it. The
+    /// trim glides there over `glide` seconds from `time`, its peak held to
+    /// the budget (`set_peak`, sent first).
+    pub fn set_loop(&mut self, level: f64, measured: bool, time: f64, glide: f64) {
         self.pending = true;
         self.at = self.frame(time);
-        self.next_estimate = estimate;
-        self.next_early = self.early;
-        self.next_glide = self.frame(glide.max(0.0));
+        self.next_level = level;
         self.next_peak = self.peak_ahead;
-        self.early = 0.0;
+        self.next_glide = self.frame(glide.max(0.0));
+        self.measured = measured;
         self.peak_ahead = f64::NAN;
     }
 
-    /// The next loop's true peak by its notes, in dBTP with no trim, for the
-    /// next `set_loop`: the trim at load keeps it within the budget.
+    /// The next loop's true peak, in dBTP with no trim, for the next
+    /// `set_loop` (NaN: none known).
     pub fn set_peak(&mut self, peak: f64) {
         self.peak_ahead = peak;
     }
 
-    /// The trim the loudness `level` and the true peak `peak` (no trim)
-    /// ask for: the target's, held to the budget (a NaN peak holds nothing),
-    /// and the loop's own target that leaves.
-    fn budgeted(level: f64, peak: f64) -> (f64, f64) {
-        let free = Self::aim_for(level);
-        let room = LIMITER.ceiling + LIMITER.budget - peak;
-        let aim = if room < free { room.max(LIMITER.low) } else { free };
-        (aim, LIMITER.target - (free - aim))
+    /// The peak sent for what comes next (`set_peak`), taken.
+    pub fn take_peak(&mut self) -> f64 {
+        let p = self.peak_ahead;
+        self.peak_ahead = f64::NAN;
+        p
     }
 
-    /// What the next loop's window plays against the whole loop, in dB (0
-    /// or less), for the next `set_loop`.
-    pub fn set_early(&mut self, early: f64) {
-        self.early = early.min(0.0);
+    /// The loop playing measured late (a render ahead that came after its
+    /// first step): `level` LUFS and its true peak `peak` dBTP, at no trim.
+    /// The trim glides there from the next block at `rate` dB a second.
+    pub fn set_late(&mut self, level: f64, peak: f64) {
+        self.late = true;
+        self.late_level = level;
+        self.late_peak = peak;
     }
 
     fn frame(&self, seconds: f64) -> u64 {
         if seconds > 0.0 { math::round(seconds * self.rate) as u64 } else { 0 }
     }
 
-    /// The trim the loudness `level` (LUFS, no trim) asks for, held to the
-    /// range.
-    fn aim_for(level: f64) -> f64 {
-        let aim = LIMITER.target - level;
-        if aim.is_finite() { aim.clamp(LIMITER.low, LIMITER.high) } else { LIMITER.rest }
+    /// The trim the loudness `level` and the true peak `peak` (no trim)
+    /// ask for: the target's, held to the range and to the budget (a NaN
+    /// peak holds nothing), and the loop's own target that leaves.
+    fn budgeted(level: f64, peak: f64) -> (f64, f64) {
+        let wanted = LIMITER.target - level;
+        if !wanted.is_finite() {
+            return (LIMITER.rest, LIMITER.target);
+        }
+        let free = wanted.clamp(LIMITER.low, LIMITER.high);
+        let room = LIMITER.ceiling + LIMITER.budget - peak;
+        let aim = if room < free { room.max(LIMITER.low) } else { free };
+        (aim, LIMITER.target - (free - aim))
     }
 
     /// Where the glide has the trim at `frame`. A glide of no frames is a
@@ -216,17 +188,23 @@ impl Trim {
         let last = frame + QUANTUM as u64;
         if self.pending && self.at < last {
             self.pending = false;
+            self.late = false;
             let at = self.at.max(frame);
-            self.estimate = self.next_estimate;
-            self.window_early = self.next_early;
-            let (to, target) = Self::budgeted(self.estimate, self.next_peak);
+            self.level = self.next_level;
+            let (to, target) = Self::budgeted(self.level, self.next_peak);
             self.target = target;
             self.glide(at, to, self.next_glide);
-            self.window_from = at;
-            self.count = 0;
-            self.peak = 0.0;
-            self.measuring = self.estimate.is_finite();
-            self.measured = f64::NAN;
+        }
+        if self.late && !self.pending {
+            self.late = false;
+            self.level = self.late_level;
+            self.measured = true;
+            let (to, target) = Self::budgeted(self.level, self.late_peak);
+            self.target = target;
+            let now = self.at_frame(frame);
+            // (Rounded up, so the glide is never faster than `rate`.)
+            let frames = math::ceil((to - now).abs() / LIMITER.rate * self.rate) as u64;
+            self.glide(frame, to, frames);
         }
         // Still: one gain for the block. Moving: a pow at each end, and
         // the frames between them by a step that multiplies (the glide is
@@ -247,78 +225,17 @@ impl Trim {
         }
     }
 
-    /// After the block from `frame`: its loudest sample before the limiter
-    /// (`peak`), and the meter, whose newest 400 ms block (`momentary`, a
-    /// mean square) is read when its `hops` move. `lanes` is 1 for a mono
-    /// render. At the window's end, the one correction.
-    pub fn observe(&mut self, frame: u64, peak: f32, hops: u64, momentary: f64, lanes: usize) {
-        if !self.measuring {
-            self.hops = hops;
-            return;
-        }
-        let g = math::pow(10.0, self.db / 20.0) as f32;
-        if g > 0.0 {
-            self.peak = self.peak.max(peak / g);
-        }
-        // A block of the meter's that lies whole in the window.
-        let block = math::round(0.4 * self.rate) as u64;
-        if hops != self.hops && frame + QUANTUM as u64 >= self.window_from + block && self.count < BLOCKS {
-            let speakers = if lanes == 1 { 2.0 } else { 1.0 };
-            let z = momentary * speakers / f64::from(g * g);
-            if let Some(e) = self.energies.get_mut(self.count) {
-                *e = z as f32;
-            }
-            self.count += 1;
-        }
-        self.hops = hops;
-        if frame + QUANTUM as u64 >= self.window_from + self.frame(LIMITER.window) {
-            self.correct(frame + QUANTUM as u64);
-        }
-    }
-
-    /// The window's level, gated, and the trim it asks for, glided to at
-    /// `rate` dB a second from `frame`.
-    fn correct(&mut self, frame: u64) {
-        self.measuring = false;
-        let blocks = self.energies.get(..self.count).unwrap_or(&[]);
-        let mean = |floor: f64| {
-            let (mut sum, mut n) = (0.0, 0u32);
-            for &z in blocks {
-                if lufs(f64::from(z)) > floor {
-                    sum += f64::from(z);
-                    n += 1;
-                }
-            }
-            if n > 0 { sum / f64::from(n) } else { 0.0 }
-        };
-        let first = mean(GATE);
-        let level = lufs(mean(lufs(first) + RELATIVE));
-        self.measured = level;
-        if !level.is_finite() {
-            return;
-        }
-        // The whole loop's level, read from its window.
-        let whole = level - self.window_early;
-        let peak = if self.peak > 0.0 { 20.0 * math::log10(f64::from(self.peak)) } else { f64::NAN };
-        let (aim, target) = Self::budgeted(whole, peak);
-        self.target = target;
-        let now = self.at_frame(frame);
-        // (Rounded up, so the glide is never faster than `rate`.)
-        let frames = math::ceil((aim - now).abs() / LIMITER.rate * self.rate) as u64;
-        self.glide(frame, aim, frames);
-    }
-
     /// A reading by number (`TRIM_DB` and the rest), in dB or LUFS; NaN
-    /// for none: the trim now, the loop's estimate (LUFS at no trim), its
-    /// window measured (the same, NaN until the correction), the trim it
-    /// is gliding to, and the loop's own target (LUFS: the target, or
+    /// for none: the trim now; the level it reads (LUFS at no trim); that
+    /// level if a render ahead measured it (NaN if it is the notes'); the
+    /// trim it glides to; and the loop's own target (LUFS: the target, or
     /// lower where the budget holds the trim back).
     #[must_use]
     pub fn read(&self, which: u32) -> f64 {
         match which {
             TRIM_DB => self.db,
-            TRIM_ESTIMATE => self.estimate,
-            TRIM_MEASURED => self.measured,
+            TRIM_LEVEL => self.level,
+            TRIM_MEASURED => if self.measured { self.level } else { f64::NAN },
             TRIM_AIM => self.to,
             TRIM_TARGET => self.target,
             _ => f64::NAN,
@@ -338,120 +255,85 @@ mod tests {
 
     const RATE: f64 = 48_000.0;
 
-    fn built() -> Box<Trim> {
-        let mut t = Box::new(Trim::new());
+    fn built() -> Trim {
+        let mut t = Trim::new();
         t.init(RATE);
         t
     }
 
-    fn db(g: f32) -> f64 {
-        20.0 * f64::from(g).log10()
-    }
-
-    /// Run `t` over `blocks` blocks from `from`, its meter reading a steady
-    /// `lufs` (at no trim: what it plays at is that plus the trim) with a
-    /// sample peak `peak_db` at no trim; the trim at each block's start.
-    fn play(t: &mut Trim, from: u64, blocks: u64, lufs: f64, peak_db: f64) -> Vec<f64> {
-        let hop = (RATE / 10.0).round() as u64;
-        let mut out = Vec::new();
+    /// The trim at each block's start, over `blocks` blocks from `from`.
+    fn play(t: &mut Trim, from: u64, blocks: u64) -> Vec<f64> {
         let mut g = [0.0f32; QUANTUM];
-        for b in 0..blocks {
-            let frame = from + b * QUANTUM as u64;
-            t.fill(frame, &mut g);
-            out.push(db(g[0]));
-            let gain = f64::from(g[QUANTUM - 1]);
-            let z = 10f64.powf((lufs + 0.691) / 10.0) * gain * gain;
-            let hops = (frame + QUANTUM as u64) / hop;
-            let peak = (10f64.powf(peak_db / 20.0) * gain) as f32;
-            t.observe(frame, peak, hops, z, 2);
-        }
-        out
+        (0..blocks)
+            .map(|b| {
+                t.fill(from + b * QUANTUM as u64, &mut g);
+                20.0 * f64::from(g[0]).log10()
+            })
+            .collect()
     }
 
     #[test]
     fn at_rest_until_a_loop_arrives() {
         let mut t = built();
-        let got = play(&mut t, 0, 10, -30.0, -20.0);
-        assert!(got.iter().all(|&d| (d - LIMITER.rest).abs() < 1e-6));
-        assert!(t.read(TRIM_ESTIMATE).is_nan());
+        assert!(play(&mut t, 0, 10).iter().all(|&d| (d - LIMITER.rest).abs() < 1e-6));
+        assert!(t.read(TRIM_LEVEL).is_nan());
     }
 
     #[test]
     fn a_loop_takes_its_trim_on_its_first_step() {
         let mut t = built();
-        t.set_loop(-24.0, 0.5, 0.0);
-        let got = play(&mut t, 0, 400, -24.0, -20.0);
+        let level = LIMITER.target - 10.0;
+        t.set_loop(level, false, 0.5, 0.0);
+        let got = play(&mut t, 0, 400);
         let start = (0.5 * RATE / QUANTUM as f64).ceil() as usize;
         assert!((got[start - 1] - LIMITER.rest).abs() < 1e-6, "before its first step: {}", got[start - 1]);
         assert!((got[start + 1] - 10.0).abs() < 1e-4, "after it: {}", got[start + 1]);
         assert!((t.read(TRIM_TARGET) - LIMITER.target).abs() < 1e-9);
+        assert!(t.read(TRIM_MEASURED).is_nan());
     }
 
     #[test]
     fn a_change_glides_straight_in_db() {
         let mut t = built();
-        t.set_loop(-24.0, 0.0, 0.0);
-        play(&mut t, 0, 10, -24.0, -20.0);
-        t.set_loop(-20.0, 10.0 * QUANTUM as f64 / RATE, 2.0);
-        let got = play(&mut t, 10 * QUANTUM as u64, 1000, -20.0, -20.0);
+        t.set_loop(LIMITER.target - 10.0, false, 0.0, 0.0);
+        play(&mut t, 0, 10);
+        t.set_loop(LIMITER.target - 6.0, true, 10.0 * QUANTUM as f64 / RATE, 2.0);
+        let got = play(&mut t, 10 * QUANTUM as u64, 1000);
         let per_block = 4.0 * QUANTUM as f64 / (2.0 * RATE);
         for w in got.windows(2).take(740) {
             assert!(w[1] <= w[0] + 1e-9 && w[0] - w[1] <= per_block + 1e-6, "{} to {}", w[0], w[1]);
         }
         assert!((got[999] - 6.0).abs() < 1e-4, "it ends at 6 dB: {}", got[999]);
+        assert!((t.read(TRIM_MEASURED) - (LIMITER.target - 6.0)).abs() < 1e-9);
     }
 
     #[test]
-    fn the_window_corrects_once_at_half_a_db_a_second() {
+    fn a_late_level_glides_once_at_the_rate() {
         let mut t = built();
-        // The notes said -24; the loop plays at -27.
-        t.set_loop(-24.0, 0.0, 0.0);
-        let seconds = LIMITER.window + 20.0;
-        let blocks = (seconds * RATE / QUANTUM as f64) as u64;
-        let got = play(&mut t, 0, blocks, -27.0, -20.0);
-        assert!((t.read(TRIM_MEASURED) + 27.0).abs() < 0.01, "measured {}", t.read(TRIM_MEASURED));
+        t.set_loop(LIMITER.target - 10.0, false, 0.0, 0.0);
+        play(&mut t, 0, 10);
+        // Measured 3 dB softer than its notes said.
+        t.set_late(LIMITER.target - 13.0, f64::NAN);
+        let blocks = (8.0 * RATE / QUANTUM as f64) as u64;
+        let got = play(&mut t, 10 * QUANTUM as u64, blocks);
         // Over each second (a block's step is near the gain's f32 grain).
         let second = (RATE / QUANTUM as f64) as usize;
         let fastest = got.windows(second + 1).map(|w| (w[second] - w[0]).abs()).fold(0.0, f64::max) * RATE / (second * QUANTUM) as f64;
         assert!(fastest <= LIMITER.rate + 1e-6, "{fastest} dB a second");
         assert!((got[got.len() - 1] - 13.0).abs() < 1e-3, "it ends at 13 dB: {}", got[got.len() - 1]);
-        // Once corrected, it holds.
-        let held = play(&mut t, blocks * QUANTUM as u64, 1000, -35.0, -20.0);
-        assert!(held.iter().all(|&d| (d - 13.0).abs() < 1e-3));
     }
 
     #[test]
-    fn the_budget_holds_the_loudest_peak() {
+    fn the_budget_holds_the_peak() {
         let mut t = built();
-        // A peak 4 dB under the loudness's +16: at -14 it would reach
-        // +3 dBTP, a dB over the budget's reach.
-        t.set_loop(-24.0, 0.0, 0.0);
-        let blocks = ((LIMITER.window + 30.0) * RATE / QUANTUM as f64) as u64;
-        let got = play(&mut t, 0, blocks, -24.0, -7.0);
-        let want = LIMITER.ceiling + LIMITER.budget + 7.0;
-        assert!((got[got.len() - 1] - want).abs() < 1e-3, "{} against {want}", got[got.len() - 1]);
-        assert!((t.read(TRIM_TARGET) - (LIMITER.target - (10.0 - want))).abs() < 1e-6);
-    }
-
-    #[test]
-    fn a_late_floor_is_read_against_the_whole() {
-        let mut t = built();
-        // The window plays 3 dB under the whole loop, by its notes; the
-        // loop plays as its notes say.
-        t.set_early(-3.0);
-        t.set_loop(-24.0, 0.0, 0.0);
-        let blocks = ((LIMITER.window + 30.0) * RATE / QUANTUM as f64) as u64;
-        let got = play(&mut t, 0, blocks, -27.0, -20.0);
-        assert!((got[got.len() - 1] - 10.0).abs() < 1e-3, "{}", got[got.len() - 1]);
-    }
-
-    #[test]
-    fn a_peak_by_the_notes_holds_the_trim_at_load() {
-        let mut t = built();
-        t.set_peak(-6.0);
-        t.set_loop(-24.0, 0.0, 0.0);
-        let got = play(&mut t, 0, 10, -24.0, -20.0);
-        let want = LIMITER.ceiling + LIMITER.budget + 6.0;
-        assert!((got[5] - want).abs() < 1e-4, "{} against {want}", got[5]);
+        // A peak 6 dB under the level's +20: at the target it would reach
+        // the ceiling plus budget plus 1.
+        let level = LIMITER.target - 10.0;
+        let peak = LIMITER.ceiling + LIMITER.budget + 1.0 - 10.0;
+        t.set_peak(peak);
+        t.set_loop(level, true, 0.0, 0.0);
+        let got = play(&mut t, 0, 10);
+        assert!((got[5] - 9.0).abs() < 1e-4, "{}", got[5]);
+        assert!((t.read(TRIM_TARGET) - (LIMITER.target - 1.0)).abs() < 1e-9);
     }
 }

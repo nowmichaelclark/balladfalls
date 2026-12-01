@@ -22,5 +22,3 @@ The notes here now:
   toasts and the screen-reader lines fit together.
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
-- `124-trim.md`: why item 124b's trim stops at its checks, with the
-  numbers, and the two decisions it needs.

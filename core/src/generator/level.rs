@@ -115,8 +115,9 @@ pub struct Level {
     /// In LUFS, as the master's meter reads it with no trim (a mono render
     /// as two speakers hear it); NaN for a loop with no notes.
     pub level: f64,
-    /// What the trim's window plays against it, in dB: 0, or less where a
-    /// late floor leaves the window without its drums or its bass.
+    /// What a render ahead's first seconds (`[loudness trim] ahead`) play
+    /// against it, in dB: 0, or less where a late floor leaves them without
+    /// its drums or its bass.
     pub early: f64,
     /// Its true peak, in dBTP with no trim, with the margin.
     pub peak: f64,
@@ -138,7 +139,7 @@ pub fn estimate(spec: &Spec, base: &Render, settings: &Load) -> Level {
     // A late floor: the share of the window each of its parts plays.
     let early = settings.late.map_or(0.0, |late| {
         let step = 15.0 / spec.bpm;
-        let window = LIMITER.window;
+        let window = LIMITER.ahead;
         let share = |arrives: f64| {
             let from = arrives * step + 0.5 * late.fade;
             js::clamp((window - from) / window, 0.0, 1.0)

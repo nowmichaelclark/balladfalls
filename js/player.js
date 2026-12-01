@@ -38,6 +38,8 @@ import { render } from './gen.js';
 import { HeardSteps } from './heard.js';
 import { coreTrack } from './tracklen.js';
 import { LAYERS, askOf, picksAsk, pieceOf, loopBars } from './request.js';
+import { Levels } from './level.js';
+import { appBridge } from './app.js';
 
 // Other modules import these two from here.
 export { askOf, picksAsk };
@@ -165,8 +167,27 @@ export class PlayerEngine {
     this.taken = null;
     // The count of loops that the core started, for Diagnostics.
     this.loops = 0;
+    // The render ahead (item 124b): each loop's first seconds measured in a
+    // second core, for its trim (js/level.js).
+    this.levels = new Levels((seed, level, peak) => {
+      const c = this._core();
+      if (c && c.playMeasured) c.playMeasured(seed, level, peak);
+    }, { app: !!appBridge() });
     this._hooked = null;
     this._hook();
+  }
+
+  // Measure `spec`'s loop ahead, as the core that plays will play it.
+  _measure(spec) {
+    const c = this._core();
+    if (!c || !spec) return;
+    this.levels.measure(spec, {
+      wander: this.driftOn ? this.driftAmount : 0,
+      salt: this.wanderSalt,
+      rate: this.ctx.sampleRate,
+      layout: c.layout === 2 ? 2 : 1,
+      full: this.output.quality !== 'lite',
+    });
   }
 
   // Return the core's node if it is the one that plays, else null.
@@ -303,6 +324,7 @@ export class PlayerEngine {
       core.playChange(seed, askOf(spec), MOMENT.now, CHANGE_FADE);
       this.visualQueue = [];
     }
+    this._measure(spec);
     this._controls();
     return this.base;
   }
@@ -342,6 +364,7 @@ export class PlayerEngine {
     const core = this._core();
     if (!core || !this.playing) return;
     core.playArm(this._arm());
+    this._measure(this.armed);
   }
 
   start() {
@@ -374,6 +397,7 @@ export class PlayerEngine {
     }
     if (this.needs) {
       core.playLoad(this.spec.seed >>> 0, askOf(this.spec), 0, this.needs === 'resumed');
+      this._measure(this.spec);
       this.taken = null;
       this.visualQueue = [];
       // The track of a new loop counts from its first step. A load drops the
@@ -482,6 +506,7 @@ export class PlayerEngine {
         this.ownTag = number;
       } else if (kind === KIND.loop) {
         this.loops++;
+        this.levels.started(number);
         this.countFrom = 0;
         this.loopCount = 0;
         if (this.ownTag != null) {

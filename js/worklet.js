@@ -275,6 +275,9 @@ class DriftloomCore extends AudioWorkletProcessor {
       case 'playVolume':
         if (core) core.dl_play_volume(m.volume);
         return;
+      case 'playMeasured':
+        if (core) core.dl_play_measured(m.seed >>> 0, m.level, m.peak);
+        return;
       case 'ping':
         // The worklet has taken every message before this one. The measure
         // harness waits for this before it renders.
@@ -288,8 +291,8 @@ class DriftloomCore extends AudioWorkletProcessor {
           reduction: core ? [core.dl_reduction(0), core.dl_reduction(1)] : [0, 0],
           // And the most each one has taken off since the last ping.
           deepest: core ? [core.dl_deepest(0), core.dl_deepest(1)] : [0, 0],
-          // The loop's level (item 124b): the trim now, the loop's level by
-          // its notes and its first minute measured (LUFS at no trim), the
+          // The loop's level (item 124b): the trim now, the level it reads
+          // (LUFS at no trim), that level if a render ahead measured it, the
           // trim it glides to and the loop's own target; then the meter on
           // what leaves the limiter (momentary, short-term, integrated,
           // true peak). Diagnostics shows them (item 124c).

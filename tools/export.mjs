@@ -703,7 +703,7 @@ function bpmOf(seed) {
 
 // Corpus loops of a minute: bytes a second, mono and stereo.
 function sizes() {
-  console.log(`\nexport: the sizes, ${SIZES} corpus loops of a minute (44.1 kHz, 16-bit, full quality)`);
+  console.log(`\nexport: the sizes, ${SIZES} corpus loops of a minute (48 kHz, 24-bit, full quality, at the export's level)`);
   let s = 20261009;
   const next = () => {
     s = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0;
@@ -728,7 +728,7 @@ function sizes() {
     const name = layout === 2 ? 'stereo' : 'mono';
     const small = PLANNED_SMALL ? PLANNED_SMALL[layout] : null;
     if (small) console.log(`  ${name}: Small (Opus, a constant ${layout === 2 ? 96 : 64} kbit/s) takes ${small} bytes a second: the median lossless file is ${(med(all[layout]) / small).toFixed(1)} times that, the largest ${(most[layout] / small).toFixed(1)} times`);
-    console.log(`  ${name}: median ${Math.round(med(all[layout]))} bytes a second, the most ${Math.round(most[layout])} (js/export.js plans ${PLANNED ? PLANNED[layout] : '?'}; a WAV is ${RATE * 2 * layout})`);
+    console.log(`  ${name}: median ${Math.round(med(all[layout]))} bytes a second, the most ${Math.round(most[layout])} (js/export.js plans ${PLANNED ? PLANNED[layout] : '?'}; a WAV is ${RATE * 3 * layout})`);
     if (PLANNED && most[layout] > PLANNED[layout]) fail(`${name}: a loop took ${Math.round(most[layout])} bytes a second, more than the ${PLANNED[layout]} js/export.js plans`);
   }
 }

@@ -65,10 +65,10 @@ const MEMORY_SECONDS = 600;
 const MEMORY_BYTES = 160 * 1024 * 1024;
 // The bytes a second of FLAC takes, for the size shown and the space
 // checked, by lanes: the most any of 24 corpus loops of a minute took
-// (tools/export.mjs --sizes, 44.1 kHz 16-bit at full quality: 27,688 mono
-// and 47,662 stereo, the medians 18,212 and 32,505), with a
+// (tools/export.mjs --sizes, 48 kHz 24-bit at -14 LUFS, item 124c: 74,693
+// mono and 136,717 stereo, the medians 54,924 and 100,617), with a
 // third more. And the margin the free space must hold beyond it.
-const BYTES_PER_SECOND = { 1: 36000, 2: 64000 };
+const BYTES_PER_SECOND = { 1: 100000, 2: 182000 };
 // And of WAV, exactly: 48 kHz, 24-bit (its header is in TRACK_EXTRA's room).
 const WAV_BYTES_PER_SECOND = { 1: 144000, 2: 288000 };
 // And of Small's Opus, by lanes: its bit rates (js/export-opus.js: 64 and 96

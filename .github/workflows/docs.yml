@@ -5,6 +5,8 @@
 # The same script fails on a pointer into docs/ or design/ that is gone
 # (docs/archived.txt), and on a skill in .claude/skills/ with a bad
 # frontmatter, a size over its limit, or a path that does not exist.
+# The second job is fast too: sw.js lists every file that the app loads
+# (tools/sw-files.mjs), because the Android APK bundles exactly that list.
 name: docs
 
 on:
@@ -25,3 +27,13 @@ jobs:
         with:
           node-version: 22
       - run: node tools/check-docs.mjs
+
+  sw-files:
+    name: sw.js lists every file that the app loads
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/sw-files.mjs

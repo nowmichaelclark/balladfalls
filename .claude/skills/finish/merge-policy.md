@@ -50,3 +50,35 @@ Mikey decides this section.
   `gh api repos/<owner>/<repo>/compare/<green>...<head> --jq '.files[].filename'`:
   merge only if each file it lists is docs (`*.md`, `docs/`). The `docs`
   workflow on the last commit must still be green.
+- (Mikey, 2026-12-01, the lessons of the `/cycle start` run) **Mikey's
+  exceptions.** Mikey can make an exception to this policy, for example
+  "Merge now" while a check is red or not finished. Then the session that
+  he told carries it out itself. It writes a PR comment with his words and
+  the date. A `/cycle start` conductor does not pass the exception on to
+  another session. That session's permission check refuses an approval
+  that comes from another session, because the message is not from the
+  user (PR #50). The conductor merges the PR itself.
+- (Mikey, 2026-12-01, the same lessons) **Re-run a failed job only for a
+  named cause.** Read its log first. Re-run it once only for a cause that you
+  can name. That is a network or runner fault (for example, Maven did not
+  serve a plugin), or a known noisy check below. Say the cause in a PR comment.
+  Never re-run the same failure twice. A failure with no named cause is a
+  bug: find it and fix it. Item 124b re-ran a red `android` job as
+  "flaky". But two new `js/` files were missing from `sw.js`, and the APK
+  got a 404. Now `tools/sw-files.mjs` checks it.
+
+## Known noisy checks
+
+A check here can fail on a correct change. Re-run it once when its log
+shows the pattern below. If it fails again, it is a real failure.
+
+- **The render ahead on Lite** (`android`, the job "the core plays natively
+  on the emulator's audio"): `d_theRenderAheadLeavesTheAudioThreadAsItWas`
+  in `android/app/src/androidTest/kotlin/app/loops/NativeCoreTest.kt`.
+  Its limit on the mean share is 5%. It failed on K2's PR (+5.1%) and on
+  the 1.1 release PR (+5.5%), with 0 underruns both times. The re-runs
+  passed. Re-run it once when the mean share is a few percent over and
+  there are no underruns. Item K3 in `docs/QUEUE.md` finds out if the
+  limit is inside the emulator's noise.
+- **CI's timings:** the two timing checks of `docs/QUEUE.md`, "Known
+  issues" ("CI's timings"). Re-run them once.

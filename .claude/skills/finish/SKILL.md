@@ -42,6 +42,11 @@ description: Use at the end of every queue item, before the final summary. Runs 
    A session that ends its turn with nothing running in the background
    does not wake again. Do not write your own wait loop on `pgrep -f`
    (`/cycle`, "Rules of every session").
+   **Re-run a red job once at most.** First read its log and name the
+   cause (the merge policy, "Re-run a failed job only for a named cause").
+   **A comment from `cloudflare-workers-and-pages[bot]`** only gives the
+   preview's address. Do not read anything for it. Answer in one line,
+   "Cloudflare's preview, nothing to do", and go on.
 8. If a check cannot be met, or a decision is needed, stop. Leave a note in
    `docs/notes/<item>-<name>.md` and say so in the PR. If something needs
    Mikey's ears, phone or accounts, add one line to

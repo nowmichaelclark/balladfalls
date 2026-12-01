@@ -20,7 +20,8 @@
 #                                 against straight renders, and its sizes)
 #   tools/gate.sh level           the export's level (item 124c, tools/export.mjs --level 10;
 #                                 needs ffmpeg)
-#   tools/gate.sh docs            the live docs' sizes
+#   tools/gate.sh docs            the live docs' sizes, and that sw.js
+#                                 lists every file that the app loads
 #
 # What is not here runs nightly (.github/workflows/nightly.yml) and never
 # holds a merge: every target's golden renders, Endless for 24 hours,
@@ -79,6 +80,7 @@ baseline() {
 
 docs() {
   node tools/check-docs.mjs
+  node tools/sw-files.mjs
 }
 
 flac_part() {

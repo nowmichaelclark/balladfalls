@@ -1020,7 +1020,7 @@ mod tests {
                 assert!(d.abs() < 0.15, "{hz} Hz at {rate} Hz: {d:+.2} dB against 48 kHz");
             }
         }
-        assert!(block_lag(REFERENCE_RATE) == 0.0);
+        assert_eq!(block_lag(REFERENCE_RATE).to_bits(), 0);
     }
 
     #[test]

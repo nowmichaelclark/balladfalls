@@ -231,6 +231,12 @@ impl Bridge {
         engine.send(&command)
     }
 
+    /// Answers made elsewhere (the render ahead's, `ahead::take`), posted
+    /// with the next batch.
+    pub fn reply(&mut self, answers: Vec<String>) {
+        self.replies.extend(answers);
+    }
+
     /// A page's player begins (the worklet's constructor): what is waiting
     /// from the last is dropped, and the refusals counted from nothing.
     pub fn begin(&mut self) {
@@ -368,7 +374,7 @@ impl Bridge {
                 #[allow(clippy::cast_precision_loss, reason = "numbers and steps, far below 2^53")]
                 events.extend_from_slice(&[time, f64::from(kind), number as f64, step as f64]);
             }
-            Out::Pong { epoch: e, id, tally, position, busy, reduction, deepest } => {
+            Out::Pong { epoch: e, id, tally, position, busy, reduction, deepest, loudness } => {
                 if f64::from(e) < epoch {
                     return;
                 }
@@ -383,7 +389,13 @@ impl Bridge {
                 number(&mut s, f64::from(deepest[0]));
                 s.push(',');
                 number(&mut s, f64::from(deepest[1]));
-                s.push(']');
+                // The loop's level, for Diagnostics (queue items 124b to
+                // 124d): `{ trim: [5], meter: [4] }`, as the worklet's.
+                s.push_str("],\"loudness\":{\"trim\":");
+                numbers(&mut s, &loudness[..5]);
+                s.push_str(",\"meter\":");
+                numbers(&mut s, &loudness[5..]);
+                s.push('}');
                 player_of(&mut s, &position);
                 s.push('}');
                 replies.push(s);
@@ -786,6 +798,10 @@ mod tests {
         assert_eq!(pong.len(), 1);
         assert_eq!(pong[0].get("id").num(), 7.0);
         assert_eq!(pong[0].get("player").get("state").num(), 3.0);
+        // The loop's level for Diagnostics: the trim's five, the meter's four.
+        let loudness = pong[0].get("loudness");
+        assert_eq!((loudness.get("trim").items().len(), loudness.get("meter").items().len()), (5, 4));
+        assert!(loudness.get("trim").at(4).num().is_finite() && loudness.get("meter").at(2).num().is_finite(), "{loudness:?}");
         assert_eq!(bridge.refused, 0);
     }
 

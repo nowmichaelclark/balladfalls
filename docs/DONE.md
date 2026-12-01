@@ -181,3 +181,14 @@ repository.
   job). No ear test (Mikey). Louder than live in an export: corpus
   20261009 #3 at 0:20 (-14.0 against -16.8 live), #4 at 0:30 (-14.0
   against -17.9).
+- balladfalls #50, item 124d: the Android app measures each loop's level
+  (v231; preview
+  <https://claude-124d-android-level-a75a4f-driftloom.nowmichaelclark.workers.dev>).
+  A second core in the native engine (`android/native/src/ahead.rs`)
+  plays each loop's first seconds with the trim off on a background
+  thread, and the page sends the reading to the core that plays, as on
+  the web. It reads what `dlrender --ahead` reads, to three decimals
+  (six loops, CI's emulator). The thread rests between bursts, so the
+  audio thread's mean time rose 4% at most on the emulator. Diagnostics
+  in the app shows the loop's level. No ear test (Mikey). Item 124 is
+  done.

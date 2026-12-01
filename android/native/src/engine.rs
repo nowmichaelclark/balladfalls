@@ -221,7 +221,10 @@ pub enum Out {
     /// jump begins; `Engine::grid`).
     Event { epoch: u32, time: f64, kind: u8, number: u64, step: u64, grid: Option<u8> },
     /// The answer to a ping.
-    Pong { epoch: u32, id: f64, tally: Tally, position: Position, busy: u32, reduction: [f32; 2], deepest: [f32; 2] },
+    /// `loudness`: the loop's trim (`trim::TRIM_DB` to `TRIM_TARGET`) and
+    /// the meter (`meter::MOMENTARY_LUFS` to `TRUE_PEAK_DB`), as the
+    /// worklet's pong says them for Diagnostics.
+    Pong { epoch: u32, id: f64, tally: Tally, position: Position, busy: u32, reduction: [f32; 2], deepest: [f32; 2], loudness: [f64; 9] },
     /// The answer to a probe: its numbers and words in the probe slot
     /// (`Engine::probe`).
     Probe { epoch: u32, id: f64 },
@@ -504,13 +507,13 @@ struct Inner {
 /// when the library is: a new engine copies them into its own memory, so
 /// making one never builds megabytes on a stack (`core/src/capi.rs` does the
 /// same). Both are all zero bytes, so they cost the library's file nothing.
-struct Template<T>(T);
+pub(crate) struct Template<T>(pub(crate) T);
 
 // SAFETY: never written: only ever copied from.
 unsafe impl<T> Sync for Template<T> {}
 
-static CORE: Template<Core> = Template(Core::new());
-static PLAYER: Template<Player> = Template(Player::new());
+pub(crate) static CORE: Template<Core> = Template(Core::new());
+pub(crate) static PLAYER: Template<Player> = Template(Player::new());
 
 /// A core and its player, the queues to them and back, and what they report.
 pub struct Engine {
@@ -1060,6 +1063,10 @@ impl Engine {
             Command::Ping(id) => {
                 let reduction = [core.reduction(0), core.reduction(1)];
                 let deepest = [core.deepest(0), core.deepest(1)];
+                let mut loudness = [0.0; 9];
+                for (k, x) in (0..5).map(|k| core.trim(k)).chain((0..4).map(|k| core.meter(k))).enumerate() {
+                    loudness[k] = x;
+                }
                 let out = Out::Pong {
                     epoch: *epoch,
                     id,
@@ -1068,6 +1075,7 @@ impl Engine {
                     busy: u32::try_from(core.busy()).unwrap_or(u32::MAX),
                     reduction,
                     deepest,
+                    loudness,
                 };
                 // SAFETY: the one writer of the queue back.
                 if !unsafe { self.out.push(out) } {

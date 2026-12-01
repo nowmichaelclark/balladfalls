@@ -34,6 +34,7 @@ on:
       - 'core/build.rs'
       - 'core/Cargo.*'
       - 'core/golden/seeds.hashes'
+      - 'core/examples/dlrender/**'
       - 'tools/rows.mjs'
   workflow_dispatch:
     inputs:
@@ -109,15 +110,19 @@ jobs:
 
       # The native crate on this machine: its queue, the engine's path held
       # to the golden loops and to the web's module (a stereo render at a
-      # device's 48 kHz, made by js/dlplayer.wasm in Node), and nothing
-      # allocated in the audio thread's call. Then clippy, pedantic, for an
-      # Android target and this one.
+      # device's 48 kHz, made by js/dlplayer.wasm in Node), the render
+      # ahead held to dlrender's readings (android/ahead-lines.sh, queue
+      # item 124d), and nothing allocated in the audio thread's call. Then
+      # clippy, pedantic, for an Android target and this one.
       - name: the native crate's tests and clippy
         working-directory: android/native
         run: |
           export DL_WASM_LINE="$(node ../../tools/player-wasm.mjs --seed 2693262067 --seconds 45 --rate 48000 --stereo)"
           echo "the web's line: $DL_WASM_LINE"
           echo "$DL_WASM_LINE" > "$RUNNER_TEMP/wasm-line.txt"
+          export DL_AHEAD_LINES="$(sh ../ahead-lines.sh)"
+          echo "dlrender's render ahead:"; echo "$DL_AHEAD_LINES" | grep -o 'seed=[0-9]* .*layout=[a-z]*\|ahead=.*'
+          echo "$DL_AHEAD_LINES" > "$RUNNER_TEMP/ahead-lines.txt"
           cargo test --locked
           cargo clippy --locked --all-targets -- -D warnings
           cargo clippy --locked --all-targets --target aarch64-linux-android -- -D warnings
@@ -125,7 +130,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wasm-line
-          path: ${{ runner.temp }}/wasm-line.txt
+          path: |
+            ${{ runner.temp }}/wasm-line.txt
+            ${{ runner.temp }}/ahead-lines.txt
           retention-days: 14
 
       # The run number is the version code, so each build installs over the
@@ -282,7 +289,7 @@ jobs:
 
       - name: the native tests
         run: |
-          WASM_LINE="$(cat wasm-line/wasm-line.txt)" sh android/emulator-native.sh \
+          WASM_LINE="$(cat wasm-line/wasm-line.txt)" AHEAD_LINES="$(cat wasm-line/ahead-lines.txt)" sh android/emulator-native.sh \
             "$(ls apk/*-x86_64-debug.apk)" "$(ls test-apk/*.apk)" "$GITHUB_STEP_SUMMARY"
 
   rows:

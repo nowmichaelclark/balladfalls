@@ -140,6 +140,35 @@ console.log('\nOn the music path (session 30g): callbacks in runs');
 bridge.hear([{ type: 'failed', message: 'the stream did not open' }]);
 check('a stream that can\'t open: the page hears it failed', host.failed === 'the stream did not open');
 
+console.log('\nThe render ahead (item 124d)');
+{
+  const { Levels } = await import('../js/level.js');
+  const sentTo = [];
+  const levels = new Levels((seed, level, peak) => sentTo.push({ seed, level, peak }), () => ctx.measurer());
+  const heardByHost = [];
+  const was = ctx.port.onmessage;
+  ctx.port.onmessage = (e) => heardByHost.push(e.data);
+  const n = bridge.sent.length;
+  levels.measure({ seed: 7 }, { wander: 1, salt: 3, rate: 48000, layout: 2, full: true });
+  await new Promise((r) => setTimeout(r, 0));
+  const asked = bridge.sent.slice(n).filter((m) => m.type === 'measure');
+  const job = asked[0] && asked[0].job;
+  check('a loop goes to the native core as a measure job, with no module', asked.length === 1 && job.seed === 7 && job.salt === 3 && job.rate === 48000 && job.layout === 2 && job.full === true && Number.isFinite(job.id) && !('bytes' in asked[0]), JSON.stringify(asked));
+  levels.measure({ seed: 8 }, { rate: 48000, layout: 2, full: false });
+  bridge.hear([{ type: 'measured', id: job.id + 100, seed: 7, level: -30, peak: -9, took: 5 }]);
+  check('an answer to another job is not this one\'s', sentTo.length === 0 && levels.busy);
+  bridge.hear([{ type: 'measured', id: job.id, seed: 7, level: -24.5, peak: -6.25, took: 900 }]);
+  check('its answer goes to the core that plays, not to CoreHost', sentTo.length === 1 && sentTo[0].seed === 7 && sentTo[0].level === -24.5 && sentTo[0].peak === -6.25 && heardByHost.length === 0, JSON.stringify({ sentTo, heardByHost }));
+  await new Promise((r) => setTimeout(r, 0));
+  const next = bridge.sent.slice(n).filter((m) => m.type === 'measure');
+  check('then the next loop waiting is asked', next.length === 2 && next[1].job.seed === 8 && next[1].job.full === false);
+  bridge.hear([{ type: 'unmeasured', id: next[1].job.id, seed: 8, message: 'no mix at that rate' }]);
+  check('a loop that could not be measured stays on its notes\' level, and the next is free to go', sentTo.length === 1 && !levels.busy && !levels.failed);
+  levels.started(7);
+  check('a loop measured is sent again when it starts', sentTo.length === 2 && sentTo[1].level === -24.5);
+  ctx.port.onmessage = was;
+}
+
 console.log('\nThe rest of the page');
 {
   let rang = 0;

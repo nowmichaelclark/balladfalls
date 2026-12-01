@@ -9,8 +9,12 @@
 // (the one that plays when the track ends) while this one plays. A loop the
 // core made itself is measured at its Loop event. The readings are kept by
 // seed, and sent again when that loop starts. A Worker that will not start
-// leaves every loop on its notes' level, as before. The Android app makes
-// none (js/player.js): its core is native.
+// leaves every loop on its notes' level, as before.
+//
+// In the Android app (item 124d) the core is native, and so is the second
+// core: the page's port is the native bridge's (js/native.js, `measurer`),
+// with no module to send. A job's answer names its job, and one that never
+// comes (a page gone in between) is given up after `GIVE_UP` ms.
 
 import { fetchCore } from './core.js';
 import { askOf } from './request.js';
@@ -18,11 +22,17 @@ import { askOf } from './request.js';
 // Readings kept, and jobs waiting at most (the oldest go first).
 const KEPT = 16;
 const WAITING = 2;
+// The longest a job's answer is waited for: Lite's minute on the slowest
+// phone, at the background's priority, with room to spare.
+const GIVE_UP = 180000;
 
 export class Levels {
   // `send(seed, level, peak)` hands a reading to the core that plays.
-  constructor(send) {
+  // `port`, if given, makes the second core's port in place of a Worker:
+  // the Android app's native one (js/native.js).
+  constructor(send, port = null) {
     this.send = send;
+    this.port = port;
     this.worker = null;
     this.failed = false;
     this.busy = false;
@@ -34,6 +44,9 @@ export class Levels {
     this.asked = new Set();
     this.current = null;
     this.sentBytes = false;
+    // The jobs' numbers, and the timer that gives up on the one being read.
+    this.id = 0;
+    this.timer = null;
     // For Diagnostics: the readings made and the last one's time.
     this.made = 0;
     this.took = null;
@@ -72,13 +85,16 @@ export class Levels {
     if (this.busy || !this.queue.length || this.failed) return;
     this.busy = true;
     const { key, job } = this.queue.shift();
-    this.current = key;
+    const id = ++this.id;
+    this.current = { key, id };
     try {
       const worker = await this._worker();
-      // The core's bytes go once: the Worker keeps its module.
-      const bytes = this.sentBytes ? null : await fetchCore();
+      // The core's bytes go once: the Worker keeps its module. The native
+      // core needs none.
+      const bytes = this.sentBytes || this.port ? null : await fetchCore();
       this.sentBytes = true;
-      worker.postMessage({ type: 'measure', bytes, job });
+      this.timer = setTimeout(() => this._receive({ type: 'lost', id }), GIVE_UP);
+      worker.postMessage({ type: 'measure', bytes, job: { ...job, id } });
     } catch (err) {
       this._fail(err);
     }
@@ -86,6 +102,12 @@ export class Levels {
 
   async _worker() {
     if (this.worker) return this.worker;
+    if (this.port) {
+      const port = this.port();
+      port.onmessage = (e) => this._receive(e.data);
+      this.worker = port;
+      return port;
+    }
     const address = new URL('./level-worker.js', import.meta.url).href;
     const worker = new Worker(address, { type: 'module' });
     worker.onmessage = (e) => this._receive(e.data);
@@ -98,8 +120,11 @@ export class Levels {
   }
 
   _receive(m) {
+    // An answer to a job given up on, or to another page's: not this one's.
+    if (!m || !this.current || (m.id !== undefined && m.id !== this.current.id)) return;
+    clearTimeout(this.timer);
     this.busy = false;
-    const key = this.current;
+    const { key } = this.current;
     this.current = null;
     this.asked.delete(key);
     if (m.type === 'measured' && Number.isFinite(m.level) && Number.isFinite(m.peak)) {
@@ -121,6 +146,7 @@ export class Levels {
     console.error(`level worker: ${(err && err.message) || err || 'would not start'}`);
     this.failed = true;
     this.busy = false;
+    clearTimeout(this.timer);
     this.queue = [];
     if (this.worker) this.worker.terminate();
     this.worker = null;

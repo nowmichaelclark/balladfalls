@@ -18,6 +18,8 @@
 #                                 the reference decoder (tools/flac.mjs; needs flac or ffmpeg), and
 #                                 the app's audio export (tools/export.mjs: its files decode and null
 #                                 against straight renders, and its sizes)
+#   tools/gate.sh level           the export's level (item 124c, tools/export.mjs --level 10;
+#                                 needs ffmpeg)
 #   tools/gate.sh docs            the live docs' sizes
 #
 # What is not here runs nightly (.github/workflows/nightly.yml) and never
@@ -84,6 +86,11 @@ flac_part() {
   node tools/export.mjs
 }
 
+# The export's level (item 124c): ffmpeg reads every file.
+level_part() {
+  node tools/export.mjs --level 10
+}
+
 case "${1:-all}" in
   core) core ;;
   sketch) sketch ;;
@@ -91,7 +98,8 @@ case "${1:-all}" in
   baseline) baseline "${2:-}" ;;
   docs) docs ;;
   flac) flac_part ;;
-  all) docs; core; sketch; node_part; flac_part; baseline ;;
-  *) echo "usage: tools/gate.sh [core | sketch | node | baseline [PARTS] | flac | docs]" >&2; exit 2 ;;
+  level) level_part ;;
+  all) docs; core; sketch; node_part; flac_part; level_part; baseline ;;
+  *) echo "usage: tools/gate.sh [core | sketch | node | baseline [PARTS] | flac | level | docs]" >&2; exit 2 ;;
 esac
 echo "gate: ${1:-all} passed"

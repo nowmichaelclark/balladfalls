@@ -168,3 +168,16 @@ repository.
   --check` holds item 124's checks. No ear test (Mikey). Loops that were
   quiet are much louder now: corpus 20261009 #2 tui-doask at 1:30 (+12 dB
   over 2 minutes against `main`), #0 gluith-vuisk at 0:30 (+4.4 dB).
+- balladfalls #48, item 124c: exports ready to upload (v230; preview
+  <https://claude-124c-export-driftloom.nowmichaelclark.workers.dev>).
+  FLAC and the new WAV are 48 kHz, 24-bit; Opus stays 48 kHz. Each file
+  is measured first (its first 30 minutes at most, then up to three
+  60 s passes for what the limiter takes off), then written with one
+  trim at -14 LUFS, true peak -1 dBTP. The export's limiter budget is
+  2 dB (Mikey: dynamics win), so 52 of 100 corpus loops reach -14 and
+  the punchiest land under it; the median is -14.5, about 3 dB louder
+  than live. Diagnostics shows the loop's level and the last export's.
+  `node tools/export.mjs --level 10` holds the checks (CI's `level`
+  job). No ear test (Mikey). Louder than live in an export: corpus
+  20261009 #3 at 0:20 (-14.0 against -16.8 live), #4 at 0:30 (-14.0
+  against -17.9).

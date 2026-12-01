@@ -90,7 +90,8 @@ These work, in a plain look. A Painter session can restyle any of them.
   wander) sits beside the Bars picker's ∞ and any. The Library's lists
   end in each loop's length.
 - **The Export view** (behind Share's export audio). There is a key for
-  each format: **flac** (lossless), **opus** (much smaller, for sharing)
+  each format: **flac** (lossless), **wav** (lossless, for video
+  editors), **opus** (much smaller, for sharing)
   and **midi**. Its length is the track's: the Track length view's time
   and fades. A loop that plays on opens the Track length view first.
   - A message comes before anything starts if there is not enough space.

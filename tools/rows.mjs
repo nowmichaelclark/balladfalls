@@ -301,6 +301,9 @@ const HOOK = `(() => {
   // tab takes the picker away (then the export writes there itself).
   R.exports = [];
   R.exportProgress = 0;
+  // Progress while the file is written (item 124c: the first pass reports
+  // progress too, with nothing written).
+  R.writeProgress = 0;
   const RealWorker = window.Worker;
   window.Worker = class extends RealWorker {
     constructor(url, options) {
@@ -308,7 +311,10 @@ const HOOK = `(() => {
       if (!String(url).includes('export-worker')) return;
       this.addEventListener('message', (e) => {
         const m = e.data;
-        if (m && m.type === 'progress') R.exportProgress++;
+        if (m && m.type === 'progress') {
+          R.exportProgress++;
+          if (m.phase !== 'measure') R.writeProgress++;
+        }
         else if (m) R.exports.push({ type: m.type, format: m.format, opus: m.opus, why: m.why, bytes: m.bytes, frames: m.frames, seconds: m.seconds, took: m.took, counts: m.counts, private: m.private });
       });
       const post = this.postMessage;
@@ -686,7 +692,7 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
   await share();
   await sleep(600);
   s = await sheet();
-  row('export audio: with a track length set, the export is as long as the track, and says so', s.asks === '' && /^1 min · flac ~\d+ MB, opus ~\d+ MB$/.test(s.about) && /^As long as the track: 1 min\./.test(s.hint), `${s.about}; ${s.hint}`);
+  row('export audio: with a track length set, the export is as long as the track, and says so', s.asks === '' && /^1 min · flac ~\d+ MB, wav ~\d+ MB, opus ~\d+ MB$/.test(s.about) && /^As long as the track: 1 min\./.test(s.hint), `${s.about}; ${s.hint}`);
 
   // A minute, both speeds.
   const speeds = {};
@@ -711,7 +717,7 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
     const pace = lite ? 'gentle' : 'fast';
     speeds[pace] = done && done.took ? done.seconds / done.took : 0;
     row(`export audio (${pace}): a minute to the file chosen, written as it went, a FLAC of the loop playing that ends where the core says, the music on and nothing late`,
-      done && done.type === 'done' && start.pace === pace && start.sink === 'handle' && file.size === done.bytes && si && si.rate === 44100 && si.bits === 16 && si.total === done.frames
+      done && done.type === 'done' && start.pace === pace && start.sink === 'handle' && file.size === done.bytes && si && si.rate === 48000 && si.bits === 24 && si.total === done.frames
       && done.seconds >= 60 && done.seconds < 60 + 30 && moved >= 2 && !done.counts.late && !done.counts.missed && !done.counts.dropped && s.done && meanwhile && nothingLate(line),
       `${done && done.type} ${done && done.why || ''}, ${file.size} of ${done && done.bytes} bytes, ${si && si.total} frames, ${done && done.seconds && done.seconds.toFixed(1)} s in ${done && done.took && done.took.toFixed(1)} s (${speeds[pace].toFixed(1)}x), ${moved} progress reports; ${start.pace} to ${start.sink}; ${s.done ? 'done shown' : 'no done'}; ${meanwhile ? 'playing' : 'not playing'}; ${s.saved}; ${line}`);
     await clickId('exportDoneBtn');
@@ -883,9 +889,11 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
   await trackTo(tev, 1800);
   await tshare();
   const n0 = (await tev(() => window.__rows.exports)).length;
+  const w0 = await tev(() => window.__rows.writeProgress);
   await tkey('lossless');
   t0 = Date.now();
-  while (Date.now() - t0 < 30000 && (await tev(() => window.__rows.exportProgress)) < 3) await sleep(250);
+  // Once it is writing: the first pass of half an hour comes first.
+  while (Date.now() - t0 < 600000 && (await tev(() => window.__rows.writeProgress)) - w0 < 3) await sleep(250);
   const used = await tev(async () => (await navigator.storage.estimate()).usage);
   await tcdp.send('Storage.overrideQuotaForOrigin', { origin, quotaSize: used + 256 * 1024 });
   t0 = Date.now();
@@ -932,9 +940,10 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
   await trackTo(tev, 3600);
   await tshare();
   const n2 = (await tev(() => window.__rows.exports)).length;
+  const w2 = await tev(() => window.__rows.writeProgress);
   await tkey('small');
   t0 = Date.now();
-  while (Date.now() - t0 < 30000 && (await tev(() => window.__rows.exportProgress)) < 6) await sleep(250);
+  while (Date.now() - t0 < 600000 && (await tev(() => window.__rows.writeProgress)) - w2 < 3) await sleep(250);
   const used2 = await tev(async () => (await navigator.storage.estimate()).usage);
   await tcdp.send('Storage.overrideQuotaForOrigin', { origin, quotaSize: used2 + 128 * 1024 });
   t0 = Date.now();
@@ -995,7 +1004,7 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
     go: !document.querySelector('[data-format="lossless"]').disabled,
     about: document.getElementById('exportAbout').textContent,
   }));
-  row('export audio: where the browser has no Opus encoder, Small is not offered and Lossless still is', seen.lossless && !seen.small && seen.go && /^$|^[^·]+ · flac ~\d+ MB$/.test(seen.about) && bareBad.length === 0, `${JSON.stringify(seen)} ${bareBad.join('; ')}`);
+  row('export audio: where the browser has no Opus encoder, Small is not offered and Lossless still is', seen.lossless && !seen.small && seen.go && /^$|^[^·]+ · flac ~\d+ MB, wav ~\d+ MB$/.test(seen.about) && bareBad.length === 0, `${JSON.stringify(seen)} ${bareBad.join('; ')}`);
   await bare.close();
 }
 
@@ -1682,7 +1691,7 @@ async function main() {
       // The format keys (the loop or album keys above them are an
       // album's: the album rows hold them).
       const keys = await ev(() => [...document.querySelectorAll('#exportChoose button')].filter((b) => !b.hidden && !b.closest('#exportScope')).map((b) => b.textContent.trim()).join());
-      row('share: album from seed and export audio open their views; Export is a key a format, export midi among them', seed && back && /^flac,(opus,)?midi$/.test(keys), `seed ${seed}, back ${back}, ${keys}`);
+      row('share: album from seed and export audio open their views; Export is a key a format, export midi among them', seed && back && /^flac,wav,(opus,)?midi$/.test(keys), `seed ${seed}, back ${back}, ${keys}`);
     }
     // Export MIDI and a share code.
     await clickId('exportMidi');
@@ -1962,8 +1971,8 @@ async function albumExportRows(browser) {
     asked && zipDone && zipDone.type === 'zip-done' && entries && entries.length === 4 && facts.every((f, i) => f.name === want[i] && f.good && f.method === 0) && starts.length === 4 && starts.every((x) => x.sink === 'handle' && x.entry) && /^Saved Rainy Export\.zip · /.test(s.saved),
     `${zipDone && zipDone.type} ${zipDone && zipDone.why || ''}; ${facts.map((f) => `${f.name}${f.good ? '' : ' (bad)'}`).join(' | ')} ${why}; ${s.saved}`);
   row('album export: each FLAC tagged (title, album, track N/4, the app, the day, its code) with its cover (a 600 px JPEG), STREAMINFO first and whole; the fourth as long as asked',
-    facts.length === 4 && facts.every((f, i) => tagOk(f, i) && f.si && f.si.total > 0 && f.tags.blocks[0] === 0) && facts.every((f) => f.si.total / 44100 >= 8 && f.si.total / 44100 < 8 + 13),
-    facts.map((f) => `${f.name}: ${f.tags && f.tags.comments.filter((c) => !c.startsWith('COMMENT')).join(',')} ${f.tags && f.tags.picture ? `${f.tags.picture.width}px` : 'no picture'} ${f.si ? (f.si.total / 44100).toFixed(1) : '?'} s`).join(' | '));
+    facts.length === 4 && facts.every((f, i) => tagOk(f, i) && f.si && f.si.total > 0 && f.tags.blocks[0] === 0) && facts.every((f) => f.si.total / 48000 >= 8 && f.si.total / 48000 < 8 + 13),
+    facts.map((f) => `${f.name}: ${f.tags && f.tags.comments.filter((c) => !c.startsWith('COMMENT')).join(',')} ${f.tags && f.tags.picture ? `${f.tags.picture.width}px` : 'no picture'} ${f.si ? (f.si.total / 48000).toFixed(1) : '?'} s`).join(' | '));
   row('album export: while the album exported, the music played on and nothing was late', meanwhile && late, `${meanwhile} ${late}`);
   await press('#exportDoneBtn');
 

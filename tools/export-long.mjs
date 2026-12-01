@@ -60,10 +60,14 @@ const LENGTH = Number(flag('--length', 10800));
 const BURN = Number(flag('--burn', 1700));
 const LITE = flag('--lite', 'on') !== 'off';
 const SMALL = flag('--format', 'lossless') === 'small';
-const RATE = SMALL ? 48000 : 44100;
+const RATE = 48000;
 const PORT = Number(flag('--port', 8772));
 const KEEP = flag('--keep', null);
 const EVERY = 30000;
+// The job as the file was written: with the level and the peak its first
+// pass found (the Worker's `done`, item 124c), so the straight render plays
+// at the same trim.
+const withLevel = (job, done) => (done && done.level ? { ...job, level: done.level.level, peak: done.level.peak } : job);
 const ALBUM = Number(flag('--album', 0));
 const BOX = flag('--box', 'zip') === 'files' ? 'files' : 'zip';
 
@@ -183,7 +187,7 @@ async function albumFiles({ page, end, out, downloads, check, each }) {
     const file = s && path.join(dir, s.name);
     if (!s || !d || !fs.existsSync(file)) continue;
     const job = path.join(out, `track${i + 1}.json`);
-    fs.writeFileSync(job, JSON.stringify({ job: s.job, stop: d.stop, fade: d.fade, frames: d.frames }));
+    fs.writeFileSync(job, JSON.stringify({ job: withLevel(s.job, d), stop: d.stop, fade: d.fade, frames: d.frames }));
     const r = spawnSync('node', [path.join(ROOT, 'tools', 'export.mjs'), '--file', file, '--job', job], { encoding: 'utf8' });
     if (r.status === 0) held++;
     else console.log(r.stdout.trim().split('\n').slice(-3).join('\n'));
@@ -334,7 +338,7 @@ async function main() {
       const file = path.join(out, SMALL ? 'export.opus' : 'export.flac');
       await d.saveAs(file);
       const job = path.join(out, 'export.json');
-      fs.writeFileSync(job, JSON.stringify({ job: start.job, stop: end.stop, fade: end.fade, frames: end.frames }));
+      fs.writeFileSync(job, JSON.stringify({ job: withLevel(start.job, end), stop: end.stop, fade: end.fade, frames: end.frames }));
       check('the download is the file the Worker wrote', fs.statSync(file).size === end.bytes, `${fs.statSync(file).size} bytes`);
       const r = spawnSync('node', [path.join(ROOT, 'tools', 'export.mjs'), '--file', file, '--job', job], { stdio: 'inherit' });
       check(SMALL ? 'the file decodes with no warning, holds the frames the Worker rendered, and is the straight render within the coding error (tools/export.mjs --file)' : 'the file decodes and nulls against a straight render (tools/export.mjs --file)', r.status === 0);

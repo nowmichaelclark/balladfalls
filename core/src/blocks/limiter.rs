@@ -80,6 +80,12 @@ pub struct Loudness {
     pub open_most: f64,
     pub ahead_margin: f64,
     pub rate: f64,
+    /// An export's level (`[loudness export]`, queue item 124c): the level
+    /// a file plays at, in LUFS, and the most the limiter may take off its
+    /// loudest peak, in dB. A file is measured whole first, so it has one
+    /// exact trim, and no held budget.
+    pub export_target: f64,
+    pub export_budget: f64,
 }
 
 /// A loop's level from its notes (`[loudness estimate]`,

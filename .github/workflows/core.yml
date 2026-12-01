@@ -26,6 +26,9 @@
 #             decode and null against straight renders, and its sizes; and
 #             (item 121) an album of four as one zip and a file a track, its
 #             tags and covers read back by ffprobe, the zip by unzip
+#   level     the export's level (item 124c, `tools/export.mjs --level 10`):
+#             ten corpus loops in FLAC and WAV, mono, an album and 20
+#             minutes, read by ffmpeg against -14 LUFS and -1 dBTP
 #
 # Everything slower is in nightly.yml and never holds a merge: every target's
 # golden renders, Emscripten, Endless for 24 hours, rendering ahead's sweep
@@ -82,12 +85,13 @@ jobs:
 
   flac:
     runs-on: ubuntu-24.04
-    # The check takes about 8 minutes. The install is held to 12 of the 30:
+    # The check took about 8 minutes before item 124c; each export now has
+    # its first pass too. The install is held to 12 of the 45:
     # from a slow mirror, ffmpeg with its recommends (the video drivers,
     # mesa, speech models: 100 packages, 105 MB) took 19 minutes and more
     # (2026-11-24), so it comes without them, and its packages are kept in
     # the cache for the next run.
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -119,6 +123,32 @@ jobs:
           key: flac-ffmpeg-unzip-debs-ubuntu-24.04-v1
       - name: The FLAC writer against it
         run: tools/gate.sh flac
+
+  level:
+    runs-on: ubuntu-24.04
+    # About 10 minutes on four cores: each file's first pass, then the file.
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The packages the flac job keeps
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/apt-debs
+          key: flac-ffmpeg-unzip-debs-ubuntu-24.04-v1
+      - name: ffmpeg, to read the files
+        timeout-minutes: 12
+        run: |
+          mkdir -p ~/apt-debs/partial
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            -o Dir::Cache::Archives="$HOME/apt-debs" \
+            -o APT::Keep-Downloaded-Packages=true -o Acquire::Retries=3 \
+            flac ffmpeg unzip
+      - name: Every export at -14 LUFS (item 124c)
+        run: tools/gate.sh level
 
   baseline:
     name: baseline (${{ matrix.parts }})

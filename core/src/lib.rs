@@ -234,6 +234,11 @@ pub const TRIM_MEASURED: u32 = TONE_FREQ + 31;
 /// ahead that came after its first step): the trim glides there once at
 /// `[loudness trim] rate`. `SET` only.
 pub const TRIM_LATE: u32 = TONE_FREQ + 32;
+/// An export's piece, measured whole by a first pass at `value` LUFS with
+/// no trim (queue item 124c): from `time`, the trim is `[loudness export]`'s
+/// target less that, at once, its peak (`TRIM_PEAK`) held to the export's
+/// budget. `SET` only.
+pub const TRIM_EXPORT: u32 = TONE_FREQ + 33;
 
 /// How long a layout changed while the core plays takes
 /// (`Core::set_layout`), in seconds: the side fades in over it, or out
@@ -996,6 +1001,10 @@ impl Core {
             }
             TRIM | TRIM_MEASURED => {
                 self.master.trim_mut().set_loop(value, id == TRIM_MEASURED, time, tau);
+                true
+            }
+            TRIM_EXPORT => {
+                self.master.trim_mut().set_export(value, time);
                 true
             }
             TRIM_LATE => {

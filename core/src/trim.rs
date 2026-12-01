@@ -22,6 +22,11 @@
 //!   at most (`TRIM_LATE`). Then it holds for the rest of the loop, so long
 //!   pieces and Endless keep their arcs.
 //!
+//! - **An export** (queue item 124c) is measured whole before it is
+//!   written, so its trim is exact and fixed: `[loudness export]`'s target
+//!   less its level, its peak held to the export's own budget, with no held
+//!   budget (`set_export`, `TRIM_EXPORT`).
+//!
 //! The readings (`TRIM_DB` and the rest) go to the page (Diagnostics, item
 //! 124c). It allocates nothing.
 
@@ -41,6 +46,7 @@ pub const TRIM_TARGET: u32 = 4;
 
 /// The trim. All zeros, as the master that holds it; `init` builds it.
 #[derive(Clone, Copy)]
+#[allow(clippy::struct_excessive_bools, reason = "four flags of four separate events, not one state")]
 pub struct Trim {
     rate: f64,
     /// The trim now, in dB, and the glide it is on: from `from` at frame
@@ -57,6 +63,8 @@ pub struct Trim {
     next_level: f64,
     next_peak: f64,
     next_glide: u64,
+    /// Whether that level is an export's, measured whole (`set_export`).
+    next_export: bool,
     /// The peak for the next `set_loop`.
     peak_ahead: f64,
     /// A measured level that came while the loop plays, for the next block.
@@ -90,6 +98,7 @@ impl Trim {
             next_level: 0.0,
             next_peak: 0.0,
             next_glide: 0,
+            next_export: false,
             peak_ahead: 0.0,
             late: false,
             late_level: 0.0,
@@ -126,7 +135,17 @@ impl Trim {
         self.next_peak = self.peak_ahead;
         self.next_glide = self.frame(glide.max(0.0));
         self.measured = measured;
+        self.next_export = false;
         self.peak_ahead = f64::NAN;
+    }
+
+    /// An export's piece, measured whole at `level` LUFS with no trim
+    /// (its peak sent first, `set_peak`): from `time`, the trim is the
+    /// export's target less that, its peak held to the export's budget, at
+    /// once.
+    pub fn set_export(&mut self, level: f64, time: f64) {
+        self.set_loop(level, true, time, 0.0);
+        self.next_export = true;
     }
 
     /// The next loop's true peak, in dBTP with no trim, for the next
@@ -159,7 +178,17 @@ impl Trim {
     /// ask for: the target's, held to the range and to the budget (a NaN
     /// peak holds nothing; a loop the budget holds back gets the held
     /// budget), and the loop's own target that leaves.
-    fn budgeted(level: f64, peak: f64) -> (f64, f64) {
+    fn budgeted(level: f64, peak: f64, export: bool) -> (f64, f64) {
+        if export {
+            let wanted = LIMITER.export_target - level;
+            if !wanted.is_finite() {
+                return (LIMITER.rest, LIMITER.export_target);
+            }
+            let free = wanted.clamp(LIMITER.low, LIMITER.high);
+            let room = LIMITER.ceiling + LIMITER.export_budget - peak;
+            let aim = if room < free { room.max(LIMITER.low) } else { free };
+            return (aim, LIMITER.export_target - (free - aim));
+        }
         let wanted = LIMITER.target - level;
         if !wanted.is_finite() {
             return (LIMITER.rest, LIMITER.target);
@@ -200,7 +229,7 @@ impl Trim {
             self.late = false;
             let at = self.at.max(frame);
             self.level = self.next_level;
-            let (to, target) = Self::budgeted(self.level, self.next_peak);
+            let (to, target) = Self::budgeted(self.level, self.next_peak, self.next_export);
             self.target = target;
             self.glide(at, to, self.next_glide);
         }
@@ -208,7 +237,7 @@ impl Trim {
             self.late = false;
             self.level = self.late_level;
             self.measured = true;
-            let (to, target) = Self::budgeted(self.level, self.late_peak);
+            let (to, target) = Self::budgeted(self.level, self.late_peak, false);
             self.target = target;
             let now = self.at_frame(frame);
             // (Rounded up, so the glide is never faster than `rate`.)
@@ -357,5 +386,30 @@ mod tests {
         t.set_loop(level, true, 0.0, 0.0);
         let got = play(&mut t, 0, 10);
         assert!((got[5] - 10.0).abs() < 1e-4, "{}", got[5]);
+    }
+
+    #[test]
+    fn an_export_takes_its_own_target_and_budget() {
+        // A piece measured whole 12 dB under the export's target, its peak
+        // 1 dB inside the export's budget there: the whole 12 dB, at once.
+        let mut t = built();
+        let level = LIMITER.export_target - 12.0;
+        let peak = LIMITER.ceiling + LIMITER.export_budget - 1.0 - 12.0;
+        t.set_peak(peak);
+        t.set_export(level, 0.0);
+        let got = play(&mut t, 0, 10);
+        assert!((got[1] - 12.0).abs() < 1e-4, "{}", got[1]);
+        assert!((t.read(TRIM_TARGET) - LIMITER.export_target).abs() < 1e-9);
+        // 1 dB over the export's budget: no held budget, it lands 1 dB under.
+        let mut t = built();
+        t.set_peak(peak + 2.0);
+        t.set_export(level, 0.0);
+        let got = play(&mut t, 0, 10);
+        assert!((got[1] - 11.0).abs() < 1e-4, "{}", got[1]);
+        assert!((t.read(TRIM_TARGET) - (LIMITER.export_target - 1.0)).abs() < 1e-9);
+        // A loop after it (the wander's) is not an export's unless sent so.
+        t.set_loop(LIMITER.target - 10.0, true, 1.0, 0.0);
+        play(&mut t, 10 * QUANTUM as u64, 400);
+        assert!((t.read(TRIM_TARGET) - LIMITER.target).abs() < 1e-9);
     }
 }

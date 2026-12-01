@@ -1175,6 +1175,15 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     let open_most = num("open_most", 0.0..=600.0, "a wait from 0 to 600 seconds");
     let ahead_margin = num("ahead_margin", 0.0..=6.0, "a margin from 0 to 6 dB");
     let rate = num("rate", 0.01..=10.0, "a glide from 0.01 to 10 dB a second");
+    let export = find("export");
+    export.only(&["target", "budget"]);
+    let export_num = |key: &str, range: core::ops::RangeInclusive<f64>, what: &str| {
+        let x = export.num(key).unwrap_or_else(|| panic!("{}: missing", export.at(key)));
+        assert!(range.contains(&x), "{}: {what}", export.at(key));
+        x
+    };
+    let export_target = export_num("target", -40.0..=0.0, "a target from -40 to 0 LUFS");
+    let export_budget = export_num("budget", 0.0..=12.0, "a budget from 0 to 12 dB");
     let estimate = find("estimate");
     estimate.only(&["drums", "bass", "chords", "melody", "texture", "offset", "space", "peak", "peak_drums", "peak_bass", "peak_chords", "peak_melody", "margin"]);
     let weight = |key: &str| {
@@ -1201,7 +1210,7 @@ fn loudness(out: &mut String, blocks: &[Block]) {
     );
     let _ = writeln!(
         out,
-        "/// The master's limiter and trim (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, target: {}, budget: {}, held_budget: {}, low: {}, high: {}, rest: {}, ahead: {}, ahead_lite: {}, open_most: {}, ahead_margin: {}, rate: {} }};",
+        "/// The master's limiter and trim (`data/loudness.txt`).\npub static LIMITER: Loudness = Loudness {{ ceiling: {}, margin: {}, release: {}, target: {}, budget: {}, held_budget: {}, low: {}, high: {}, rest: {}, ahead: {}, ahead_lite: {}, open_most: {}, ahead_margin: {}, rate: {}, export_target: {}, export_budget: {} }};",
         f(ceiling),
         f(margin),
         f(release),
@@ -1215,7 +1224,9 @@ fn loudness(out: &mut String, blocks: &[Block]) {
         f(ahead_lite),
         f(open_most),
         f(ahead_margin),
-        f(rate)
+        f(rate),
+        f(export_target),
+        f(export_budget)
     );
 }
 

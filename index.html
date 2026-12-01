@@ -429,12 +429,14 @@
             <p id="filesHint" hidden>Each track its own file, saved as it is made.</p>
             <div class="format-keys" role="group" aria-label="Format">
               <button type="button" class="vkey" data-format="lossless" aria-label="export flac" aria-describedby="flacHint exportHint">flac</button>
+              <button type="button" class="vkey" data-format="wav" aria-label="export wav" aria-describedby="wavHint exportHint">wav</button>
               <!-- Opus (queue item 104c) shows only where the browser can encode it (js/export.js). -->
               <button type="button" class="vkey" data-format="small" aria-label="export opus" aria-describedby="opusHint exportHint" hidden>opus</button>
               <button id="exportMidi" type="button" class="vkey" aria-label="export midi" aria-describedby="midiHint">midi</button>
             </div>
             <p class="hint" id="exportAbout" hidden></p>
             <p id="flacHint" hidden>Lossless: full quality, as a FLAC file.</p>
+            <p id="wavHint" hidden>Lossless too: the same sound as a WAV file, for video editors.</p>
             <p id="opusHint" hidden>Small: much smaller, as an Opus file, for sharing and for phones.</p>
             <p id="midiHint" hidden>This loop's notes, as a MIDI file.</p>
             <p id="exportHint" hidden></p>

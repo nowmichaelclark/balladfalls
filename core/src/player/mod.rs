@@ -323,6 +323,14 @@ pub struct Player {
     measured_level: f64,
     measured_peak: f64,
     measured: bool,
+    /// The trim held where it is left out, in dB (`set_trim_at`: an
+    /// export's first pass, under the limiter); and an export's piece
+    /// measured whole (`set_export`, queue item 124c): whether there is
+    /// one, its loudness and its true peak at no trim.
+    trim_under: f64,
+    export: bool,
+    export_level: f64,
+    export_peak: f64,
     /// Whether the loop playing took its level from its notes (a render
     /// ahead may still come for it).
     by_notes: bool,
@@ -406,6 +414,10 @@ impl Player {
             measured_level: 0.0,
             measured_peak: 0.0,
             measured: false,
+            trim_under: 0.0,
+            export: false,
+            export_level: 0.0,
+            export_peak: 0.0,
             by_notes: false,
             events: Events::new(),
             jump_to: 0,
@@ -1682,9 +1694,17 @@ impl Player {
     /// for this loop (`TRIM_MEASURED`), else its notes' (`TRIM`,
     /// `generator::level::estimate`). Where the trim is left out, 0 dB.
     fn send_level<H: Host>(&mut self, host: &mut H, start: f64, glide: f64) {
+        if self.export {
+            // An export's one trim, from its first step, for every loop.
+            host.param(crate::TRIM_PEAK, crate::mix::SET, self.export_peak, start, 0.0);
+            host.param(crate::TRIM_EXPORT, crate::mix::SET, self.export_level, start, 0.0);
+            self.by_notes = false;
+            return;
+        }
         if self.trim_off {
-            // No trim at all: 0 dB, the target's own level asked for.
-            let target = crate::blocks::limiter::LIMITER.target;
+            // No trim at all: 0 dB (or `trim_under`), the target's own
+            // level (less that) asked for.
+            let target = crate::blocks::limiter::LIMITER.target - self.trim_under;
             host.param(crate::TRIM, crate::mix::SET, target, start, glide);
             self.by_notes = false;
             return;
@@ -1746,6 +1766,30 @@ impl Player {
     /// (`set_measured`).
     pub fn set_trim(&mut self, off: bool) {
         self.trim_off = off;
+        self.trim_under = 0.0;
+    }
+
+    /// Leave the trim out, held at `db` dB (queue item 124c): an export's
+    /// first pass plays the piece at -12 dB, so the limiter never acts and
+    /// the meter reads the music as it is, `db` dB down.
+    pub fn set_trim_at(&mut self, db: f64) {
+        self.trim_off = true;
+        self.trim_under = if db.is_finite() { db } else { 0.0 };
+    }
+
+    /// An export's piece, measured whole by its first pass at `level` LUFS
+    /// integrated and `peak` dBTP, at no trim (a mono render's level as two
+    /// speakers hear it), queue item 124c: every loop it plays takes one
+    /// trim from it, `[loudness export]`'s target less that, its peak held
+    /// to the export's budget. Before the first loop is loaded. A reading
+    /// that is not finite (a silence) is left out.
+    pub fn set_export(&mut self, level: f64, peak: f64) {
+        if !(level.is_finite() && peak.is_finite()) {
+            return;
+        }
+        self.export = true;
+        self.export_level = level;
+        self.export_peak = peak;
     }
 
     /// A render ahead's reading of the loop of `seed` (queue item 124b): a

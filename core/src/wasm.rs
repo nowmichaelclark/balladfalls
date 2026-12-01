@@ -1242,6 +1242,29 @@ mod player {
         player().set_trim(off != 0);
     }
 
+    /// Leave the trim out, held at `db` dB (`Player::set_trim_at`): an
+    /// export's first pass (queue item 124c).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_trim_at(db: f64) {
+        player().set_trim_at(db);
+    }
+
+    /// An export's piece, measured whole at `level` LUFS and `peak` dBTP at
+    /// no trim: its one trim (`Player::set_export`, queue item 124c).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_export(level: f64, peak: f64) {
+        player().set_export(level, peak);
+    }
+
+    /// What an export's first pass aims for (queue item 124c): `which` 0
+    /// the level a file plays at, in LUFS (`[loudness export] target`); 1
+    /// the limiter's ceiling, in dBTP (a peak under it is never limited).
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_play_export_target(which: u32) -> f64 {
+        let l = &crate::blocks::limiter::LIMITER;
+        if which == 0 { l.export_target } else { l.ceiling }
+    }
+
     /// How many seconds a render ahead measures (`Player::ahead_seconds`).
     #[unsafe(no_mangle)]
     pub extern "C" fn dl_play_ahead_seconds() -> f64 {

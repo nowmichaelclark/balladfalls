@@ -20,7 +20,9 @@
 //
 // The key that starts an export picks its format: "export flac" or
 // "export opus".
-// - Lossless is FLAC, from the core's own writer.
+// - Lossless is FLAC, from the core's own writer, or WAV (queue item 124c,
+//   for the video editors and upload sites that ask for it): 48 kHz,
+//   24-bit, the same samples.
 // - Small is Opus from the browser's own encoder, put into an Ogg file by
 //   js/ogg.js in the Worker. Small shows only where the Worker says that
 //   the browser can encode Opus. There is no fallback that could fail on a
@@ -63,10 +65,12 @@ const MEMORY_SECONDS = 600;
 const MEMORY_BYTES = 160 * 1024 * 1024;
 // The bytes a second of FLAC takes, for the size shown and the space
 // checked, by lanes: the most any of 24 corpus loops of a minute took
-// (tools/export.mjs --sizes, 44.1 kHz 16-bit at full quality: 27,688 mono
-// and 47,662 stereo, the medians 18,212 and 32,505), with a
+// (tools/export.mjs --sizes, 48 kHz 24-bit at -14 LUFS, item 124c: 74,693
+// mono and 136,717 stereo, the medians 54,924 and 100,617), with a
 // third more. And the margin the free space must hold beyond it.
-const BYTES_PER_SECOND = { 1: 36000, 2: 64000 };
+const BYTES_PER_SECOND = { 1: 100000, 2: 182000 };
+// And of WAV, exactly: 48 kHz, 24-bit (its header is in TRACK_EXTRA's room).
+const WAV_BYTES_PER_SECOND = { 1: 144000, 2: 288000 };
 // And of Small's Opus, by lanes: its bit rates (js/export-opus.js: 64 and 96
 // kbit/s, constant) and the Ogg pages' 0.8%, rounded up.
 const SMALL_BYTES_PER_SECOND = { 1: 8100, 2: 12100 };
@@ -206,10 +210,14 @@ async function freeHandle(dir, name) {
 // What each format is called in a file: its extension and media type.
 export const FORMATS = {
   lossless: { ext: 'flac', type: 'audio/flac', description: 'FLAC', bytes: BYTES_PER_SECOND },
+  wav: { ext: 'wav', type: 'audio/wav', description: 'WAV', bytes: WAV_BYTES_PER_SECOND },
   small: { ext: 'opus', type: 'audio/ogg', description: 'Opus', bytes: SMALL_BYTES_PER_SECOND },
   // An album as one file.
   zip: { ext: 'zip', type: 'application/zip', description: 'Zip' },
 };
+
+// The job's format, by the key's (js/export-render.js's).
+const JOB_FORMAT = { lossless: 'flac', wav: 'wav', small: 'opus' };
 
 export function fileName(spec, format = 'lossless') {
   return `${loopName(spec)}.${FORMATS[format].ext}`;
@@ -365,6 +373,29 @@ export class AudioExport {
     if (which === 'choose') this.refresh();
   }
 
+  // The format of the key pressed: Small only where it works.
+  chosen() {
+    if (this.format === 'small') return this.opus ? 'small' : 'lossless';
+    return this.format === 'wav' ? 'wav' : 'lossless';
+  }
+
+  // The formats offered, for their sizes.
+  formats() {
+    return this.opus ? ['lossless', 'wav', 'small'] : ['lossless', 'wav'];
+  }
+
+  // The last file's level, for Diagnostics (queue item 124c): what its first
+  // pass read, the trim it took, the limiter's most, and the file's own
+  // loudness and true peak as the core measured them.
+  levelReport() {
+    const l = this.lastLevel;
+    if (!l) return 'none yet';
+    const n = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '-');
+    const sign = (v) => (Number.isFinite(v) && v >= 0 ? `+${n(v)}` : n(v));
+    return `${n(l.file)} LUFS, ${n(l.filePeak)} dBTP (target ${n(l.own)}); trim ${sign(l.trim)} dB from ${n(l.measured)} LUFS; `
+      + `limiter most ${n(l.limited)} dB; first pass ${l.passes} ${l.passes === 1 ? 'pass' : 'passes'}, ${n(l.took)} s${l.capped ? '; held by the budget' : ''}`;
+  }
+
   // The choice, for the loop playing now: its length and each format's size
   // on screen, the rest in the keys' description.
   refresh() {
@@ -416,7 +447,7 @@ export class AudioExport {
       shown.push(WORDS.memoryLong(most));
       said.push(SPOKEN.memoryLong(most));
     } else if (plan) {
-      const sizes = (this.opus ? ['lossless', 'small'] : ['lossless'])
+      const sizes = this.formats()
         .map((f) => [FORMATS[f].ext, size((plan.seconds + TAIL_MAX) * FORMATS[f].bytes[lanes])]);
       shown.push(sizes.map(([f, n]) => WORDS.sized(f, n)).join(', '));
       said.push(sizes.map(([f, n]) => `${f.toUpperCase()}: about ${n}.`).join(' '));
@@ -483,7 +514,7 @@ export class AudioExport {
       return;
     }
     const lanes = this.host.mono() ? 1 : 2;
-    const format = this.format === 'small' && this.opus ? 'small' : 'lossless';
+    const format = this.chosen();
     const need = (chosen.seconds + TAIL_MAX) * FORMATS[format].bytes[lanes] * MARGIN;
     let name = fileName(spec, format);
     // Free space first (the origin's share of the disk, as the browser
@@ -498,7 +529,10 @@ export class AudioExport {
           return;
         }
       } catch { /* no estimate here: the write itself says if the disk fills */ }
-    } else if (need / MARGIN > MEMORY_BYTES) {
+    } else if (this.mode === 'memory' && need / MARGIN > MEMORY_BYTES) {
+      // Only memory holds the file here; the Android app checks its own
+      // space after its picker (a 30-minute 24-bit FLAC is over this
+      // limit, item 124c).
       el('exportWhy').textContent = WORDS.memoryFull;
       this.show('failed');
       return;
@@ -519,7 +553,7 @@ export class AudioExport {
       // Android's own picker, then the platform's free space for the place
       // chosen; FLAC's header is written again at the end, which a place
       // that only streams can't do (the app says so, and removes the file).
-      const r = await this.app.request({ type: 'save', name, mime: FORMATS[format].type, need: Math.ceil(need), seek: format === 'lossless' });
+      const r = await this.app.request({ type: 'save', name, mime: FORMATS[format].type, need: Math.ceil(need), seek: format !== 'small' });
       if (!r || !r.ok) {
         if (r && r.cancelled) return;
         el('exportWhy').textContent = r && r.why === 'space' ? WORDS.space_app(size(need), size(Math.max(0, r.free))) : r && r.why === 'seek' ? WORDS.seek : WORDS.failed;
@@ -547,7 +581,7 @@ export class AudioExport {
       salt: engine ? engine.wanderSalt : 0,
       layout: lanes,
       track: chosen.track,
-      format: format === 'small' ? 'opus' : 'flac',
+      format: JOB_FORMAT[format],
     };
     const sink = saved ? 'app' : handle ? 'handle' : this.mode === 'memory' ? 'memory' : 'private';
     // The picker may have changed the name (a file of that name was there).
@@ -623,7 +657,7 @@ export class AudioExport {
       shown.push(`${n} tracks`);
       said.push(SPOKEN.albumAsk(n, album.title));
     } else {
-      const sizes = (this.opus ? ['lossless', 'small'] : ['lossless'])
+      const sizes = this.formats()
         .map((f) => [FORMATS[f].ext, size(this.albumBytes(plan, f, lanes) / MARGIN)]);
       shown.push(WORDS.albumSized(n, words(plan.seconds), sizes.map(([f, b]) => WORDS.sized(f, b)).join(', ')));
       said.push(SPOKEN.album(n, album.title, words(plan.seconds)));
@@ -665,7 +699,7 @@ export class AudioExport {
     const zip = this.box === 'zip';
     const memory = this.mode === 'memory';
     const lanes = this.host.mono() ? 1 : 2;
-    const format = this.format === 'small' && this.opus ? 'small' : 'lossless';
+    const format = this.chosen();
     const need = this.albumBytes(plan, format, lanes);
     const failNow = (why) => {
       el('exportWhy').textContent = why;
@@ -778,7 +812,7 @@ export class AudioExport {
           break;
         }
       } else if (!r.zip && sink === 'app') {
-        const a = await this.app.request({ type: 'save-in', name: fileName, mime: r.mime, need: i === 0 ? Math.ceil(r.need) : 0, seek: r.format === 'lossless' });
+        const a = await this.app.request({ type: 'save-in', name: fileName, mime: r.mime, need: i === 0 ? Math.ceil(r.need) : 0, seek: r.format !== 'small' });
         if (!a || !a.ok) {
           stop = a && a.why === 'space' ? 'space-app' : a && a.why === 'seek' ? 'seek' : 'write';
           r.free = a && a.free;
@@ -794,6 +828,7 @@ export class AudioExport {
       const m = await this.next(['done', 'failed', 'cancelled']);
       r.doneShare += r.expected[i] / total;
       if (m.type === 'done') {
+        if (m.level) this.lastLevel = m.level;
         r.saved.push(fileName);
         r.bytes += m.bytes;
         r.seconds += m.seconds;
@@ -833,7 +868,7 @@ export class AudioExport {
       salt: playing && engine ? engine.wanderSalt : (t.spec.wanderSalt || 0) >>> 0,
       layout: r.lanes,
       track: t.plan.track,
-      format: r.format === 'small' ? 'opus' : 'flac',
+      format: JOB_FORMAT[r.format],
     };
   }
 
@@ -927,6 +962,7 @@ export class AudioExport {
   }
 
   done(m) {
+    if (m.level) this.lastLevel = m.level;
     const r = this.running;
     this.running = null;
     if (this.app) this.app.exporting(false);

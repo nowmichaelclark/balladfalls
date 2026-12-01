@@ -48,6 +48,21 @@ open_most = 60.0
 ahead_margin = 1.0
 rate = 0.5
 
+# An export's level (124c; Mikey, 2026-12-01: "Yes, -14 for exports"). A
+# file plays at `target` LUFS integrated, louder than live playback, as
+# uploads to YouTube and Spotify play. The export measures the whole piece
+# first (its first 30 minutes at most), with no trim and under the limiter,
+# then writes it with one exact trim (core/src/trim.rs, `TRIM_EXPORT`). The
+# limiter takes at most `budget` dB off the file's loudest peak. A piece
+# that needs more plays under the target by the difference. When loudness
+# and dynamics conflict, dynamics win (Mikey, 2026-12-01): `budget` is the
+# largest that keeps 95% of the checks' corpus (100 loops) within 0.5 LU
+# of the loudness range it has live (2 dB: 4 loops narrower; 2.5 dB: 7;
+# 3 dB: 11; measured by item 124c, its PR has the figures).
+[loudness export]
+target = -14.0
+budget = 2.0
+
 # A loop's level from its notes, at load (124b; core/src/generator/level.rs):
 # each layer's mean power over its cycle, from its voices' loudness over a
 # note's life (data/longform.txt, `[longform loudness]`), weighted by its

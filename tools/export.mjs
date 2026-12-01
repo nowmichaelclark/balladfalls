@@ -62,7 +62,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { Render, ask, RATE, OPUS_RATE, BITS, TAIL_MAX, FADE } from '../js/export-render.js';
+import { Render, Measure, measure as measureLive, ask, RATE, OPUS_RATE, BITS, TAIL_MAX, FADE } from '../js/export-render.js';
 import { decodeSong, encodeSong } from '../js/share.js';
 import { tagsOf, flacBlocks, opusComments, pictureOf } from '../js/tags.js';
 import { ZipWriter } from '../js/zip.js';
@@ -70,6 +70,7 @@ import { OggOpus } from '../js/ogg.js';
 import { pages, joined } from './ogg-read.mjs';
 import { askOf, LAYERS } from '../js/request.js';
 import { LOOPS } from './stalls.mjs';
+import { Rng } from '../js/rng.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -82,6 +83,8 @@ const SIZES = Number(flag('--sizes', 24));
 const FILE = flag('--file', null);
 const JOB = flag('--job', null);
 const ALBUM_ONLY = argv.includes('--album');
+const LEVEL = Number(flag('--level', 0));
+const LEVEL_JSON = flag('--level-json', null);
 // What js/export.js plans a second with, by lanes (BYTES_PER_SECOND).
 const planned = (name) => {
   const src = fs.readFileSync(path.join(ROOT, 'js', 'export.js'), 'utf8');
@@ -103,10 +106,28 @@ const fail = (what) => {
 const has = (cmd) => spawnSync('sh', ['-c', `command -v ${cmd}`]).status === 0;
 const DECODER = has('flac') ? 'flac' : has('ffmpeg') ? 'ffmpeg' : null;
 
+// The export's first pass (js/export-render.js's `Measure`), as the Worker
+// runs it: the job with the level and the peak its file plays from (kept by
+// job, so a straight render of it takes the same).
+const readings = new Map();
+function measured(job) {
+  if (Number.isFinite(job.level) || job.ahead) return job;
+  const key = JSON.stringify({ ...job, format: undefined });
+  if (!readings.has(key)) {
+    const m = new Measure(instance, job);
+    while (m.step());
+    readings.set(key, { ...m.reading(), measure: m });
+  }
+  const { level, peak } = readings.get(key);
+  return { ...job, level, peak };
+}
+const measureOf = (job) => readings.get(JSON.stringify({ ...job, format: undefined, level: undefined, peak: undefined }))?.measure;
+
 // Export `job` to `file` as the Worker does: the header, each chunk's bytes,
 // the last, the finished header over the first 42 bytes. `sample(frames)` is
 // called now and then (the memory run).
-function exportTo(job, file, sample = null) {
+function exportTo(job0, file, sample = null) {
+  const job = measured(job0);
   const x = instance();
   const r = new Render(x, job);
   const fd = fs.openSync(file, 'w');
@@ -126,21 +147,24 @@ function exportTo(job, file, sample = null) {
     }
   }
   put(r.last());
-  fs.writeSync(fd, r.header(), 0, 42, 0);
+  const head = r.header();
+  fs.writeSync(fd, head, 0, head.length, 0);
   fs.closeSync(fd);
-  return { render: r, bytes: at, stopFrame: r.stopFrame, fade: r.fadeFrom };
+  return { render: r, bytes: at, stopFrame: r.stopFrame, fade: r.fadeFrom, job, x };
 }
 
 // The same loop, straight: the core block by block, as the worklet plays it,
 // with the same commands, and the core told to stop where the export told
 // it (after the chunk in which it heard the track's end). A function that
 // gives the next block's lanes (views, valid until the next call).
-function straight(job, stop, rate = RATE) {
+function straight(job0, stop, rate = RATE) {
+  const job = measured(job0);
   const x = instance();
   x.dl_init(rate);
   x.dl_quality(1);
   if (job.layout === 2) x.dl_layout(2);
   x.dl_play_attach(1);
+  x.dl_play_export(job.level, job.peak);
   x.dl_play_wander(job.wander || 0);
   x.dl_play_wander_salt((job.salt || 0) >>> 0);
   ask(x, job.ask);
@@ -185,7 +209,7 @@ function streaminfo(file) {
   return { rate, channels, bits, total, md5: si.subarray(18, 34).toString('hex') };
 }
 
-// Decoded to a file of interleaved 16-bit samples (the decoder checks every
+// Decoded to a file of interleaved 24-bit samples (the decoder checks every
 // frame's CRC; the MD5 is checked here).
 function decode(file) {
   const raw = `${file}.raw`;
@@ -193,9 +217,10 @@ function decode(file) {
     const t = spawnSync('flac', ['-s', '-t', file], { encoding: 'utf8' });
     if (t.status !== 0) throw new Error(`flac -t ${file}: ${t.stderr}`);
     const d = spawnSync('flac', ['-s', '-d', '-f', '--force-raw-format', '--endian=little', '--sign=signed', '-o', raw, file], { encoding: 'utf8' });
+    // (24-bit samples come out as three bytes each.)
     if (d.status !== 0) throw new Error(`flac -d ${file}: ${d.stderr}`);
   } else {
-    const d = spawnSync('ffmpeg', ['-v', 'error', '-err_detect', 'crccheck+explode', '-y', '-i', file, '-f', 's16le', raw], { encoding: 'utf8' });
+    const d = spawnSync('ffmpeg', ['-v', 'error', '-err_detect', 'crccheck+explode', '-y', '-i', file, '-f', 's24le', raw], { encoding: 'utf8' });
     if (d.status !== 0) throw new Error(`ffmpeg ${file}: ${d.stderr}`);
   }
   return raw;
@@ -208,21 +233,21 @@ function nullCheck(label, job, file, info) {
   const raw = decode(file);
   const lanes = job.layout === 2 ? 2 : 1;
   if (si.rate !== RATE || si.channels !== lanes || si.bits !== BITS) fail(`${label}: STREAMINFO ${JSON.stringify(si)}`);
-  const frames = fs.statSync(raw).size / 2 / lanes;
+  const frames = fs.statSync(raw).size / 3 / lanes;
   if (frames !== si.total) fail(`${label}: ${frames} frames decoded, ${si.total} in the header`);
   const next = straight(job, info.stop);
   const md5 = crypto.createHash('md5');
   const fd = fs.openSync(raw, 'r');
-  const buf = Buffer.alloc(QUANTUM * 2 * lanes * 256);
+  const buf = Buffer.alloc(QUANTUM * 3 * lanes * 256);
   let differ = 0;
   let first = null;
   const fadeFrom = info.fade;
   let block = null;
   let used = QUANTUM;
   for (let at = 0; at < frames;) {
-    const n = fs.readSync(fd, buf, 0, Math.min(buf.length, (frames - at) * 2 * lanes), at * 2 * lanes);
+    const n = fs.readSync(fd, buf, 0, Math.min(buf.length, (frames - at) * 3 * lanes), at * 3 * lanes);
     md5.update(buf.subarray(0, n));
-    for (let k = 0; k < n / 2 / lanes; k++, at++) {
+    for (let k = 0; k < n / 3 / lanes; k++, at++) {
       if (used === QUANTUM) {
         block = next();
         used = 0;
@@ -231,7 +256,7 @@ function nullCheck(label, job, file, info) {
       for (let c = 0; c < lanes; c++) {
         let v = block[c][used];
         if (g !== 1) v = Math.fround(v * g);
-        const got = buf.readInt16LE(2 * (k * lanes + c));
+        const got = buf.readIntLE(3 * (k * lanes + c), 3);
         const want = quantize(v, BITS);
         if (got !== want) {
           differ++;
@@ -274,10 +299,11 @@ function cases() {
 
 function nulls() {
   console.log(`export: the null checks (the export's render against a straight one; decoder ${DECODER})`);
-  for (const [label, job] of cases()) {
+  for (const [label, job0] of cases()) {
     const file = path.join(tmp, 'case.flac');
     const t0 = process.hrtime.bigint();
-    const out = exportTo(job, file);
+    const out = exportTo(job0, file);
+    const job = out.job;
     const took = Number(process.hrtime.bigint() - t0) / 1e9;
     const r = out.render;
     const n = nullCheck(label, job, file, { stop: out.stopFrame == null ? null : { frame: out.stopFrame, time: r.endTime }, fade: out.fade });
@@ -301,7 +327,7 @@ function nulls() {
 function smallNulls() {
   console.log('\nexport: the small format\'s render (48 kHz samples for the encoder) against a straight one');
   for (const [label, job0] of cases()) {
-    const job = { ...job0, format: 'opus' };
+    const job = measured({ ...job0, format: 'opus' });
     const lanes = job.layout === 2 ? 2 : 1;
     const x = instance();
     const r = new Render(x, job);
@@ -449,7 +475,8 @@ function fileSink(file) {
 // A track's FLAC through `out` ({ open, write, header, close }), as the
 // Worker writes one: the header (STREAMINFO not last), the tags' blocks,
 // each step's bytes, the last, the finished header again.
-async function flacTrack(job, tags, picture, out) {
+async function flacTrack(job0, tags, picture, out) {
+  const job = measured(job0);
   const r = new Render(instance(), job);
   r.tag(flacBlocks(tags, picture));
   await out.open();
@@ -466,7 +493,8 @@ async function flacTrack(job, tags, picture, out) {
 // A track's Opus: the render's 48 kHz samples encoded by libopus (ffmpeg),
 // its packets put in an Ogg file by js/ogg.js with the tags (the browser's
 // encoder makes the packets in the app; js/export-opus.js the rest).
-async function opusTrack(job, tags, picture, out) {
+async function opusTrack(job0, tags, picture, out) {
+  const job = measured(job0);
   const r = new Render(instance(), { ...job, format: 'opus' });
   const raw = path.join(tmp, 'track.f32');
   const fd = fs.openSync(raw, 'w');
@@ -675,7 +703,7 @@ function bpmOf(seed) {
 
 // Corpus loops of a minute: bytes a second, mono and stereo.
 function sizes() {
-  console.log(`\nexport: the sizes, ${SIZES} corpus loops of a minute (44.1 kHz, 16-bit, full quality)`);
+  console.log(`\nexport: the sizes, ${SIZES} corpus loops of a minute (48 kHz, 24-bit, full quality, at the export's level)`);
   let s = 20261009;
   const next = () => {
     s = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0;
@@ -700,9 +728,164 @@ function sizes() {
     const name = layout === 2 ? 'stereo' : 'mono';
     const small = PLANNED_SMALL ? PLANNED_SMALL[layout] : null;
     if (small) console.log(`  ${name}: Small (Opus, a constant ${layout === 2 ? 96 : 64} kbit/s) takes ${small} bytes a second: the median lossless file is ${(med(all[layout]) / small).toFixed(1)} times that, the largest ${(most[layout] / small).toFixed(1)} times`);
-    console.log(`  ${name}: median ${Math.round(med(all[layout]))} bytes a second, the most ${Math.round(most[layout])} (js/export.js plans ${PLANNED ? PLANNED[layout] : '?'}; a WAV is ${RATE * 2 * layout})`);
+    console.log(`  ${name}: median ${Math.round(med(all[layout]))} bytes a second, the most ${Math.round(most[layout])} (js/export.js plans ${PLANNED ? PLANNED[layout] : '?'}; a WAV is ${RATE * 3 * layout})`);
     if (PLANNED && most[layout] > PLANNED[layout]) fail(`${name}: a loop took ${Math.round(most[layout])} bytes a second, more than the ${PLANNED[layout]} js/export.js plans`);
   }
+}
+
+// The level (queue item 124c): every file at -14 LUFS, true peak -1 dBTP
+// at most. `--level N`: N corpus loops of a minute (corpus seed 20261009),
+// each exported to FLAC and to WAV after its first pass, read by ffmpeg's
+// ebur128 (true peak on), and the same loop rendered as the live app plays
+// it (a render ahead's reading, at -17.5 LUFS) for its loudness range;
+// then two of them mono (read as two speakers: the channel on both, as
+// `pan`; `-ac 2` would read 3 dB low), an album of three
+// tracks (each its own trim), and a piece of 20 minutes. It holds:
+//   - every file within 0.5 LU of -14, or of its budget-limited level (the
+//     level its first pass found at the most trim the budget allows);
+//   - every true peak at -1.0 dBTP at most, and at least 12 dB over the
+//     loudness (the peak-to-loudness ratio), or, for a loop whose own ratio
+//     is under 12 dB with nothing limited, no less than its own less 0.5
+//     (the export does not touch those peaks; 23 of 100 corpus loops);
+//   - the loudness range against the live render's (Mikey, 2026-12-01: when
+//     loudness and dynamics conflict, dynamics win; the budget keeps 95% of
+//     100 loops within 0.5 LU): none more than 1 LU narrower, and at most
+//     one in ten more than 0.5 LU;
+//   - 48000 Hz, 24 bits and the lanes asked, by ffprobe; the WAV and the
+//     FLAC decode to the same samples;
+//   - and it says how much of the corpus lands within 0.5 LU of -14 (the
+//     export's budget is the smallest that puts 95% there), and how much
+//     longer an export takes with its first pass.
+// `--level-json F` keeps each loop's figures.
+function ebur(file, mono = false) {
+  // Mono as two speakers play it: the one channel on both, at its level
+  // (ffmpeg's `-ac 2` would pan it 3 dB down to each).
+  const af = `${mono ? 'pan=stereo|c0=c0|c1=c0,' : ''}ebur128=peak=true:framelog=quiet`;
+  const args = ['-hide_banner', '-nostats', '-i', file, '-map', '0:a', '-af', af, '-f', 'null', '-'];
+  const p = spawnSync('ffmpeg', args, { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const tail = p.stderr.slice(p.stderr.lastIndexOf('Summary:'));
+  const num = (k) => Number((new RegExp(`${k}:\\s+(-?[\\d.]+|-inf)`).exec(tail) || [])[1]);
+  return { I: num('I'), LRA: num('LRA'), TP: num('Peak') };
+}
+
+function streamOf(file) {
+  const p = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate,channels,bits_per_raw_sample,bits_per_sample', '-of', 'json', file], { encoding: 'utf8' });
+  const st = JSON.parse(p.stdout).streams[0];
+  return { rate: Number(st.sample_rate), channels: st.channels, bits: Number(st.bits_per_raw_sample) || Number(st.bits_per_sample) };
+}
+
+const samplesOf = (file) => crypto.createHash('md5').update(spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-map', '0:a', '-f', 's24le', '-'], { maxBuffer: 1 << 30 }).stdout).digest('hex');
+
+// A job's file: its first pass timed, then the file written (FLAC or WAV).
+function levelFile(job0, format, file) {
+  const t0 = performance.now();
+  const job = measured({ ...job0, format });
+  const t1 = performance.now();
+  const out = exportTo(job, file);
+  const t2 = performance.now();
+  const m = measureOf(job0);
+  // The level the file should read: the target, or where the budget held
+  // the trim, the level its first pass found there.
+  const capped = m && m.capped;
+  const want = capped ? m.tries[m.tries.length - 1][1] : out.x.dl_play_export_target(0);
+  return { job, out, m, want, capped, first: (t1 - t0) / 1000, write: (t2 - t1) / 1000, own: out.x.dl_trim(4), trim: out.x.dl_trim(0) };
+}
+
+// The loop as the live app plays it (the trim from a render ahead), as WAV.
+function liveFile(job, file) {
+  const ahead = measureAhead(job);
+  return exportTo({ ...job, format: 'wav', level: undefined, peak: undefined, ahead, live: true }, file);
+}
+
+function measureAhead(job) {
+  return measureLive(instance(), { seed: job.seed, ask: job.ask, wander: job.wander, salt: job.salt, rate: RATE, layout: job.layout, full: true });
+}
+
+function levels(n) {
+  console.log(`\nexport: the level, ${n} corpus loops of a minute, FLAC and WAV, against -14 LUFS (ffmpeg ebur128)`);
+  const r = new Rng(20261009);
+  const seeds = Array.from({ length: n + 3 }, () => r.seed32());
+  const rows = [];
+  const check = (label, f, a, mono = false) => {
+    const e = ebur(f, mono);
+    const want = a.want;
+    const bad = [];
+    if (!(Math.abs(e.I - want) <= 0.5)) bad.push(`reads ${e.I} LUFS, not within 0.5 LU of ${want.toFixed(2)}`);
+    if (!(e.TP <= -1.0)) bad.push(`a true peak of ${e.TP} dBTP`);
+    const own = a.m ? a.m.peak - a.m.level : 12;
+    if (!(e.TP - e.I >= Math.min(12, own - 0.5))) bad.push(`a peak-to-loudness ratio of ${(e.TP - e.I).toFixed(1)} dB (its own ${own.toFixed(1)})`);
+    for (const b of bad) fail(`${label}: ${b}`);
+    return e;
+  };
+  const stream = (label, f, lanes) => {
+    const st = streamOf(f);
+    if (st.rate !== 48000 || st.bits !== 24 || st.channels !== lanes) fail(`${label}: ffprobe reads ${JSON.stringify(st)}`);
+  };
+  const narrower = [];
+  let firstSum = 0;
+  let writeSum = 0;
+  for (let i = 0; i < n; i++) {
+    const job = { seed: seeds[i], ask: null, mutes: [], wander: 0, salt: 0, layout: 2, track: [3, 60] };
+    const label = `corpus #${i} (${seeds[i]})`;
+    const flac = path.join(tmp, 'level.flac');
+    const wav = path.join(tmp, 'level.wav');
+    const live = path.join(tmp, 'live.wav');
+    const a = levelFile(job, 'flac', flac);
+    const b = levelFile(job, 'wav', wav);
+    firstSum += a.first;
+    writeSum += a.write;
+    const ef = check(`${label}, FLAC`, flac, a);
+    const ew = check(`${label}, WAV`, wav, b);
+    stream(`${label}, FLAC`, flac, 2);
+    stream(`${label}, WAV`, wav, 2);
+    if (samplesOf(flac) !== samplesOf(wav)) fail(`${label}: the WAV and the FLAC decode to different samples`);
+    liveFile(job, live);
+    const el = ebur(live);
+    if (!(ef.LRA >= el.LRA - 1)) fail(`${label}: a loudness range of ${ef.LRA} LU, ${el.LRA} live`);
+    if (!(ef.LRA >= el.LRA - 0.5)) narrower.push(`#${i} ${ef.LRA} (live ${el.LRA})`);
+    const m = a.m;
+    const need = m ? m.peak + (m.target - m.level) - m.x.dl_play_export_target(1) : 0;
+    rows.push({ i, seed: seeds[i], level: m ? m.level : null, peak: m ? m.peak : null, need, passes: m ? m.tries.length + 1 : 1, capped: a.capped, trim: a.trim, own: a.own, I: ef.I, TP: ef.TP, LRA: ef.LRA, live: el, wavI: ew.I, first: a.first, write: a.write });
+    console.log(`  ${label}: ${ef.I} LUFS (${a.capped ? `held by the budget, ${a.want.toFixed(2)}` : 'the target'}), ${ef.TP} dBTP, LRA ${ef.LRA} (live ${el.LRA} at ${el.I} LUFS), trim ${a.trim.toFixed(2)} dB, the limiter asked for ${(need + (m ? m.correction : 0)).toFixed(1)} dB, ${rows[i].passes} passes; WAV ${ew.I}`);
+  }
+  console.log(`  ${narrower.length} of ${n} loops more than 0.5 LU narrower than live: ${narrower.join(', ') || 'none'}`);
+  if (narrower.length > Math.max(1, Math.floor(n / 10))) fail(`${narrower.length} of ${n} loops more than 0.5 LU narrower than live`);
+  const near = rows.filter((x) => Math.abs(x.I + 14) <= 0.5).length;
+  console.log(`  ${near} of ${n} loops (${Math.round((100 * near) / n)}%) within 0.5 LU of -14; under it: ${rows.filter((x) => x.I < -14.5).map((x) => `#${x.i} ${x.I}`).join(', ') || 'none'}`);
+  console.log(`  the first pass took ${firstSum.toFixed(1)} s, the files ${writeSum.toFixed(1)} s: an export takes ${((firstSum + writeSum) / writeSum).toFixed(2)} times as long`);
+  // Mono, read as two speakers hear it.
+  for (const i of [0, 1]) {
+    const job = { seed: seeds[i], ask: null, mutes: [], wander: 0, salt: 0, layout: 1, track: [3, 60] };
+    const f = path.join(tmp, 'mono.flac');
+    const a = levelFile(job, 'flac', f);
+    stream(`corpus #${i} mono`, f, 1);
+    const e = check(`corpus #${i} mono, on two speakers`, f, a, true);
+    console.log(`  corpus #${i} mono: ${e.I} LUFS on two speakers (${a.capped ? `held, ${a.want.toFixed(2)}` : 'the target'}), ${e.TP} dBTP`);
+  }
+  // An album of three tracks, each its own trim.
+  const album = [n, n + 1, n + 2].map((k) => seeds[k]);
+  const trims = album.map((seed, k) => {
+    const job = { seed, ask: null, mutes: [], wander: 0, salt: 0, layout: 2, track: [3, 40] };
+    const f = path.join(tmp, `album${k}.flac`);
+    const a = levelFile(job, 'flac', f);
+    const e = check(`the album's track ${k + 1}`, f, a);
+    console.log(`  the album's track ${k + 1} (${seed}): ${e.I} LUFS, ${e.TP} dBTP, trim ${a.trim.toFixed(2)} dB`);
+    return a.trim;
+  });
+  if (new Set(trims.map((t) => t.toFixed(3))).size !== trims.length) fail(`the album's tracks share a trim: ${trims.join(', ')}`);
+  // A piece of 20 minutes: its first pass measures it whole (under 30).
+  const endless = specOf(LOOPS.endless.code);
+  const job = jobOf(endless, { track: [3, 1200], wander: 1 });
+  for (const format of ['flac', 'wav']) {
+    const f = path.join(tmp, `long.${format}`);
+    const a = levelFile(job, format, f);
+    stream(`20 minutes, ${format}`, f, 2);
+    const e = check(`20 minutes, ${format}`, f, a);
+    // (The WAV takes the FLAC's first pass: the same render.)
+    const first = format === 'flac' ? `; the first pass ${a.first.toFixed(1)} s (${a.m ? a.m.tries.length + 1 : 1} passes), the file ${a.write.toFixed(1)} s` : '';
+    console.log(`  a piece of 20 minutes, ${format.toUpperCase()}: ${e.I} LUFS (${a.capped ? `held, ${a.want.toFixed(2)}` : 'the target'}), ${e.TP} dBTP, LRA ${e.LRA}${first}`);
+  }
+  if (LEVEL_JSON) fs.writeFileSync(LEVEL_JSON, JSON.stringify(rows, null, 1));
 }
 
 // H hours to a file, memory sampled every ten minutes of audio.
@@ -753,6 +936,7 @@ try {
   if (FILE && JOB && FILE.endsWith('.opus')) await smallFileCheck();
   else if (FILE && JOB) fileCheck();
   else if (ALBUM_ONLY) await albums();
+  else if (LEVEL > 0) levels(LEVEL);
   else {
     nulls();
     smallNulls();

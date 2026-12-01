@@ -6,6 +6,16 @@ numbers, for the people who build it. Begun by session 30 (2026-11-24) from
 `docs/DONE.md`, from the testers' version (v153) on; session 31 dated the 1.0
 entry.
 
+## Next (not released yet)
+
+- **Every loop plays at one level,** so you can set the volume once and press
+  next. Loops that were quiet are louder now.
+- **Exports are ready to upload:** 48 kHz, 24-bit, -14 LUFS, true peak -1
+  dBTP. That is the level YouTube and Spotify play at. The punchiest loops
+  stay a little under it, so that they keep their dynamics. An export is a
+  little louder than the app plays the loop. **WAV** is a choice now,
+  beside FLAC and Opus, for video editors.
+
 ## 1.0 (2026-11-25)
 
 ### A new name

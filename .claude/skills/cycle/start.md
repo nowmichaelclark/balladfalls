@@ -51,7 +51,9 @@ commands to type.
    only that its turn ended, not that the session is done.
    - On every note, read the session's PR and its checks yourself
      (`gh pr checks <n>`). If the checks of the merge policy are green
-     and the PR is not merged, tell the session to merge.
+     and the PR is not merged, tell the session to merge. This also holds
+     when the checks were green on an earlier commit and the commits since
+     then change only docs. Do not ask Mikey first.
    - When a session opens its PR, start `tools/wait-ci.sh <n>` as a
      background command. You then wake when its CI ends, even if the app
      holds the session's notes.

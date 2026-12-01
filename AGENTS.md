@@ -33,7 +33,8 @@ decide if a change to the sound is right.
 - **Merge policy** (Mikey: yes). You merge your own PR when CI is green and
   every check of the item passes (`.claude/skills/finish/merge-policy.md`).
   If a check is red or not finished, do not merge. Say what is failing. Nothing
-  slow holds a merge.
+  slow holds a merge, and a check that does not apply to the change does not
+  hold it (for example, a docs-only commit after green CI).
 - **Never write a token anywhere.** Do not put one in a file, a commit, a
   PR, a note or a memory. If Mikey pastes one in the first message, use it
   and do not keep it.

@@ -529,7 +529,10 @@ export class AudioExport {
           return;
         }
       } catch { /* no estimate here: the write itself says if the disk fills */ }
-    } else if (need / MARGIN > MEMORY_BYTES) {
+    } else if (this.mode === 'memory' && need / MARGIN > MEMORY_BYTES) {
+      // Only memory holds the file here; the Android app checks its own
+      // space after its picker (a 30-minute 24-bit FLAC is over this
+      // limit, item 124c).
       el('exportWhy').textContent = WORDS.memoryFull;
       this.show('failed');
       return;

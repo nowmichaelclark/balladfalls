@@ -198,3 +198,11 @@ repository.
   `test/asks.test.mjs` holds the three asks to the same calls. No ear
   test: an export of a 128-bar wander (seed 20261009) is the piece that
   plays.
+- balladfalls #54, item 75: the reverb and the echo ring a held tone the
+  same at every rate (v233; preview
+  <https://claude-75-reverb-d28090-driftloom.nowmichaelclark.workers.dev>).
+  Each loop runs a block longer than its delay, and a block lasts a
+  different time at each rate. The combs and the echo now keep their
+  loops as long in time as at 48 kHz. A held sine spread 3.8 dB across
+  rates; now 0.09 dB. 48 kHz is bit-identical. No ear test: nothing
+  moves at 48 kHz.

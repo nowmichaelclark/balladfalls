@@ -95,6 +95,13 @@ queue's "Next session" which type is next.
   need is a `/workflow` session in `~/dev`.
 - Ask Mikey only about listening and taste (`AGENTS.md`, "How Claude talks
   to Mikey"). Ask him before you delete or move a file.
+- Wait in a safe way. For CI, use `tools/wait-ci.sh` (`/finish`). For a
+  long local run, start the run itself as a background command. You wake
+  when it ends. If a loop must wait for a process, keep its PID (`$!`) and
+  test it with `kill -0 "$pid"`. Never wait in a loop on `pgrep -f
+  <pattern>`. The loop's own command line holds the pattern, so pgrep finds
+  the loop and the wait never ends. This cost item 124c almost two hours.
+  Give every wait loop a time limit.
 - Do not change the permission settings. If many prompts slow the work,
   tell Mikey which commands repeat, and let him decide.
 - The docs stay small. `node tools/check-docs.mjs` gives each doc a size

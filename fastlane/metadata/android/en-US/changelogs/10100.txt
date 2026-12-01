@@ -1,0 +1,3 @@
+Every loop plays at one level now, so you can set the volume once and press next. Loops that were quiet are louder.
+
+Exports are ready to upload: 48 kHz, 24-bit, at the level YouTube and Spotify play at (-14 LUFS). The punchiest loops stay a little under it, to keep their dynamics. WAV is a choice now, beside FLAC and Opus, for video editors.

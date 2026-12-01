@@ -8,6 +8,8 @@ entry.
 
 ## Next (not released yet)
 
+## 1.1 (2026-12-02)
+
 - **Every loop plays at one level,** so you can set the volume once and press
   next. Loops that were quiet are louder now.
 - **Exports are ready to upload:** 48 kHz, 24-bit, -14 LUFS, true peak -1

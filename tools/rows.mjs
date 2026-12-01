@@ -301,6 +301,9 @@ const HOOK = `(() => {
   // tab takes the picker away (then the export writes there itself).
   R.exports = [];
   R.exportProgress = 0;
+  // Progress while the file is written (item 124c: the first pass reports
+  // progress too, with nothing written).
+  R.writeProgress = 0;
   const RealWorker = window.Worker;
   window.Worker = class extends RealWorker {
     constructor(url, options) {
@@ -308,7 +311,10 @@ const HOOK = `(() => {
       if (!String(url).includes('export-worker')) return;
       this.addEventListener('message', (e) => {
         const m = e.data;
-        if (m && m.type === 'progress') R.exportProgress++;
+        if (m && m.type === 'progress') {
+          R.exportProgress++;
+          if (m.phase !== 'measure') R.writeProgress++;
+        }
         else if (m) R.exports.push({ type: m.type, format: m.format, opus: m.opus, why: m.why, bytes: m.bytes, frames: m.frames, seconds: m.seconds, took: m.took, counts: m.counts, private: m.private });
       });
       const post = this.postMessage;
@@ -883,9 +889,11 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
   await trackTo(tev, 1800);
   await tshare();
   const n0 = (await tev(() => window.__rows.exports)).length;
+  const w0 = await tev(() => window.__rows.writeProgress);
   await tkey('lossless');
   t0 = Date.now();
-  while (Date.now() - t0 < 30000 && (await tev(() => window.__rows.exportProgress)) < 3) await sleep(250);
+  // Once it is writing: the first pass of half an hour comes first.
+  while (Date.now() - t0 < 600000 && (await tev(() => window.__rows.writeProgress)) - w0 < 3) await sleep(250);
   const used = await tev(async () => (await navigator.storage.estimate()).usage);
   await tcdp.send('Storage.overrideQuotaForOrigin', { origin, quotaSize: used + 256 * 1024 });
   t0 = Date.now();
@@ -932,9 +940,10 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
   await trackTo(tev, 3600);
   await tshare();
   const n2 = (await tev(() => window.__rows.exports)).length;
+  const w2 = await tev(() => window.__rows.writeProgress);
   await tkey('small');
   t0 = Date.now();
-  while (Date.now() - t0 < 30000 && (await tev(() => window.__rows.exportProgress)) < 6) await sleep(250);
+  while (Date.now() - t0 < 600000 && (await tev(() => window.__rows.writeProgress)) - w2 < 3) await sleep(250);
   const used2 = await tev(async () => (await navigator.storage.estimate()).usage);
   await tcdp.send('Storage.overrideQuotaForOrigin', { origin, quotaSize: used2 + 128 * 1024 });
   t0 = Date.now();

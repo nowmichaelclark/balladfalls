@@ -67,7 +67,7 @@
 // ack at once).
 // Out: { type: 'hello', private, opus } (whether the private file system
 // works here, and whether Opus can be encoded); { type: 'progress', frames,
-// expected, bytes }; { type: 'done', file (private and memory), bytes,
+// expected, bytes, phase ('measure', the first pass, or 'write') }; { type: 'done', file (private and memory), bytes,
 // frames, seconds, took, counts, format, level (the file's: js/export.js) }; { type:
 // 'cancelled' }; { type: 'failed', why ('space', 'write', 'render',
 // 'memory', 'large'), message }; { type: 'relay', id, op ('write', 'header',
@@ -467,7 +467,7 @@ async function run(m) {
       posted = now;
       const e = measure.expectedFrames;
       // The first pass is about half the work: it fills the first half.
-      self.postMessage({ type: 'progress', frames: e == null ? measure.frames : Math.min(measure.frames, e), expected: e == null ? null : 2 * e, bytes: 0 });
+      self.postMessage({ type: 'progress', phase: 'measure', frames: e == null ? measure.frames : Math.min(measure.frames, e), expected: e == null ? null : 2 * e, bytes: 0 });
     });
     level = { ...measure.reading(), measured: measure.level, passes: measure.tries.length + 1, capped: measure.capped, took: (performance.now() - started) / 1000 };
     const x = (await WebAssembly.instantiate(module, {})).exports;
@@ -480,6 +480,12 @@ async function run(m) {
     }
   } catch (err) {
     if (maker) maker.close();
+    // Nothing written yet, but the picker's file (or the app's) is there,
+    // made empty when it was chosen: it goes too. An album's track has not
+    // begun its entry; the album's own end removes the zip.
+    if (!(sink instanceof EntrySink)) {
+      try { await sink.remove(); } catch { /* never made */ }
+    }
     if (err instanceof Cancelled) self.postMessage({ type: 'cancelled' });
     else self.postMessage({ type: 'failed', why: 'render', message: String((err && err.message) || err) });
     job = null;
@@ -517,7 +523,7 @@ async function run(m) {
         // The second half of the progress: the file (the first pass was
         // the first half).
         const e = render.expectedFrames;
-        self.postMessage({ type: 'progress', frames: e == null ? render.frames : e + render.frames, expected: e == null ? null : 2 * e, bytes: out.total });
+        self.postMessage({ type: 'progress', phase: 'write', frames: e == null ? render.frames : e + render.frames, expected: e == null ? null : 2 * e, bytes: out.total });
       }
       // The encoder's outputs come between slices; it is not let to queue
       // more than a few chunks.

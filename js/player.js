@@ -168,11 +168,14 @@ export class PlayerEngine {
     // The count of loops that the core started, for Diagnostics.
     this.loops = 0;
     // The render ahead (item 124b): each loop's first seconds measured in a
-    // second core, for its trim (js/level.js).
-    this.levels = new Levels((seed, level, peak) => {
+    // second core, for its trim (js/level.js). Not in the Android app: its
+    // core is native, and a wasm render in the page's Worker beside it held
+    // the page up on the emulator. There each loop plays on its notes'
+    // level (the core's own estimate).
+    this.levels = appBridge() ? null : new Levels((seed, level, peak) => {
       const c = this._core();
       if (c && c.playMeasured) c.playMeasured(seed, level, peak);
-    }, { app: !!appBridge() });
+    });
     this._hooked = null;
     this._hook();
   }
@@ -180,7 +183,7 @@ export class PlayerEngine {
   // Measure `spec`'s loop ahead, as the core that plays will play it.
   _measure(spec) {
     const c = this._core();
-    if (!c || !spec) return;
+    if (!c || !spec || !this.levels) return;
     this.levels.measure(spec, {
       wander: this.driftOn ? this.driftAmount : 0,
       salt: this.wanderSalt,
@@ -506,7 +509,7 @@ export class PlayerEngine {
         this.ownTag = number;
       } else if (kind === KIND.loop) {
         this.loops++;
-        this.levels.started(number);
+        if (this.levels) this.levels.started(number);
         this.countFrom = 0;
         this.loopCount = 0;
         if (this.ownTag != null) {

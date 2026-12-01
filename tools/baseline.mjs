@@ -118,6 +118,8 @@ function renders(quality, stereoToo) {
       out: mono.hashes.out,
       layers: mono.hashes.layers,
       lufs: r2(mono.lufs),
+      // The loop's trim (item 124b): its level less this is its own.
+      trim: r2(mono.trim),
       peakDb: dbOf(mono.peak),
       layerLufs: Object.fromEntries(LAYERS.map((l) => [l, r2(mono.layers[l].lufs ?? NaN)])),
     };

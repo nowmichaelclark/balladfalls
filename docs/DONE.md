@@ -162,7 +162,8 @@ repository.
   loop's first 20 s (60 s on Lite; from the late floor, where it comes in
   by 60 s) and the trim takes it from the first step (the page's Worker,
   `js/level.js`; `dlrender --ahead`). Until a reading comes, the loop plays
-  on its notes' level, then glides once at 0.5 dB a second. The limiter
+  on its notes' level, then glides once at 0.5 dB a second. The Android
+  app plays on the notes' level alone (`docs/inbox.md`). The limiter
   takes 3 dB at most (2 dB on the peakiest loops). `node tools/trim.mjs
   --check` holds item 124's checks. No ear test (Mikey). Loops that were
   quiet are much louder now: corpus 20261009 #2 tui-doask at 1:30 (+12 dB

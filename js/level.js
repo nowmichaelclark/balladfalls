@@ -9,10 +9,10 @@
 // (the one that plays when the track ends) while this one plays. A loop the
 // core made itself is measured at its Loop event. The readings are kept by
 // seed, and sent again when that loop starts. A Worker that will not start
-// leaves every loop on its notes' level, as before.
+// leaves every loop on its notes' level, as before. The Android app makes
+// none (js/player.js): its core is native.
 
 import { fetchCore } from './core.js';
-import { moduleWorkerUrl } from './worker-blob.js';
 import { askOf } from './request.js';
 
 // Readings kept, and jobs waiting at most (the oldest go first).
@@ -21,11 +21,8 @@ const WAITING = 2;
 
 export class Levels {
   // `send(seed, level, peak)` hands a reading to the core that plays.
-  // `app` is true in the Android app (its Worker loads its imports through
-  // the page).
-  constructor(send, { app = false } = {}) {
+  constructor(send) {
     this.send = send;
-    this.app = app;
     this.worker = null;
     this.failed = false;
     this.busy = false;
@@ -90,8 +87,7 @@ export class Levels {
   async _worker() {
     if (this.worker) return this.worker;
     const address = new URL('./level-worker.js', import.meta.url).href;
-    const url = this.app ? await moduleWorkerUrl(address) : address;
-    const worker = new Worker(url, { type: 'module' });
+    const worker = new Worker(address, { type: 'module' });
     worker.onmessage = (e) => this._receive(e.data);
     worker.onerror = (e) => {
       e.preventDefault?.();

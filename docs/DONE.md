@@ -206,3 +206,4 @@ repository.
   loops as long in time as at 48 kHz. A held sine spread 3.8 dB across
   rates; now 0.09 dB. 48 kHz is bit-identical. No ear test: nothing
   moves at 48 kHz.
+- balladfalls mix review (Research, 2026-12-05), tools and docs: `tools/mixreview.mjs` (a mix review of corpus loops and records: balance, octaves, width, dynamics, the reverb's and echo's share, layer registers and masking, note starts) and `tools/clips.mjs`'s A/B levers (`hold`, `drop`, `post`, `bin`, `match`). No app change, no preview. Found: the click is the FM voice's attack, not the compressor; the mix's low end is 10 to 14 dB over Mikey's records. Listen to the four pairs in `~/Music/Ballad Falls clips/mix review 2026-12-05/` (`index.md` there): koath-kui (corpus 20261009 #22) at 20.5 s, kask-hoan (#43) from 20 s.

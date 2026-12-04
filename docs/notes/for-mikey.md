@@ -247,6 +247,16 @@ Each is a few minutes. Say a step's number if something is wrong.
   pick). If a very quiet fade-out ever sounds grainy on headphones, say so and a
   seeded dither is a small change.
 
+- **3 to 5 tracks whose sound you love** (mix review, 2026-12-05): put them
+  as files (FLAC, WAV, or a good MP3 or Opus) in `~/Music/for-claude - mix/`.
+  Pick them for how they sound (clear, warm, not muddy), not for the music.
+  A Research session measures them with `node tools/mixreview.mjs --records`
+  beside the loops. Piles 4 to 6 are measured already; these become the
+  target.
+- **The mix review's clips** (mix review, 2026-12-05): A/B pairs at one level
+  in `~/Music/Ballad Falls clips/mix review 2026-12-05/`; `index.md` there
+  says what each pair changes. For each pair, say which you like, or "same".
+
 ## Small calls (nothing waits on them)
 
 - **Text stops at 1.5x in the views that don't scroll** (the card, the keys, the

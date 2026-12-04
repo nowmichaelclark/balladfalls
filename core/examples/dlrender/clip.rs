@@ -51,6 +51,33 @@ pub struct Clip {
     pub from: f64,
     /// The channel written instead of the speakers (`--stem`), if any.
     pub stem: Option<u32>,
+    /// Parameters held at one value for the whole render (`--hold`): (the
+    /// core's parameter, value). The player's own calls to them are dropped.
+    pub holds: Vec<(u32, f64)>,
+    /// Voices whose notes are dropped (`--drop N,N`, the voices' numbers in
+    /// `dlcore::blocks::voices`): the loop without that sound.
+    pub drops: Vec<u32>,
+}
+
+/// The stages `--hold` can hold, by name: the core's parameter, and what
+/// holding it at a value does. `tools/fidelity.mjs --why` holds each in
+/// turn, to find the stage a click comes from.
+pub const HOLDS: [(&str, u32, &str); 6] = [
+    ("bypass", dlcore::BYPASS, "1: route around the bus compressor and the limiter"),
+    ("tails", dlcore::mix::TAILS, "0: no reverb and no echo"),
+    ("reverb", dlcore::mix::REVERB_GAIN, "0: no reverb (the echo stays)"),
+    ("wow", dlcore::WOW_DEPTH, "0: no wow in the tape wobble"),
+    ("flutter", dlcore::FLUTTER_DEPTH, "0: no flutter in the tape wobble"),
+    ("drive", dlcore::SAT_DRIVE, "0.001: the saturator all but straight"),
+];
+
+/// `--hold NAME=VALUE`: one of `HOLDS`.
+fn resolve_hold(name: &str, v: f64) -> Result<(u32, f64), String> {
+    HOLDS
+        .iter()
+        .find(|h| h.0 == name)
+        .map(|h| (h.1, v))
+        .ok_or_else(|| format!("--hold: no stage '{name}' (one of {})", HOLDS.map(|h| h.0).join(", ")))
 }
 
 fn pair(word: &str, what: &str) -> Result<(String, String), String> {
@@ -88,6 +115,15 @@ impl Clip {
             }
             "--from" => self.from = value(&next()?, "--from")?.max(0.0),
             "--stem" => self.stem = Some(channel_of(&next()?, "--stem")?),
+            "--drop" => {
+                for v in next()?.split(',') {
+                    self.drops.push(v.parse().map_err(|_| format!("--drop: '{v}' is not a voice's number"))?);
+                }
+            }
+            "--hold" => {
+                let (name, v) = pair(&next()?, "--hold")?;
+                self.holds.push(resolve_hold(&name, value(&v, "--hold")?)?);
+            }
             _ => return Ok(false),
         }
         Ok(true)
@@ -97,6 +133,14 @@ impl Clip {
     #[cfg(not(feature = "sketch"))]
     fn wants_sketch(&self) -> bool {
         !self.force.is_empty() || !self.sets.is_empty() || self.sketch || !self.pins.is_empty() || !self.spaces.is_empty() || !self.routes.is_empty()
+    }
+
+    /// Set the held parameters on the core, before the loop is asked for
+    /// (`--hold`; the host drops the player's own calls to them).
+    pub fn hold(&self, core: &mut Core) {
+        for &(id, v) in &self.holds {
+            let _ = core.param(id, dlcore::mix::SET, v, 0.0, 0.0);
+        }
     }
 
     /// Set the levers on the core and the player, before the loop is asked

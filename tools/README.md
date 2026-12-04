@@ -110,7 +110,8 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Fit the trim's estimate (`[loudness estimate]`) from the notes | `python3 -P tools/trim-fit.py` | numpy and scipy; renders 360 loops of a minute, never the checks' corpus |
 | Hold each voice's loudness over a note's life | `node tools/voice-loudness.mjs [--check]` | a new voice needs its line in `[longform loudness]` |
 | Compare what the layers draw with what each layer sounds | `node tools/heard.mjs` | note by note |
-| Make listening clips with a sketch's levers | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them |
+| Make listening clips with a sketch's levers, and A/B pairs at one level (`hold`, `drop`, an offline EQ `post`, `match`) | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them; `post` comes after the limiter, so it sketches a master EQ, not the core's |
+| Review the mix as an engineer would: the balance, the octaves and tilt, width, crest, loudness range, the reverb's and echo's share, each layer's register, masking between layers, and each voice's note starts; the same measures on records | `node tools/mixreview.mjs --corpus SEED:N [--stems] [--wet] [--attacks]`, `--records DIR`, `--against FILE` | about 25 s a loop with `--stems --wet` at two jobs; `--wet` needs dlrender's `--hold` (PR #59); a stem is dry, so masking leaves out the reverb; `--records` reads the first 90 s of a file |
 | Check the FLAC writer and the Ogg files | `node tools/flac.mjs`, `tools/ogg-read.mjs` (a library) | – |
 | Measure track length's fades and ends | `node tools/track-fades.mjs` | on renders, not the live app |
 

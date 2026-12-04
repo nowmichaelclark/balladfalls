@@ -144,6 +144,9 @@ struct Tracer<'a> {
     /// The level before the limiter times this (`--hot`): 1, or more to
     /// drive the limiter.
     hot: f64,
+    /// Parameters held for the whole render (`--hold`): the player's calls
+    /// to them are dropped.
+    holds: &'a [(u32, f64)],
 }
 
 impl Host for Tracer<'_> {
@@ -185,6 +188,9 @@ impl Host for Tracer<'_> {
         self.core.route(channel, block, setting, from, time);
     }
     fn param(&mut self, id: u32, op: u32, value: f64, time: f64, tau: f64) {
+        if self.holds.iter().any(|h| h.0 == id) {
+            return;
+        }
         let value = if id == dlcore::LEVEL { value * self.hot } else { value };
         nums(self.lines, "param", &[f64::from(id), f64::from(op), value, time, tau]);
         self.core.param(id, op, value, time, tau);
@@ -249,8 +255,9 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
     player.set_wander(way.wander);
     player.set_wander_salt(way.salt);
     way.clip.apply(&mut core, &mut player)?;
+    way.clip.hold(&mut core);
     {
-        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
         player.attach(&mut host, way.rate, way.full);
         player.set_trim(true);
         player.load(seed, request);
@@ -266,7 +273,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
         let mut block = String::new();
         core.render_with(&mut out, |core| {
             block.clear();
-            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
+            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
             player.decide(&mut host);
         })
         .map_err(|e| e.message().to_string())
@@ -293,8 +300,9 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     player.set_wander(way.wander);
     player.set_wander_salt(way.salt);
     way.clip.apply(&mut core, &mut player)?;
+    way.clip.hold(&mut core);
     {
-        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot };
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
         player.attach(&mut host, way.rate, way.full);
         player.set_trim(way.trim_off);
         if let Some((lufs, tp)) = measured {
@@ -320,7 +328,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         while done < frames {
             let mut block = String::new();
             {
-                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
+                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
                 player.decide(&mut host);
             }
             lines.push_str(&block);
@@ -340,7 +348,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
             let frame = core.next_frame();
             block.clear();
             let decided = {
-                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot };
+                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
                 player.decide(&mut host)
             };
 

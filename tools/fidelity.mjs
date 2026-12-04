@@ -44,7 +44,9 @@
 //            ratio with that stage held
 //
 // Also: the sample peak, the samples at full scale (clipped), and the DC
-// offset of each side.
+// offset of each side; and the balance (`balanceOf`): the bass, the low mids
+// (150-500 Hz, where a mix gets muddy) and the air against the mids, beside
+// the corpus's middle half (`BALANCE_REF`).
 //
 // The stages that --why holds are dlrender's `--hold` names
 // (core/examples/dlrender/clip.rs, `HOLDS`): bypass (the bus compressor and
@@ -67,6 +69,11 @@ const STAGE_CUT = 0.7;
 const HOLDS = [['bypass', 1], ['tails', 0], ['reverb', 0], ['wow', 0], ['flutter', 0], ['drive', 0.001]];
 const CHANNELS = ['melody', 'chords', 'bass', 'texture', 'drums', 'wash'];
 const TAILS_PARAM = 6; // core/src/mix.rs, TAILS
+// The balance's middle half on the corpus (the quartiles, dB): corpus
+// 20261009's first 24 loops, 90 s each, stereo, measured by this tool
+// (2026-12-05). A loop above the low mids' upper quartile is thicker than
+// three loops in four; Mikey heard mang-fei (16.9) as muddy.
+const BALANCE_REF = { lowMid: [7.8, 15.0], air: [-44.2, -14.6] };
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -220,6 +227,74 @@ function levels(sides) {
     }
     return { peak: db(peak), clipped, dc: sum / s.length };
   });
+}
+
+// ------------------------------------------------------------ the balance
+
+/** An in-place radix-2 FFT of (re, im), length a power of two. */
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      [re[i], re[j]] = [re[j], re[i]];
+      [im[i], im[j]] = [im[j], im[i]];
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = (-2 * Math.PI) / len;
+    for (let i = 0; i < n; i += len) {
+      for (let k = 0; k < len / 2; k++) {
+        const wr = Math.cos(ang * k);
+        const wi = Math.sin(ang * k);
+        const a = i + k;
+        const b = a + len / 2;
+        const xr = re[b] * wr - im[b] * wi;
+        const xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr;
+        im[b] = im[a] - xi;
+        re[a] += xr;
+        im[a] += xi;
+      }
+    }
+  }
+}
+
+/**
+ * The balance of the mix after its first `skip` seconds, against the mids
+ * (500 Hz to 4 kHz), in dB: bass (40-150 Hz), low mids (150-500 Hz), the
+ * band where a mix gets muddy, and air (4-16 kHz). Averaged power spectra
+ * of 8192 frames, half overlapped, Hann windowed.
+ */
+export function balanceOf(sides, rate, skip = 5) {
+  const n = 8192;
+  const from = Math.min(Math.round(skip * rate), Math.max(0, sides[0].length - n));
+  const power = new Float64Array(n / 2);
+  const win = Float64Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / n));
+  for (let at = from; at + n <= sides[0].length; at += n / 2) {
+    const re = new Float64Array(n);
+    const im = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      let x = 0;
+      for (const s of sides) x += s[at + i];
+      re[i] = (x / sides.length) * win[i];
+    }
+    fft(re, im);
+    for (let k = 0; k < n / 2; k++) power[k] += re[k] * re[k] + im[k] * im[k];
+  }
+  const band = (a, b) => {
+    let e = 0;
+    for (let k = 0; k < n / 2; k++) {
+      const f = (k * rate) / n;
+      if (f >= a && f < b) e += power[k];
+    }
+    return e;
+  };
+  const mid = band(500, 4000) + 1e-30;
+  const rel = (e) => 10 * Math.log10((e + 1e-30) / mid);
+  return { bass: rel(band(40, 150)), lowMid: rel(band(150, 500)), air: rel(band(4000, 16000)) };
 }
 
 // ------------------------------------------------- the render and its calls
@@ -410,13 +485,16 @@ async function main() {
   console.log(`${label}: ${(sides[0].length / rate).toFixed(1)} s at ${rate} Hz, ${sides.length === 1 ? 'mono' : 'stereo'}`);
   for (const n of notes) console.log(`note: ${n}`);
   lv.forEach((l, c) => console.log(`${sideName[c]}: peak ${l.peak.toFixed(2)} dBFS, ${l.clipped} samples at full scale, DC ${l.dc.toExponential(1)}`));
+  const bal = balanceOf(sides, rate);
+  const ref = BALANCE_REF;
+  console.log(`balance against the mids: bass ${bal.bass.toFixed(1)} dB, low mids ${bal.lowMid.toFixed(1)} dB (the corpus: ${ref.lowMid.join(' to ')}), air ${bal.air.toFixed(1)} dB (${ref.air.join(' to ')})`);
   console.log(`${clicks.length} clicks (ratio over ${RATIO}, not an attack)${clicks.length ? `; the ${shown.length} sharpest:` : ''}`);
   for (const c of shown) {
     const why = c.stage ? `  stage: ${c.stage} (${Object.entries(c.held).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ')})` : '';
     console.log(`  ${c.at.toFixed(3).padStart(8)} s ${c.side.padEnd(2)}  ratio ${c.ratio.toFixed(1).padStart(5)}  size ${c.size.toFixed(0)} dB  level ${c.level.toFixed(0)} dB${c.near?.length ? `  near: ${c.near.join('; ')}` : ''}${why}${c.clip ? `  clip: ${c.clip}` : ''}`);
   }
   const jsonFile = opt('--json');
-  if (jsonFile) fs.writeFileSync(jsonFile, `${JSON.stringify({ label, rate, notes, levels: lv, clicks, shown: shown.map((c) => c.frame) }, null, 1)}\n`);
+  if (jsonFile) fs.writeFileSync(jsonFile, `${JSON.stringify({ label, rate, notes, levels: lv, balance: bal, clicks, shown: shown.map((c) => c.frame) }, null, 1)}\n`);
   fs.rmSync(work, { recursive: true, force: true });
 }
 

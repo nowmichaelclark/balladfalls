@@ -207,7 +207,8 @@ repository.
   rates; now 0.09 dB. 48 kHz is bit-identical. No ear test: nothing
   moves at 48 kHz.
 - balladfalls #59, a tool: `tools/fidelity.mjs`, the fidelity scanner (no
-  app change, no preview). It finds clicks and clipping in a loop, names the
-  notes behind each and, with `--why`, the stage that makes it. It found
+  app change, no preview). It finds clicks, clipping and a muddy balance in
+  a loop, names the notes behind each click and, with `--why`, the stage
+  that makes it. It found
   that the clicks Mikey heard ("an old, weak speaker") come from the bus
   compressor on FM plucks (`docs/inbox.md`). Nothing to listen for yet.

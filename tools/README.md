@@ -110,7 +110,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Fit the trim's estimate (`[loudness estimate]`) from the notes | `python3 -P tools/trim-fit.py` | numpy and scipy; renders 360 loops of a minute, never the checks' corpus |
 | Hold each voice's loudness over a note's life | `node tools/voice-loudness.mjs [--check]` | a new voice needs its line in `[longform loudness]` |
 | Compare what the layers draw with what each layer sounds | `node tools/heard.mjs` | note by note |
-| Find clicks and clipping in a loop, see the notes behind each, find the stage that makes it (`--why`), and cut listening clips | `node tools/fidelity.mjs --code CODE` (or `--seed N`, `--corpus SEED:I`, `--wav FILE`) `[--why] [--drop VOICE] [--clips DIR] [--json FILE]` | native dlrender; a minute of a loop takes about 2 s, `--why` seven renders; `--wav` gives no notes and no `--why`; a code's mutes are not played |
+| Find clicks, clipping and a muddy balance (low mids against the corpus) in a loop, see the notes behind each click, find the stage that makes it (`--why`), and cut listening clips | `node tools/fidelity.mjs --code CODE` (or `--seed N`, `--corpus SEED:I`, `--wav FILE`) `[--why] [--drop VOICE] [--clips DIR] [--json FILE]` | native dlrender; a minute of a loop takes about 2 s, `--why` seven renders; `--wav` gives no notes and no `--why`; a code's mutes are not played |
 | Make listening clips with a sketch's levers | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them |
 | Check the FLAC writer and the Ogg files | `node tools/flac.mjs`, `tools/ogg-read.mjs` (a library) | – |
 | Measure track length's fades and ends | `node tools/track-fades.mjs` | on renders, not the live app |

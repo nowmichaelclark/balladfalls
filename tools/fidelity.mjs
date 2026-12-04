@@ -9,6 +9,9 @@
 //                                                the app): no notes, no --why
 //
 //   [--seconds 60] [--rate 48000] [--mono] [--lite]
+//   [--drop VOICE,...] play the loop without these voices (twang, lowbell,
+//                    fm, ...: the names in core/src/blocks/mod.rs, in lower
+//                    case), to hear or measure it without that sound
 //   [--why]          render again with each stage held (dlrender --hold), and
 //                    name the stage that a click goes away without
 //   [--clips DIR]    a listening clip of each click: 2 s before it, 1.5 s
@@ -241,6 +244,7 @@ function render(loop, dir, extra = []) {
   a.push('--seconds', String(loop.seconds), '--rate', String(loop.rate));
   if (!loop.mono) a.push('--stereo');
   if (loop.lite) a.push('--lite');
+  if (loop.drop?.length) a.push('--drop', loop.drop.join(','));
   const target = loop.corpus ? dir : path.join(dir, 'loop.wav');
   a.push('--wav', target, '--calls', loop.corpus ? dir : path.join(dir, 'loop.calls'), ...extra);
   const line = execFileSync(renderer(), a, { encoding: 'utf8', maxBuffer: 1 << 24 }).trim().split('\n').pop();
@@ -306,6 +310,14 @@ async function main() {
   const loop = { seconds: Number(opt('--seconds', 60)), rate: Number(opt('--rate', 48000)), mono: has('--mono'), lite: has('--lite') };
   const notes = [];
   let label;
+  if (opt('--drop')) {
+    const byName = Object.fromEntries(Object.entries(voiceNames()).map(([n, name]) => [name, Number(n)]));
+    loop.drop = opt('--drop').split(',').map((v) => {
+      if (!(v in byName)) throw new Error(`--drop: no voice '${v}' (one of ${Object.keys(byName).join(', ')})`);
+      return byName[v];
+    });
+    notes.push(`without ${opt('--drop')}`);
+  }
   if (opt('--corpus')) {
     const [s, i] = opt('--corpus').split(':').map(Number);
     loop.corpus = [s, i];
@@ -322,7 +334,7 @@ async function main() {
     label = `code ${c.name || ''} (seed ${c.seed}${c.request ? `, ${c.request}` : ''})`;
     if (c.mutes) notes.push(`the code mutes layers (${c.mutes}); dlrender plays them all`);
   } else if (!opt('--wav')) {
-    console.error('usage: node tools/fidelity.mjs --seed N | --corpus SEED:I | --code CODE | --wav FILE [--seconds 60] [--rate 48000] [--mono] [--lite] [--why] [--clips DIR] [--json FILE] [--top N]');
+    console.error('usage: node tools/fidelity.mjs --seed N | --corpus SEED:I | --code CODE | --wav FILE [--seconds 60] [--rate 48000] [--mono] [--lite] [--drop VOICE,...] [--why] [--clips DIR] [--json FILE] [--top N]');
     process.exit(2);
   }
 

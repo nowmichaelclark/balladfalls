@@ -147,6 +147,8 @@ struct Tracer<'a> {
     /// Parameters held for the whole render (`--hold`): the player's calls
     /// to them are dropped.
     holds: &'a [(u32, f64)],
+    /// Voices whose notes are dropped (`--drop`).
+    drops: &'a [u32],
 }
 
 impl Host for Tracer<'_> {
@@ -158,6 +160,9 @@ impl Host for Tracer<'_> {
         self.core.key(key);
     }
     fn note(&mut self, voice: u32, channel: u32, time: f64, midi: f64, dur: f64, vel: f64, parts: u32, extra: [f64; EXTRA]) {
+        if self.drops.contains(&voice) {
+            return;
+        }
         let mut xs = vec![f64::from(voice), f64::from(channel), time, midi, dur, vel, f64::from(parts)];
         xs.extend_from_slice(&extra);
         nums(self.lines, "note", &xs);
@@ -257,7 +262,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
     way.clip.apply(&mut core, &mut player)?;
     way.clip.hold(&mut core);
     {
-        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
         player.attach(&mut host, way.rate, way.full);
         player.set_trim(true);
         player.load(seed, request);
@@ -273,7 +278,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
         let mut block = String::new();
         core.render_with(&mut out, |core| {
             block.clear();
-            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
+            let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
             player.decide(&mut host);
         })
         .map_err(|e| e.message().to_string())
@@ -302,7 +307,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
     way.clip.apply(&mut core, &mut player)?;
     way.clip.hold(&mut core);
     {
-        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
+        let mut host = Tracer { core: &mut core, lines: &mut lines, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
         player.attach(&mut host, way.rate, way.full);
         player.set_trim(way.trim_off);
         if let Some((lufs, tp)) = measured {
@@ -328,7 +333,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         while done < frames {
             let mut block = String::new();
             {
-                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
+                let mut host = Tracer { core: &mut core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
                 player.decide(&mut host);
             }
             lines.push_str(&block);
@@ -348,7 +353,7 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
             let frame = core.next_frame();
             block.clear();
             let decided = {
-                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds };
+                let mut host = Tracer { core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
                 player.decide(&mut host)
             };
 

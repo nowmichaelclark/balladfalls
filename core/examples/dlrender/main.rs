@@ -39,7 +39,10 @@
 //!                                           (`clip::HOLDS`: bypass, tails,
 //!                                           reverb, wow, flutter, drive),
 //!                                           as `tools/fidelity.mjs --why`
-//!                                           does
+//!                                           does; --drop N,N plays the
+//!                                           loop without those voices'
+//!                                           notes (their numbers,
+//!                                           `blocks::voices`)
 //!                                           --fades measures the voice
 //!                                           budget's let-go fades against
 //!                                           the loop's own steps (85e)
@@ -106,7 +109,7 @@ use dlcore::blocks::{Visit, each};
 use dlcore::Core;
 use notelist::{Blocks, Fnv, line, parse, read_wav, render, render_blocks, render_flushing, signals, wav, wav_channels};
 
-const USAGE: &str = "usage: dlrender [--twice] [--flush] [--stereo] [--rate HZ] [--blocks N,N,random] [--wav OUT.wav [--signal NAME]] LIST...\n       dlrender --seed N[,N...] | --corpus SEED:N [--vibes ID,...] [--request TEXT] [--seconds S] [--rate HZ] [--stereo] [--lite] [--wander A] [--salt N] [--wav OUT] [--calls OUT] [--costs | --fades]\n         [--pick I] [--choices] [--meter] [--hot DB] [--trim-off] [--ahead] [--from S] [--stem CHANNEL] [--hold STAGE=V] [--force CHOICE=OPTION] [--set NAME=VALUE] [--sketch] [--pin BLOCK.SETTING=V] [--space NAME=V|LO:HI] [--route sketch[.N]=LAYER] (the last six: --features sketch)\n       dlrender --changes N [--from-corpus SEED] [--moment now|beat|bar|phrase|pass] [--crossfade S | --ring] [--rate HZ] [--lite] [--wander A] [--each] [--runs N] [--change I [--wav-to DIR]]\n       dlrender --jumps [--seed N,...] [--request TEXT] [--at S] [--settle S] [--length S] [--rate HZ]
+const USAGE: &str = "usage: dlrender [--twice] [--flush] [--stereo] [--rate HZ] [--blocks N,N,random] [--wav OUT.wav [--signal NAME]] LIST...\n       dlrender --seed N[,N...] | --corpus SEED:N [--vibes ID,...] [--request TEXT] [--seconds S] [--rate HZ] [--stereo] [--lite] [--wander A] [--salt N] [--wav OUT] [--calls OUT] [--costs | --fades]\n         [--pick I] [--choices] [--meter] [--hot DB] [--trim-off] [--ahead] [--from S] [--stem CHANNEL] [--hold STAGE=V] [--drop VOICE,...] [--force CHOICE=OPTION] [--set NAME=VALUE] [--sketch] [--pin BLOCK.SETTING=V] [--space NAME=V|LO:HI] [--route sketch[.N]=LAYER] (the last six: --features sketch)\n       dlrender --changes N [--from-corpus SEED] [--moment now|beat|bar|phrase|pass] [--crossfade S | --ring] [--rate HZ] [--lite] [--wander A] [--each] [--runs N] [--change I [--wav-to DIR]]\n       dlrender --jumps [--seed N,...] [--request TEXT] [--at S] [--settle S] [--length S] [--rate HZ]
        dlrender --endless HOURS [--seed N] [--request TEXT] [--rate HZ] [--stereo] [--full] [--wander A]\n       dlrender --seed N | --corpus SEED:N | LIST --flac OUT.flac [--bits 16|24] [the options above]\n       dlrender --compare A.wav B.wav\n       dlrender --block NAME/PROBE [--rate HZ] [--wav OUT.wav]";
 
 fn main() -> ExitCode {

@@ -54,6 +54,9 @@ pub struct Clip {
     /// Parameters held at one value for the whole render (`--hold`): (the
     /// core's parameter, value). The player's own calls to them are dropped.
     pub holds: Vec<(u32, f64)>,
+    /// Voices whose notes are dropped (`--drop N,N`, the voices' numbers in
+    /// `dlcore::blocks::voices`): the loop without that sound.
+    pub drops: Vec<u32>,
 }
 
 /// The stages `--hold` can hold, by name: the core's parameter, and what
@@ -112,6 +115,11 @@ impl Clip {
             }
             "--from" => self.from = value(&next()?, "--from")?.max(0.0),
             "--stem" => self.stem = Some(channel_of(&next()?, "--stem")?),
+            "--drop" => {
+                for v in next()?.split(',') {
+                    self.drops.push(v.parse().map_err(|_| format!("--drop: '{v}' is not a voice's number"))?);
+                }
+            }
             "--hold" => {
                 let (name, v) = pair(&next()?, "--hold")?;
                 self.holds.push(resolve_hold(&name, value(&v, "--hold")?)?);

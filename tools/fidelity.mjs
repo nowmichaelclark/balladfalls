@@ -213,6 +213,38 @@ function ratioNear(s, rate, frame) {
   return best;
 }
 
+/**
+ * How many frames `b` runs ahead of `a` (0 to 30 ms): the lag that best
+ * lines up 2 s of them from the loudest second of `a` on.
+ */
+function lagOf(a, b, rate) {
+  const n = Math.min(a.length, b.length);
+  const max = Math.round(0.03 * rate);
+  const len = Math.min(2 * rate, n - 2 * max);
+  if (len <= 0) return 0;
+  let from = max;
+  let loudest = -1;
+  for (let at = max; at + len + max < n; at += rate) {
+    let e = 0;
+    for (let i = at; i < at + rate; i++) e += a[i] * a[i];
+    if (e > loudest) {
+      loudest = e;
+      from = at;
+    }
+  }
+  let best = 0;
+  let bestSum = -Infinity;
+  for (let lag = 0; lag <= max; lag++) {
+    let sum = 0;
+    for (let i = from; i < from + len; i++) sum += a[i] * b[i - lag];
+    if (sum > bestSum) {
+      bestSum = sum;
+      best = lag;
+    }
+  }
+  return best;
+}
+
 /** Peak, clipped samples and DC of each side. */
 function levels(sides) {
   return sides.map((s) => {
@@ -449,9 +481,13 @@ async function main() {
     for (const [stage, v] of HOLDS) {
       const r = render(loop, path.join(work, stage), ['--hold', `${stage}=${v}`]);
       const held = readWav(r.wav).sides;
+      // A held stage can change the render's delay: bypass drops the
+      // compressor's and the limiter's lookahead, 12 ms. Look for each click
+      // where it went, not where it was.
+      const lag = lagOf(sides[0], held[0], rate);
       for (const c of shown) {
         const side = c.side === 'R' ? 1 : 0;
-        const q = ratioNear(held[side] ?? held[0], rate, c.frame);
+        const q = ratioNear(held[side] ?? held[0], rate, c.frame - lag);
         (c.held ??= {})[stage] = q;
       }
     }

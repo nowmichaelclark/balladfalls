@@ -29,6 +29,35 @@ pub enum Kind {
     Bandpass,
     /// `'peaking'`: a boost or cut of `gain` dB around the frequency.
     Peaking,
+    /// `'lowshelf'`: a boost or cut of `gain` dB below the frequency, with
+    /// the cookbook's shelf slope of 1 (Chromium's, which ignores Q).
+    Lowshelf,
+}
+
+/// A low shelf's coefficients, unnormalized, at `w` (the frequency over
+/// Nyquist) and amplitude `a` (`10^(gain/40)`), as Chromium works them out
+/// with a slope of 1: `sqrt((A + 1/A) * (1/S - 1) + 2)` is `sqrt(2)`.
+fn lowshelf(w: f64, a: f64) -> (f64, f64, f64, f64, f64, f64) {
+    if w >= 1.0 {
+        // The whole band is below the shelf: a constant gain.
+        (a * a, 0.0, 0.0, 1.0, 0.0, 0.0)
+    } else if w > 0.0 {
+        let w0 = core::f64::consts::PI * w;
+        let alpha = 0.5 * math::sin(w0) * core::f64::consts::SQRT_2;
+        let k = math::cos(w0);
+        let k2 = 2.0 * math::sqrt(a) * alpha;
+        let (up, down) = (a + 1.0, a - 1.0);
+        (
+            a * (up - down * k + k2),
+            2.0 * a * (down - up * k),
+            a * (up - down * k - k2),
+            up + down * k + k2,
+            -2.0 * (down + up * k),
+            up + down * k - k2,
+        )
+    } else {
+        (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    }
 }
 
 /// One biquad: its coefficients and the two samples of memory each side.
@@ -204,6 +233,7 @@ impl Biquad {
                     (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
                 }
             }
+            Kind::Lowshelf => lowshelf(w, self.amplitude.get(gain, 40.0)),
         };
         let inv = 1.0 / a0;
         self.b0 = b0 * inv;
@@ -396,6 +426,31 @@ impl Default for Biquad {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Queue item 127: the master's shelf, -3 dB below 350 Hz, takes a 50
+    /// Hz tone down by 3 dB and one at 350 Hz by half that, and leaves one
+    /// at 4 kHz alone, each within a tenth of a dB.
+    #[test]
+    fn a_lowshelf_cuts_below_its_corner() {
+        let db = |hz: f64| {
+            let rate = 48_000.0;
+            let mut f = Biquad::new();
+            f.set(Kind::Lowshelf, 350.0, 1.0, -3.0, rate as f32);
+            let (mut sum_in, mut sum_out) = (0.0, 0.0);
+            for i in 0..96_000 {
+                let x = (2.0 * core::f64::consts::PI * hz * f64::from(i) / rate).sin() as f32;
+                let y = f.step(x);
+                if i >= 48_000 {
+                    sum_in += f64::from(x) * f64::from(x);
+                    sum_out += f64::from(y) * f64::from(y);
+                }
+            }
+            10.0 * (sum_out / sum_in).log10()
+        };
+        assert!((db(50.0) + 3.0).abs() < 0.1, "50 Hz: {:.2} dB", db(50.0));
+        assert!((db(350.0) + 1.5).abs() < 0.1, "350 Hz: {:.2} dB", db(350.0));
+        assert!(db(4000.0).abs() < 0.1, "4 kHz: {:.2} dB", db(4000.0));
+    }
 
     #[test]
     fn a_lowpass_passes_dc_and_stops_the_top() {

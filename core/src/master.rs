@@ -98,6 +98,14 @@ const FLUTTER_DEPTH: f64 = 0.00018;
 const TONE_HZ: f64 = 7200.0;
 const TONE_Q: f64 = 0.6;
 const HIGHPASS_HZ: f64 = 38.0;
+/// The master's low shelf (queue item 127, Mix 2): the whole mix this many
+/// dB lower below `LOW_SHELF_HZ`, after the bus compressor, so the low
+/// mids sit nearer Mikey's calm records against 1 kHz. Clip 2B's -5 dB
+/// brought the mids "just a bit too forward"; this is a smaller step. The
+/// trim, after it, puts the loop back at its level.
+pub const LOW_SHELF_DB: f64 = -3.0;
+/// Where the master's low shelf (`LOW_SHELF_DB`) turns, in Hz: clip 2B's.
+pub const LOW_SHELF_HZ: f64 = 350.0;
 /// A `BiquadFilterNode`'s Q, untouched.
 const Q: f32 = 1.0;
 
@@ -136,6 +144,8 @@ struct Lane {
     tone: Biquad,
     arc: Arc,
     highpass: Biquad,
+    /// The low shelf after the bus compressor (`LOW_SHELF_DB`).
+    shelf: Biquad,
 }
 
 impl Lane {
@@ -148,6 +158,7 @@ impl Lane {
             tone: Biquad::new(),
             arc: Arc::new(),
             highpass: Biquad::new(),
+            shelf: Biquad::new(),
         }
     }
 
@@ -160,6 +171,7 @@ impl Lane {
         self.tone = other.tone;
         self.arc.clone_from(&other.arc);
         self.highpass = other.highpass;
+        self.shelf = other.shelf;
     }
 }
 
@@ -330,6 +342,11 @@ impl Master {
             lane.arc.ready(rate);
             lane.highpass.reset();
             lane.highpass.set(Kind::Highpass, f(HIGHPASS_HZ), Q, 0.0, r);
+            let low_db = LOW_SHELF_DB;
+            #[cfg(feature = "sketch")]
+            let low_db = crate::tuning::get("master.SHELF_DB", low_db);
+            lane.shelf.reset();
+            lane.shelf.set(Kind::Lowshelf, f(LOW_SHELF_HZ), Q, f(low_db), r);
         }
         self.wobble_time = f(WOBBLE_TIME).max(0.0).min(self.wobble_max);
         self.set_drive(DRIVE);
@@ -650,8 +667,9 @@ impl Master {
             lane.highpass.flush();
         }
 
-        // The bus compressor, the level and the kill gain, the track's
-        // fades, the width ceiling, the limiter, the meter, the volume.
+        // The bus compressor, the low shelf, the level and the kill gain,
+        // the track's fades, the width ceiling, the limiter, the meter, the
+        // volume.
         let mut pressed = [[0.0f32; QUANTUM]; OUT];
         let stereo = n == 2;
         if self.bypass {
@@ -662,6 +680,13 @@ impl Master {
             let [input, _] = &self.before_comp;
             let [out, _] = &mut pressed;
             self.comp.process(core::array::from_ref(input), core::array::from_mut(out));
+        }
+        // The low shelf, before the trim: the trim's level is read with it.
+        for (lane, y) in self.lanes.iter_mut().zip(pressed.iter_mut()).take(n) {
+            for x in y.iter_mut() {
+                *x = lane.shelf.step(*x);
+            }
+            lane.shelf.flush();
         }
         let mut g = [0.0f32; QUANTUM];
         self.level.fill(block, rate, &mut g);

@@ -113,13 +113,6 @@ const EVENTS: usize = 64;
 // A volume slider moved by hand asks for a glide on every step it passes.
 const VOLUME_EVENTS: usize = 256;
 
-/// The master gain before the limiter: the app's volume before anyone set
-/// it (`userVolume`), until the listener's volume moved after the limiter
-/// (queue item 124a). The level a profile asks for is a share of it. It
-/// lives here, not in the player, because the generator's level estimate
-/// reads it too, and the generator builds without the player (queue K4).
-pub const VOLUME: f64 = 0.85;
-
 const MASTER: f64 = 0.85;
 const COMP: Settings = Settings {
     threshold: -10.0,
@@ -809,6 +802,15 @@ pub fn memory_for(rate: f64) -> usize {
     buffer_len(WOBBLE_MAX, rate)
 }
 
+/// The master gain before the limiter: the app's volume before anyone set
+/// it (`userVolume`), until the listener's volume moved after the limiter
+/// (queue item 124a). The level a profile asks for is a share of it. It
+/// lives here, not in the player, because the generator's level estimate
+/// reads it too, and the generator builds without the player (queue K4).
+/// It sits below all the code: a line added above code would move the panic
+/// locations in the .wasm.
+pub const VOLUME: f64 = 0.85;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1023,5 +1025,3 @@ mod tests {
         assert!(x[2].abs() < 1e-3);
     }
 }
-
-

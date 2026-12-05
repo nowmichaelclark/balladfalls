@@ -134,7 +134,7 @@ pub fn estimate(spec: &Spec, base: &Render, settings: &Load, ahead: f64) -> Leve
     if !(whole > 0.0) {
         return Level { level: f64::NAN, early: 0.0, peak: f64::NAN };
     }
-    let gain = crate::player::synth::VOLUME * settings.level.get();
+    let gain = crate::master::VOLUME * settings.level.get();
     let space = spec.tone[1];
     let level = 10.0 * crate::math::log10(whole) + e.offset + e.space * space + 20.0 * crate::math::log10(gain.max(1e-6));
     // A late floor: the share of the window each of its parts plays.

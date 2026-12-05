@@ -113,6 +113,13 @@ const EVENTS: usize = 64;
 // A volume slider moved by hand asks for a glide on every step it passes.
 const VOLUME_EVENTS: usize = 256;
 
+/// The master gain before the limiter: the app's volume before anyone set
+/// it (`userVolume`), until the listener's volume moved after the limiter
+/// (queue item 124a). The level a profile asks for is a share of it. It
+/// lives here, not in the player, because the generator's level estimate
+/// reads it too, and the generator builds without the player (queue K4).
+pub const VOLUME: f64 = 0.85;
+
 const MASTER: f64 = 0.85;
 const COMP: Settings = Settings {
     threshold: -10.0,

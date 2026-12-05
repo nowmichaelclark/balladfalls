@@ -4,7 +4,8 @@
 #
 #   tools/gate.sh                 every part, one after another
 #   tools/gate.sh core            the committed .wasm is its source; the
-#                                 core's tests (and the dummy build's);
+#                                 core's tests (and the dummy build's); the
+#                                 generator's wasm build compiles;
 #                                 clippy pedantic at zero
 #   tools/gate.sh sketch          the same tests and clippy, sketch build
 #   tools/gate.sh node            the Node tests, the generation goldens and
@@ -38,6 +39,9 @@ cd "$root"
 core() {
   tools/build-core.sh --check
   (cd core && cargo test --locked)
+  # The generator's wasm build (tools/gen-core.sh, nightly only) leaves
+  # the player out: it must compile on its own (queue K4).
+  (cd core && cargo check -q --lib --locked --target wasm32-unknown-unknown --no-default-features --features generator)
   # Additions leave old codes as they sound: the dummy
   # build's members at a later version move no golden.
   (cd core && cargo test --locked --features dummy --test dummy)

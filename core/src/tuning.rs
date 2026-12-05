@@ -42,7 +42,7 @@ use core::sync::atomic::{AtomicU64, Ordering};
 ///   (`player::synth::CHORDS_DIP_DB`, -3.5); 0 plays the chords as they were
 ///   before queue item 126.
 /// - `master.SHELF_DB`: the master's low shelf below 350 Hz, in dB
-///   (`master::LOW_SHELF_DB`, -3); 0 plays the mix as it was before queue
+///   (`master::LOW_SHELF_DB`, -2); 0 plays the mix as it was before queue
 ///   item 127.
 pub const NAMES: [&str; 7] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB", "master.SHELF_DB"];
 

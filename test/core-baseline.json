@@ -6,7 +6,7 @@
     "seed": 2693262067,
     "profile": "bloom",
     "seconds": 45,
-    "out": "5aea8ee1",
+    "out": "6f01b0a6",
     "layers": {
      "drums": "0da7082c",
      "bass": "8ae09d05",
@@ -14,9 +14,9 @@
      "melody": "2ba3f5d5",
      "texture": "fb1c038b"
     },
-    "lufs": -23.33,
+    "lufs": -22.45,
     "trim": 5.05,
-    "peakDb": -3.8,
+    "peakDb": -2.82,
     "layerLufs": {
      "drums": -22.18,
      "bass": -26.5,
@@ -29,7 +29,7 @@
     "seed": 11749833,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "19c87db3",
+    "out": "d6c7bc9f",
     "layers": {
      "drums": "2c13679c",
      "bass": "ad3f4ab1",
@@ -37,9 +37,9 @@
      "melody": "a0af2591",
      "texture": "ac7d7553"
     },
-    "lufs": -24.79,
+    "lufs": -23.85,
     "trim": 3.52,
-    "peakDb": -4.61,
+    "peakDb": -3.66,
     "layerLufs": {
      "drums": -21.47,
      "bass": -32.09,
@@ -52,7 +52,7 @@
     "seed": 2265367787,
     "profile": "tide",
     "seconds": 45,
-    "out": "66c713a6",
+    "out": "3b62b8a4",
     "layers": {
      "drums": "75efc4ce",
      "bass": "9d579cf6",
@@ -60,9 +60,9 @@
      "melody": "e428fa17",
      "texture": "547a725b"
     },
-    "lufs": -23.96,
+    "lufs": -23.1,
     "trim": 4.35,
-    "peakDb": -3.1,
+    "peakDb": -2.12,
     "layerLufs": {
      "drums": -23.04,
      "bass": -29.24,
@@ -75,7 +75,7 @@
     "seed": 4213581821,
     "profile": "thaw",
     "seconds": 45,
-    "out": "311aae42",
+    "out": "19886f44",
     "layers": {
      "drums": "3af35183",
      "bass": "b242336f",
@@ -83,9 +83,9 @@
      "melody": "28fc376f",
      "texture": "af527b0b"
     },
-    "lufs": -23.18,
+    "lufs": -22.67,
     "trim": 6.09,
-    "peakDb": -2.88,
+    "peakDb": -1.94,
     "layerLufs": {
      "drums": -21.07,
      "bass": -27.39,
@@ -98,7 +98,7 @@
     "seed": 4159151403,
     "profile": "glade",
     "seconds": 45,
-    "out": "0ea91bc1",
+    "out": "9b41bc87",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "2ba3f5d5",
@@ -106,9 +106,9 @@
      "melody": "860b5e70",
      "texture": "30a0a861"
     },
-    "lufs": -27.57,
+    "lufs": -26.94,
     "trim": 3.67,
-    "peakDb": -13.1,
+    "peakDb": -12.67,
     "layerLufs": {
      "drums": null,
      "bass": null,
@@ -121,7 +121,7 @@
     "seed": 1207330352,
     "profile": "bloom",
     "seconds": 45,
-    "out": "9973a8fb",
+    "out": "3ac29eac",
     "layers": {
      "drums": "ba8fdbb5",
      "bass": "7d2bbef1",
@@ -129,9 +129,9 @@
      "melody": "b9932259",
      "texture": "109f2415"
     },
-    "lufs": -23.28,
+    "lufs": -22.37,
     "trim": 6.44,
-    "peakDb": -2.26,
+    "peakDb": -1.3,
     "layerLufs": {
      "drums": -22.12,
      "bass": -29.48,
@@ -144,7 +144,7 @@
     "seed": 2632122864,
     "profile": "glade",
     "seconds": 45,
-    "out": "4fbb8043",
+    "out": "bc434eee",
     "layers": {
      "drums": "c50b0eef",
      "bass": "37bc9751",
@@ -152,9 +152,9 @@
      "melody": "321cff46",
      "texture": "101e6e3c"
     },
-    "lufs": -23.07,
+    "lufs": -22.17,
     "trim": 3.53,
-    "peakDb": -4.14,
+    "peakDb": -3.17,
     "layerLufs": {
      "drums": -21.76,
      "bass": -29.34,
@@ -167,7 +167,7 @@
     "seed": 3095568220,
     "profile": "thaw",
     "seconds": 45,
-    "out": "799b4f47",
+    "out": "c3543ec0",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "12c9046a",
@@ -175,9 +175,9 @@
      "melody": "3b80185f",
      "texture": "4814c1e3"
     },
-    "lufs": -22.5,
+    "lufs": -21.93,
     "trim": 9.9,
-    "peakDb": -5.63,
+    "peakDb": -5.41,
     "layerLufs": {
      "drums": null,
      "bass": -30.4,
@@ -190,7 +190,7 @@
     "seed": 1828783984,
     "profile": "thaw",
     "seconds": 45,
-    "out": "e6e28f46",
+    "out": "9ed8a4e2",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "65b93ab2",
@@ -198,9 +198,9 @@
      "melody": "796f3ab1",
      "texture": "165ecf46"
     },
-    "lufs": -20.6,
+    "lufs": -20.37,
     "trim": 12.89,
-    "peakDb": -4.47,
+    "peakDb": -4.23,
     "layerLufs": {
      "drums": null,
      "bass": -32.81,
@@ -213,7 +213,7 @@
     "seed": 4272732017,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "afea67ed",
+    "out": "44201f51",
     "layers": {
      "drums": "a7f6efe9",
      "bass": "2a03f948",
@@ -221,9 +221,9 @@
      "melody": "94ddcf56",
      "texture": "e540f720"
     },
-    "lufs": -20.96,
+    "lufs": -20.12,
     "trim": 8.49,
-    "peakDb": -2.04,
+    "peakDb": -1.1,
     "layerLufs": {
      "drums": -26.34,
      "bass": -26.86,
@@ -236,7 +236,7 @@
     "seed": 1955374602,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "273db2bb",
+    "out": "b133018c",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "7ac827f7",
@@ -244,9 +244,9 @@
      "melody": "40880103",
      "texture": "0d58bb26"
     },
-    "lufs": -23.62,
+    "lufs": -22.89,
     "trim": 8.41,
-    "peakDb": -8.91,
+    "peakDb": -8.23,
     "layerLufs": {
      "drums": null,
      "bass": -31.56,
@@ -259,7 +259,7 @@
     "seed": 2099329838,
     "profile": "glade",
     "seconds": 45,
-    "out": "26573560",
+    "out": "8935cba4",
     "layers": {
      "drums": "49da005c",
      "bass": "1fb373be",
@@ -267,9 +267,9 @@
      "melody": "1f87d8ea",
      "texture": "09b98385"
     },
-    "lufs": -24.86,
+    "lufs": -23.9,
     "trim": 2.48,
-    "peakDb": -5.4,
+    "peakDb": -4.4,
     "layerLufs": {
      "drums": -21.36,
      "bass": -31.97,
@@ -282,7 +282,7 @@
     "seed": 596715197,
     "profile": "tide",
     "seconds": 45,
-    "out": "f72b032f",
+    "out": "d7c1786b",
     "layers": {
      "drums": "126342ee",
      "bass": "39f9c32a",
@@ -290,9 +290,9 @@
      "melody": "16971090",
      "texture": "08711e56"
     },
-    "lufs": -24.87,
+    "lufs": -23.97,
     "trim": 1.29,
-    "peakDb": -7.43,
+    "peakDb": -6.47,
     "layerLufs": {
      "drums": -22.58,
      "bass": -24.63,
@@ -305,7 +305,7 @@
     "seed": 1734070562,
     "profile": "undertow",
     "seconds": 45,
-    "out": "77919567",
+    "out": "25939ecc",
     "layers": {
      "drums": "96989d37",
      "bass": "1ff3f7dd",
@@ -313,9 +313,9 @@
      "melody": "2ba3f5d5",
      "texture": "2917b4f4"
     },
-    "lufs": -24.69,
+    "lufs": -23.75,
     "trim": 2.62,
-    "peakDb": -5.61,
+    "peakDb": -4.67,
     "layerLufs": {
      "drums": -21.46,
      "bass": -28.4,
@@ -328,7 +328,7 @@
     "seed": 1063107040,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "7633f261",
+    "out": "2b23596c",
     "layers": {
      "drums": "acf3e611",
      "bass": "47e8289a",
@@ -336,9 +336,9 @@
      "melody": "30ea8cd3",
      "texture": "efedbd1f"
     },
-    "lufs": -23.94,
+    "lufs": -23.07,
     "trim": 3.93,
-    "peakDb": -4.6,
+    "peakDb": -3.64,
     "layerLufs": {
      "drums": -23.56,
      "bass": -27.5,
@@ -351,7 +351,7 @@
     "seed": 663542962,
     "profile": "glade",
     "seconds": 45,
-    "out": "0bff6278",
+    "out": "57a70993",
     "layers": {
      "drums": "bda3120d",
      "bass": "020649eb",
@@ -359,9 +359,9 @@
      "melody": "01149e56",
      "texture": "25b739b3"
     },
-    "lufs": -23.39,
+    "lufs": -22.52,
     "trim": 4.33,
-    "peakDb": -2.93,
+    "peakDb": -1.97,
     "layerLufs": {
      "drums": -22,
      "bass": -28.89,
@@ -374,7 +374,7 @@
     "seed": 2100857034,
     "profile": "haven",
     "seconds": 45,
-    "out": "553a0226",
+    "out": "4996dd4c",
     "layers": {
      "drums": "f52a1d5b",
      "bass": "3488eee6",
@@ -382,9 +382,9 @@
      "melody": "0bee5033",
      "texture": "e5ee9bb7"
     },
-    "lufs": -23.36,
+    "lufs": -22.59,
     "trim": 5.34,
-    "peakDb": -2.4,
+    "peakDb": -1.43,
     "layerLufs": {
      "drums": -21.92,
      "bass": -30.97,
@@ -397,7 +397,7 @@
     "seed": 289351446,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "50a75f55",
+    "out": "ed69a1b2",
     "layers": {
      "drums": "e898dd0f",
      "bass": "323a3f0a",
@@ -405,9 +405,9 @@
      "melody": "ac34b4ff",
      "texture": "3efd336a"
     },
-    "lufs": -24.44,
+    "lufs": -23.64,
     "trim": 4.68,
-    "peakDb": -4.36,
+    "peakDb": -3.43,
     "layerLufs": {
      "drums": -23.77,
      "bass": -27.86,
@@ -420,7 +420,7 @@
     "seed": 1694877057,
     "profile": "glade",
     "seconds": 45,
-    "out": "df894621",
+    "out": "e384536f",
     "layers": {
      "drums": "35f6018d",
      "bass": "315b050f",
@@ -428,7 +428,7 @@
      "melody": "96e733ec",
      "texture": "2ba3f5d5"
     },
-    "lufs": -21.66,
+    "lufs": -21.18,
     "trim": 7.85,
     "peakDb": -1.1,
     "layerLufs": {
@@ -443,7 +443,7 @@
     "seed": 3294703884,
     "profile": "hollow",
     "seconds": 45,
-    "out": "5f065cfb",
+    "out": "337f1cd4",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "4954eb61",
@@ -451,9 +451,9 @@
      "melody": "1f51959a",
      "texture": "aeff7894"
     },
-    "lufs": -24.74,
+    "lufs": -23.89,
     "trim": 11.58,
-    "peakDb": -12.53,
+    "peakDb": -11.77,
     "layerLufs": {
      "drums": null,
      "bass": -30.35,
@@ -466,7 +466,7 @@
     "seed": 1227766539,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "afbbb77c",
+    "out": "7e2e9598",
     "layers": {
      "drums": "29174139",
      "bass": "2105f1f5",
@@ -474,9 +474,9 @@
      "melody": "00e07de6",
      "texture": "2ba3f5d5"
     },
-    "lufs": -22.98,
+    "lufs": -22.08,
     "trim": 3.53,
-    "peakDb": -4.73,
+    "peakDb": -3.78,
     "layerLufs": {
      "drums": -23.65,
      "bass": -26.11,
@@ -489,7 +489,7 @@
     "seed": 819795777,
     "profile": "glade",
     "seconds": 45,
-    "out": "c15825be",
+    "out": "5cd07a56",
     "layers": {
      "drums": "52f0caf1",
      "bass": "27c9fadd",
@@ -497,9 +497,9 @@
      "melody": "a24988a1",
      "texture": "79adcaa4"
     },
-    "lufs": -22.7,
+    "lufs": -21.79,
     "trim": 3.88,
-    "peakDb": -3.78,
+    "peakDb": -2.81,
     "layerLufs": {
      "drums": -21.41,
      "bass": -25.33,
@@ -512,7 +512,7 @@
     "seed": 183522707,
     "profile": "tide",
     "seconds": 45,
-    "out": "f7049405",
+    "out": "e4722144",
     "layers": {
      "drums": "69258020",
      "bass": "389b0778",
@@ -520,9 +520,9 @@
      "melody": "a7cb388a",
      "texture": "49a44b1f"
     },
-    "lufs": -25.05,
+    "lufs": -24.14,
     "trim": 2.14,
-    "peakDb": -5.72,
+    "peakDb": -4.76,
     "layerLufs": {
      "drums": -20.55,
      "bass": -30.36,
@@ -535,7 +535,7 @@
     "seed": 1835591523,
     "profile": "hollow",
     "seconds": 45,
-    "out": "8ea9fa89",
+    "out": "450de8a7",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "b3398ed7",
@@ -543,9 +543,9 @@
      "melody": "7580c9f3",
      "texture": "b4ebc287"
     },
-    "lufs": -22.63,
+    "lufs": -21.68,
     "trim": 12.64,
-    "peakDb": -9.99,
+    "peakDb": -9.06,
     "layerLufs": {
      "drums": null,
      "bass": -30.28,
@@ -558,7 +558,7 @@
     "seed": 2535673501,
     "profile": "glade",
     "seconds": 45,
-    "out": "7f739d08",
+    "out": "6e367854",
     "layers": {
      "drums": "d2777979",
      "bass": "99b390cf",
@@ -566,9 +566,9 @@
      "melody": "e7e90adc",
      "texture": "f0a0db52"
     },
-    "lufs": -23.04,
+    "lufs": -22.14,
     "trim": 3.12,
-    "peakDb": -4,
+    "peakDb": -3,
     "layerLufs": {
      "drums": -22.1,
      "bass": -27,
@@ -581,7 +581,7 @@
     "seed": 3430322586,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "c8bb2a41",
+    "out": "7a82b52c",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "b8d4972d",
@@ -589,9 +589,9 @@
      "melody": "01519065",
      "texture": "92cdc37e"
     },
-    "lufs": -23.72,
+    "lufs": -23.01,
     "trim": 7.98,
-    "peakDb": -7.3,
+    "peakDb": -6.63,
     "layerLufs": {
      "drums": null,
      "bass": -26.52,
@@ -604,7 +604,7 @@
     "seed": 1266456452,
     "profile": "shatter",
     "seconds": 45,
-    "out": "cb460ca0",
+    "out": "9387f2d4",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "0bd070a0",
@@ -612,9 +612,9 @@
      "melody": "2ba3f5d5",
      "texture": "2ba3f5d5"
     },
-    "lufs": -31.18,
+    "lufs": -30.3,
     "trim": 6.6,
-    "peakDb": -12.22,
+    "peakDb": -11.26,
     "layerLufs": {
      "drums": null,
      "bass": -34.09,
@@ -627,7 +627,7 @@
     "seed": 882486014,
     "profile": "hollow",
     "seconds": 45,
-    "out": "4e380e96",
+    "out": "3cf1afbf",
     "layers": {
      "drums": "584417de",
      "bass": "eaabc161",
@@ -635,9 +635,9 @@
      "melody": "9d3e9634",
      "texture": "2ba3f5d5"
     },
-    "lufs": -23.44,
+    "lufs": -22.56,
     "trim": 5.82,
-    "peakDb": -3.45,
+    "peakDb": -2.45,
     "layerLufs": {
      "drums": -23.52,
      "bass": -27.03,
@@ -650,7 +650,7 @@
     "seed": 2826645300,
     "profile": "haven",
     "seconds": 45,
-    "out": "47dd081d",
+    "out": "26393302",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "88ea0ae1",
@@ -658,9 +658,9 @@
      "melody": "41d09d16",
      "texture": "4772bef9"
     },
-    "lufs": -25.71,
+    "lufs": -24.94,
     "trim": 7.45,
-    "peakDb": -9.81,
+    "peakDb": -8.98,
     "layerLufs": {
      "drums": null,
      "bass": -31.72,
@@ -673,7 +673,7 @@
     "seed": 2345405884,
     "profile": "dust",
     "seconds": 45,
-    "out": "4ab664d4",
+    "out": "6d82c8bb",
     "layers": {
      "drums": "e0b8abe4",
      "bass": "45c8dbcd",
@@ -681,9 +681,9 @@
      "melody": "a7fa0b21",
      "texture": "c32de928"
     },
-    "lufs": -21.39,
+    "lufs": -20.55,
     "trim": 3.99,
-    "peakDb": -1.78,
+    "peakDb": -1.1,
     "layerLufs": {
      "drums": -22.31,
      "bass": -29.53,
@@ -696,7 +696,7 @@
     "seed": 3257487196,
     "profile": "undertow",
     "seconds": 45,
-    "out": "19c2bb87",
+    "out": "fa595fc1",
     "layers": {
      "drums": "7f796d39",
      "bass": "885d42c9",
@@ -704,9 +704,9 @@
      "melody": "54de8501",
      "texture": "22820272"
     },
-    "lufs": -24.62,
+    "lufs": -23.7,
     "trim": 3.37,
-    "peakDb": -5.47,
+    "peakDb": -4.52,
     "layerLufs": {
      "drums": -21.96,
      "bass": -27.18,
@@ -719,7 +719,7 @@
     "seed": 828129958,
     "profile": "vapor",
     "seconds": 45,
-    "out": "20280df0",
+    "out": "24edf3eb",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "7b54f14c",
@@ -727,9 +727,9 @@
      "melody": "8c7096d2",
      "texture": "6631c53d"
     },
-    "lufs": -23.59,
+    "lufs": -22.79,
     "trim": 7.92,
-    "peakDb": -9.08,
+    "peakDb": -8.46,
     "layerLufs": {
      "drums": null,
      "bass": -25.97,
@@ -742,7 +742,7 @@
     "seed": 3096446930,
     "profile": "undertow",
     "seconds": 45,
-    "out": "978d5b4a",
+    "out": "9039bd3d",
     "layers": {
      "drums": "aba03658",
      "bass": "ee6f72ea",
@@ -750,9 +750,9 @@
      "melody": "f97dfe97",
      "texture": "d27b5402"
     },
-    "lufs": -24.22,
+    "lufs": -23.44,
     "trim": 2.61,
-    "peakDb": -5.29,
+    "peakDb": -4.36,
     "layerLufs": {
      "drums": -21.78,
      "bass": -30.48,
@@ -765,7 +765,7 @@
     "seed": 1950499338,
     "profile": "clockwork",
     "seconds": 45,
-    "out": "7d2b3523",
+    "out": "1b7ad654",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "4d8f353c",
@@ -773,9 +773,9 @@
      "melody": "8a5e31a4",
      "texture": "2ba3f5d5"
     },
-    "lufs": -21.87,
+    "lufs": -21.04,
     "trim": 10.32,
-    "peakDb": -6.58,
+    "peakDb": -5.87,
     "layerLufs": {
      "drums": null,
      "bass": -30.38,
@@ -788,7 +788,7 @@
     "seed": 3308902181,
     "profile": "grove",
     "seconds": 45,
-    "out": "9b059f8e",
+    "out": "fc04f19b",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "d871160b",
@@ -796,9 +796,9 @@
      "melody": "2ba3f5d5",
      "texture": "eed86669"
     },
-    "lufs": -23.52,
+    "lufs": -22.86,
     "trim": 8.53,
-    "peakDb": -8.21,
+    "peakDb": -7.47,
     "layerLufs": {
      "drums": null,
      "bass": -29.3,
@@ -811,7 +811,7 @@
     "seed": 4271491011,
     "profile": "hollow",
     "seconds": 45,
-    "out": "a79df87b",
+    "out": "d8c0cc7b",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "5e50cf64",
@@ -819,9 +819,9 @@
      "melody": "8a43e9dd",
      "texture": "3e025c24"
     },
-    "lufs": -22.95,
+    "lufs": -22.2,
     "trim": 11.76,
-    "peakDb": -7.12,
+    "peakDb": -6.54,
     "layerLufs": {
      "drums": null,
      "bass": -30.75,
@@ -834,7 +834,7 @@
     "seed": 1027928796,
     "profile": "bloom",
     "seconds": 45,
-    "out": "920ce97c",
+    "out": "276798e0",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "f76e2bc6",
@@ -842,9 +842,9 @@
      "melody": "eda740ae",
      "texture": "d601954c"
     },
-    "lufs": -24.41,
+    "lufs": -23.63,
     "trim": 9.23,
-    "peakDb": -10.67,
+    "peakDb": -10.08,
     "layerLufs": {
      "drums": null,
      "bass": -28.89,
@@ -857,7 +857,7 @@
     "seed": 3251295801,
     "profile": "tide",
     "seconds": 45,
-    "out": "747d8b00",
+    "out": "a3dc3c9e",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "d63041d4",
@@ -865,9 +865,9 @@
      "melody": "122ec784",
      "texture": "f4ddd9f4"
     },
-    "lufs": -21.33,
+    "lufs": -20.76,
     "trim": 6.52,
-    "peakDb": -5.5,
+    "peakDb": -5.01,
     "layerLufs": {
      "drums": null,
      "bass": -29.47,
@@ -880,7 +880,7 @@
     "seed": 658293683,
     "profile": "hollow",
     "seconds": 45,
-    "out": "1511ac46",
+    "out": "f2e9a606",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "1623caa7",
@@ -888,9 +888,9 @@
      "melody": "8042901c",
      "texture": "9bbe5417"
     },
-    "lufs": -22.28,
+    "lufs": -21.85,
     "trim": 7.95,
-    "peakDb": -5.53,
+    "peakDb": -5.25,
     "layerLufs": {
      "drums": null,
      "bass": -29.73,
@@ -903,7 +903,7 @@
     "seed": 1388698732,
     "profile": "tide",
     "seconds": 45,
-    "out": "79a14a82",
+    "out": "61efc1b3",
     "layers": {
      "drums": "6fc9df8e",
      "bass": "aac6bafd",
@@ -911,9 +911,9 @@
      "melody": "2ba3f5d5",
      "texture": "2ba3f5d5"
     },
-    "lufs": -24.11,
+    "lufs": -23.14,
     "trim": 2.34,
-    "peakDb": -5.93,
+    "peakDb": -4.99,
     "layerLufs": {
      "drums": -21.43,
      "bass": -27.44,
@@ -928,7 +928,7 @@
     "seed": 2693262067,
     "profile": "bloom",
     "seconds": 45,
-    "out": "4d413b1a",
+    "out": "ab705e6b",
     "layers": {
      "drums": "f6aa3e28",
      "bass": "0b93b4c7",
@@ -936,9 +936,9 @@
      "melody": "2ba3f5d5",
      "texture": "fb1c038b"
     },
-    "lufs": -23.34,
+    "lufs": -22.46,
     "trim": 5.05,
-    "peakDb": -3.75,
+    "peakDb": -2.77,
     "layerLufs": {
      "drums": -22.18,
      "bass": -26.5,
@@ -951,7 +951,7 @@
     "seed": 11749833,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "cf958fb2",
+    "out": "977dd05d",
     "layers": {
      "drums": "2b2bacdf",
      "bass": "01c52727",
@@ -959,9 +959,9 @@
      "melody": "1b1580ad",
      "texture": "0bf1a005"
     },
-    "lufs": -24.89,
+    "lufs": -23.94,
     "trim": 3.52,
-    "peakDb": -4.58,
+    "peakDb": -3.62,
     "layerLufs": {
      "drums": -21.47,
      "bass": -32.09,
@@ -974,7 +974,7 @@
     "seed": 2265367787,
     "profile": "tide",
     "seconds": 45,
-    "out": "781fd4cd",
+    "out": "969cd629",
     "layers": {
      "drums": "0a3a0e3c",
      "bass": "ced36b4b",
@@ -982,9 +982,9 @@
      "melody": "5e908e28",
      "texture": "8fa2ce31"
     },
-    "lufs": -24,
+    "lufs": -23.13,
     "trim": 4.35,
-    "peakDb": -3.13,
+    "peakDb": -2.16,
     "layerLufs": {
      "drums": -23.04,
      "bass": -29.24,
@@ -997,7 +997,7 @@
     "seed": 4213581821,
     "profile": "thaw",
     "seconds": 45,
-    "out": "8fea3746",
+    "out": "44ab39c0",
     "layers": {
      "drums": "3af35183",
      "bass": "fc2c3798",
@@ -1005,9 +1005,9 @@
      "melody": "4df6258d",
      "texture": "8f4c983e"
     },
-    "lufs": -23.49,
+    "lufs": -22.97,
     "trim": 6.09,
-    "peakDb": -2.76,
+    "peakDb": -1.84,
     "layerLufs": {
      "drums": -21.07,
      "bass": -27.39,
@@ -1020,7 +1020,7 @@
     "seed": 4159151403,
     "profile": "glade",
     "seconds": 45,
-    "out": "2c80f7ef",
+    "out": "86d2671e",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "2ba3f5d5",
@@ -1028,9 +1028,9 @@
      "melody": "6a4bf077",
      "texture": "69672bc9"
     },
-    "lufs": -27.7,
+    "lufs": -27.08,
     "trim": 3.67,
-    "peakDb": -13.14,
+    "peakDb": -12.49,
     "layerLufs": {
      "drums": null,
      "bass": null,
@@ -1043,7 +1043,7 @@
     "seed": 1207330352,
     "profile": "bloom",
     "seconds": 45,
-    "out": "cae70e62",
+    "out": "00d2a305",
     "layers": {
      "drums": "4235bdfb",
      "bass": "7d2bbef1",
@@ -1051,9 +1051,9 @@
      "melody": "5c059ad9",
      "texture": "109f2415"
     },
-    "lufs": -23.31,
+    "lufs": -22.41,
     "trim": 6.44,
-    "peakDb": -2.21,
+    "peakDb": -1.25,
     "layerLufs": {
      "drums": -22.12,
      "bass": -29.48,
@@ -1066,7 +1066,7 @@
     "seed": 2632122864,
     "profile": "glade",
     "seconds": 45,
-    "out": "1d260287",
+    "out": "1af4ef03",
     "layers": {
      "drums": "23b83bc5",
      "bass": "d602ac11",
@@ -1074,9 +1074,9 @@
      "melody": "527ad814",
      "texture": "101e6e3c"
     },
-    "lufs": -23.16,
+    "lufs": -22.25,
     "trim": 3.53,
-    "peakDb": -4.11,
+    "peakDb": -3.14,
     "layerLufs": {
      "drums": -21.76,
      "bass": -29.34,
@@ -1089,7 +1089,7 @@
     "seed": 3095568220,
     "profile": "thaw",
     "seconds": 45,
-    "out": "ae258552",
+    "out": "8829acaf",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "12c9046a",
@@ -1097,9 +1097,9 @@
      "melody": "d3231cc1",
      "texture": "08f2cb40"
     },
-    "lufs": -22.51,
+    "lufs": -21.95,
     "trim": 9.9,
-    "peakDb": -5.59,
+    "peakDb": -5.38,
     "layerLufs": {
      "drums": null,
      "bass": -30.4,
@@ -1112,7 +1112,7 @@
     "seed": 1828783984,
     "profile": "thaw",
     "seconds": 45,
-    "out": "6dcfe5a7",
+    "out": "fa0bf4c9",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "65b93ab2",
@@ -1120,9 +1120,9 @@
      "melody": "3402c4b3",
      "texture": "1e1751ce"
     },
-    "lufs": -21.25,
+    "lufs": -21.03,
     "trim": 12.89,
-    "peakDb": -5.78,
+    "peakDb": -5.41,
     "layerLufs": {
      "drums": null,
      "bass": -32.81,
@@ -1135,7 +1135,7 @@
     "seed": 4272732017,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "13f1a858",
+    "out": "c141f1d1",
     "layers": {
      "drums": "a7f6efe9",
      "bass": "cd2ee8c1",
@@ -1143,9 +1143,9 @@
      "melody": "4c3de229",
      "texture": "e540f720"
     },
-    "lufs": -21,
+    "lufs": -20.16,
     "trim": 8.49,
-    "peakDb": -2.04,
+    "peakDb": -1.1,
     "layerLufs": {
      "drums": -26.34,
      "bass": -26.86,
@@ -1158,7 +1158,7 @@
     "seed": 1955374602,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "faa38e44",
+    "out": "9041eb81",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "cf2293a7",
@@ -1166,9 +1166,9 @@
      "melody": "1d78c22e",
      "texture": "2ba3f5d5"
     },
-    "lufs": -23.98,
+    "lufs": -23.24,
     "trim": 8.41,
-    "peakDb": -8.98,
+    "peakDb": -8.3,
     "layerLufs": {
      "drums": null,
      "bass": -31.56,
@@ -1181,7 +1181,7 @@
     "seed": 2099329838,
     "profile": "glade",
     "seconds": 45,
-    "out": "e965bb3c",
+    "out": "265a4d1a",
     "layers": {
      "drums": "49da005c",
      "bass": "2e8ddc2d",
@@ -1189,9 +1189,9 @@
      "melody": "1cee5d6b",
      "texture": "09b98385"
     },
-    "lufs": -24.85,
+    "lufs": -23.88,
     "trim": 2.48,
-    "peakDb": -5.37,
+    "peakDb": -4.37,
     "layerLufs": {
      "drums": -21.36,
      "bass": -31.97,
@@ -1204,7 +1204,7 @@
     "seed": 596715197,
     "profile": "tide",
     "seconds": 45,
-    "out": "ce4dc26d",
+    "out": "5acceaad",
     "layers": {
      "drums": "71af3d8b",
      "bass": "85195cce",
@@ -1212,9 +1212,9 @@
      "melody": "b59458da",
      "texture": "6bdf21d5"
     },
-    "lufs": -24.95,
+    "lufs": -24.03,
     "trim": 1.29,
-    "peakDb": -7.35,
+    "peakDb": -6.43,
     "layerLufs": {
      "drums": -22.58,
      "bass": -24.63,
@@ -1227,7 +1227,7 @@
     "seed": 1734070562,
     "profile": "undertow",
     "seconds": 45,
-    "out": "8fb2e5d9",
+    "out": "c84edfbd",
     "layers": {
      "drums": "4bf530e4",
      "bass": "4274ce69",
@@ -1235,9 +1235,9 @@
      "melody": "2ba3f5d5",
      "texture": "01668c79"
     },
-    "lufs": -24.72,
+    "lufs": -23.75,
     "trim": 2.62,
-    "peakDb": -5.57,
+    "peakDb": -4.63,
     "layerLufs": {
      "drums": -21.46,
      "bass": -28.4,
@@ -1250,7 +1250,7 @@
     "seed": 1063107040,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "bbad42b4",
+    "out": "3165a0d9",
     "layers": {
      "drums": "5ae3cc94",
      "bass": "ae2f2402",
@@ -1258,9 +1258,9 @@
      "melody": "12dab6bd",
      "texture": "efedbd1f"
     },
-    "lufs": -24.03,
+    "lufs": -23.15,
     "trim": 3.93,
-    "peakDb": -4.56,
+    "peakDb": -3.6,
     "layerLufs": {
      "drums": -23.56,
      "bass": -27.5,
@@ -1273,7 +1273,7 @@
     "seed": 663542962,
     "profile": "glade",
     "seconds": 45,
-    "out": "7e5e4c95",
+    "out": "7dfc2bfa",
     "layers": {
      "drums": "76041547",
      "bass": "834a21ff",
@@ -1281,9 +1281,9 @@
      "melody": "01a98001",
      "texture": "30db08e1"
     },
-    "lufs": -23.48,
+    "lufs": -22.59,
     "trim": 4.33,
-    "peakDb": -2.9,
+    "peakDb": -1.94,
     "layerLufs": {
      "drums": -22,
      "bass": -28.89,
@@ -1296,7 +1296,7 @@
     "seed": 2100857034,
     "profile": "haven",
     "seconds": 45,
-    "out": "ebfd5f01",
+    "out": "ba464976",
     "layers": {
      "drums": "f52a1d5b",
      "bass": "7bc1f808",
@@ -1304,9 +1304,9 @@
      "melody": "0ec4f413",
      "texture": "e5ee9bb7"
     },
-    "lufs": -23.48,
+    "lufs": -22.7,
     "trim": 5.34,
-    "peakDb": -2.39,
+    "peakDb": -1.42,
     "layerLufs": {
      "drums": -21.92,
      "bass": -30.97,
@@ -1319,7 +1319,7 @@
     "seed": 289351446,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "3a2585f1",
+    "out": "fa632e4b",
     "layers": {
      "drums": "e898dd0f",
      "bass": "29922d90",
@@ -1327,9 +1327,9 @@
      "melody": "0184cc9f",
      "texture": "3efd336a"
     },
-    "lufs": -24.56,
+    "lufs": -23.75,
     "trim": 4.68,
-    "peakDb": -4.36,
+    "peakDb": -3.43,
     "layerLufs": {
      "drums": -23.77,
      "bass": -27.86,
@@ -1342,7 +1342,7 @@
     "seed": 1694877057,
     "profile": "glade",
     "seconds": 45,
-    "out": "9aed850f",
+    "out": "742694ee",
     "layers": {
      "drums": "35f6018d",
      "bass": "315b050f",
@@ -1350,7 +1350,7 @@
      "melody": "96e733ec",
      "texture": "2ba3f5d5"
     },
-    "lufs": -21.61,
+    "lufs": -21.14,
     "trim": 7.85,
     "peakDb": -1.1,
     "layerLufs": {
@@ -1365,7 +1365,7 @@
     "seed": 3294703884,
     "profile": "hollow",
     "seconds": 45,
-    "out": "5c1b5db0",
+    "out": "493fc4ae",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "b85babe2",
@@ -1373,9 +1373,9 @@
      "melody": "1f51959a",
      "texture": "aeff7894"
     },
-    "lufs": -24.99,
+    "lufs": -24.15,
     "trim": 11.58,
-    "peakDb": -12.53,
+    "peakDb": -11.76,
     "layerLufs": {
      "drums": null,
      "bass": -30.35,
@@ -1388,7 +1388,7 @@
     "seed": 1227766539,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "9ef40b34",
+    "out": "d9eba7f4",
     "layers": {
      "drums": "5ecdb485",
      "bass": "929a6280",
@@ -1396,9 +1396,9 @@
      "melody": "20b80b10",
      "texture": "2ba3f5d5"
     },
-    "lufs": -23,
+    "lufs": -22.06,
     "trim": 3.53,
-    "peakDb": -4.71,
+    "peakDb": -3.76,
     "layerLufs": {
      "drums": -23.65,
      "bass": -26.11,
@@ -1411,7 +1411,7 @@
     "seed": 819795777,
     "profile": "glade",
     "seconds": 45,
-    "out": "95e23e20",
+    "out": "96a8889c",
     "layers": {
      "drums": "d9e97acd",
      "bass": "27c9fadd",
@@ -1419,9 +1419,9 @@
      "melody": "bca44643",
      "texture": "2ea65d0c"
     },
-    "lufs": -22.74,
+    "lufs": -21.8,
     "trim": 3.88,
-    "peakDb": -3.78,
+    "peakDb": -2.79,
     "layerLufs": {
      "drums": -21.41,
      "bass": -25.33,
@@ -1434,7 +1434,7 @@
     "seed": 183522707,
     "profile": "tide",
     "seconds": 45,
-    "out": "32ee659e",
+    "out": "a5af8f78",
     "layers": {
      "drums": "48c1217e",
      "bass": "87887649",
@@ -1442,9 +1442,9 @@
      "melody": "d5aedc92",
      "texture": "49a44b1f"
     },
-    "lufs": -25.02,
+    "lufs": -24.1,
     "trim": 2.14,
-    "peakDb": -5.69,
+    "peakDb": -4.74,
     "layerLufs": {
      "drums": -20.55,
      "bass": -30.36,
@@ -1457,7 +1457,7 @@
     "seed": 1835591523,
     "profile": "hollow",
     "seconds": 45,
-    "out": "d7ddf982",
+    "out": "5d541f0d",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "b3398ed7",
@@ -1465,9 +1465,9 @@
      "melody": "7580c9f3",
      "texture": "b4ebc287"
     },
-    "lufs": -22.65,
+    "lufs": -21.69,
     "trim": 12.64,
-    "peakDb": -9.66,
+    "peakDb": -8.9,
     "layerLufs": {
      "drums": null,
      "bass": -30.28,
@@ -1480,7 +1480,7 @@
     "seed": 2535673501,
     "profile": "glade",
     "seconds": 45,
-    "out": "8dace6b7",
+    "out": "24cdf4c6",
     "layers": {
      "drums": "d2a699b5",
      "bass": "88613641",
@@ -1488,9 +1488,9 @@
      "melody": "9a748b20",
      "texture": "25f8f9c7"
     },
-    "lufs": -23.07,
+    "lufs": -22.16,
     "trim": 3.12,
-    "peakDb": -3.98,
+    "peakDb": -2.99,
     "layerLufs": {
      "drums": -22.1,
      "bass": -27,
@@ -1503,7 +1503,7 @@
     "seed": 3430322586,
     "profile": "wayfare",
     "seconds": 45,
-    "out": "e76b2351",
+    "out": "5246d5a3",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "e12f4064",
@@ -1511,9 +1511,9 @@
      "melody": "55821e94",
      "texture": "94e58f7c"
     },
-    "lufs": -24.11,
+    "lufs": -23.36,
     "trim": 7.98,
-    "peakDb": -7.48,
+    "peakDb": -6.87,
     "layerLufs": {
      "drums": null,
      "bass": -26.52,
@@ -1526,7 +1526,7 @@
     "seed": 1266456452,
     "profile": "shatter",
     "seconds": 45,
-    "out": "ffeed6de",
+    "out": "126eb1c0",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "a8ce9e8d",
@@ -1534,9 +1534,9 @@
      "melody": "2ba3f5d5",
      "texture": "2ba3f5d5"
     },
-    "lufs": -31.64,
+    "lufs": -30.73,
     "trim": 6.6,
-    "peakDb": -12.4,
+    "peakDb": -11.42,
     "layerLufs": {
      "drums": null,
      "bass": -34.09,
@@ -1549,7 +1549,7 @@
     "seed": 882486014,
     "profile": "hollow",
     "seconds": 45,
-    "out": "2f1c14d8",
+    "out": "6c275796",
     "layers": {
      "drums": "75603c40",
      "bass": "eaabc161",
@@ -1557,9 +1557,9 @@
      "melody": "9d3e9634",
      "texture": "2ba3f5d5"
     },
-    "lufs": -23.41,
+    "lufs": -22.52,
     "trim": 5.82,
-    "peakDb": -3.44,
+    "peakDb": -2.45,
     "layerLufs": {
      "drums": -23.52,
      "bass": -27.03,
@@ -1572,7 +1572,7 @@
     "seed": 2826645300,
     "profile": "haven",
     "seconds": 45,
-    "out": "4d48f638",
+    "out": "726398ec",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "f6e1602f",
@@ -1580,9 +1580,9 @@
      "melody": "0e0bfefb",
      "texture": "4772bef9"
     },
-    "lufs": -25.74,
+    "lufs": -24.96,
     "trim": 7.45,
-    "peakDb": -9.72,
+    "peakDb": -8.9,
     "layerLufs": {
      "drums": null,
      "bass": -31.72,
@@ -1595,7 +1595,7 @@
     "seed": 2345405884,
     "profile": "dust",
     "seconds": 45,
-    "out": "bb72193e",
+    "out": "3b5797f9",
     "layers": {
      "drums": "e0b8abe4",
      "bass": "45c8dbcd",
@@ -1603,9 +1603,9 @@
      "melody": "a7fa0b21",
      "texture": "c32de928"
     },
-    "lufs": -21.4,
+    "lufs": -20.54,
     "trim": 3.99,
-    "peakDb": -1.79,
+    "peakDb": -1.11,
     "layerLufs": {
      "drums": -22.31,
      "bass": -29.53,
@@ -1618,7 +1618,7 @@
     "seed": 3257487196,
     "profile": "undertow",
     "seconds": 45,
-    "out": "504ebe79",
+    "out": "4c72cfe0",
     "layers": {
      "drums": "5082da00",
      "bass": "1f6b5d61",
@@ -1626,9 +1626,9 @@
      "melody": "54de8501",
      "texture": "36466cb4"
     },
-    "lufs": -24.6,
+    "lufs": -23.67,
     "trim": 3.37,
-    "peakDb": -5.43,
+    "peakDb": -4.48,
     "layerLufs": {
      "drums": -21.96,
      "bass": -27.18,
@@ -1641,7 +1641,7 @@
     "seed": 828129958,
     "profile": "vapor",
     "seconds": 45,
-    "out": "2c445b6b",
+    "out": "95f3a906",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "07619aad",
@@ -1649,9 +1649,9 @@
      "melody": "8c7096d2",
      "texture": "bdcb68b1"
     },
-    "lufs": -23.72,
+    "lufs": -22.89,
     "trim": 7.92,
-    "peakDb": -9.11,
+    "peakDb": -8.43,
     "layerLufs": {
      "drums": null,
      "bass": -25.97,
@@ -1664,7 +1664,7 @@
     "seed": 3096446930,
     "profile": "undertow",
     "seconds": 45,
-    "out": "6031f862",
+    "out": "8ad86c6a",
     "layers": {
      "drums": "2199830c",
      "bass": "d4a2e3f8",
@@ -1672,9 +1672,9 @@
      "melody": "f97dfe97",
      "texture": "068501a4"
     },
-    "lufs": -24.39,
+    "lufs": -23.56,
     "trim": 2.61,
-    "peakDb": -5.26,
+    "peakDb": -4.33,
     "layerLufs": {
      "drums": -21.78,
      "bass": -30.48,
@@ -1687,7 +1687,7 @@
     "seed": 1950499338,
     "profile": "clockwork",
     "seconds": 45,
-    "out": "bedc8f33",
+    "out": "c327d116",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "4d8f353c",
@@ -1695,9 +1695,9 @@
      "melody": "ef775917",
      "texture": "2ba3f5d5"
     },
-    "lufs": -21.9,
+    "lufs": -21.08,
     "trim": 10.32,
-    "peakDb": -6.35,
+    "peakDb": -5.74,
     "layerLufs": {
      "drums": null,
      "bass": -30.38,
@@ -1710,7 +1710,7 @@
     "seed": 3308902181,
     "profile": "grove",
     "seconds": 45,
-    "out": "3303624e",
+    "out": "52515079",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "8e7ea0d8",
@@ -1718,9 +1718,9 @@
      "melody": "2ba3f5d5",
      "texture": "30ccda4a"
     },
-    "lufs": -24.11,
+    "lufs": -23.4,
     "trim": 8.53,
-    "peakDb": -9.61,
+    "peakDb": -8.93,
     "layerLufs": {
      "drums": null,
      "bass": -29.3,
@@ -1733,7 +1733,7 @@
     "seed": 4271491011,
     "profile": "hollow",
     "seconds": 45,
-    "out": "d6c211e8",
+    "out": "e0c5729d",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "5e50cf64",
@@ -1741,9 +1741,9 @@
      "melody": "4009b9a5",
      "texture": "2ba3f5d5"
     },
-    "lufs": -22.97,
+    "lufs": -22.23,
     "trim": 11.76,
-    "peakDb": -7.12,
+    "peakDb": -6.54,
     "layerLufs": {
      "drums": null,
      "bass": -30.75,
@@ -1756,7 +1756,7 @@
     "seed": 1027928796,
     "profile": "bloom",
     "seconds": 45,
-    "out": "19c07fbc",
+    "out": "28b68be4",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "0e556c51",
@@ -1764,9 +1764,9 @@
      "melody": "b29070a3",
      "texture": "e6d579ce"
     },
-    "lufs": -24.09,
+    "lufs": -23.37,
     "trim": 9.23,
-    "peakDb": -10.65,
+    "peakDb": -10.2,
     "layerLufs": {
      "drums": null,
      "bass": -28.89,
@@ -1779,7 +1779,7 @@
     "seed": 3251295801,
     "profile": "tide",
     "seconds": 45,
-    "out": "edcc19d9",
+    "out": "d3f46a24",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "02e2add0",
@@ -1787,9 +1787,9 @@
      "melody": "e0c006fc",
      "texture": "807d582f"
     },
-    "lufs": -21.42,
+    "lufs": -20.85,
     "trim": 6.52,
-    "peakDb": -5.45,
+    "peakDb": -4.96,
     "layerLufs": {
      "drums": null,
      "bass": -29.66,
@@ -1802,7 +1802,7 @@
     "seed": 658293683,
     "profile": "hollow",
     "seconds": 45,
-    "out": "7295db85",
+    "out": "78ef4b64",
     "layers": {
      "drums": "2ba3f5d5",
      "bass": "1623caa7",
@@ -1810,9 +1810,9 @@
      "melody": "54dd8df3",
      "texture": "7d661153"
     },
-    "lufs": -22.36,
+    "lufs": -21.94,
     "trim": 7.95,
-    "peakDb": -5.53,
+    "peakDb": -5.25,
     "layerLufs": {
      "drums": null,
      "bass": -29.73,
@@ -1825,7 +1825,7 @@
     "seed": 1388698732,
     "profile": "tide",
     "seconds": 45,
-    "out": "4503bc3b",
+    "out": "daa2514c",
     "layers": {
      "drums": "f2e2b633",
      "bass": "10b47b7d",
@@ -1833,9 +1833,9 @@
      "melody": "2ba3f5d5",
      "texture": "2ba3f5d5"
     },
-    "lufs": -24.14,
+    "lufs": -23.17,
     "trim": 2.34,
-    "peakDb": -5.91,
+    "peakDb": -4.96,
     "layerLufs": {
      "drums": -21.43,
      "bass": -27.44,
@@ -1849,646 +1849,646 @@
  "stereo": {
   "full": {
    "reisk-waith": {
-    "left": "af8365b2",
-    "right": "f8025ed5",
+    "left": "c170315b",
+    "right": "906a1b74",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80,
-    "sideMidDb": -24.25
+    "foldResidDb": -80.21,
+    "sideMidDb": -24.54
    },
    "yui-deng": {
-    "left": "1f69ccac",
-    "right": "b69620d6",
+    "left": "743f63c6",
+    "right": "ed9e3b48",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.83,
-    "sideMidDb": -20.69
+    "foldResidDb": -80.07,
+    "sideMidDb": -21.24
    },
    "toask-ha": {
-    "left": "c49c24d9",
-    "right": "eff1f673",
+    "left": "d4d110a4",
+    "right": "b52e91d8",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -59.89,
-    "sideMidDb": -11.35
+    "foldResidDb": -60.18,
+    "sideMidDb": -11.52
    },
    "theith-yaing": {
-    "left": "390f021c",
-    "right": "ceddbf32",
+    "left": "18413dda",
+    "right": "3f1185f3",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -76.16,
-    "sideMidDb": -17.58
+    "foldResidDb": -76.46,
+    "sideMidDb": -17.97
    },
    "hai-waim": {
-    "left": "6047d548",
-    "right": "25db0b1f",
+    "left": "adf9a742",
+    "right": "1f911ae8",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -72.05,
-    "sideMidDb": -13.43
+    "foldResidDb": -72.16,
+    "sideMidDb": -13.31
    },
    "kor-thu": {
-    "left": "dd4392a1",
-    "right": "93c7ce22",
+    "left": "66151278",
+    "right": "0c7bc058",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.09,
-    "sideMidDb": -25.2
+    "foldResidDb": -83.19,
+    "sideMidDb": -25.58
    },
    "reisk-foa": {
-    "left": "59fbf9e5",
-    "right": "41ba6e14",
+    "left": "b8e09eab",
+    "right": "d4d1951d",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.24,
-    "sideMidDb": -24.48
+    "foldResidDb": -80.48,
+    "sideMidDb": -24.87
    },
    "dith-shuisk": {
-    "left": "d5355dd0",
-    "right": "b7d70ef7",
+    "left": "6aba9df7",
+    "right": "8ae3ab6f",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.58,
-    "sideMidDb": -26.3
+    "foldResidDb": -85.2,
+    "sideMidDb": -26.56
    },
    "neir-luin": {
-    "left": "0b3c28ff",
-    "right": "ecd179b7",
+    "left": "9bee0ea3",
+    "right": "2da68368",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -86.12,
-    "sideMidDb": -21.81
+    "foldResidDb": -85.51,
+    "sideMidDb": -21.92
    },
    "noan-nou": {
-    "left": "b88c3323",
-    "right": "667cacf5",
+    "left": "45d124c4",
+    "right": "8fc18159",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.53,
-    "sideMidDb": -23.73
+    "foldResidDb": -69.42,
+    "sideMidDb": -23.83
    },
    "mul-voa": {
-    "left": "9eb51343",
-    "right": "c3d71583",
+    "left": "682bf91f",
+    "right": "147bc6bb",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -77.23,
-    "sideMidDb": -18.65
+    "foldResidDb": -77.34,
+    "sideMidDb": -18.61
    },
    "shil-doask": {
-    "left": "ac0b206a",
-    "right": "20602468",
+    "left": "fb09f94c",
+    "right": "6053155c",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.74,
-    "sideMidDb": -29.57
+    "foldResidDb": -84.71,
+    "sideMidDb": -29.93
    },
    "broa-naisk": {
-    "left": "01728dcf",
-    "right": "1d837d3b",
+    "left": "bff8f4b7",
+    "right": "15bbdf8e",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -74.75,
-    "sideMidDb": -20.21
+    "foldResidDb": -75.11,
+    "sideMidDb": -20.54
    },
    "shoar-brol": {
-    "left": "325b9b6d",
-    "right": "96ce4962",
+    "left": "3c810245",
+    "right": "79bc02f2",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -74.14,
-    "sideMidDb": -19.38
+    "foldResidDb": -74.5,
+    "sideMidDb": -19.91
    },
    "foang-shou": {
-    "left": "e958fd8f",
-    "right": "5ee4262f",
+    "left": "bb551827",
+    "right": "2188fd6e",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.31,
-    "sideMidDb": -24.58
+    "foldResidDb": -83.35,
+    "sideMidDb": -24.86
    },
    "rei-saisk": {
-    "left": "0934fe50",
-    "right": "32c9b52e",
+    "left": "be6e1b8e",
+    "right": "1442e79b",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -78.99,
-    "sideMidDb": -21.07
+    "foldResidDb": -79.21,
+    "sideMidDb": -21.32
    },
    "sang-hoth": {
-    "left": "3f3e1f24",
-    "right": "7cd316da",
+    "left": "56cb975e",
+    "right": "ac54eb14",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.15,
-    "sideMidDb": -24.78
+    "foldResidDb": -83.14,
+    "sideMidDb": -24.98
    },
    "ri-houng": {
-    "left": "9f1f9c48",
-    "right": "a49bf7f9",
+    "left": "747bb878",
+    "right": "2d85ef4e",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -78.37,
-    "sideMidDb": -22
+    "foldResidDb": -78.58,
+    "sideMidDb": -22.12
    },
    "koun-nuing": {
-    "left": "43a4596e",
-    "right": "0668d53c",
+    "left": "1ac85ea7",
+    "right": "81bc9da0",
     "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -63.52,
-    "sideMidDb": -29.88
+    "foldLU": -0.01,
+    "foldResidDb": -55.37,
+    "sideMidDb": -29.65
    },
    "loung-rang": {
-    "left": "bd26e8a7",
-    "right": "e06491d4",
+    "left": "b1fe7d07",
+    "right": "1a06ac3b",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.07,
-    "sideMidDb": -29.07
+    "foldResidDb": -84.93,
+    "sideMidDb": -29.17
    },
    "duin-sar": {
-    "left": "3dcfdf83",
-    "right": "3a5e9e64",
+    "left": "33810c0f",
+    "right": "cf107ec1",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.81,
-    "sideMidDb": -29.89
+    "foldResidDb": -84.75,
+    "sideMidDb": -30.12
    },
    "loum-seng": {
-    "left": "9bb90c96",
-    "right": "6b79daab",
+    "left": "d50f9255",
+    "right": "369f9f67",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -82.6,
-    "sideMidDb": -23.59
+    "foldResidDb": -82.71,
+    "sideMidDb": -23.87
    },
    "han-vaing": {
-    "left": "1d13e587",
-    "right": "2c69935d",
+    "left": "589ce36e",
+    "right": "60866080",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.2,
-    "sideMidDb": -23.94
+    "foldResidDb": -79.39,
+    "sideMidDb": -24.07
    },
    "their-roask": {
-    "left": "9479e9fe",
-    "right": "97e5a4b9",
+    "left": "520d508b",
+    "right": "bfb20c89",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.14,
-    "sideMidDb": -39.96
+    "foldResidDb": -85.11,
+    "sideMidDb": -40.13
    },
    "brou-fun": {
-    "left": "2acdc558",
-    "right": "375839e4",
+    "left": "c82844c5",
+    "right": "190b8371",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -82.28,
-    "sideMidDb": -24.58
+    "foldResidDb": -82.36,
+    "sideMidDb": -24.71
    },
    "va-gloung": {
-    "left": "8c7be83b",
-    "right": "ff7fa19b",
+    "left": "65fdcd58",
+    "right": "0c46d351",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -73.4,
-    "sideMidDb": -13.34
+    "foldResidDb": -73.63,
+    "sideMidDb": -13.47
    },
    "tei-har": {
-    "left": "1f82877e",
-    "right": "8941216b",
+    "left": "240b2af5",
+    "right": "1c60423d",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.65,
-    "sideMidDb": -17.09
+    "foldResidDb": -83.66,
+    "sideMidDb": -17.33
    },
    "war-bri": {
-    "left": "7e8baf9f",
-    "right": "3c8946cc",
+    "left": "11516a11",
+    "right": "6d654279",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.74,
-    "sideMidDb": -21.48
+    "foldResidDb": -79.91,
+    "sideMidDb": -21.63
    },
    "woung-shain": {
-    "left": "af107b33",
-    "right": "c8e32014",
+    "left": "ae9e3d45",
+    "right": "598609ee",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.93,
-    "sideMidDb": -18.18
+    "foldResidDb": -80.97,
+    "sideMidDb": -18.21
    },
    "sheing-glar": {
-    "left": "9ca7ffef",
-    "right": "32617f0d",
+    "left": "bd95084d",
+    "right": "54f1204d",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.64,
-    "sideMidDb": -28.65
+    "foldResidDb": -74.21,
+    "sideMidDb": -29.11
    },
    "dum-futh": {
-    "left": "4cda99bf",
-    "right": "6507b11d",
+    "left": "1be7eb3e",
+    "right": "ae96b384",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -81.52,
-    "sideMidDb": -30.6
+    "foldResidDb": -81.47,
+    "sideMidDb": -30.74
    },
    "voth-rur": {
-    "left": "91e826db",
-    "right": "04d2ee9f",
+    "left": "b2fc60f5",
+    "right": "7c173435",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.42,
-    "sideMidDb": -17.7
+    "foldResidDb": -80.63,
+    "sideMidDb": -18.25
    },
    "broul-fuisk": {
-    "left": "36301eab",
-    "right": "030b57d3",
+    "left": "86808e00",
+    "right": "32f734a3",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -67.58,
-    "sideMidDb": -15.62
+    "foldResidDb": -67.96,
+    "sideMidDb": -15.98
    },
    "taing-doan": {
-    "left": "b2e482df",
-    "right": "680cb380",
+    "left": "c5d680f1",
+    "right": "d777c7a3",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.14,
-    "sideMidDb": -26.72
+    "foldResidDb": -84.99,
+    "sideMidDb": -26.92
    },
    "brum-nosk": {
-    "left": "c5b9394a",
-    "right": "1b75a3f3",
+    "left": "65f6720d",
+    "right": "f8c4545c",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -82.8,
-    "sideMidDb": -20.35
+    "foldResidDb": -82.73,
+    "sideMidDb": -20.64
    },
    "koth-loar": {
-    "left": "aeaf8587",
-    "right": "9b955ea4",
+    "left": "b7133c8c",
+    "right": "6e8d4539",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.79,
-    "sideMidDb": -23.62
+    "foldResidDb": -84.58,
+    "sideMidDb": -23.98
    },
    "shaisk-sha": {
-    "left": "31ace436",
-    "right": "6b18e3bf",
+    "left": "76460b43",
+    "right": "9286bf3f",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -78.84,
-    "sideMidDb": -18.09
+    "foldResidDb": -79.07,
+    "sideMidDb": -18.53
    },
    "vei-koan": {
-    "left": "6054dc5f",
-    "right": "32fc6c21",
+    "left": "740336f2",
+    "right": "0cc7c9e8",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.45,
-    "sideMidDb": -29.86
+    "foldResidDb": -85.1,
+    "sideMidDb": -30.04
    },
    "vin-ten": {
-    "left": "732815a7",
-    "right": "4699252e",
+    "left": "ef868ec3",
+    "right": "58da8cd7",
     "monoOnEachSide": false,
     "foldLU": 0,
     "foldResidDb": -80.44,
-    "sideMidDb": -19.78
+    "sideMidDb": -20.11
    },
    "leisk-tom": {
-    "left": "8a46dd0d",
-    "right": "d299bb52",
+    "left": "bed22770",
+    "right": "abbd7b88",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.97,
-    "sideMidDb": -29.94
+    "foldResidDb": -83.99,
+    "sideMidDb": -30.33
    }
   },
   "lite": {
    "reisk-waith": {
-    "left": "ab1f312e",
-    "right": "ba9958ae",
+    "left": "4475b7e3",
+    "right": "97e2099d",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.85,
-    "sideMidDb": -24.17
+    "foldResidDb": -80.05,
+    "sideMidDb": -24.46
    },
    "yui-deng": {
-    "left": "aaaa2d4e",
-    "right": "43dd07b5",
+    "left": "0e513a36",
+    "right": "d8c41bce",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.68,
-    "sideMidDb": -20.94
+    "foldResidDb": -80.91,
+    "sideMidDb": -21.5
    },
    "toask-ha": {
-    "left": "6e108f7b",
-    "right": "8f7dd2cd",
+    "left": "75c4cdc6",
+    "right": "0055e412",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -59.99,
-    "sideMidDb": -11.49
+    "foldResidDb": -60.27,
+    "sideMidDb": -11.67
    },
    "theith-yaing": {
-    "left": "baa9fd69",
-    "right": "02619124",
+    "left": "82f4ed68",
+    "right": "e72658ad",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -77.26,
-    "sideMidDb": -18.67
+    "foldResidDb": -77.55,
+    "sideMidDb": -19.16
    },
    "hai-waim": {
-    "left": "d1bfa6a2",
-    "right": "377d3a35",
+    "left": "58393fe7",
+    "right": "9d201096",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -72.19,
-    "sideMidDb": -13.41
+    "foldResidDb": -72.3,
+    "sideMidDb": -13.28
    },
    "kor-thu": {
-    "left": "70698ea9",
-    "right": "9eb27295",
+    "left": "ea3f3162",
+    "right": "d77300e5",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.39,
-    "sideMidDb": -29.48
+    "foldResidDb": -84.34,
+    "sideMidDb": -29.9
    },
    "reisk-foa": {
-    "left": "0a78939e",
-    "right": "17dffffb",
+    "left": "6518f5ae",
+    "right": "81518a0a",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.31,
-    "sideMidDb": -27.33
+    "foldResidDb": -80.34,
+    "sideMidDb": -27.64
    },
    "dith-shuisk": {
-    "left": "1b80eea1",
-    "right": "6bd50e41",
+    "left": "ac164993",
+    "right": "7e8d1dc7",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.72,
-    "sideMidDb": -28.16
+    "foldResidDb": -85.35,
+    "sideMidDb": -28.42
    },
    "neir-luin": {
-    "left": "99d3798f",
-    "right": "e4a651ec",
+    "left": "274cf143",
+    "right": "b1b9077b",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -86.43,
-    "sideMidDb": -22.65
+    "foldResidDb": -85.8,
+    "sideMidDb": -22.83
    },
    "noan-nou": {
-    "left": "a2b45fc9",
-    "right": "fbb8154e",
+    "left": "8f26381b",
+    "right": "6d22db7e",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -81.46,
-    "sideMidDb": -24.74
+    "foldResidDb": -69.56,
+    "sideMidDb": -24.85
    },
    "mul-voa": {
-    "left": "bc8eca43",
-    "right": "88887e2d",
+    "left": "aec9bedc",
+    "right": "1e22daca",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -78.77,
-    "sideMidDb": -19.41
+    "foldResidDb": -78.85,
+    "sideMidDb": -19.36
    },
    "shil-doask": {
-    "left": "5eb51f3d",
-    "right": "bcf16b72",
+    "left": "006a6f1c",
+    "right": "e65cc7fc",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.19,
-    "sideMidDb": -29.32
+    "foldResidDb": -84.16,
+    "sideMidDb": -29.7
    },
    "broa-naisk": {
-    "left": "a014b76b",
-    "right": "3a27ef55",
+    "left": "f1b48376",
+    "right": "15d79309",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -76.43,
-    "sideMidDb": -21.27
+    "foldResidDb": -76.78,
+    "sideMidDb": -21.62
    },
    "shoar-brol": {
-    "left": "e93d571f",
-    "right": "9584316d",
+    "left": "e6a0555e",
+    "right": "8741c753",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -74.72,
-    "sideMidDb": -19.31
+    "foldResidDb": -75.13,
+    "sideMidDb": -19.84
    },
    "foang-shou": {
-    "left": "b638e301",
-    "right": "2ea0ccf8",
+    "left": "ce97f316",
+    "right": "4da8e944",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.91,
-    "sideMidDb": -31.06
+    "foldResidDb": -84.82,
+    "sideMidDb": -31.29
    },
    "rei-saisk": {
-    "left": "0196ef79",
-    "right": "53aebb6d",
+    "left": "8e67e373",
+    "right": "8cf0cdcc",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -82.29,
-    "sideMidDb": -23.08
+    "foldResidDb": -82.36,
+    "sideMidDb": -23.3
    },
    "sang-hoth": {
-    "left": "ff6b3f48",
-    "right": "c477321d",
+    "left": "6d9ad343",
+    "right": "38141394",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -84.61,
-    "sideMidDb": -28.46
+    "foldResidDb": -84.49,
+    "sideMidDb": -28.74
    },
    "ri-houng": {
-    "left": "3d95be1f",
-    "right": "cca47a32",
+    "left": "574cdbe4",
+    "right": "7063a60f",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -81.44,
-    "sideMidDb": -23.78
+    "foldResidDb": -81.59,
+    "sideMidDb": -23.97
    },
    "koun-nuing": {
-    "left": "36c0f9e5",
-    "right": "acc5ec40",
+    "left": "9a2b8609",
+    "right": "a4e3a656",
     "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -63.2,
-    "sideMidDb": -30.37
+    "foldLU": -0.01,
+    "foldResidDb": -54.54,
+    "sideMidDb": -30.13
    },
    "loung-rang": {
-    "left": "20498a87",
-    "right": "aa37dcfc",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -85.19,
-    "sideMidDb": -32.14
-   },
-   "duin-sar": {
-    "left": "f06ddf9c",
-    "right": "ef8e8033",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -84.73,
-    "sideMidDb": -30
-   },
-   "loum-seng": {
-    "left": "967cde56",
-    "right": "c6a1a646",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -82.56,
-    "sideMidDb": -23.71
-   },
-   "han-vaing": {
-    "left": "eeff2fde",
-    "right": "9f228d98",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -83.71,
-    "sideMidDb": -28.36
-   },
-   "their-roask": {
-    "left": "59adb053",
-    "right": "4e27365f",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -84.68,
-    "sideMidDb": -41.54
-   },
-   "brou-fun": {
-    "left": "b03f53f9",
-    "right": "2ad17483",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -82.8,
-    "sideMidDb": -25.02
-   },
-   "va-gloung": {
-    "left": "9fe66ee0",
-    "right": "8ddd91b4",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -75.48,
-    "sideMidDb": -14.26
-   },
-   "tei-har": {
-    "left": "5bcffafc",
-    "right": "1305f8c7",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -84.12,
-    "sideMidDb": -17.94
-   },
-   "war-bri": {
-    "left": "0f62cf48",
-    "right": "bc361e8a",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -80.59,
-    "sideMidDb": -21.73
-   },
-   "woung-shain": {
-    "left": "3382e343",
-    "right": "b0450a33",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -80.99,
-    "sideMidDb": -18.22
-   },
-   "sheing-glar": {
-    "left": "880e1b59",
-    "right": "5392d1ce",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -83.91,
-    "sideMidDb": -28.49
-   },
-   "dum-futh": {
-    "left": "ce2c965e",
-    "right": "3e51fbd2",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -84.65,
-    "sideMidDb": -32.96
-   },
-   "voth-rur": {
-    "left": "e1544803",
-    "right": "b31c5b10",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -81.99,
-    "sideMidDb": -19.15
-   },
-   "broul-fuisk": {
-    "left": "fc12c153",
-    "right": "6e4216ba",
-    "monoOnEachSide": false,
-    "foldLU": 0,
-    "foldResidDb": -70.1,
-    "sideMidDb": -17.46
-   },
-   "taing-doan": {
-    "left": "92188dcb",
-    "right": "28207c37",
+    "left": "ca32d5a3",
+    "right": "df26f64f",
     "monoOnEachSide": false,
     "foldLU": 0,
     "foldResidDb": -85.05,
-    "sideMidDb": -30.15
+    "sideMidDb": -32.32
+   },
+   "duin-sar": {
+    "left": "d11c9fd5",
+    "right": "b321c723",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -84.68,
+    "sideMidDb": -30.24
+   },
+   "loum-seng": {
+    "left": "538a8a04",
+    "right": "f2a269f9",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -82.64,
+    "sideMidDb": -24
+   },
+   "han-vaing": {
+    "left": "915c2d1c",
+    "right": "4ee2b0bf",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -83.74,
+    "sideMidDb": -28.56
+   },
+   "their-roask": {
+    "left": "59163a57",
+    "right": "e266175a",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -84.65,
+    "sideMidDb": -41.78
+   },
+   "brou-fun": {
+    "left": "e8959b48",
+    "right": "2e9e3267",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -82.86,
+    "sideMidDb": -25.16
+   },
+   "va-gloung": {
+    "left": "45a6c966",
+    "right": "aa137673",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -75.65,
+    "sideMidDb": -14.33
+   },
+   "tei-har": {
+    "left": "4042f34b",
+    "right": "df4cc59c",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -84.1,
+    "sideMidDb": -18.18
+   },
+   "war-bri": {
+    "left": "592e6e8d",
+    "right": "ee99211a",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -80.75,
+    "sideMidDb": -21.89
+   },
+   "woung-shain": {
+    "left": "544aec8b",
+    "right": "c6bba49f",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -81.03,
+    "sideMidDb": -18.26
+   },
+   "sheing-glar": {
+    "left": "451648f2",
+    "right": "3016437b",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -69.58,
+    "sideMidDb": -28.95
+   },
+   "dum-futh": {
+    "left": "c996d241",
+    "right": "ce9fc088",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -84.58,
+    "sideMidDb": -33.19
+   },
+   "voth-rur": {
+    "left": "0bebe2ab",
+    "right": "8caed76f",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -82.11,
+    "sideMidDb": -19.72
+   },
+   "broul-fuisk": {
+    "left": "c93434db",
+    "right": "01df0bee",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -70.46,
+    "sideMidDb": -17.75
+   },
+   "taing-doan": {
+    "left": "f2343601",
+    "right": "20fb7375",
+    "monoOnEachSide": false,
+    "foldLU": 0,
+    "foldResidDb": -84.89,
+    "sideMidDb": -30.35
    },
    "brum-nosk": {
-    "left": "b72127ce",
-    "right": "44d980e8",
+    "left": "6ce943d9",
+    "right": "6bb4460c",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -83.57,
-    "sideMidDb": -21.62
+    "foldResidDb": -83.5,
+    "sideMidDb": -21.93
    },
    "koth-loar": {
-    "left": "b2acd7f6",
-    "right": "16afefdb",
+    "left": "9497659c",
+    "right": "31f831e3",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.1,
-    "sideMidDb": -30.25
+    "foldResidDb": -84.88,
+    "sideMidDb": -30.57
    },
    "shaisk-sha": {
-    "left": "4b1510c8",
-    "right": "6ae9625b",
+    "left": "03fab2d4",
+    "right": "bfa60b7f",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -77.03,
-    "sideMidDb": -15.31
+    "foldResidDb": -77.26,
+    "sideMidDb": -15.74
    },
    "vei-koan": {
-    "left": "5580c3a7",
-    "right": "19533843",
+    "left": "a83a6587",
+    "right": "c96a5b24",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -85.62,
-    "sideMidDb": -29.42
+    "foldResidDb": -85.27,
+    "sideMidDb": -29.59
    },
    "vin-ten": {
-    "left": "e7a8f2e5",
-    "right": "ca27d324",
+    "left": "83d7704d",
+    "right": "99f65340",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -80.62,
-    "sideMidDb": -20.1
+    "foldResidDb": -80.63,
+    "sideMidDb": -20.44
    },
    "leisk-tom": {
-    "left": "31591040",
-    "right": "685729a9",
+    "left": "9b5af301",
+    "right": "1c0276b6",
     "monoOnEachSide": false,
     "foldLU": 0,
     "foldResidDb": -84.39,
-    "sideMidDb": -32.29
+    "sideMidDb": -32.6
    }
   }
  },
@@ -2498,485 +2498,485 @@
   "full": {
    "reisk-waith": {
     "seed": 2693262067,
-    "out": "5aea8ee1",
-    "left": "af8365b2",
-    "right": "f8025ed5"
+    "out": "6f01b0a6",
+    "left": "c170315b",
+    "right": "906a1b74"
    },
    "yui-deng": {
     "seed": 11749833,
-    "out": "19c87db3",
-    "left": "1f69ccac",
-    "right": "b69620d6"
+    "out": "d6c7bc9f",
+    "left": "743f63c6",
+    "right": "ed9e3b48"
    },
    "toask-ha": {
     "seed": 2265367787,
-    "out": "66c713a6",
-    "left": "c49c24d9",
-    "right": "eff1f673"
+    "out": "3b62b8a4",
+    "left": "d4d110a4",
+    "right": "b52e91d8"
    },
    "theith-yaing": {
     "seed": 4213581821,
-    "out": "311aae42",
-    "left": "390f021c",
-    "right": "ceddbf32"
+    "out": "19886f44",
+    "left": "18413dda",
+    "right": "3f1185f3"
    },
    "hai-waim": {
     "seed": 4159151403,
-    "out": "0ea91bc1",
-    "left": "6047d548",
-    "right": "25db0b1f"
+    "out": "9b41bc87",
+    "left": "adf9a742",
+    "right": "1f911ae8"
    },
    "kor-thu": {
     "seed": 1207330352,
-    "out": "9973a8fb",
-    "left": "dd4392a1",
-    "right": "93c7ce22"
+    "out": "3ac29eac",
+    "left": "66151278",
+    "right": "0c7bc058"
    },
    "reisk-foa": {
     "seed": 2632122864,
-    "out": "4fbb8043",
-    "left": "59fbf9e5",
-    "right": "41ba6e14"
+    "out": "bc434eee",
+    "left": "b8e09eab",
+    "right": "d4d1951d"
    },
    "dith-shuisk": {
     "seed": 3095568220,
-    "out": "799b4f47",
-    "left": "d5355dd0",
-    "right": "b7d70ef7"
+    "out": "c3543ec0",
+    "left": "6aba9df7",
+    "right": "8ae3ab6f"
    },
    "neir-luin": {
     "seed": 1828783984,
-    "out": "e6e28f46",
-    "left": "0b3c28ff",
-    "right": "ecd179b7"
+    "out": "9ed8a4e2",
+    "left": "9bee0ea3",
+    "right": "2da68368"
    },
    "noan-nou": {
     "seed": 4272732017,
-    "out": "afea67ed",
-    "left": "b88c3323",
-    "right": "667cacf5"
+    "out": "44201f51",
+    "left": "45d124c4",
+    "right": "8fc18159"
    },
    "mul-voa": {
     "seed": 1955374602,
-    "out": "273db2bb",
-    "left": "9eb51343",
-    "right": "c3d71583"
+    "out": "b133018c",
+    "left": "682bf91f",
+    "right": "147bc6bb"
    },
    "shil-doask": {
     "seed": 2099329838,
-    "out": "26573560",
-    "left": "ac0b206a",
-    "right": "20602468"
+    "out": "8935cba4",
+    "left": "fb09f94c",
+    "right": "6053155c"
    },
    "broa-naisk": {
     "seed": 596715197,
-    "out": "f72b032f",
-    "left": "01728dcf",
-    "right": "1d837d3b"
+    "out": "d7c1786b",
+    "left": "bff8f4b7",
+    "right": "15bbdf8e"
    },
    "shoar-brol": {
     "seed": 1734070562,
-    "out": "77919567",
-    "left": "325b9b6d",
-    "right": "96ce4962"
+    "out": "25939ecc",
+    "left": "3c810245",
+    "right": "79bc02f2"
    },
    "foang-shou": {
     "seed": 1063107040,
-    "out": "7633f261",
-    "left": "e958fd8f",
-    "right": "5ee4262f"
+    "out": "2b23596c",
+    "left": "bb551827",
+    "right": "2188fd6e"
    },
    "rei-saisk": {
     "seed": 663542962,
-    "out": "0bff6278",
-    "left": "0934fe50",
-    "right": "32c9b52e"
+    "out": "57a70993",
+    "left": "be6e1b8e",
+    "right": "1442e79b"
    },
    "sang-hoth": {
     "seed": 2100857034,
-    "out": "553a0226",
-    "left": "3f3e1f24",
-    "right": "7cd316da"
+    "out": "4996dd4c",
+    "left": "56cb975e",
+    "right": "ac54eb14"
    },
    "ri-houng": {
     "seed": 289351446,
-    "out": "50a75f55",
-    "left": "9f1f9c48",
-    "right": "a49bf7f9"
+    "out": "ed69a1b2",
+    "left": "747bb878",
+    "right": "2d85ef4e"
    },
    "koun-nuing": {
     "seed": 1694877057,
-    "out": "df894621",
-    "left": "43a4596e",
-    "right": "0668d53c"
+    "out": "e384536f",
+    "left": "1ac85ea7",
+    "right": "81bc9da0"
    },
    "loung-rang": {
     "seed": 3294703884,
-    "out": "5f065cfb",
-    "left": "bd26e8a7",
-    "right": "e06491d4"
+    "out": "337f1cd4",
+    "left": "b1fe7d07",
+    "right": "1a06ac3b"
    },
    "duin-sar": {
     "seed": 1227766539,
-    "out": "afbbb77c",
-    "left": "3dcfdf83",
-    "right": "3a5e9e64"
+    "out": "7e2e9598",
+    "left": "33810c0f",
+    "right": "cf107ec1"
    },
    "loum-seng": {
     "seed": 819795777,
-    "out": "c15825be",
-    "left": "9bb90c96",
-    "right": "6b79daab"
+    "out": "5cd07a56",
+    "left": "d50f9255",
+    "right": "369f9f67"
    },
    "han-vaing": {
     "seed": 183522707,
-    "out": "f7049405",
-    "left": "1d13e587",
-    "right": "2c69935d"
+    "out": "e4722144",
+    "left": "589ce36e",
+    "right": "60866080"
    },
    "their-roask": {
     "seed": 1835591523,
-    "out": "8ea9fa89",
-    "left": "9479e9fe",
-    "right": "97e5a4b9"
+    "out": "450de8a7",
+    "left": "520d508b",
+    "right": "bfb20c89"
    },
    "brou-fun": {
     "seed": 2535673501,
-    "out": "7f739d08",
-    "left": "2acdc558",
-    "right": "375839e4"
+    "out": "6e367854",
+    "left": "c82844c5",
+    "right": "190b8371"
    },
    "va-gloung": {
     "seed": 3430322586,
-    "out": "c8bb2a41",
-    "left": "8c7be83b",
-    "right": "ff7fa19b"
+    "out": "7a82b52c",
+    "left": "65fdcd58",
+    "right": "0c46d351"
    },
    "tei-har": {
     "seed": 1266456452,
-    "out": "cb460ca0",
-    "left": "1f82877e",
-    "right": "8941216b"
+    "out": "9387f2d4",
+    "left": "240b2af5",
+    "right": "1c60423d"
    },
    "war-bri": {
     "seed": 882486014,
-    "out": "4e380e96",
-    "left": "7e8baf9f",
-    "right": "3c8946cc"
+    "out": "3cf1afbf",
+    "left": "11516a11",
+    "right": "6d654279"
    },
    "woung-shain": {
     "seed": 2826645300,
-    "out": "47dd081d",
-    "left": "af107b33",
-    "right": "c8e32014"
+    "out": "26393302",
+    "left": "ae9e3d45",
+    "right": "598609ee"
    },
    "sheing-glar": {
     "seed": 2345405884,
-    "out": "4ab664d4",
-    "left": "9ca7ffef",
-    "right": "32617f0d"
+    "out": "6d82c8bb",
+    "left": "bd95084d",
+    "right": "54f1204d"
    },
    "dum-futh": {
     "seed": 3257487196,
-    "out": "19c2bb87",
-    "left": "4cda99bf",
-    "right": "6507b11d"
+    "out": "fa595fc1",
+    "left": "1be7eb3e",
+    "right": "ae96b384"
    },
    "voth-rur": {
     "seed": 828129958,
-    "out": "20280df0",
-    "left": "91e826db",
-    "right": "04d2ee9f"
+    "out": "24edf3eb",
+    "left": "b2fc60f5",
+    "right": "7c173435"
    },
    "broul-fuisk": {
     "seed": 3096446930,
-    "out": "978d5b4a",
-    "left": "36301eab",
-    "right": "030b57d3"
+    "out": "9039bd3d",
+    "left": "86808e00",
+    "right": "32f734a3"
    },
    "taing-doan": {
     "seed": 1950499338,
-    "out": "7d2b3523",
-    "left": "b2e482df",
-    "right": "680cb380"
+    "out": "1b7ad654",
+    "left": "c5d680f1",
+    "right": "d777c7a3"
    },
    "brum-nosk": {
     "seed": 3308902181,
-    "out": "9b059f8e",
-    "left": "c5b9394a",
-    "right": "1b75a3f3"
+    "out": "fc04f19b",
+    "left": "65f6720d",
+    "right": "f8c4545c"
    },
    "koth-loar": {
     "seed": 4271491011,
-    "out": "a79df87b",
-    "left": "aeaf8587",
-    "right": "9b955ea4"
+    "out": "d8c0cc7b",
+    "left": "b7133c8c",
+    "right": "6e8d4539"
    },
    "shaisk-sha": {
     "seed": 1027928796,
-    "out": "920ce97c",
-    "left": "31ace436",
-    "right": "6b18e3bf"
+    "out": "276798e0",
+    "left": "76460b43",
+    "right": "9286bf3f"
    },
    "vei-koan": {
     "seed": 3251295801,
-    "out": "747d8b00",
-    "left": "6054dc5f",
-    "right": "32fc6c21"
+    "out": "a3dc3c9e",
+    "left": "740336f2",
+    "right": "0cc7c9e8"
    },
    "vin-ten": {
     "seed": 658293683,
-    "out": "1511ac46",
-    "left": "732815a7",
-    "right": "4699252e"
+    "out": "f2e9a606",
+    "left": "ef868ec3",
+    "right": "58da8cd7"
    },
    "leisk-tom": {
     "seed": 1388698732,
-    "out": "79a14a82",
-    "left": "8a46dd0d",
-    "right": "d299bb52"
+    "out": "61efc1b3",
+    "left": "bed22770",
+    "right": "abbd7b88"
    }
   },
   "lite": {
    "reisk-waith": {
     "seed": 2693262067,
-    "out": "4d413b1a",
-    "left": "ab1f312e",
-    "right": "ba9958ae"
+    "out": "ab705e6b",
+    "left": "4475b7e3",
+    "right": "97e2099d"
    },
    "yui-deng": {
     "seed": 11749833,
-    "out": "cf958fb2",
-    "left": "aaaa2d4e",
-    "right": "43dd07b5"
+    "out": "977dd05d",
+    "left": "0e513a36",
+    "right": "d8c41bce"
    },
    "toask-ha": {
     "seed": 2265367787,
-    "out": "781fd4cd",
-    "left": "6e108f7b",
-    "right": "8f7dd2cd"
+    "out": "969cd629",
+    "left": "75c4cdc6",
+    "right": "0055e412"
    },
    "theith-yaing": {
     "seed": 4213581821,
-    "out": "8fea3746",
-    "left": "baa9fd69",
-    "right": "02619124"
+    "out": "44ab39c0",
+    "left": "82f4ed68",
+    "right": "e72658ad"
    },
    "hai-waim": {
     "seed": 4159151403,
-    "out": "2c80f7ef",
-    "left": "d1bfa6a2",
-    "right": "377d3a35"
+    "out": "86d2671e",
+    "left": "58393fe7",
+    "right": "9d201096"
    },
    "kor-thu": {
     "seed": 1207330352,
-    "out": "cae70e62",
-    "left": "70698ea9",
-    "right": "9eb27295"
+    "out": "00d2a305",
+    "left": "ea3f3162",
+    "right": "d77300e5"
    },
    "reisk-foa": {
     "seed": 2632122864,
-    "out": "1d260287",
-    "left": "0a78939e",
-    "right": "17dffffb"
+    "out": "1af4ef03",
+    "left": "6518f5ae",
+    "right": "81518a0a"
    },
    "dith-shuisk": {
     "seed": 3095568220,
-    "out": "ae258552",
-    "left": "1b80eea1",
-    "right": "6bd50e41"
+    "out": "8829acaf",
+    "left": "ac164993",
+    "right": "7e8d1dc7"
    },
    "neir-luin": {
     "seed": 1828783984,
-    "out": "6dcfe5a7",
-    "left": "99d3798f",
-    "right": "e4a651ec"
+    "out": "fa0bf4c9",
+    "left": "274cf143",
+    "right": "b1b9077b"
    },
    "noan-nou": {
     "seed": 4272732017,
-    "out": "13f1a858",
-    "left": "a2b45fc9",
-    "right": "fbb8154e"
+    "out": "c141f1d1",
+    "left": "8f26381b",
+    "right": "6d22db7e"
    },
    "mul-voa": {
     "seed": 1955374602,
-    "out": "faa38e44",
-    "left": "bc8eca43",
-    "right": "88887e2d"
+    "out": "9041eb81",
+    "left": "aec9bedc",
+    "right": "1e22daca"
    },
    "shil-doask": {
     "seed": 2099329838,
-    "out": "e965bb3c",
-    "left": "5eb51f3d",
-    "right": "bcf16b72"
+    "out": "265a4d1a",
+    "left": "006a6f1c",
+    "right": "e65cc7fc"
    },
    "broa-naisk": {
     "seed": 596715197,
-    "out": "ce4dc26d",
-    "left": "a014b76b",
-    "right": "3a27ef55"
+    "out": "5acceaad",
+    "left": "f1b48376",
+    "right": "15d79309"
    },
    "shoar-brol": {
     "seed": 1734070562,
-    "out": "8fb2e5d9",
-    "left": "e93d571f",
-    "right": "9584316d"
+    "out": "c84edfbd",
+    "left": "e6a0555e",
+    "right": "8741c753"
    },
    "foang-shou": {
     "seed": 1063107040,
-    "out": "bbad42b4",
-    "left": "b638e301",
-    "right": "2ea0ccf8"
+    "out": "3165a0d9",
+    "left": "ce97f316",
+    "right": "4da8e944"
    },
    "rei-saisk": {
     "seed": 663542962,
-    "out": "7e5e4c95",
-    "left": "0196ef79",
-    "right": "53aebb6d"
+    "out": "7dfc2bfa",
+    "left": "8e67e373",
+    "right": "8cf0cdcc"
    },
    "sang-hoth": {
     "seed": 2100857034,
-    "out": "ebfd5f01",
-    "left": "ff6b3f48",
-    "right": "c477321d"
+    "out": "ba464976",
+    "left": "6d9ad343",
+    "right": "38141394"
    },
    "ri-houng": {
     "seed": 289351446,
-    "out": "3a2585f1",
-    "left": "3d95be1f",
-    "right": "cca47a32"
+    "out": "fa632e4b",
+    "left": "574cdbe4",
+    "right": "7063a60f"
    },
    "koun-nuing": {
     "seed": 1694877057,
-    "out": "9aed850f",
-    "left": "36c0f9e5",
-    "right": "acc5ec40"
+    "out": "742694ee",
+    "left": "9a2b8609",
+    "right": "a4e3a656"
    },
    "loung-rang": {
     "seed": 3294703884,
-    "out": "5c1b5db0",
-    "left": "20498a87",
-    "right": "aa37dcfc"
+    "out": "493fc4ae",
+    "left": "ca32d5a3",
+    "right": "df26f64f"
    },
    "duin-sar": {
     "seed": 1227766539,
-    "out": "9ef40b34",
-    "left": "f06ddf9c",
-    "right": "ef8e8033"
+    "out": "d9eba7f4",
+    "left": "d11c9fd5",
+    "right": "b321c723"
    },
    "loum-seng": {
     "seed": 819795777,
-    "out": "95e23e20",
-    "left": "967cde56",
-    "right": "c6a1a646"
+    "out": "96a8889c",
+    "left": "538a8a04",
+    "right": "f2a269f9"
    },
    "han-vaing": {
     "seed": 183522707,
-    "out": "32ee659e",
-    "left": "eeff2fde",
-    "right": "9f228d98"
+    "out": "a5af8f78",
+    "left": "915c2d1c",
+    "right": "4ee2b0bf"
    },
    "their-roask": {
     "seed": 1835591523,
-    "out": "d7ddf982",
-    "left": "59adb053",
-    "right": "4e27365f"
+    "out": "5d541f0d",
+    "left": "59163a57",
+    "right": "e266175a"
    },
    "brou-fun": {
     "seed": 2535673501,
-    "out": "8dace6b7",
-    "left": "b03f53f9",
-    "right": "2ad17483"
+    "out": "24cdf4c6",
+    "left": "e8959b48",
+    "right": "2e9e3267"
    },
    "va-gloung": {
     "seed": 3430322586,
-    "out": "e76b2351",
-    "left": "9fe66ee0",
-    "right": "8ddd91b4"
+    "out": "5246d5a3",
+    "left": "45a6c966",
+    "right": "aa137673"
    },
    "tei-har": {
     "seed": 1266456452,
-    "out": "ffeed6de",
-    "left": "5bcffafc",
-    "right": "1305f8c7"
+    "out": "126eb1c0",
+    "left": "4042f34b",
+    "right": "df4cc59c"
    },
    "war-bri": {
     "seed": 882486014,
-    "out": "2f1c14d8",
-    "left": "0f62cf48",
-    "right": "bc361e8a"
+    "out": "6c275796",
+    "left": "592e6e8d",
+    "right": "ee99211a"
    },
    "woung-shain": {
     "seed": 2826645300,
-    "out": "4d48f638",
-    "left": "3382e343",
-    "right": "b0450a33"
+    "out": "726398ec",
+    "left": "544aec8b",
+    "right": "c6bba49f"
    },
    "sheing-glar": {
     "seed": 2345405884,
-    "out": "bb72193e",
-    "left": "880e1b59",
-    "right": "5392d1ce"
+    "out": "3b5797f9",
+    "left": "451648f2",
+    "right": "3016437b"
    },
    "dum-futh": {
     "seed": 3257487196,
-    "out": "504ebe79",
-    "left": "ce2c965e",
-    "right": "3e51fbd2"
+    "out": "4c72cfe0",
+    "left": "c996d241",
+    "right": "ce9fc088"
    },
    "voth-rur": {
     "seed": 828129958,
-    "out": "2c445b6b",
-    "left": "e1544803",
-    "right": "b31c5b10"
+    "out": "95f3a906",
+    "left": "0bebe2ab",
+    "right": "8caed76f"
    },
    "broul-fuisk": {
     "seed": 3096446930,
-    "out": "6031f862",
-    "left": "fc12c153",
-    "right": "6e4216ba"
+    "out": "8ad86c6a",
+    "left": "c93434db",
+    "right": "01df0bee"
    },
    "taing-doan": {
     "seed": 1950499338,
-    "out": "bedc8f33",
-    "left": "92188dcb",
-    "right": "28207c37"
+    "out": "c327d116",
+    "left": "f2343601",
+    "right": "20fb7375"
    },
    "brum-nosk": {
     "seed": 3308902181,
-    "out": "3303624e",
-    "left": "b72127ce",
-    "right": "44d980e8"
+    "out": "52515079",
+    "left": "6ce943d9",
+    "right": "6bb4460c"
    },
    "koth-loar": {
     "seed": 4271491011,
-    "out": "d6c211e8",
-    "left": "b2acd7f6",
-    "right": "16afefdb"
+    "out": "e0c5729d",
+    "left": "9497659c",
+    "right": "31f831e3"
    },
    "shaisk-sha": {
     "seed": 1027928796,
-    "out": "19c07fbc",
-    "left": "4b1510c8",
-    "right": "6ae9625b"
+    "out": "28b68be4",
+    "left": "03fab2d4",
+    "right": "bfa60b7f"
    },
    "vei-koan": {
     "seed": 3251295801,
-    "out": "edcc19d9",
-    "left": "5580c3a7",
-    "right": "19533843"
+    "out": "d3f46a24",
+    "left": "a83a6587",
+    "right": "c96a5b24"
    },
    "vin-ten": {
     "seed": 658293683,
-    "out": "7295db85",
-    "left": "e7a8f2e5",
-    "right": "ca27d324"
+    "out": "78ef4b64",
+    "left": "83d7704d",
+    "right": "99f65340"
    },
    "leisk-tom": {
     "seed": 1388698732,
-    "out": "4503bc3b",
-    "left": "31591040",
-    "right": "685729a9"
+    "out": "daa2514c",
+    "left": "9b5af301",
+    "right": "1c0276b6"
    }
   }
  },

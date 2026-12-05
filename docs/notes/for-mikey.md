@@ -232,6 +232,13 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **Mix 2, a smaller low shelf** (item 127, v236): three loops in
+  `~/Music/Ballad Falls clips/mix 2 low shelf 2026-12-06 (2 dB)/`
+  (`index.md` there): A as now, B as shipped (2 dB less below 350 Hz), C at
+  5 dB as clip 2B. 3 dB, as the item asked, put one loop with a late opening
+  2.6 LU under its level, past the trim's 2 LU. This ships 2 dB. Say if you
+  want more; the trim would then need a change.
+
 - **Mix 3, the chords under the bass** (item 126, v235): three loops in
   `~/Music/Ballad Falls clips/mix 3 chords dip 2026-12-06 (3.5 dB)/`
   (`index.md` there): A as now, B as shipped (3.5 dB), C at 4 dB as you

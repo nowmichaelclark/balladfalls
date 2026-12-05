@@ -101,9 +101,12 @@ const HIGHPASS_HZ: f64 = 38.0;
 /// The master's low shelf (queue item 127, Mix 2): the whole mix this many
 /// dB lower below `LOW_SHELF_HZ`, after the bus compressor, so the low
 /// mids sit nearer Mikey's calm records against 1 kHz. Clip 2B's -5 dB
-/// brought the mids "just a bit too forward"; this is a smaller step. The
-/// trim, after it, puts the loop back at its level.
-pub const LOW_SHELF_DB: f64 = -3.0;
+/// brought the mids "just a bit too forward"; the item asked for about -3.
+/// -2, not -3: at -3 one loop whose late floor opens after the render
+/// ahead's window (corpus 20261009 #59, fusk-thouth, at 63 s) played 2.57
+/// LU under its target, past the trim's 2 LU (main 0.30; -2.5: 2.20; -2:
+/// 1.82). The trim, after it, puts the loop back at its level.
+pub const LOW_SHELF_DB: f64 = -2.0;
 /// Where the master's low shelf (`LOW_SHELF_DB`) turns, in Hz: clip 2B's.
 pub const LOW_SHELF_HZ: f64 = 350.0;
 /// A `BiquadFilterNode`'s Q, untouched.

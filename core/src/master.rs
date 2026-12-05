@@ -685,7 +685,7 @@ impl Master {
             self.comp.process(core::array::from_ref(input), core::array::from_mut(out));
         }
         // The low shelf, before the trim: the trim's level is read with it.
-        for (lane, y) in self.lanes.iter_mut().zip(pressed.iter_mut()).take(n) {
+        #[cfg(feature = "sketch")] self.sketch_shelf(); for (lane, y) in self.lanes.iter_mut().zip(pressed.iter_mut()).take(n) {
             for x in y.iter_mut() {
                 *x = lane.shelf.step(*x);
             }
@@ -838,6 +838,19 @@ pub fn memory_for(rate: f64) -> usize {
 /// It sits below all the code: a line added above code would move the panic
 /// locations in the .wasm.
 pub const VOLUME: f64 = 0.85;
+
+/// The sketch build's lever on the low shelf (`master.SHELF_DB`): a clip
+/// sets it after the chain is built, so it is read again every block.
+#[cfg(feature = "sketch")]
+impl Master {
+    fn sketch_shelf(&mut self) {
+        let low_db = crate::tuning::get("master.SHELF_DB", LOW_SHELF_DB);
+        let r = f(self.rate);
+        for lane in &mut self.lanes {
+            lane.shelf.set(Kind::Lowshelf, f(LOW_SHELF_HZ), Q, f(low_db), r);
+        }
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -1053,3 +1066,4 @@ mod tests {
         assert!(x[2].abs() < 1e-3);
     }
 }
+

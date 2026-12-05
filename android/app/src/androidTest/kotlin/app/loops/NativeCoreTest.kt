@@ -170,6 +170,11 @@ class NativeCoreTest {
      * One phase of [ms]: the audio thread's figures from a reset, with the render ahead measuring loop after
      * loop the whole time through the page's own message (`measuring`), or idle. The job in hand at the end is
      * waited out after the figures are read, so the next phase starts idle.
+     *
+     * Each phase starts the golden loop again from its top, so every phase plays the same music. The audio
+     * thread's work follows the music (queue item K3): with the loop playing on, the idle phase and the
+     * measuring phase played different bars, and idle against idle read from -4.6% to +6.3% by the pair,
+     * the same pattern in every run.
      */
     private fun phase(ms: Long, measuring: Boolean, full: Boolean, into: Phases) {
         val seeds = listOf(1068550449L, 1794724683L, 176315227L)
@@ -181,6 +186,8 @@ class NativeCoreTest {
             NativeCore.send("""{"type":"measure","job":{"id":$id,"seed":$seed,"ask":null,"wander":1,"salt":0,"rate":$rate,"layout":2,"full":$full}}""")
             waiting = true
         }
+        assertNull(NativeCore.load(seedOf(BuildConfig.GOLDEN_LINE), ""))
+        Thread.sleep(3_000)
         assertTrue(NativeCore.resetBusiest())
         Thread.sleep(200)
         val before = NativeCore.figures()

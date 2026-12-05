@@ -72,13 +72,5 @@ Mikey decides this section.
 A check here can fail on a correct change. Re-run it once when its log
 shows the pattern below. If it fails again, it is a real failure.
 
-- **The render ahead on Lite** (`android`, the job "the core plays natively
-  on the emulator's audio"): `d_theRenderAheadLeavesTheAudioThreadAsItWas`
-  in `android/app/src/androidTest/kotlin/app/loops/NativeCoreTest.kt`.
-  Its limit on the mean share is 5%. It failed on K2's PR (+5.1%) and on
-  the 1.1 release PR (+5.5%), with 0 underruns both times. The re-runs
-  passed. Re-run it once when the mean share is a few percent over and
-  there are no underruns. Item K3 in `docs/QUEUE.md` finds out if the
-  limit is inside the emulator's noise.
 - **CI's timings:** the two timing checks of `docs/QUEUE.md`, "Known
   issues" ("CI's timings"). Re-run them once.

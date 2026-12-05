@@ -91,13 +91,21 @@ fn a_late_reading_glides_once_at_the_rate() {
         let notes = core.trim(TRIM_DB);
         // The reading comes a second in; the trim glides there.
         player.set_measured(&mut *core, SEED, level, peak);
+        // The rate over the frames the core rendered between readings: a
+        // half second is not a whole number of blocks, so a reading can
+        // hold a block more than half a second of the glide.
         let mut last = notes;
+        let mut at = core.next_frame();
         let mut fastest = 0.0f64;
         for _ in 0..40 {
             play(&mut core, &mut player, 0.5);
             let t = core.trim(TRIM_DB);
-            fastest = fastest.max((t - last).abs() / 0.5);
+            let now = core.next_frame();
+            #[allow(clippy::cast_precision_loss)] // frames, exact
+            let seconds = (now - at) as f64 / RATE;
+            fastest = fastest.max((t - last).abs() / seconds);
             last = t;
+            at = now;
         }
         assert!(fastest <= LIMITER.rate + 1e-6, "{fastest} dB a second");
         assert!((core.trim(TRIM_LEVEL) - level).abs() < 1e-9);

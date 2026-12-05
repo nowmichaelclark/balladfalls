@@ -77,6 +77,7 @@ mod capi;
 use block::{Context, Event, Mods, Note, Sends, Signal, event};
 use block::event::Reach;
 use blocks::{Held, Own, Pools, own};
+use blocks::filter::{Biquad, Kind};
 use blocks::osc::frame_at;
 use master::{Master, OUT};
 use mix::{Mix, SideIn};
@@ -239,6 +240,33 @@ pub const TRIM_LATE: u32 = TONE_FREQ + 32;
 /// target less that, at once, its peak (`TRIM_PEAK`) held to the export's
 /// budget. `SET` only.
 pub const TRIM_EXPORT: u32 = TONE_FREQ + 33;
+/// The chords' dip under the bass (queue item 126, Mix 3): a peaking cut of
+/// `value` dB at `UNDER_BASS_HZ` on the chords channel, as it leaves its own
+/// blocks, so the chords stand out of the bass's register (160 to 200 Hz,
+/// where the mix review found the two collide most), as deep as the bass
+/// is heard (`under_bass_amount`). 0, the rest, is off and costs nothing.
+/// `SET` only, at once: the player sets it once a loop.
+pub const CHORDS_DIP: u32 = TONE_FREQ + 34;
+/// How much of the chords' dip (`CHORDS_DIP`) plays, 0 to 1, from the bass
+/// channel's level (`Core::heard`: its mean square, followed over
+/// `block::FOLLOW`, 1.5 s): none under -60 dB, where the bass has not come
+/// in or has long stopped, all of it over -45 dB, where any bass note
+/// plays, and a line in dB between. So the dip comes in within a tenth of a
+/// second of the bass, and lets go some seconds after it stops.
+fn under_bass_amount(bass_heard: f64) -> f64 {
+    const NONE_DB: f64 = -60.0;
+    const ALL_DB: f64 = -45.0;
+    let db = 10.0 * math::log10(bass_heard.max(1e-12));
+    ((db - NONE_DB) / (ALL_DB - NONE_DB)).clamp(0.0, 1.0)
+}
+
+/// Where the chords' dip (`CHORDS_DIP`) is deepest, in Hz: clip 3B's
+/// 200 Hz, the top of the band the bass and the chords share.
+pub const UNDER_BASS_HZ: f32 = 200.0;
+/// The chords' dip's Q (linear, a `BiquadFilterNode`'s for a peaking
+/// filter): about 1.4 octaves wide, so it reaches down to 160 Hz at half
+/// its depth and leaves the chords' body above 400 Hz alone.
+pub const UNDER_BASS_Q: f32 = 1.0;
 
 /// How long a layout changed while the core plays takes
 /// (`Core::set_layout`), in seconds: the side fades in over it, or out
@@ -612,6 +640,10 @@ pub struct Core {
     /// static one costs nothing in the `.wasm`.
     unserved: usize,
     mix: Mix,
+    /// The chords' dip under the bass (`CHORDS_DIP`), and its depth in dB;
+    /// 0 is off.
+    under_bass: Biquad,
+    under_bass_db: f64,
     master: Master,
     /// Whether the master chain fits at this rate.
     master_ready: bool,
@@ -675,6 +707,8 @@ impl Core {
             inputs: [[0.0; QUANTUM]; CHANNELS],
             unserved: 0,
             mix: Mix::new(),
+            under_bass: Biquad::new(),
+            under_bass_db: 0.0,
             master: Master::new(),
             master_ready: false,
             late: 0,
@@ -1005,6 +1039,10 @@ impl Core {
             }
             TRIM_EXPORT => {
                 self.master.trim_mut().set_export(value, time);
+                true
+            }
+            CHORDS_DIP => {
+                self.under_bass_db = value;
                 true
             }
             TRIM_LATE => {
@@ -1784,6 +1822,7 @@ impl Core {
         // block (`Core::route`).
         let routes = &self.routes;
         let follow = self.follow;
+        let bass_heard = self.heard.get(BASS_CHANNEL as usize).copied().unwrap_or(0.0);
         #[allow(clippy::cast_precision_loss)] // a block's frames, exact
         let frames = QUANTUM as f64;
         for (n, ((((out, buses), own), input), ((after, after_on), heard))) in self
@@ -1824,6 +1863,21 @@ impl Core {
                 }
                 after.fill(0.0);
                 *after_on = false;
+            }
+            // The chords out of the bass's way (`CHORDS_DIP`): after their
+            // own blocks and the notes that follow them, so the stem, the
+            // reverb and the echo all hear the chords dipped.
+            if n == CHORDS as usize && self.under_bass_db != 0.0 {
+                // As deep as the bass is heard: none before it comes in (a
+                // late floor's opening), all of it while it plays.
+                #[allow(clippy::cast_possible_truncation)] // a dB figure into a 32-bit filter
+                let depth = (self.under_bass_db * under_bass_amount(bass_heard)) as f32;
+                #[allow(clippy::cast_possible_truncation)] // a rate, exact in 32 bits
+                self.under_bass.set(Kind::Peaking, UNDER_BASS_HZ, UNDER_BASS_Q, depth, self.rate as f32);
+                for y in out.iter_mut() {
+                    *y = self.under_bass.step(*y);
+                }
+                self.under_bass.flush();
             }
             for y in out.iter_mut() {
                 *y = math::silence(*y);
@@ -2760,6 +2814,46 @@ mod tests {
     /// velocity, full at 0.8), within 10-50 ms of the kick, and is back
     /// within 1 dB by a quarter second; the drums are untouched, and with no
     /// depth set nothing moves.
+    /// Queue item 126: while a bass plays, the chords' dip takes a 196 Hz
+    /// tone on the chords down by its depth, within half a dB, leaves one at
+    /// 1 kHz within half a dB, and leaves the melody alone. With no bass,
+    /// or at 0, the chords are the same bits.
+    #[test]
+    fn the_chords_dip_under_the_bass() {
+        let play = |dip: f64, bass: bool, channel: u32, midi: f64| -> Vec<f32> {
+            let mut core = boxed();
+            if dip != 0.0 {
+                assert!(core.param(CHORDS_DIP, mix::SET, dip, 0.0, 0.0));
+            }
+            if bass {
+                core.note(SINE, BASS_CHANNEL, 0.0, 40.0, 2.0, 0.5, 0, NO);
+            }
+            core.note(SINE, channel, 0.0, midi, 2.0, 1.0, 0, NO);
+            channel_of(&mut core, channel as usize, 1.5)
+        };
+        let rms = |x: &[f32]| {
+            let s = &x[(0.5 * RATE) as usize..];
+            (s.iter().map(|v| f64::from(*v).powi(2)).sum::<f64>() / s.len() as f64).sqrt()
+        };
+        let db = |channel: u32, midi: f64| 20.0 * (rms(&play(-4.0, true, channel, midi)) / rms(&play(0.0, true, channel, midi))).log10();
+        let low = db(CHORDS, 55.0);
+        assert!((low + 4.0).abs() < 0.5, "196 Hz on the chords moved {low:.2} dB");
+        let high = db(CHORDS, 84.0);
+        assert!(high.abs() < 0.5, "1 kHz on the chords moved {high:.2} dB");
+        assert_eq!(play(-4.0, true, MELODY, 55.0), play(0.0, true, MELODY, 55.0));
+        assert_eq!(play(-4.0, false, CHORDS, 55.0), play(0.0, false, CHORDS, 55.0));
+        assert!(under_bass_amount(0.0).abs() < 1e-12 && (under_bass_amount(1e-4) - 1.0).abs() < 1e-12);
+    }
+
+    /// One channel's output, `seconds` of it, block by block.
+    fn channel_of(core: &mut Core, ch: usize, seconds: f64) -> Vec<f32> {
+        let mut out = Vec::new();
+        for b in 0..(seconds * RATE) as usize / QUANTUM {
+            out.extend(core.process((b * QUANTUM) as u64)[ch].iter());
+        }
+        out
+    }
+
     #[test]
     fn sub_duck_dips_the_bass_at_each_kick() {
         use blocks::{own, sub_duck};

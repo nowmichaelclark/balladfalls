@@ -55,7 +55,6 @@ of the table is the order of the work. The session types are the skills in
 |---|---|---|---|---|
 | K4 | The nightly's wasm golden renders do not compile | Fix | Opus 5.5, medium | ready |
 | K3 | The render ahead on Lite: real cost or emulator noise? | Fix | Opus 5.5, medium | ready |
-| 125 | Mikey's reference tracks, measured | Research | Sonnet 5.5, medium | ready |
 | 126 | Mix 3: dip the chords under the bass (3B) | Build | Opus 5.5, medium | ready |
 | 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | after 126 |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | ready |
@@ -97,18 +96,6 @@ merge policy lists it as a known noisy check.
   `.claude/skills/finish/merge-policy.md`.
 - **Checks:** the `android` workflow is green three times in a row on the
   PR; the PR gives the idle-against-idle spread.
-
-## 125. Mikey's reference tracks, measured
-
-Mikey's five reference tracks are in `~/Music/for claude - mix/` (MP3, with
-variety on purpose). Measure them with `node tools/mixreview.mjs --records`,
-and set the corpus beside them (`--json`, `--against`). They are a
-reference, not a target (Mikey, 2026-12-05). Write what they show for
-items 126 to 129 in the wiki's "The mix, reviewed". Keep the music out of
-the repo; a JSON of the measures may go in `tools/ears/`.
-
-- **Checks:** a table of the five tracks beside the corpus's medians (low
-  mids against mids, tilt, crest, width); a line for each mix item.
 
 ## 126. Mix 3: dip the chords under the bass (Mikey picked 3B)
 

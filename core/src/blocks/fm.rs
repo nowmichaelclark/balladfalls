@@ -16,7 +16,7 @@ use crate::param::Param;
 
 use super::lfo::Lfo;
 use super::osc::{self, Oscillator, Shape};
-use super::shared::{UNITY, midi_to_freq, release};
+use super::shared::{UNITY, midi_to_freq};
 
 /// The options `fm()` reads.
 pub struct FmOptions {
@@ -40,7 +40,7 @@ pub struct Fm {
     carrier: Oscillator<0>,
     /// The modulator and its depth: an LFO at audio rate.
     modulator: Lfo,
-    envelope: Param,
+    envelope: Param<16>,
 }
 
 impl Fm {
@@ -70,10 +70,37 @@ impl Fm {
         let g = &mut self.envelope;
         g.reset(UNITY);
         g.set_value_at_time(0.0001, time);
-        g.exponential_ramp_to_value_at_time(peak as f32, time + o.attack, time);
-        let from = time + (dur * 0.7).max(0.08);
+        // LAB 128 scratch: FM_SHAPE picks the attack's shape at build time.
+        let shape = option_env!("FM_SHAPE").unwrap_or("now");
+        let (len, low) = match shape {
+            "round" => (o.attack, 0.5),
+            "rounder" => (o.attack, 0.3),
+            "long" => (o.attack * 2.0, 1.0),
+            "longround" => (o.attack * 2.0, 0.5),
+            _ => (o.attack, 1.0),
+        };
+        let k = crate::math::log(peak / 0.0001) / len;
+        let mut top = time + len;
+        if low < 1.0 {
+            // Rise along the same curve to `low` of the peak, then a parabola
+            // with the curve's slope there and none at the peak.
+            let l = peak * low;
+            let t1 = time + crate::math::log(l / 0.0001) / k;
+            g.exponential_ramp_to_value_at_time(l as f32, t1, time);
+            let r = 2.0 * (peak - l) / (l * k);
+            for i in 1..=8 {
+                let x = f64::from(i) / 8.0;
+                let v = peak - (peak - l) * (1.0 - x) * (1.0 - x);
+                g.linear_ramp_to_value_at_time(v as f32, t1 + r * x, time);
+            }
+            top = t1 + r;
+        } else {
+            g.exponential_ramp_to_value_at_time(peak as f32, top, time);
+        }
+        let from = (time + (dur * 0.7).max(0.08)).max(top + 0.01);
         g.exponential_ramp_to_value_at_time((peak * 0.3).max(0.0008) as f32, from, time);
-        release(g, from, stop, time);
+        g.exponential_ramp_to_value_at_time(0.0006, (from + 0.01).max(stop - 0.025), time);
+        g.linear_ramp_to_value_at_time(0.0, stop, time);
     }
 }
 

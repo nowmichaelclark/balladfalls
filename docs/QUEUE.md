@@ -53,7 +53,6 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| K4 | The nightly's wasm golden renders do not compile | Fix | Opus 5.5, medium | ready |
 | K3 | The render ahead on Lite: real cost or emulator noise? | Fix | Opus 5.5, medium | ready |
 | 126 | Mix 3: dip the chords under the bass (3B) | Build | Opus 5.5, medium | ready |
 | 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | after 126 |
@@ -61,18 +60,6 @@ of the table is the order of the work. The session types are the skills in
 | 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | after 127 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## K4. The nightly's wasm golden renders do not compile
-
-The nightly is red since 2026-12-02: the job "golden renders
-(wasm32-unknown-unknown)" stops at `core/src/generator/level.rs:137`.
-`crate::player::synth::VOLUME` is not there when the `web` feature is on
-without `player` (`core/src/lib.rs:58`). Make the level estimate build in
-that configuration, with the same value of `VOLUME`. No sound changes.
-
-- **Checks:** the job's own build command passes on the PR (a manual
-  `nightly.yml` run on the branch, or the same `cargo` line in CI); the
-  goldens are unchanged.
 
 ## K3. The render ahead on Lite: real cost or emulator noise?
 

@@ -74,9 +74,9 @@ const CANCEL: u32 = crate::mix::CANCEL;
 /// core's channel order (melody, chords, bass, texture, drums).
 pub const CHANNEL_GAIN: [f64; 5] = [0.58, 0.44, 0.62, 0.5, 0.82];
 /// The master gain before the limiter: the app's volume before anyone set
-/// it (`userVolume`), until the listener's volume moved after the limiter
-/// (queue item 124a). The level a profile asks for is a share of it.
-pub const VOLUME: f64 = 0.85;
+/// it (`userVolume`). It lives in `master.rs`, because the generator reads it
+/// too and builds without the player (queue K4).
+pub use crate::master::VOLUME;
 
 /// How long the budget holds each drum (`DRUM_HOLD`).
 fn drum_hold(inst: &str) -> f64 {

@@ -39,7 +39,7 @@ use core::sync::atomic::{AtomicU64, Ordering};
 ///   (`Sequencer::retune_chords`). A loop with the organ keeps the organ's
 ///   own.
 /// - `chords.DIP_DB`: the chords' dip under the bass, in dB
-///   (`player::synth::CHORDS_DIP_DB`, -4); 0 plays the chords as they were
+///   (`player::synth::CHORDS_DIP_DB`, -3.5); 0 plays the chords as they were
 ///   before queue item 126.
 pub const NAMES: [&str; 6] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
 

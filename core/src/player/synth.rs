@@ -66,9 +66,11 @@ const COMB_FREQ: u32 = crate::mix::COMB_FREQ;
 const COMB_SUM: u32 = crate::mix::COMB_SUM;
 const REVERB_OUT: u32 = crate::mix::REVERB_GAIN;
 /// The chords' dip under the bass, in dB (queue item 126, Mix 3B: Mikey
-/// picked clip 3B, the chords 4 dB lower around 200 Hz). Every loop, as
-/// the clip had it; `crate::CHORDS_DIP` says where.
-pub const CHORDS_DIP_DB: f64 = -4.0;
+/// picked clip 3B, the chords 4 dB lower around 200 Hz). 3.5 dB, not 4:
+/// at 4 dB one long piece's loudness step between units passed the
+/// long pieces' 3 LU (arc 176315227, 1024 bars: 3.01 LU; main 2.78; 3.5
+/// dB: 2.99). Every loop; `crate::CHORDS_DIP` says where.
+pub const CHORDS_DIP_DB: f64 = -3.5;
 const SET: u32 = crate::mix::SET;
 const LINEAR: u32 = crate::mix::LINEAR;
 const TARGET: u32 = crate::mix::TARGET;

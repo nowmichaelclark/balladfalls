@@ -13,7 +13,10 @@
 # module), held to the native render too. AHEAD_LINES, if set, are the lines
 # android/ahead-lines.sh printed: each loop's render ahead, read natively,
 # reads as dlrender read it (queue item 124d). SECONDS_PLAYED (300) is how long
-# the play test plays. SUMMARY, if given, gets the figures as Markdown.
+# the play test plays. PAIRS (3) is the render ahead test's pairs of phases;
+# CONTROL=1 keeps the render ahead idle in both phases of each pair, to
+# measure the emulator's own noise (queue item K3). SUMMARY, if given, gets
+# the figures as Markdown.
 #
 # The emulator plays into the host's sound server: run one first (CI starts
 # PulseAudio with a null sink, which takes the samples at the real rate).
@@ -39,6 +42,8 @@ ahead=$(printf '%s\n' "${AHEAD_LINES:-}" | awk '/ahead=/ { s = ""; for (i = 1; i
 set -- -e seconds "${SECONDS_PLAYED:-300}"
 [ -n "$wasm" ] && set -- "$@" -e wasm "$wasm"
 [ -n "$ahead" ] && set -- "$@" -e ahead "$ahead"
+[ -n "${PAIRS:-}" ] && set -- "$@" -e pairs "$PAIRS"
+[ "${CONTROL:-}" = 1 ] && set -- "$@" -e control 1
 adb shell am instrument -w -r "$@" "$id.test/androidx.test.runner.AndroidJUnitRunner" | tr -d '\r' | tee "$out"
 
 # The figures the tests reported (INSTRUMENTATION_STATUS: key=value).
@@ -53,7 +58,11 @@ if [ -n "$summary" ]; then
       [ -n "$(figure "ahead$i")" ] && echo "- the render ahead: $(figure "ahead$i")"
     done
     for q in full lite; do
-      echo "- the audio thread on $q, the render ahead idle: $(figure "idle-$q"); measuring: $(figure "measuring-$q")"
+      if [ "${CONTROL:-}" = 1 ]; then
+        echo "- the audio thread on $q, idle against idle (control): $(figure "idle-$q"); $(figure "control-$q"); ratio $(figure "ratio-$q")"
+      else
+        echo "- the audio thread on $q, the render ahead idle: $(figure "idle-$q"); measuring: $(figure "measuring-$q"); ratio $(figure "ratio-$q")"
+      fi
     done
     echo "- a device change: \`$(figure reopen)\`"
     echo "- five minutes: underruns $(figure underruns), busiest callback $(figure busiest) of its deadline, mean $(figure mean) (an emulator's: it says nothing about a phone)"

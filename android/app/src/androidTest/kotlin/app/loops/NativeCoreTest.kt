@@ -23,7 +23,7 @@ import org.junit.runners.MethodSorters
  * (spaces as `_`, lines apart by `@`), each loop's render ahead read here as
  * dlrender read it; `seconds`, how long the play test plays (300);
  * `phase`, the seconds of each phase of the render ahead's test (20);
- * `pairs`, its pairs of phases (3); `control`, if `1`, keeps the render
+ * `pairs`, its pairs of phases (6); `control`, if `1`, keeps the render
  * ahead idle in both phases of a pair, to measure the emulator's own noise
  * (queue item K3).
  * Each test reports its figures as instrumentation status (`report`), which
@@ -219,15 +219,20 @@ class NativeCoreTest {
 
     /**
      * The render ahead leaves the audio thread as it was (queue item 124d): a loop plays on full and on Lite,
-     * in phases with the render ahead idle and measuring, one after the other, three of each. The underruns are
+     * in phases with the render ahead idle and measuring, one after the other, six of each. The underruns are
      * no more than 5% over the idle phases', and the audio thread's mean time against its deadline is within 5%
      * of the idle phases'. On an emulator, its figures say nothing about a phone's, but the second core competes
      * for the same processors.
+     *
+     * Queue item K3 measured it (CI's emulator, 2026-12-05). Idle against idle (`control`), six pairs read
+     * +0.0% to +0.4% in all, each pair within 2.3%. Measuring costs a real 3% to 4% (the caches and the memory
+     * are shared, and the emulator's audio thread is not real time), each pair from -0.7% to +5.4%. Three
+     * pairs were too few for a 5% limit, so there are six.
      */
     @Test
     fun d_theRenderAheadLeavesTheAudioThreadAsItWas() {
         val ms = (args.getString("phase")?.toLongOrNull() ?: 20L) * 1_000
-        val pairs = args.getString("pairs")?.toIntOrNull() ?: 3
+        val pairs = args.getString("pairs")?.toIntOrNull() ?: 6
         val control = args.getString("control") == "1"
         assertNull(NativeCore.start(true))
         for (full in listOf(true, false)) {

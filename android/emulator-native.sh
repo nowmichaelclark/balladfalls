@@ -13,7 +13,7 @@
 # module), held to the native render too. AHEAD_LINES, if set, are the lines
 # android/ahead-lines.sh printed: each loop's render ahead, read natively,
 # reads as dlrender read it (queue item 124d). SECONDS_PLAYED (300) is how long
-# the play test plays. PAIRS (3) is the render ahead test's pairs of phases;
+# the play test plays. PAIRS (6) is the render ahead test's pairs of phases;
 # CONTROL=1 keeps the render ahead idle in both phases of each pair, to
 # measure the emulator's own noise (queue item K3). SUMMARY, if given, gets
 # the figures as Markdown.

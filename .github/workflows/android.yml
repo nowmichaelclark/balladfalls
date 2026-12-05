@@ -51,7 +51,7 @@ on:
         description: 'With only=burn: the burns to sweep, microseconds a 128 frames (empty: burn.mjs''s own)'
         default: ''
       pairs:
-        description: 'The render ahead test''s pairs of phases (3)'
+        description: 'The render ahead test''s pairs of phases (6)'
         default: '3'
       control:
         description: 'The render ahead test with the render ahead idle in both phases: the emulator''s noise (queue item K3)'
@@ -295,7 +295,7 @@ jobs:
 
       - name: the native tests
         run: |
-          PAIRS="${{ github.event.inputs.pairs || '3' }}" CONTROL="${{ github.event.inputs.control == 'true' && '1' || '' }}" \
+          PAIRS="${{ github.event.inputs.pairs || '6' }}" CONTROL="${{ github.event.inputs.control == 'true' && '1' || '' }}" \
           WASM_LINE="$(cat wasm-line/wasm-line.txt)" AHEAD_LINES="$(cat wasm-line/ahead-lines.txt)" sh android/emulator-native.sh \
             "$(ls apk/*-x86_64-debug.apk)" "$(ls test-apk/*.apk)" "$GITHUB_STEP_SUMMARY"
 

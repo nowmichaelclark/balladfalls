@@ -65,6 +65,10 @@ const COMB_FB: u32 = crate::mix::COMB_FB;
 const COMB_FREQ: u32 = crate::mix::COMB_FREQ;
 const COMB_SUM: u32 = crate::mix::COMB_SUM;
 const REVERB_OUT: u32 = crate::mix::REVERB_GAIN;
+/// The chords' dip under the bass, in dB (queue item 126, Mix 3B: Mikey
+/// picked clip 3B, the chords 4 dB lower around 200 Hz). Every loop, as
+/// the clip had it; `crate::CHORDS_DIP` says where.
+pub const CHORDS_DIP_DB: f64 = -4.0;
 const SET: u32 = crate::mix::SET;
 const LINEAR: u32 = crate::mix::LINEAR;
 const TARGET: u32 = crate::mix::TARGET;
@@ -462,6 +466,10 @@ impl Synth {
         host.param(COMB_SUM, TARGET, (1.0 - fb) / combs, now, 0.2);
         host.param(crate::WOW_DEPTH, TARGET, 0.0004 + wobble * 0.0038, now, 0.2);
         host.param(crate::FLUTTER_DEPTH, TARGET, 0.00004 + wobble * 0.0005, now, 0.2);
+        let dip = CHORDS_DIP_DB;
+        #[cfg(feature = "sketch")]
+        let dip = crate::tuning::get("chords.DIP_DB", dip);
+        host.param(crate::CHORDS_DIP, SET, dip, now, 0.0);
     }
 
     /// `setCharacterLevel(level)`: the level before the limiter glides to

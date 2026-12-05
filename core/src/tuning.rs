@@ -38,7 +38,10 @@ use core::sync::atomic::{AtomicU64, Ordering};
 ///   needs no silent organ with it, and sees an arpeggio's chord whole
 ///   (`Sequencer::retune_chords`). A loop with the organ keeps the organ's
 ///   own.
-pub const NAMES: [&str; 5] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE"];
+/// - `chords.DIP_DB`: the chords' dip under the bass, in dB
+///   (`player::synth::CHORDS_DIP_DB`, -4); 0 plays the chords as they were
+///   before queue item 126.
+pub const NAMES: [&str; 6] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
 
 /// The bits of NaN, which means "not set" (every real value is a finite
 /// number, which `set` insists on).

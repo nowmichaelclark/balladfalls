@@ -232,6 +232,10 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **Mix 3, the chords under the bass** (item 126, v235): three A/B pairs in
+  `~/Music/Ballad Falls clips/mix 3 chords dip 2026-12-06/` (`index.md` there).
+  B dips the chords 4 dB around 200 Hz while the bass plays, as clip 3B did.
+  Say which you like in each pair, or "same".
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

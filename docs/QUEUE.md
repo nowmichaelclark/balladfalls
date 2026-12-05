@@ -53,24 +53,11 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 126 | Mix 3: dip the chords under the bass (3B) | Build | Opus 5.5, medium | ready |
 | 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | after 126 |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
 | 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | after 127 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 126. Mix 3: dip the chords under the bass (Mikey picked 3B)
-
-The bass collides most with the chords (25 of 64 loops), then the drums
-and the melody. Dip the chords (and the melody) about 4 dB at 160 to
-200 Hz while the bass plays, as in clip 3B (the mix review, 2026-12-05).
-Tone only; no note moves. Read `core/AGENTS.md`.
-
-- **Checks:** `mixreview.mjs --stems` low-mid masking falls (median 14%,
-  kask-hoan #43 41%); `trim.mjs --check`; the goldens change only by the
-  dip. Before/after clips (kask-hoan and two more) in
-  `~/Music/Ballad Falls clips/`, and a line in `docs/notes/for-mikey.md`.
 
 ## 127. Mix 2: a smaller low shelf on the master
 

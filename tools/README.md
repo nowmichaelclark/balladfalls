@@ -61,6 +61,8 @@ run.
   `cd android/native && cargo test` for its tests. `android/README.md` says
   the rest. CI builds it on PRs that touch `android/` or the files of the
   app (`.github/workflows/android.yml`). It is not part of the gate yet.
+  By hand, `only=native` with `control=true` runs the render ahead's test
+  idle against idle: the emulator's own noise (item K3).
 
 ## The tools
 

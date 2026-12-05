@@ -210,5 +210,5 @@ repository.
   app change, no preview). It finds clicks, clipping and a muddy balance in
   a loop, names the notes behind each click and, with `--why`, the stage
   that makes it. The clicks Mikey heard ("an old, weak speaker") are the FM
-  voice's attack (the mix review, `docs/inbox.md`, Mix 1). Nothing to listen for yet.
+  voice's attack (the mix review; queue item 128). Nothing to listen for yet.
 - balladfalls mix review (Research, 2026-12-05), tools and docs: `tools/mixreview.mjs` (a mix review of corpus loops and records: balance, octaves, width, dynamics, the reverb's and echo's share, layer registers and masking, note starts) and `tools/clips.mjs`'s A/B levers (`hold`, `drop`, `post`, `bin`, `match`). No app change, no preview. Found: the click is the FM voice's attack, not the compressor; the mix's low end is 10 to 14 dB over Mikey's records. Listen to the four pairs in `~/Music/Ballad Falls clips/mix review 2026-12-05/` (`index.md` there): koath-kui (corpus 20261009 #22) at 20.5 s, kask-hoan (#43) from 20 s.

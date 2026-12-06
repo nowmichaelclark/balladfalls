@@ -53,7 +53,7 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | after 126 |
+| 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/127-low-shelf.md`, draft #68) |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
 | 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | after 127 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |

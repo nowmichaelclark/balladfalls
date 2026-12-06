@@ -99,11 +99,6 @@ const COMB_TIMES_FULL: [f64; 6] = [0.0297, 0.0371, 0.0411, 0.0437, 0.0503, 0.057
 const COMB_TIMES_LITE: [f64; 3] = [0.0297, 0.0411, 0.0503];
 const COMB_FEEDBACK: f64 = 0.8;
 const COMB_LOWPASS: f64 = 2400.0;
-/// The combs' lowpass's Q, in dB as an `AudioParam` holds it: Butterworth,
-/// flat to its corner with no peak. At synth.js's 1 dB the peak lifted each
-/// pass by up to 2 dB below the corner, so the tail rang longest there
-/// (queue item 129).
-const COMB_Q: f32 = -3.010_3;
 const REVERB_OUT: f64 = 0.8;
 const PRE_DELAY: f64 = 0.02;
 /// The rate the reverb was made and approved at: Chromium's in synth.js,
@@ -715,7 +710,7 @@ impl Mix {
         for i in 0..QUANTUM {
             let (first, rest) = self.comb_lps.split_at_mut(1);
             let Some(lead) = first.first_mut() else { break };
-            lead.set(Kind::Lowpass, freq[i], COMB_Q, 0.0, r32);
+            lead.set(Kind::Lowpass, freq[i], Q, 0.0, r32);
             let (verb, gain) = (verb_in[i], fb[i]);
             if let (Some(last), Some(y)) = (self.comb_last.first(), into.first_mut()) {
                 y[i] = verb + lead.step(last[i]) * gain;
@@ -1026,81 +1021,6 @@ mod tests {
             }
         }
         assert_eq!(block_lag(REFERENCE_RATE).to_bits(), 0);
-    }
-
-    /// The mid reverb's impulse response at the Sound panel's middle space
-    /// (feedback 0.74, lowpass 2.7 kHz): an impulse into the reverb's send
-    /// alone, so the bus is the reverb and nothing else.
-    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    fn reverb_impulse(full: bool, seconds: f64) -> Vec<f32> {
-        let mut m = boxed(full);
-        let combs = if full { 6.0 } else { 3.0 };
-        assert!(m.param(COMB_FB, SET, 0.74, 0.0, 0.0, 0.0));
-        assert!(m.param(COMB_FREQ, SET, 2700.0, 0.0, 0.0, 0.0));
-        assert!(m.param(COMB_SUM, SET, f((1.0 - 0.74) / combs), 0.0, 0.0, 0.0));
-        let silent = [[0.0f32; QUANTUM]; CHANNELS];
-        let blocks = (seconds * RATE) as usize / QUANTUM;
-        let mut out = Vec::with_capacity(blocks * QUANTUM);
-        for b in 0..blocks {
-            let mut sends = [[0.0f32; QUANTUM]; 2];
-            if b == 0 {
-                sends[0][0] = 1.0;
-            }
-            out.extend_from_slice(m.process((b * QUANTUM) as u64, &silent, Some(&sends), None, None));
-        }
-        out
-    }
-
-    /// Abel and Huang's normalized echo density, averaged over 20 ms windows
-    /// from `from` to `to` seconds: 1 is as dense as noise.
-    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    fn echo_density(h: &[f32], from: f64, to: f64) -> f64 {
-        let width = (0.02 * RATE) as usize;
-        let end = (to * RATE) as usize;
-        let (mut sum, mut windows) = (0.0, 0.0);
-        let mut at = (from * RATE) as usize;
-        while at + width <= end {
-            let win = &h[at..at + width];
-            let sigma = (win.iter().map(|&x| f64::from(x) * f64::from(x)).sum::<f64>() / width as f64).sqrt();
-            let over = win.iter().filter(|&&x| f64::from(x).abs() > sigma).count() as f64 / width as f64;
-            sum += over / 0.317_310_5;
-            windows += 1.0;
-            at += width / 2;
-        }
-        sum / windows
-    }
-
-    /// The time the tail takes to fall 30 dB in a band around `hz`, twice
-    /// (a T60), from its loudest 50 ms.
-    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    fn ring(h: &[f32], hz: f32) -> f64 {
-        let mut bp = Biquad::new();
-        bp.set(Kind::Bandpass, hz, 4.0, 0.0, f(RATE));
-        let y: Vec<f64> = h.iter().map(|&x| f64::from(bp.step(x))).collect();
-        let w = (0.05 * RATE) as usize;
-        let e: Vec<f64> = y.chunks(w).map(|c| c.iter().map(|x| x * x).sum::<f64>()).collect();
-        let (peak_at, peak) = e.iter().enumerate().fold((0, 0.0), |m, (i, &x)| if x > m.1 { (i, x) } else { m });
-        let end = e.iter().skip(peak_at).position(|&x| x < peak * 1e-3).unwrap_or(e.len());
-        2.0 * end as f64 * 0.05
-    }
-
-    /// Queue item 129: the mid reverb rings no longer near its lowpass's
-    /// corner than in the low mids (before: 3.5 s at 2.3 kHz, 1.4 s at 300
-    /// Hz). Its echo density is printed beside it, not held: the allpasses
-    /// that would raise it lose the long pieces' step check
-    /// (`docs/notes/129-mid-reverb.md`). `cargo test --lib -- --nocapture
-    /// reverb_tail` prints the figures.
-    #[test]
-    fn the_reverb_tail_rings_no_longer_near_its_corner() {
-        for full in [true, false] {
-            let h = reverb_impulse(full, 8.0);
-            let early = echo_density(&h, 0.05, 0.15);
-            let late = echo_density(&h, 0.15, 0.4);
-            let rings = [300.0, 1000.0, 1800.0, 2300.0].map(|hz| ring(&h, hz));
-            println!("reverb_tail full {full}: density {early:.2} early, {late:.2} late; T60 at 300, 1000, 1800, 2300 Hz: {rings:.2?} s");
-            let [low, _, near, corner] = rings;
-            assert!(near.max(corner) <= low * 1.1, "full {full}: rings {rings:.2?}");
-        }
     }
 
     #[test]

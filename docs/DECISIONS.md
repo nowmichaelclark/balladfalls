@@ -15,6 +15,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## The music
 
+- 2026-12-06 -- **The FM voice's attack is "round"** (item 128, clip B): "I like round for the FM attack". The same exponential rise, to half the peak, then a parabola flat at the peak (`core/src/blocks/fm.rs`). The other shapes stay on the branch `lab/128-fm-attack`.
 - 2026-12-06 -- **The low end stays as it plays now: no master low shelf** (item 127, Mix 2). Mikey heard no clear change at any depth: "It's hard for me to hear much of any difference at all for Mix 2, the low shelf."
 - 2026-12-06 -- **The mid reverb stays as shipped in v238** (item 129): "for Mix 4, the reverb, B is fine". B is the comb lowpass with no peak; the denser form with four allpasses (C) is not built. It stays on the branch `claude/129-full-form` (commit 317958d).
 - 2026-11-23 -- **"Any bars" is sometimes a long piece:** with nothing picked, about 1 new loop in 10 is a long piece (64 to 512 bars) with a journey drawn for it (item 117).

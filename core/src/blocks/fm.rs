@@ -18,6 +18,11 @@ use super::lfo::Lfo;
 use super::osc::{self, Oscillator, Shape};
 use super::shared::{UNITY, midi_to_freq, release};
 
+/// Where the attack leaves its exponential curve, as a share of the peak.
+const ROUND_FROM: f64 = 0.5;
+/// The straight pieces the attack's parabola is drawn with.
+const ROUND_STEPS: u32 = 8;
+
 /// The options `fm()` reads.
 pub struct FmOptions {
     /// The modulator's frequency, as a ratio of the carrier's.
@@ -40,7 +45,8 @@ pub struct Fm {
     carrier: Oscillator<0>,
     /// The modulator and its depth: an LFO at audio rate.
     modulator: Lfo,
-    envelope: Param,
+    /// Room for the rounded attack's ten events and the fall after it.
+    envelope: Param<16>,
 }
 
 impl Fm {
@@ -70,8 +76,23 @@ impl Fm {
         let g = &mut self.envelope;
         g.reset(UNITY);
         g.set_value_at_time(0.0001, time);
-        g.exponential_ramp_to_value_at_time(peak as f32, time + o.attack, time);
-        let from = time + (dur * 0.7).max(0.08);
+        // The rise (queue item 128, Mikey's pick "round"): the same exponential
+        // curve as before, to half the peak, then a parabola that starts with
+        // the curve's slope and ends flat at the peak, so the rise has no
+        // corner for the mix to hear as a click. It peaks about a sixth later
+        // than `o.attack`.
+        let rate_of = crate::math::log(peak / 0.0001) / o.attack;
+        let low = peak * ROUND_FROM;
+        let bend = time + crate::math::log(low / 0.0001) / rate_of;
+        g.exponential_ramp_to_value_at_time(low as f32, bend, time);
+        let span = 2.0 * (peak - low) / (low * rate_of);
+        for i in 1..=ROUND_STEPS {
+            let part = f64::from(i) / f64::from(ROUND_STEPS);
+            let level = peak - (peak - low) * (1.0 - part) * (1.0 - part);
+            g.linear_ramp_to_value_at_time(level as f32, bend + span * part, time);
+        }
+        let top = bend + span;
+        let from = (time + (dur * 0.7).max(0.08)).max(top + 0.01);
         g.exponential_ramp_to_value_at_time((peak * 0.3).max(0.0008) as f32, from, time);
         release(g, from, stop, time);
     }

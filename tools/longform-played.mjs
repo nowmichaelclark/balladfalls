@@ -31,6 +31,7 @@
 // or more, and the whole within the catalog's spread).
 
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -545,6 +546,10 @@ export function arcChecks(seed, request, { extra = 20, rate = 44100, wander = 1 
   dlrender(['--seed', String(seed), '--request', request, '--seconds', String(seconds), '--rate', String(rate), '--wander', String(wander), '--wav', wavFile, '--calls', callFile]);
   const { data } = readWav(wavFile);
   const calls = fs.readFileSync(callFile, 'utf8');
+  // What the piece plays, before any sound is made: every note and hit
+  // (time, pitch, length, velocity, voice). A change to the tone keeps it;
+  // a change to what is played moves it (item 130's margin reads it).
+  const notes = crypto.createHash('sha1').update(calls.split('\n').filter((l) => l.startsWith('note ')).join('\n')).digest('hex').slice(0, 16);
   fs.rmSync(wavFile, { force: true });
   fs.rmSync(callFile, { force: true });
   const start = 0.05;
@@ -634,7 +639,7 @@ export function arcChecks(seed, request, { extra = 20, rate = 44100, wander = 1 
   const lift = lufs.map((l, i) => l - ownLufs[i]);
   // (Brightness as a ratio, in cents of the centroid: 1200 an octave.)
   const brighter = bright.map((b, i) => 1200 * Math.log2(Math.max(1, b) / Math.max(1, ownBright[i])));
-  return { planing: planes(seed, request), form, units: units.filter(keep), lufs: lufs.filter(keep), bright: bright.filter(keep), lift: lift.filter(keep), brighter: brighter.filter(keep), ownTone: ownTone.filter(keep), depths, rms, own, landStep, after, last, lastT, later, endT, sectionSeconds, jump, ownJump, step, stepOwn };
+  return { planing: planes(seed, request), form, units: units.filter(keep), lufs: lufs.filter(keep), bright: bright.filter(keep), lift: lift.filter(keep), brighter: brighter.filter(keep), ownTone: ownTone.filter(keep), depths, rms, own, landStep, after, last, lastT, later, endT, sectionSeconds, jump, ownJump, step, stepOwn, notes };
 }
 
 /** Spearman's rank correlation of two lists. */
@@ -748,7 +753,7 @@ export function arcVerdict(r) {
     brightEnds: brighter.peak > brighter.opening && brighter.peak > brighter.close,
     loudHeard: heard(loud, lufs), brightHeard: heard(tilt, bright),
     over: lift.peak - lift.opening, overHeard: loud.peak - loud.opening,
-    jump: r.jump, ownJump: r.ownJump, step: r.step, stepOwn: r.stepOwn, jumps, tonic, rings, last: r.last,
+    jump: r.jump, ownJump: r.ownJump, step: r.step, stepOwn: r.stepOwn, notes: r.notes, jumps, tonic, rings, last: r.last,
     depths: r.depths,
   };
 }

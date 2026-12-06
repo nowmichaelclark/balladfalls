@@ -19,6 +19,13 @@ Mikey decides this section.
   workflow must be green on the last commit, with its table job saying that it
   kept every check that main kept. Never run heavy checks side by side on
   Mikey's machine (about 7 GB).
+- (Mikey, 2026-12-06) The arc's step check ("no step past 2 LU between
+  neighboring units of the loop's own notes, 3 LU between any") is judged
+  against main, piece by piece. A piece passes within the limits, or, when
+  it plays the same notes as on main (the table's notes hash), within main's
+  own step for that piece plus 0.3 LU. A piece whose notes changed keeps the
+  fixed limits. `tools/longform-margin.mjs` holds the rule, and the table job
+  prints each piece that passes only by the margin.
 - (Mikey, 2026-11-18) The `export` workflow is not part of the gate, but the
   hands usually wait for it to pass before they merge. They can merge without
   it when the PR is docs-only or a minor change. Say so in the PR.

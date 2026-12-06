@@ -60,6 +60,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Rng } from '../js/rng.js';
+import { STEP_CHECK, judgeSteps } from './longform-margin.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -717,9 +718,17 @@ function report(w, out, R, elapsed) {
   return { table, failed };
 }
 
-/** The table against one kept (main's): every check it kept, kept here. */
-function against(table, kept) {
+/**
+ * The table against one kept (main's): every check it kept, kept here. The
+ * arc's step check is judged piece by piece against main's pieces, where
+ * the table kept them (`tools/longform-margin.mjs`, item 130): a piece that
+ * plays the same notes may step up to 0.3 LU past main's own step there.
+ */
+function against(table, kept, pieces) {
   const here = new Map(table.map((c) => [c.name, c]));
+  const step = here.get(STEP_CHECK);
+  const margin = step && step.failed && kept.pieces ? judgeSteps(pieces, kept.pieces) : null;
+  if (margin && !margin.failed.length) here.set(STEP_CHECK, { ...step, failed: 0, first: null });
   const lost = [];
   const notRun = [];
   const still = [];
@@ -740,6 +749,10 @@ function against(table, kept) {
   for (const [c, h] of still) console.log(`  also on main  ${c.name}: ${h.failed} of ${h.seen} fail here, ${c.failed} of ${c.seen} on ${from}`);
   for (const c of fixed) console.log(`  fixed  ${c.name}: ${c.failed} of ${c.seen} failed on ${from}, none here`);
   for (const c of fresh) console.log(`  new  ${c.name}: ${c.failed ? `${c.failed} of ${c.seen} fail` : `${c.seen} of ${c.seen}`}`);
+  if (margin) {
+    for (const line of margin.byMargin) console.log(`  margin  ${STEP_CHECK}: ${line}`);
+    for (const line of margin.failed) console.log(`  past the margin  ${STEP_CHECK}: ${line}`);
+  }
   console.log(lost.length ? `longform: ${lost.length} checks ${from} kept fail here` : `longform: kept every check ${from} kept${notRun.length ? ` (${notRun.length} not run here)` : ''}`);
   return lost.length;
 }
@@ -830,14 +843,18 @@ if (flag('--times')) {
   const total = Object.values(ms).reduce((s, t) => s + t, 0);
   console.log(`  ${(total / 1000).toFixed(0)} s in all`);
 }
+/** Each arc played at wander 0: its step figures and its notes' hash. */
+function arcPieces() {
+  return (out.arcs ?? []).map((i) => R[i]?.verdict).filter(Boolean).map(({ seed, length, step, stepOwn, notes }) => ({ seed, length, step, stepOwn, notes }));
+}
 const TABLE = value('--table', null);
 if (TABLE) {
   // The commit the table is of (CI names a PR's head, not its merge commit).
   const commit = process.env.LONGFORM_COMMIT || (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return null; } })();
-  fs.writeFileSync(TABLE, `${JSON.stringify({ commit, date: new Date().toISOString().slice(0, 10), options: OPTIONS, checks: table.map(({ name, seen, failed, first }) => ({ name, seen, failed, first })) }, null, 1)}\n`);
+  fs.writeFileSync(TABLE, `${JSON.stringify({ commit, date: new Date().toISOString().slice(0, 10), options: OPTIONS, checks: table.map(({ name, seen, failed, first }) => ({ name, seen, failed, first })), pieces: arcPieces() }, null, 1)}\n`);
 }
 const AGAINST = value('--against', null);
 if (AGAINST) {
-  const lost = against(table, JSON.parse(fs.readFileSync(AGAINST, 'utf8')));
+  const lost = against(table, JSON.parse(fs.readFileSync(AGAINST, 'utf8')), arcPieces());
   if (lost && flag('--check')) process.exit(1);
 } else if (failed && flag('--check')) process.exit(1);

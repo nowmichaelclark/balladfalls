@@ -15,6 +15,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## The music
 
+- 2026-12-06 -- **The low end stays as it plays now: no master low shelf** (item 127, Mix 2). Mikey heard no clear change at any depth: "It's hard for me to hear much of any difference at all for Mix 2, the low shelf."
 - 2026-11-23 -- **"Any bars" is sometimes a long piece:** with nothing picked, about 1 new loop in 10 is a long piece (64 to 512 bars) with a journey drawn for it (item 117).
 - 2026-11-17 -- **Batch 6 stays; twang is soft only.** Each sound's share is tuned vibe by vibe later (`docs/inbox.md`).
 - 2026-11-17 -- **84b's chords nearer the tune stay.** The 88 loops that sit more than an octave under the tune may stay so: "Having differing kinds of music is okay."

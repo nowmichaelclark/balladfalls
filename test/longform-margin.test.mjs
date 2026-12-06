@@ -21,7 +21,7 @@ assert.equal(judgeStep(piece(1, 'bars=64', 1.9, 2.9), undefined).ok, true);
 assert.equal(judgeStep(piece(2541830973, 'bars=256', 2.02, 2.02), piece(2541830973, 'bars=256', 1.98, 1.98)).ok, true);
 // Item 129's allpasses: 176315227 at 1024 bars, 3.28 any; main 2.99.
 assert.equal(judgeStep(piece(176315227, 'bars=1024', 1.99, 3.28), piece(176315227, 'bars=1024', 1.95, 2.99)).ok, true);
-// Item 127's -2 dB shelf (docs/notes/127-low-shelf.md): 176315227 at 256
+// Item 127's -2 dB shelf (draft #68, closed): 176315227 at 256
 // bars, 3.45 any against main's 2.61; past the margin.
 assert.equal(judgeStep(piece(176315227, 'bars=256', 1.91, 3.45), piece(176315227, 'bars=256', 1.95, 2.61)).ok, false);
 // Past main's + 0.3: fails.

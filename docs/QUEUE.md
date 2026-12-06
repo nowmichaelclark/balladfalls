@@ -29,7 +29,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 ## Next session (`/cycle`)
 
 - **Next session: Build** for 126b (Mix 3 at 4 dB, under item 130's
-  margin). 127, 128 and 129's allpasses wait for Mikey.
+  margin). 127 and 128 wait for Mikey.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -55,7 +55,6 @@ of the table is the order of the work. The session types are the skills in
 |---|---|---|---|---|
 | 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/127-low-shelf.md`, draft #68) |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
-| 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | the lowpass shipped (v238); the allpasses wait for Mikey's ears (`docs/notes/129-mid-reverb.md`) |
 | 126b | Mix 3 back to 4 dB (3B), for Mikey's ears | Build | Opus 5.5, medium | next |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -83,20 +82,6 @@ corner, or a slightly longer ramp) and measure them with
 - **Checks:** A/B clips (koath-kui #22 and two more, with "now" as A) in
   `~/Music/Ballad Falls clips/`; a line in `docs/notes/for-mikey.md`. A
   Build item follows Mikey's pick.
-
-## 129. Mix 4: a denser mid reverb
-
-The mid reverb is six bare combs: sparse, and ringing longest near its
-lowpass's corner. Put the side's four allpasses after the mid's combs, and
-a lowpass with no peak. Tone only and small; Mikey could not hear 4A
-from 4B, so it comes last. Read `core/AGENTS.md`.
-
-**Shipped:** the flat lowpass (v238, under item 130's margin). The
-allpasses wait for Mikey's ears (`claude/129-full-form`).
-
-- **Checks:** echo density up (0.13 to 0.26 now); no ring near 2.3 kHz;
-  `trim.mjs --check`; the CPU cost of four allpasses on Lite. Before/after
-  clips (vuing-braing and one more) for Mikey's ears.
 
 ## 126b. Mix 3 back to 4 dB (3B)
 

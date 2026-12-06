@@ -26,3 +26,5 @@ The notes here now:
   more fails the long pieces' step check on; a decision for Mikey.
 - `128-fm-attack.md`: the gentler FM attack shapes, their numbers, and
   the A/B/C clips for Mikey's ears.
+- `129-mid-reverb.md`: the mid reverb's lowpass and allpasses, which fail
+  the long pieces' step check in every form tried; a decision for Mikey.

@@ -22,9 +22,5 @@ The notes here now:
   toasts and the screen-reader lines fit together.
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
-- `127-low-shelf.md`: the master's low shelf, which every depth of 1 dB or
-  more fails the long pieces' step check on; a decision for Mikey.
 - `128-fm-attack.md`: the gentler FM attack shapes, their numbers, and
   the A/B/C clips for Mikey's ears.
-- `129-mid-reverb.md`: the mid reverb's lowpass and allpasses, which fail
-  the long pieces' step check in every form tried; a decision for Mikey.

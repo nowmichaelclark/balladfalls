@@ -28,8 +28,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session:** none ready. 128 waits for Mikey's ears; 107 waits for
-  F-Droid; 37 is on hold. A Bird's-eye session writes the next items.
+- **Next session: Build** for 128 (the round FM attack, Mix 1), in the
+  129 session. 107 waits for F-Droid; 37 is on hold.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -53,22 +53,9 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/127-low-shelf.md`, draft #68) |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
-| 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | the lowpass shipped (v238); the allpasses wait for Mikey's ears (`docs/notes/129-mid-reverb.md`) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 127. Mix 2: a smaller low shelf on the master
-
-The corpus's low mids sit 10 to 14 dB over Mikey's calm records against
-1 kHz. Clip 2B (-5 dB below 350 Hz) was his pick, but it brought the mids
-"just a bit too forward". Ship one master low shelf of about -3 dB below
-350 Hz; the trim keeps the level. Tone only. Read `core/AGENTS.md`.
-
-- **Checks:** `mixreview.mjs` low mids move toward the records (13.1 dB
-  now); `trim.mjs --check`. Before/after clips (mang-fei and two more),
-  with -5 dB beside them for Mikey's ears.
 
 ## 128. Lab: Mix 1, a gentler FM attack, a new A/B
 
@@ -83,19 +70,6 @@ corner, or a slightly longer ramp) and measure them with
   `~/Music/Ballad Falls clips/`; a line in `docs/notes/for-mikey.md`. A
   Build item follows Mikey's pick.
 
-## 129. Mix 4: a denser mid reverb
-
-The mid reverb is six bare combs: sparse, and ringing longest near its
-lowpass's corner. Put the side's four allpasses after the mid's combs, and
-a lowpass with no peak. Tone only and small; Mikey could not hear 4A
-from 4B, so it comes last. Read `core/AGENTS.md`.
-
-**Shipped:** the flat lowpass (v238, under item 130's margin). The
-allpasses wait for Mikey's ears (`claude/129-full-form`).
-
-- **Checks:** echo density up (0.13 to 0.26 now); no ring near 2.3 kHz;
-  `trim.mjs --check`; the CPU cost of four allpasses on Lite. Before/after
-  clips (vuing-braing and one more) for Mikey's ears.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

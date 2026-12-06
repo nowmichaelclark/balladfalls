@@ -232,20 +232,6 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **Mix 2, a smaller low shelf** (item 127, not shipped): three loops in
-  `~/Music/Ballad Falls clips/mix 2 low shelf 2026-12-06 (2 dB)/`
-  (`index.md` there): A as now, B 2 dB, D 3 dB, C 5 dB as clip 2B. Every
-  depth of 1 dB or more fails a long pieces' check (one arc is at 2.99 LU of
-  3 on `main`). Say which depth you like, and whether a tone change may widen
-  that step (`docs/notes/127-low-shelf.md`).
-
-- **Mix 4, the mid reverb** (item 129, v238): two loops in
-  `~/Music/Ballad Falls clips/mix 4 mid reverb 2026-12-06/` (`index.md`
-  there): A as before, B as shipped (the reverb's lowpass with no peak: the
-  tail no longer rings longest in the upper mids), C the full form (B and
-  four allpasses: a denser, smoother tail). Say if you hear C as better
-  (`docs/notes/129-mid-reverb.md`).
-
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

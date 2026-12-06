@@ -77,3 +77,7 @@ design/driftloom_v20.html
 # Part 3 (2026-11-29): the session briefs became skills in .claude/skills/.
 # Read the briefs at commit 84055d6 (the last commit that has them).
 docs/briefs/
+
+# 2026-12-06: item 129's note was answered (Mikey: "B is fine"). Read
+# docs/notes/129-mid-reverb.md at commit dada4d5.
+docs/notes/129-mid-reverb.md

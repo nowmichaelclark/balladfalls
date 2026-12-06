@@ -2,10 +2,11 @@
 
 Item 129 asked for two changes to the mid reverb: the side's four allpasses
 after the mid's six combs (a denser tail), and a comb lowpass with no peak
-(no ring near its corner). Neither ships. The allpasses lose the long
-pieces' step check in every form tried (below). The lowpass alone shipped
-in #71 (v236) and was reverted (v237): CI's full table found one more arc
-past the step. The full form is on the branch `claude/129-full-form`
+(no ring near its corner). The lowpass alone shipped in #71 (v236), was
+reverted (v237) when CI's full table found one more arc past the step, and
+ships again in v238 under item 130's margin (Mikey, 2026-12-06). The
+allpasses lose the step check in every form tried (below), and wait for
+Mikey's ears. The full form is on the branch `claude/129-full-form`
 (commit 317958d).
 
 ## The numbers
@@ -51,9 +52,10 @@ less than this timing resolves. The lowpass alone adds no work.
 
 ## The decision for Mikey
 
-1. Keep the check: the reverb stays as it was (a small peak, sparse).
-2. Let a tone change widen the step (the same choice as item 127's note).
-   Then the lowpass, or the full form from `claude/129-full-form`, ships.
+Item 130's margin (0.3 LU over main's own step) lets the lowpass ship. The
+full form steps 3.28 LU on 176315227 at 1024 bars, within main's 2.99 +
+0.3, but its other arcs are not measured. If Mikey hears C as better, a
+Build session ships it from `claude/129-full-form` and reads CI's table.
 
 Clips: `~/Music/Ballad Falls clips/mix 4 mid reverb 2026-12-06/`
 (`index.md` there).

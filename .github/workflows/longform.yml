@@ -23,6 +23,8 @@ on:
     paths:
       - 'core/src/generator/**'
       - 'core/src/player/**'
+      - 'core/src/master.rs'
+      - 'core/src/blocks/**'
       - 'data/**'
       - 'tools/longform*.mjs'
       - '.github/workflows/longform.yml'
@@ -31,6 +33,8 @@ on:
     paths:
       - 'core/src/generator/**'
       - 'core/src/player/**'
+      - 'core/src/master.rs'
+      - 'core/src/blocks/**'
       - 'data/**'
       - 'tools/longform*.mjs'
       - '.github/workflows/longform.yml'

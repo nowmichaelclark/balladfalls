@@ -29,7 +29,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 ## Next session (`/cycle`)
 
 - **Next session: Build** for 126b (Mix 3 at 4 dB, under item 130's
-  margin). 127 and 128 wait for Mikey.
+  margin). 128 waits for Mikey.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -53,22 +53,10 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/127-low-shelf.md`, draft #68) |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
 | 126b | Mix 3 back to 4 dB (3B), for Mikey's ears | Build | Opus 5.5, medium | next |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 127. Mix 2: a smaller low shelf on the master
-
-The corpus's low mids sit 10 to 14 dB over Mikey's calm records against
-1 kHz. Clip 2B (-5 dB below 350 Hz) was his pick, but it brought the mids
-"just a bit too forward". Ship one master low shelf of about -3 dB below
-350 Hz; the trim keeps the level. Tone only. Read `core/AGENTS.md`.
-
-- **Checks:** `mixreview.mjs` low mids move toward the records (13.1 dB
-  now); `trim.mjs --check`. Before/after clips (mang-fei and two more),
-  with -5 dB beside them for Mikey's ears.
 
 ## 128. Lab: Mix 1, a gentler FM attack, a new A/B
 

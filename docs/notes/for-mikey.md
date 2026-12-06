@@ -232,13 +232,6 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **Mix 2, a smaller low shelf** (item 127, not shipped): three loops in
-  `~/Music/Ballad Falls clips/mix 2 low shelf 2026-12-06 (2 dB)/`
-  (`index.md` there): A as now, B 2 dB, D 3 dB, C 5 dB as clip 2B. Every
-  depth of 1 dB or more fails a long pieces' check (one arc is at 2.99 LU of
-  3 on `main`). Say which depth you like, and whether a tone change may widen
-  that step (`docs/notes/127-low-shelf.md`).
-
 - **Mix 3, the chords under the bass** (item 126, v235): three loops in
   `~/Music/Ballad Falls clips/mix 3 chords dip 2026-12-06 (3.5 dB)/`
   (`index.md` there): A as now, B as shipped (3.5 dB), C at 4 dB as you

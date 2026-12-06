@@ -13,28 +13,22 @@
 # (the table says which) holds nothing, and a check main kept that fails
 # here fails the job. On main the same comparison is with the run before.
 #
-# A PR runs it when it touches what a loop plays: the generator, the
-# player, the data; and the tool and this workflow. Any branch by hand:
+# A PR runs it when it touches what a loop plays or how loud it sounds:
+# any of the core's source, the data; and the tool and this workflow. Any branch by hand:
 # Actions, longform, "Run workflow".
 name: longform
 
 on:
   pull_request:
     paths:
-      - 'core/src/generator/**'
-      - 'core/src/player/**'
-      - 'core/src/master.rs'
-      - 'core/src/blocks/**'
+      - 'core/src/**'
       - 'data/**'
       - 'tools/longform*.mjs'
       - '.github/workflows/longform.yml'
   push:
     branches: [main]
     paths:
-      - 'core/src/generator/**'
-      - 'core/src/player/**'
-      - 'core/src/master.rs'
-      - 'core/src/blocks/**'
+      - 'core/src/**'
       - 'data/**'
       - 'tools/longform*.mjs'
       - '.github/workflows/longform.yml'

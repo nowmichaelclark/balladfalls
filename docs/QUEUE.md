@@ -28,8 +28,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix** for K4 (the red nightly), then K3, then the mix in
-  Mikey's order (2026-12-05): 126 to 129. Research 125 runs beside them.
+- **Next session: Build** for 129 (the reverb's flat lowpass again, under
+  item 130's margin), then 126b. 127 and 128 wait for Mikey.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -55,7 +55,8 @@ of the table is the order of the work. The session types are the skills in
 |---|---|---|---|---|
 | 127 | Mix 2: a smaller low shelf (about -3 dB) | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/127-low-shelf.md`, draft #68) |
 | 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
-| 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | waits for Mikey (`docs/notes/129-mid-reverb.md`; #71 reverted) |
+| 129 | Mix 4: a denser mid reverb | Build | Opus 5.5, medium | ready: ships the flat lowpass again under the margin (`docs/notes/129-mid-reverb.md`) |
+| 126b | Mix 3 back to 4 dB (3B), for Mikey's ears | Build | Opus 5.5, medium | after 129 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
@@ -90,9 +91,23 @@ lowpass's corner. Put the side's four allpasses after the mid's combs, and
 a lowpass with no peak. Tone only and small; Mikey could not hear 4A
 from 4B, so it comes last. Read `core/AGENTS.md`.
 
+**Next:** ship the flat lowpass again (#71's change), now under item
+130's margin: locally 2541830973 at 256 bars steps 2.02 LU against main's
+1.98. The allpasses stay for Mikey's ears (`claude/129-full-form`).
+
 - **Checks:** echo density up (0.13 to 0.26 now); no ring near 2.3 kHz;
   `trim.mjs --check`; the CPU cost of four allpasses on Lite. Before/after
   clips (vuing-braing and one more) for Mikey's ears.
+
+## 126b. Mix 3 back to 4 dB (3B)
+
+Mikey picked 3B (4 dB). Item 126 shipped 3.5 dB, because 4 dB stepped one
+long piece to 3.01 LU against the 3 LU limit (main 2.78). Under item 130's
+margin a tone change may step up to 0.3 LU past main's own value, so 4 dB
+may fit. Set the chords dip to 4 dB and read CI's table. Clips for his ears.
+
+- **Checks:** CI's `longform` table keeps every check, the margin included;
+  `trim.mjs --check`. Before/after clips (kask-hoan and one more).
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

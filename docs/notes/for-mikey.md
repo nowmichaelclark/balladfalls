@@ -239,6 +239,14 @@ Each is a few minutes. Say a step's number if something is wrong.
   3 on `main`). Say which depth you like, and whether a tone change may widen
   that step (`docs/notes/127-low-shelf.md`).
 
+- **Mix 4, the mid reverb** (item 129, v236): two loops in
+  `~/Music/Ballad Falls clips/mix 4 mid reverb 2026-12-06/` (`index.md`
+  there): A as now, B as shipped (the reverb's lowpass with no peak: the tail
+  no longer rings longest in the upper mids), C the full form (B and four
+  allpasses: a denser, smoother tail). C fails a long pieces' check (the same
+  arc as Mix 2). Say if you hear C as better; then the limit would change
+  (`docs/notes/129-mid-reverb.md`).
+
 - **Mix 3, the chords under the bass** (item 126, v235): three loops in
   `~/Music/Ballad Falls clips/mix 3 chords dip 2026-12-06 (3.5 dB)/`
   (`index.md` there): A as now, B as shipped (3.5 dB), C at 4 dB as you

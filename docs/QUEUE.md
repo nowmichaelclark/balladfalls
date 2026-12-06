@@ -28,8 +28,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build** for 128 (the round FM attack, Mix 1), in the
-  129 session. 107 waits for F-Droid; 37 is on hold.
+- **Next session:** no item is ready: 107 waits for F-Droid; 37 is on
+  hold. The mix items (126 to 130) are done.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -53,23 +53,8 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 128 | Lab: Mix 1, a gentler FM attack, a new A/B | Research | Sonnet 5.5, medium | waits for Mikey's ears (`docs/notes/128-fm-attack.md`) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 128. Lab: Mix 1, a gentler FM attack, a new A/B
-
-Each FM note ramps exponentially to its peak in 3 to 6 ms and ends in a
-sharp corner (`core/src/blocks/fm.rs`, `strike`). A straight ramp cut the
-clicks (p90 39.7 to 9.8), but Mikey preferred 1A, as it plays now. Make
-two or three gentler shapes in a scratch build (for example a rounded
-corner, or a slightly longer ramp) and measure them with
-`mixreview.mjs --attacks`. No app code ships.
-
-- **Checks:** A/B clips (koath-kui #22 and two more, with "now" as A) in
-  `~/Music/Ballad Falls clips/`; a line in `docs/notes/for-mikey.md`. A
-  Build item follows Mikey's pick.
-
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

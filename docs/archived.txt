@@ -81,3 +81,7 @@ docs/briefs/
 # 2026-12-06: item 129's note was answered (Mikey: "B is fine"). Read
 # docs/notes/129-mid-reverb.md at commit dada4d5.
 docs/notes/129-mid-reverb.md
+
+# 2026-12-06: item 128's note was answered (Mikey: "I like round for the FM
+# attack"). Read docs/notes/128-fm-attack.md at commit 4f440b7.
+docs/notes/128-fm-attack.md

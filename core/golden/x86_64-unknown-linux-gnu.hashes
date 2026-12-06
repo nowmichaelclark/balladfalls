@@ -1,24 +1,24 @@
 # The golden hashes on x86_64-unknown-linux-gnu (tools/golden.sh  --update x86_64-unknown-linux-gnu).
 # One line a note list: its frames, then FNV-1a 64 of the output, of each channel
 # as it went into the mix, and of the signal at the bus compressor.
-01-glade frames=480000 out=0ecf7f7f010a2d41 melody=10db8817591ccebf chords=b969ba376d41ae06 bass=2bf050200a5e1325 texture=c25159f3f9e8d9c5 drums=2bf050200a5e1325 wash=2bf050200a5e1325 bus=f5d66f2968020472
-02-wayfare frames=768000 out=9bf4ae7898563ed3 melody=fdac99d284ed6de0 chords=5a3fb276cbb976e4 bass=f702802d1b9e1b1a texture=644913c7acd78e2c drums=23aa68153af48884 wash=dff2e40b0a1ba325 bus=4d8b99930e29d35a
-03-tide frames=768000 out=d2137c7f3632ada9 melody=1c888e860e30f8d8 chords=93cd286640d01f1c bass=02fb9e2e1059e3ad texture=3a1c2bbfef09713d drums=ba2a0d9c3cd28c38 wash=dff2e40b0a1ba325 bus=43aa2e884e70b7e8
+01-glade frames=480000 out=8bc1a2d5cf0f8c0c melody=10db8817591ccebf chords=7ec4b3292e4ca680 bass=2bf050200a5e1325 texture=c25159f3f9e8d9c5 drums=2bf050200a5e1325 wash=2bf050200a5e1325 bus=054b5621f28aa297
+02-wayfare frames=768000 out=0491d9d845b0454b melody=fdac99d284ed6de0 chords=5a3fb276cbb976e4 bass=f702802d1b9e1b1a texture=0afa386c442a45e4 drums=23aa68153af48884 wash=dff2e40b0a1ba325 bus=c9fea60b120bf5d7
+03-tide frames=768000 out=7c860102c91a8080 melody=1c888e860e30f8d8 chords=808f0e9c870aec4c bass=02fb9e2e1059e3ad texture=5eb4ae2d0a51c26c drums=ba2a0d9c3cd28c38 wash=dff2e40b0a1ba325 bus=067021c35d91491b
 04-vapor frames=432000 out=71d5349834284621 melody=afc71f8238ef6a2b chords=ac3c0f6c77a399f6 bass=8c3b768cbe6b8c78 texture=d34e135f31fdead2 drums=097113bcce1e7b25 wash=097113bcce1e7b25 bus=acaf9d3d4fc83bc6
-05-clockwork frames=528000 out=9b83587bc0bf54dc melody=cdee69d0642529bc chords=fb1c753f71ca0a0b bass=0e0ef8696863f51c texture=496c9d95d3ddab25 drums=496c9d95d3ddab25 wash=496c9d95d3ddab25 bus=210d0f9b33a225ea
+05-clockwork frames=528000 out=65c440930a937720 melody=cdee69d0642529bc chords=fb1c753f71ca0a0b bass=ebdf3834c42e477b texture=496c9d95d3ddab25 drums=496c9d95d3ddab25 wash=496c9d95d3ddab25 bus=088b3cc0ef4edb89
 06-undertow frames=768000 out=6808e9da6dadb02f melody=c8e4a32ad34f53f6 chords=4c782865da19cb26 bass=4696c5d8f3df0aba texture=f79c08c8345b8b8f drums=74de9701593f5794 wash=dff2e40b0a1ba325 bus=7bd1a70bc70d3073
-07-dust frames=816000 out=90f9f24df07d872d melody=c8435bddb2add60e chords=d134eda24d6f8b6b bass=480b775eb4cf5407 texture=4c85447ce0335c3f drums=24a4b684c5db1de9 wash=17af77471f89331d bus=22f15857e95972e1
-08-bloom frames=384000 out=b6d6b9c98fe00fb9 melody=d91aa1911ae27b20 chords=edc7b329704290f6 bass=c7604c31755695aa texture=63f11e276736c11d drums=a403153976297a19 wash=41984fa61f1ee325 bus=86faa2ec64abf267
-09-shrine frames=1200000 out=0d0ca008f1e10653 melody=57c2b92baab64b74 chords=c854f8aaa6c44fd2 bass=9984a5d6010c88dd texture=220acbc2c817fb25 drums=220acbc2c817fb25 wash=2f25cfbdd0792ee2 bus=71814af6778b8534
-10-shrine frames=768000 out=e02550273306ee62 melody=a7dc17c0fb483a68 chords=d17c79b00a3ffb31 bass=c8809019277cee49 texture=5f8edc41c0efd4c2 drums=dff2e40b0a1ba325 wash=dff2e40b0a1ba325 bus=2eb8b136981cc196
-11-haven frames=1200000 out=d582fbd837a7d650 melody=91e4c1100cef901f chords=29b4dcb02cc3f1d7 bass=2220248132250afa texture=0fde6c784f747765 drums=220acbc2c817fb25 wash=220acbc2c817fb25 bus=bc48da77bf343a38
+07-dust frames=816000 out=9c038034c076f00f melody=c8435bddb2add60e chords=160b7aabc4e4a1bb bass=480b775eb4cf5407 texture=4c85447ce0335c3f drums=24a4b684c5db1de9 wash=fef74b6d7d3be627 bus=c3cec58ecd0d3e02
+08-bloom frames=384000 out=bcb94b2765ff1f1e melody=d91aa1911ae27b20 chords=edc7b329704290f6 bass=c7604c31755695aa texture=ce4ab785914c2286 drums=a403153976297a19 wash=41984fa61f1ee325 bus=bf1990474dc9d912
+09-shrine frames=1200000 out=7273b29a2b78f74d melody=57c2b92baab64b74 chords=c854f8aaa6c44fd2 bass=9e8b5b7b02788a57 texture=220acbc2c817fb25 drums=220acbc2c817fb25 wash=445328a1adb391e2 bus=1123263ebc3301bc
+10-shrine frames=768000 out=c9e9dc1e77f3e8f9 melody=a7dc17c0fb483a68 chords=d17c79b00a3ffb31 bass=c8809019277cee49 texture=02d1b90df8b6feb9 drums=dff2e40b0a1ba325 wash=dff2e40b0a1ba325 bus=51f42199637ab934
+11-haven frames=1200000 out=ee3c6bf565f7795c melody=91e4c1100cef901f chords=29b4dcb02cc3f1d7 bass=2220248132250afa texture=e19145b4f3b21ccd drums=220acbc2c817fb25 wash=220acbc2c817fb25 bus=4e404023f147d45c
 12-vapor frames=1200000 out=66451ba6db47c342 melody=90471005cd071f10 chords=e6a240d9d9fcf1d6 bass=e347fd6766bc9175 texture=cd0bdbe9b1098c4e drums=220acbc2c817fb25 wash=39c2162ce27ae255 bus=b2144324b5736ae6
-13-dust frames=336000 out=d6d6fb9e8214ae47 melody=af09a3ea7b31fd5f chords=e6639c20bf86cec9 bass=9de90401ee45ff0e texture=4d12cdc2d3d6f524 drums=f12470e18efa8c26 wash=2373bb15fd5f4b25 bus=187a095b9f9a3ce5
+13-dust frames=336000 out=5b5c899d33619246 melody=af09a3ea7b31fd5f chords=e6639c20bf86cec9 bass=9de90401ee45ff0e texture=ad8d3d85c8fb21a7 drums=f12470e18efa8c26 wash=2373bb15fd5f4b25 bus=97546f0263872ce3
 14-bloom frames=336000 out=32d3cd6dbc538f40 melody=2ef21d33bd29c066 chords=372b2b02dced44b0 bass=eda931948342428e texture=2373bb15fd5f4b25 drums=2373bb15fd5f4b25 wash=25f01d1f7a701901 bus=508cab3d63474dd7
 15-wayfare frames=384000 out=bbbe10570c62106e melody=e734e7d2a35235a3 chords=70643fc597623318 bass=e3f6139016d2cb4d texture=099acfc4c2862640 drums=1a6baa7ffc8c1bcd wash=41984fa61f1ee325 bus=3ecc9234ccc2c4dc
-16-grove frames=240000 out=30d392493b90fd4f melody=683f703c7ee56b04 chords=149f4368c4b65d9f bass=6e514b6db20237a9 texture=850d39efb46487a6 drums=0a6e72c8d4b64781 wash=54738d7161a01b25 bus=c1623b8afff32a8e
+16-grove frames=240000 out=57885166f1d97e06 melody=bc2127d5c5ac57f5 chords=6dd002550115b7bc bass=6e514b6db20237a9 texture=42c4aa9a257ebdbd drums=0a6e72c8d4b64781 wash=54738d7161a01b25 bus=cacf12107b931f5e
 17-bloom frames=432000 out=51c9f991682a1a35 melody=4fd4603c874796aa chords=e2b3b70356a60ee2 bass=a671180a952c18d2 texture=097113bcce1e7b25 drums=fce2b38a493b5d20 wash=097113bcce1e7b25 bus=e750d3ec7a2043c3
-18-shatter frames=384000 out=da0a80c175752480 melody=2ce34238d829a090 chords=60ee164e892bf444 bass=070c291693830160 texture=9f55e740930b610b drums=4a4ac0c42609115e wash=41984fa61f1ee325 bus=14b3b3fd4276204b
+18-shatter frames=384000 out=cc50b6fb436eade1 melody=c0f1959877f66125 chords=23de2b702f65272e bass=070c291693830160 texture=f87dbacc7fef379d drums=4a4ac0c42609115e wash=41984fa61f1ee325 bus=8f8a5950b3313349
 19-glade frames=240000 out=a852168843591eb7 melody=34587b6eaa7d5038 chords=1cd367c2cd2da892 bass=c1ee65a006290e8f texture=76f4d781f9dc9aaf drums=3270a12a131e9008 wash=54738d7161a01b25 bus=076e7298c01abf05
 20-tide frames=432000 out=b59bd5bd2ea157ad melody=8d2de9c6d38ce212 chords=4209f0d5921a3315 bass=097113bcce1e7b25 texture=b7d9396304ea037d drums=097113bcce1e7b25 wash=097113bcce1e7b25 bus=b900e935a4b471cb
 busy-cinder frames=2880000 out=17e338bec303df1e melody=ec5b5ed5f6115bbe chords=e6ecc3f2960d5deb bass=d061d51e4c8ae2e7 texture=3c8d75bd4c89c325 drums=44f8b3b38c38204a wash=3c8d75bd4c89c325 bus=88bf181adda75e0f

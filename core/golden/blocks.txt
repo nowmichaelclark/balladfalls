@@ -1,13 +1,13 @@
 # The test kit's stored renders (core/src/blocks/kit.rs): one line a probe,
 # block/probe, FNV-1a 64 of its samples, RMS and peak in dBFS, 2-5 kHz share in %.
 # Rewritten by `KIT=update cargo test --lib kit`; a change here is a sound change.
-kalimba/whole 1179cd74375fec3d -28.05 -10.68 0.0
+kalimba/whole 85ab88338000e844 -28.04 -10.67 0.0
 kalimba/body 55b520ecde98e5dc -36.82 -20.94 0.0
 fiddle/bowed c76644e7e3506100 -31.04 -24.60 0.3
 fiddle/long aa6c324aab6b1755 -29.35 -24.60 0.3
 pad/chord b2dfd0afd1c85943 -27.67 -14.18 0.1
-fm/keys 1f285f2dcec8e436 -27.92 -13.68 0.0
-fm/bell d37d232089070063 -28.19 -13.67 0.0
+fm/keys 5b5149aab27cb085 -27.90 -13.64 0.0
+fm/bell 5b7324dbbfee85a4 -28.17 -13.69 0.0
 sine/sine 550bfd6b6fee336d -27.27 -14.36 0.0
 tubular/bell 564e164d3b6c73f4 -35.87 -14.12 0.0
 tone/softpad 818948d77fcac426 -30.65 -13.65 1.9
@@ -107,7 +107,7 @@ chorale/triad@retune c21184f7cd85d6d4 -20.18 -10.68 0.0
 duck/half 2b52ba0cc00e226c -20.27 -8.81 34.1
 duck/half~key 1d445a06366ecb08 -22.35 -10.79 34.1
 harmonics/e2 a2ae8f46c22616c4 -24.57 -13.08 0.0
-fm/glass 4e50e8a63763c719 -28.16 -13.64 0.0
+fm/glass 883302f1074c85e3 -28.15 -13.64 0.0
 dub_stab/c4 0dbda99e265ecb15 -29.75 -8.84 1.4
 organ/chapel 1c73cd27a8e4f604 -39.74 -19.17 10.8
 organ/chapel@retune 96274aabc93d6237 -40.59 -19.24 9.5

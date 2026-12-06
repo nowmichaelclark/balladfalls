@@ -15,4 +15,3 @@ Broken Friends' `plan/inbox.md`.
 - A sketch voice for a layer (`docs/archive/notes/83-sketch-voice.md`): option 1, sketches stay channel sources until an ears session needs a voice's note-by-note play (brain, 2026-10-31).
 - Stems for video makers (2026-11-30, from item 124): an export of each layer on its own, so an editor can duck the tune under speech. The export can already mute each of the five layers, but the master's compressor hears the whole mix, so the stems would not sum to the full mix exactly.
 - An "unmastered" 24-bit export for film mixers (2026-11-30, from item 124): no trim and no limiter, with headroom. Only if someone asks; the -14 LUFS file limits peaks by 2 dB at most (item 124c).
-- Lab 2026-12-05: a gentler FM attack, the exponential rise with a rounded top (fm note starts p90 41.0 to 6.6 on 24 loops; koath-kui's click gone). Branch `lab/128-fm-attack`, wiki "Experiments/A gentler FM attack". Needs Mikey's ears (`docs/notes/128-fm-attack.md`).

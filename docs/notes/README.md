@@ -22,5 +22,3 @@ The notes here now:
   toasts and the screen-reader lines fit together.
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
-- `128-fm-attack.md`: the gentler FM attack shapes, their numbers, and
-  the A/B/C clips for Mikey's ears.

@@ -91,8 +91,9 @@ pub(crate) fn starts_in(start: u64, block: u64) -> bool {
 }
 
 /// `_release2`: from wherever the envelope has got to, an exponential fall
-/// to `floor`, then a short line to true zero at `to`.
-pub(crate) fn release(g: &mut Param, from: f64, to: f64, now: f64) {
+/// to `floor`, then a short line to true zero at `to`. Any envelope size: the
+/// FM voice's holds more events for its rounded attack.
+pub(crate) fn release<const N: usize>(g: &mut Param<N>, from: f64, to: f64, now: f64) {
     const FLOOR: f32 = 0.0006;
     g.exponential_ramp_to_value_at_time(FLOOR, (from + 0.01).max(to - 0.025), now);
     g.linear_ramp_to_value_at_time(0.0, to, now);

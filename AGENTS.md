@@ -62,8 +62,8 @@ decide if a change to the sound is right.
 
 ## How Claude talks to Mikey
 
-These rules are the same in Broken Friends (its `CLAUDE.md`), so that
-both projects feel like one workflow.
+These rules are the same in Broken Friends and Bent Fables (their
+`CLAUDE.md`), so that the projects feel like one workflow.
 
 - **Ask Mikey only about listening and taste.** Do not ask him
   technical questions. Read what the app already reports (Diagnostics,

@@ -39,7 +39,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 - by 2026-10-16 -- Whimsy in the Ocarina of Time sense, sometimes: catchy, childlike, hummable. Also Wind Waker and Spirit Tracks.
 - by 2026-10-16 -- **The north star for tone: pleasant.** Nothing that would bother people in a coffee shop. Harsh, buzzy or toy-like timbres fail at any level.
 - by 2026-10-16 -- **Moods stay wholesome,** never negative or depressing (`docs/MOODS.md`).
-- by 2026-10-16 -- **Dynamic but sensible:** quiet loops are wanted, but the listener should not need the volume knob. Fix level at the source, never with a limiter, compressor or normalization on the mix.
+- by 2026-10-16 -- **Dynamic but sensible:** quiet loops are wanted, but the listener should not need the volume knob. Since 2026-11-30 the one loudness standard sets the level (under Share codes, requests and exports). Each loop gets one fixed trim, never a gain that rides the music, and a true-peak limiter takes 3 dB at most (item 124).
 - by 2026-10-16 -- **One behavior for everybody:** no user-facing modes, toggles or sliders to scroll through.
 - by 2026-10-16 -- **Loops with fewer layers are wanted variety,** even drums over a texture alone.
 - by 2026-10-16 -- **About twice the variety of September 2026:** some loops wider and deeper, very simple ones still possible at any length.

@@ -1,7 +1,8 @@
-// The trim, measured (queue item 124b): every loop at -14 LUFS. It renders
-// corpus loops with native dlrender (`--meter`), measures each WAV with
-// ffmpeg's `ebur128` filter (true peak on), and holds the figures to item
-// 124b's checks.
+// The trim, measured (queue item 124b): every loop at one level, -17.5
+// LUFS (`[loudness trim]` in data/loudness.txt). It renders corpus loops
+// with native dlrender (`--meter`), measures each WAV with ffmpeg's
+// `ebur128` filter (true peak on), and holds the figures to item 124b's
+// checks.
 //
 //   node tools/trim.mjs [--corpus 20261009:100] [--seconds 120] [--lite]
 //       [--mono] [--jobs 4] [--dlrender PATH] [--json OUT.json]
@@ -17,7 +18,7 @@
 //            BS.1770-4 gates them) from when the loop is open: its late
 //            floor all in (dlrender's `opens`), or its start. An opening
 //            keeps its build (Mikey, 2026-12-01), so it is not read
-//   target   the loop's own target: -14, or lower where the limiting
+//   target   the loop's own target: -17.5, or lower where the limiting
 //            budget holds the trim back (the core's)
 //   off      lufs less target
 //   first    the mean short-term loudness (dB) of the first 10 seconds,

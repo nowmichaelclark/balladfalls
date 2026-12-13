@@ -64,8 +64,14 @@ Actions.
 
 **Closed for now:** F-Droid closed the merge request
 [fdroid/fdroiddata!59136](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59136)
-on 2026-11-26. Its policy wants an app maintained for more than three months
-first. Mikey sends a new request at about the end of February 2027 (Mikey,
+on 2026-11-26 [checked: GitLab API for the merge request, state closed,
+closed_at 2026-11-26, 2026-12-13; the reviewer's words need a sign-in].
+Its policy wants an app "actively developed for at least 3 months in
+public", unless it has proven users, its author keeps other F-Droid apps,
+or it is for an event (corrected: "at least", not "more than") [checked:
+F-Droid "Inclusion Policy", Quality Control item 6,
+https://f-droid.org/en/docs/Inclusion_Policy/, undated page, 2026-12-13].
+Mikey sends a new request at about the end of February 2027 (Mikey,
 2026-11-26: he is fine with the wait). The new request needs a recipe on a
 commit of the new history, because 8b9750c is in the old one.
 
@@ -75,8 +81,15 @@ commit of the new history, because 8b9750c is in the old one.
 
 **Also noted, not queued: the player's stack.** The player's calls use 45 to
 47 KB of the caller's stack (Emscripten, measured), under its default of
-64 KB. The header names `-sSTACK_SIZE`. This is fine for the browser (1 MB)
-and native games. Before a port to a small device (the charter's handhelds
+64 KB [checked: "Emscripten Compiler Settings", STACK_SIZE,
+https://emscripten.org/docs/tools_reference/settings_reference.html,
+Emscripten 7.0.6-git docs, 2026-12-13]. The header names `-sSTACK_SIZE`.
+This is fine for the browser (1 MB: rustc gives wasm targets
+`-z stack-size=1048576`, and `tools/build-core.sh` sets no other [checked:
+rustc_target `spec/base/wasm.rs`,
+https://doc.rust-lang.org/beta/nightly-rustc/src/rustc_target/spec/base/wasm.rs.html,
+rustc beta source, not the pinned 1.99.0 itself, 2026-12-13]) and native
+games. Before a port to a small device (the charter's handhelds
 and consoles), an item must trim the generator's frames, with a measured
 aim.
 

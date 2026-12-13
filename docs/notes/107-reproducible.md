@@ -76,7 +76,10 @@ own: bump them together and let this job say whether they still agree.
 A reproducible build is what makes "my own key" work: F-Droid builds from
 source, checks that its unsigned APK is the same bytes as the one in the
 developer's signature's APK, and publishes the developer's. If the check ever
-fails, F-Droid refuses the update, and the fallback is the one signing choice
+fails, F-Droid refuses the update. Its page says "F-Droid will skip
+publishing this version of the app" [checked: F-Droid "Reproducible Builds",
+https://f-droid.org/docs/Reproducible_Builds/, undated page, 2026-12-13].
+The fallback is the one signing choice
 that needs no reproducibility: F-Droid signs with its own key (the app then
 can't be updated from any other source, and Mikey's own APKs from the release
 workflow can't install over it). `for-mikey.md` has the choice.

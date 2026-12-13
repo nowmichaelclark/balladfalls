@@ -89,6 +89,12 @@ next, Library, Save and Share, and Now playing.
   lossless export is 48 kHz, 24-bit, -14 LUFS, true peak -1 dBTP: ready to
   upload to YouTube or Spotify, or to put under a video, as it is. The
   punchiest loops stay a little under -14, to keep their dynamics.
+  <!-- Spotify [checked: "Loudness normalization on Spotify",
+  https://support.spotify.com/artists/article/loudness-normalization/,
+  undated page: -14 LUFS by ITU 1770, -1 dB true peak max, 2026-12-13].
+  YouTube [unverified]: YouTube publishes no loudness target of its own
+  that /verify could find (2026-12-13); the -14 figure for YouTube comes
+  only from third-party measurements. -->
 - **Library** holds the albums and every loop. Under More, it has backups,
   **Lite** (lighter on the processor, for older phones) and Diagnostics.
 

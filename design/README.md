@@ -106,6 +106,12 @@ rings, zoom and others).
 2. **The Info card drops lines when it is full.** v17's rule was that
    nothing in it is ever dropped (lines took turns, the WCAG 2.2.2 way).
    The app folds the lesser feelings and styles away. Mikey decides.
+   For the choice: lines that take turns by themselves are "auto-updating"
+   under SC 2.2.2, so they need a way to pause, stop or hide them, or to
+   set how often they change. The five-second exception does not apply to
+   auto-updating content [checked: W3C "Understanding SC 2.2.2 Pause,
+   Stop, Hide (Level A)", https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide,
+   WCAG 2.2, 2026-12-13]. Folding needs no such control.
 3. **The Info card can cut off its last lines** at 130% and up, even
    after folding. This was seen before item 119 changed the card
    [unverified since].

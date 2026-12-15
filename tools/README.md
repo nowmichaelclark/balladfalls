@@ -214,7 +214,7 @@ The sessions before 1.0 learned these things. They still hold.
   (`--before` a dlrender from an older commit for blind pairs).
   `tools/stalls.mjs --loops arc,arcs` is the stall test on an arc of 32,768
   bars and on Endless arcs.
-- Holes at the joins: `node tools/voice-loudness.mjs --check` holds each
+- Holes at the joins: `node tools/voice-loudness.mjs --check` (in the fast gate) holds each
   voice's line in `[longform loudness]` (a new voice gets its line there).
   `node tools/longform-holes.mjs` is the wide run (200 pieces, about 90
   minutes on four cores; the nightly's `holes` job); `--endless 20 --long

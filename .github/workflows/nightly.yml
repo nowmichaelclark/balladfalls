@@ -211,11 +211,8 @@ jobs:
       # sample for sample; with the wander and with a change waiting.
       - name: Rendering ahead, chunked against straight through
         run: node tools/ahead.mjs --sweep
-      # Each voice's loudness over a note's life, as data/longform.txt's
-      # [longform loudness] has it for the joins (queue item 102g): a voice
-      # whose sound moves, or a new one, is measured again there.
-      - name: The voices' loudness, as the joins read it
-        run: node tools/voice-loudness.mjs --check
+      # The voices' loudness table (tools/voice-loudness.mjs --check) moved
+      # to the fast gate on 2026-12-15 (tools/gate.sh node).
 
   # No join a hole, on any piece (queue item 102g, session 16b): every join
   # of 200 long pieces as played (140 Endless arcs, their first 30 minutes,

@@ -80,7 +80,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: The Node tests, the generation goldens, the balance lock
+      - name: The Node tests, the generation goldens, the balance lock, the voices' loudness
         run: tools/gate.sh node
 
   flac:

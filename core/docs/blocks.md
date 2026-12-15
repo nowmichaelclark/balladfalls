@@ -96,7 +96,7 @@ The ceiling, its margin, the release and the level before it are in
 `data/loudness.txt`.
 
 `src/blocks/meter.rs` measures what leaves the limiter: momentary,
-short-term and gated integrated loudness (ITU-R BS.1770-4) and the true
+short-term and gated integrated loudness (ITU-R BS.1770-5) and the true
 peak. It allocates nothing. `tools/loudness.mjs` holds it to ffmpeg's
 `ebur128` and to `tools/meter.mjs` on corpus loops.
 

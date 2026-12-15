@@ -6,7 +6,7 @@
 //   node tools/meter.mjs --selftest   the loudness meter against reference
 //                                     signals with known answers
 
-// ITU-R BS.1770-4 integrated loudness, and EBU Tech 3342 loudness range.
+// ITU-R BS.1770-5 integrated loudness, and EBU Tech 3342 loudness range.
 
 // K-weighting: a high-frequency shelf, then the RLB highpass. The standard
 // publishes coefficients for 48k only; these are its analogue prototypes

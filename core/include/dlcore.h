@@ -277,7 +277,7 @@ uint32_t dl_player_trouble(dl_player *player);
 /* Queue item 124a: the loudness meter on what leaves the limiter, before
    the listener's volume (what an export writes), since the start or the last
    dl_player_meter_reset. A reading by number: momentary, short-term and
-   gated integrated loudness in LUFS (ITU-R BS.1770-4), the true peak in dBTP
+   gated integrated loudness in LUFS (ITU-R BS.1770-5), the true peak in dBTP
    (4x oversampled), and the loudest short-term and momentary so far. -inf for
    silence, NaN for no such reading. */
 enum { DL_MOMENTARY = 0, DL_SHORT_TERM = 1, DL_INTEGRATED = 2, DL_TRUE_PEAK = 3, DL_SHORT_TERM_MAX = 4, DL_MOMENTARY_MAX = 5 };

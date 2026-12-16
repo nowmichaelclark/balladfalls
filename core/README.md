@@ -102,7 +102,7 @@ many lanes the last block rendered.
 4. in stereo, the width ceiling;
 5. the limiter (`blocks::limiter`): the true peak at -1.0 dBTP at most,
    with 6 ms of lookahead (`data/loudness.txt`);
-6. the meter (`blocks::meter`): BS.1770-4 loudness and the true peak of
+6. the meter (`blocks::meter`): BS.1770-5 loudness and the true peak of
    what leaves the limiter (`Core::meter`, `meter_reset`);
 7. the listener's volume (`VOLUME`).
 

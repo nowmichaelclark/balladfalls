@@ -9,7 +9,7 @@
 //
 // What it reads, a loop a line:
 //
-//   lufs    integrated loudness (BS.1770-4, gated), core / ffmpeg / meter.mjs
+//   lufs    integrated loudness (BS.1770-5, gated), core / ffmpeg / meter.mjs
 //   short   the last short-term (3 s) loudness, the same three
 //   smax    the loudest short-term loudness, the same three
 //   tp      true peak in dBTP: the core's (4x) and ffmpeg's (192 kHz)

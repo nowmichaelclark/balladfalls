@@ -8,8 +8,9 @@
 #                                 generator's wasm build compiles;
 #                                 clippy pedantic at zero
 #   tools/gate.sh sketch          the same tests and clippy, sketch build
-#   tools/gate.sh node            the Node tests, the generation goldens and
-#                                 the balance lock, on the core's generator
+#   tools/gate.sh node            the Node tests, the generation goldens,
+#                                 the balance lock and the voices' loudness
+#                                 table, on the core's generator
 #                                 (the tools' and the dummy builds: it makes them first)
 #   tools/gate.sh baseline [PARTS]
 #                                 the core against its baseline ("nothing
@@ -72,6 +73,11 @@ node_part() {
   node tools/gen-golden.mjs --check
   node tools/stats.mjs --check
   node tools/unasked.mjs --check
+  # Each voice's loudness, as the joins and the level estimate read it
+  # (data/longform.txt's [longform loudness]): a change to a voice's sound
+  # must measure its line again in the same PR. Nightly only until
+  # 2026-12-15, when item 128 moved two lines and nothing held the merge.
+  node tools/voice-loudness.mjs --check
 }
 
 baseline() {

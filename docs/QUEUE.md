@@ -128,6 +128,12 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
+- **One hole on piece #8 (nightly `holes` 1/2, red since 2026-12-06).**
+  1437476548 (#8) "bars=endless,journey=arc" at 1458.9 s, section 91: an
+  "alone" join is 26.0 dB under for 1.01 beats (limit: 25 dB for half a
+  beat). Its other "alone" joins read about 20 dB under, but the notes-only
+  guard (`hole = 12`) let them through, so `Heard::under` reads this tune
+  far too loud. Find why before a change. A fix moves long pieces.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

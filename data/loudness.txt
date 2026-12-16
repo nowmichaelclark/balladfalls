@@ -18,7 +18,7 @@ release = 0.1
 
 # The trim (124b): one fixed gain a loop, after the bus compressor and
 # before the limiter (core/src/trim.rs). Every loop plays at `target` LUFS
-# integrated (ITU-R BS.1770-4), a mono render as two speakers hear it. The
+# integrated (ITU-R BS.1770-5), a mono render as two speakers hear it. The
 # target is the loudest at which the limiter's checks hold (Mikey,
 # 2026-12-01; `node tools/trim.mjs --check` measured it). The limiter takes
 # at most `budget` dB off the loudest peaks. A loop that needs more (the

@@ -1,7 +1,7 @@
 //! The loudness meter (queue item 124a): what a loop measures as it
 //! leaves the master chain, in the units the platforms ask for.
 //!
-//! - **Loudness** (ITU-R BS.1770-4). Each channel through the K-weighting
+//! - **Loudness** (ITU-R BS.1770-5). Each channel through the K-weighting
 //!   (a high shelf, then the RLB highpass, from their analogue prototypes
 //!   at the core's rate, as `tools/meter.mjs` has them), squared and summed
 //!   over the channels at weight 1. The sum is kept in hops of 100 ms, and

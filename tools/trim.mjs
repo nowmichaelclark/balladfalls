@@ -15,7 +15,7 @@
 // What it reads, a loop a line:
 //
 //   lufs     integrated loudness (ffmpeg's momentary readings, gated as
-//            BS.1770-4 gates them) from when the loop is open: its late
+//            BS.1770-5 gates them) from when the loop is open: its late
 //            floor all in (dlrender's `opens`), or its start. An opening
 //            keeps its build (Mikey, 2026-12-01), so it is not read
 //   target   the loop's own target: -17.5, or lower where the limiting
@@ -97,7 +97,7 @@ async function ffmpegOf(file) {
   return { I, LRA, tp, shorts, moments };
 }
 
-// BS.1770-4's integrated loudness of the momentary readings (400 ms
+// BS.1770-5's integrated loudness of the momentary readings (400 ms
 // blocks, every 100 ms) whose blocks start at `from` seconds or later.
 function integratedFrom(moments, from) {
   const z = moments.filter(([t, m]) => t - 0.4 >= from - 1e-9 && m > -70).map(([, m]) => 10 ** ((m + 0.691) / 10));

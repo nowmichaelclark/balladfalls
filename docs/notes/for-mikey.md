@@ -232,6 +232,8 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **The hole guard (v241, 2026-12-17).** Three before and after clips of 20 s, in the Claude Duet channel ballad-falls (`ballad-falls-hole-fix/`): piece 8 at 24:07, 55 at 10:18 and 93 at 4:06 (the join is about 12 s in). Piece 8 and 55: an "alone" join becomes a breath. Piece 93: a breath becomes a glide. If one sounds wrong, say which.
+
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

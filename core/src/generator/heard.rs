@@ -784,16 +784,20 @@ impl Heard {
             }
             Some(lin)
         };
+        // The bass as the loop lifts it (`bass_lift_of`), as powers.
+        let lift = crate::math::pow(10.0, super::choices::bass_lift_of(&base.drums) / 10.0);
         // A note at `power` as the unit plays it and `own` as the loop as
-        // itself does, in the one voice `p`. (A kit hit is held no time: it
-        // sounds its voice's life.)
-        let mut add = |layer: Layer, p: Option<[f64; 7]>, shaped: bool, at: f64, dur: f64, power: f64, own: f64| {
+        // itself does, in the one voice `p` (named `name`). (A kit hit is
+        // held no time: it sounds its voice's life. A voice that fades from
+        // a share of its note sounds to there: `released`.)
+        let mut add = |layer: Layer, name: &str, p: Option<[f64; 7]>, shaped: bool, at: f64, dur: f64, power: f64, own: f64| {
             let Some(p) = p else { return };
             if !(power > 0.0 || own > 0.0) {
                 return;
             }
+            let (power, own) = if layer == Layer::Bass { (power * lift, own * lift) } else { (power, own) };
             let l = layer as usize;
-            let rings = if layer == Layer::Drums { look } else { dur };
+            let rings = if layer == Layer::Drums { look } else { released(name, dur, step) };
             let taken = out & (1 << l) != 0 && at >= from && at < to && at + dur <= to + 0.5;
             note_energy(&mut sums, spans, l, &p, shaped, at, dur, rings, [power, own], taken, step);
         };
@@ -876,10 +880,10 @@ impl Heard {
                     });
                     let v = piece.map_or(vel, |piece| vel * u.kit_at(s, piece));
                     if heard == name {
-                        add(layer, p, shaped, s, dur, lv * n * v * v, n * vel * vel);
+                        add(layer, name, p, shaped, s, dur, lv * n * v * v, n * vel * vel);
                     } else {
-                        add(layer, q, shaped, s, dur, lv * n * v * v, 0.0);
-                        add(layer, p, shaped, s, dur, 0.0, n * vel * vel);
+                        add(layer, heard, q, shaped, s, dur, lv * n * v * v, 0.0);
+                        add(layer, name, p, shaped, s, dur, 0.0, n * vel * vel);
                     }
                 });
             }
@@ -905,8 +909,9 @@ impl Heard {
                 let mut looked: Option<Option<[f64; 7]>> = None;
                 let mut one = |s: f64| {
                     if which(s) == whose && kept_note(whose == tune::OWN, i, s) {
-                        let p = *looked.get_or_insert_with(|| table(Layer::Melody, voice(Layer::Melody, name)));
-                        add(Layer::Melody, p, false, s, e.dur, lv * e.vel * e.vel, 0.0);
+                        let v = voice(Layer::Melody, name);
+                        let p = *looked.get_or_insert_with(|| table(Layer::Melody, v));
+                        add(Layer::Melody, v, p, false, s, e.dur, lv * e.vel * e.vel, 0.0);
                     }
                 };
                 if u.stretched && self.phrase > 0.0 {
@@ -926,7 +931,7 @@ impl Heard {
             let mut looked: Option<Option<[f64; 7]>> = None;
             places(Layer::Melody, e.step, e.dur, &mut |s| {
                 let p = *looked.get_or_insert_with(|| table(Layer::Melody, name));
-                add(Layer::Melody, p, false, s, e.dur, 0.0, e.vel * e.vel);
+                add(Layer::Melody, name, p, false, s, e.dur, 0.0, e.vel * e.vel);
             });
         }
         sums
@@ -1763,6 +1768,24 @@ const EDGES: [f64; 8] = [0.0, 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0];
 const LIFE: f64 = 4.0;
 /// How long a note sounds past its end (its release), in seconds.
 const RELEASE: f64 = 0.1;
+/// The voices that start to fade at a share of their note's length, and
+/// the share (their blocks' `release`, `core/src/blocks/`): the pads (pad,
+/// moogpad 0.8, analogpad 0.75, softpad 0.7), sine 0.7, the sung voices
+/// 0.72, and the FM keys 0.7. The table holds them as a 4 s note plays.
+/// Read at full to its end, a chord of 2 s that rang into an "alone" join
+/// on corpus piece #8 read 8 dB too loud there (the nightly's holes).
+const RELEASES: [(&str, f64); 10] =
+    [("pad", 0.8), ("moogpad", 0.8), ("analogpad", 0.75), ("softpad", 0.7), ("sine", 0.7), ("vowel", 0.72), ("hum", 0.72), ("choir", 0.72), ("keys", 0.7), ("rhodes", 0.7)];
+
+/// How many steps a note `dur` steps long sounds at its table's level: to
+/// where its voice starts to fade (`RELEASES`), for a note shorter than the
+/// table's own (`LIFE`), else its whole length.
+fn released(name: &str, dur: f64, step: f64) -> f64 {
+    match RELEASES.iter().find(|r| r.0 == name) {
+        Some(&(_, share)) if dur * step < LIFE => share * dur,
+        _ => dur,
+    }
+}
 
 /// One note's energy in each of the `spans` (section steps) into `sums`
 /// (layer `l`: its whole and, unless `taken`, what is kept at the unit's

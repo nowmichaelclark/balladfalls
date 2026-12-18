@@ -36,7 +36,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
-| Piece #8's quiet gap | your ears: alone joins or breaths ("Known issues") | one listen | the `holes` nightly |
+| The hole guard's fix (v241) | your ears: 3 before and after clips (`for-mikey.md`) | a few minutes | a revert if a join sounds wrong |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
@@ -129,25 +129,6 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
-- **One hole on piece #8 (nightly `holes` 1/2, red since 2026-12-06).**
-  1437476548 (#8) "bars=endless,journey=arc" at 1458.9 s, section 91: an
-  "alone" join is 26.0 dB under for 1.01 beats (limit: 25 dB for half a
-  beat). The guard (`Heard::under`, `hole = 12`) reads 10.5 dB.
-  **Cause (measured 2026-12-16):** the join keeps a chord that rings into
-  it. `analogpad` starts its release at 3/4 of the note (`tone.rs`). The
-  guard reads every note at full table level to its end (`note_energy`),
-  so this 16-step chord reads about 8 dB too loud in the join's second
-  half. The echo is not the cause (0.45 dB). Also, the guard leaves out
-  the bass lift (+3 dB here), so it reads the unit too quiet.
-  **Options (each moves long pieces, so for Mikey's ears):** (a) end the
-  chord voices' notes at their release in the guard. A rough try (3/4 for
-  every chord voice) changed 50 of 34,200 joins in 9 of the 200 corpus
-  pieces: 11 floor or alone joins became breaths, 4 floors became glides,
-  34 breaths became glides and 1 glide became alone. All six of piece #8's
-  floor and alone joins became breaths.
-  (b) Do (a) for only the pad voices that release early (only `analogpad`
-  checked). (c) Also count the bass lift. (d) Change nothing, and let the
-  check pass 26 dB. That moves no sound but makes the check looser.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

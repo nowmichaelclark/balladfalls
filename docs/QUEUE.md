@@ -28,14 +28,15 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session:** no item is ready: 107 waits for F-Droid; 37 is on
-  hold. The mix items (126 to 130) are done.
+- **Next session:** no item is ready. 131 (the ears on moose) waits for
+  the albums on moose. 107 waits for F-Droid; 37 is on hold.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
+| The ears' 32 albums, on moose | Drive in a browser on moose | ten minutes, once | items 131 to 135 |
 | The hole guard's fix (v241) | your ears: 3 before and after clips (`for-mikey.md`) | a few minutes | a revert if a join sounds wrong |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
@@ -54,8 +55,72 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
+| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | waits for the albums on moose |
+| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | after 131 |
+| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132 |
+| 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133 |
+| 135 | Ears synthesis: piles 10 to 12 | Research | Opus 5.5, high | after 134 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
+
+## 131. The ears on moose: the setup and a timed trial
+
+The ears' sessions run on moose, never in the cloud (Mikey, 2026-12-19).
+They read the albums from a local folder, not through the Drive connector.
+Mikey downloads the three Drive folders `for-claude`, `for-claude-split`
+and `for-claude - Music Pile 2` once (`docs/notes/for-mikey.md`). Unpack
+them into `~/Music/for-claude - piles 10-12/`. Read
+`~/dev/moose/docs/coding.md` first: one heavy job at a time.
+
+- **Setup.** `~/ears12b/venv` (Python 3.13) still loads Demucs, librosa
+  and a CUDA build of torch, and torch sees the GTX 1650 (4 GB VRAM),
+  checked on 2026-12-19. `tools/ears/split.py` runs Demucs with `-d cpu`.
+  Give it a device choice (`--device cpu|cuda`, the default `cpu`).
+- **The trial.** Run `tools/ears/album.py` on one album of pile 10 twice:
+  Demucs on the CPU, then on the GPU. Focus mode is on and only the Claude
+  desktop app is open. Record each stage's time (`album.py`'s log), the
+  peak RAM, and `thermal-guard status` every minute. Record the session's
+  token use too, if the app's usage tool gives it.
+- **The result.** The machine time of one album and of one pile on moose,
+  on the CPU and on the GPU. How many albums fit in one session. Write
+  them in `tools/ears/README.md` and the wiki's "Measuring a record". Items
+  132 to 134 take their session count from these numbers. The trial's card
+  counts for pile 10.
+- **Checks:** both runs finish with no memory kill; the heat caps do not
+  change; every number has its `thermal-guard status`. The two runs' card
+  numbers differ no more than Demucs differs from run to run
+  (`tools/ears/README.md`, `split.py`'s row).
+
+## 132. Cards, pile 10: batch one, part 1
+
+Album cards for ten records that Ears 1 measured only at mix level: Basic
+Channel *BCD*, *Geogaddi*, *On Land*, *Sowiesoso*, *Narkopop*, Harmonia,
+Iasos, *Inner Song*, *Stack Music* and Monoton *Blau* (the old plan,
+`docs/ears/plan.md` at commit 72b13f0). The method is "Measuring a
+record" in `.claude/skills/research/SKILL.md`. On moose only, one album
+at a time. The number of sessions comes from item 131.
+
+- **Checks:** a card for each record in the wiki, under "What the ears
+  found"; new rows in `tools/ears/data.csv`; `twins.py` against the
+  earlier piles.
+
+## 133. Cards, pile 11: batch one, part 2
+
+The same as item 132, for nine records: *Neu! 2* (all 11 tracks), *Ghosts
+V*, Pauline Anna Strom, Pendant, *[lust]*, *Private Parts*, *Cupid's
+Head*, *Orbus Terrarum* and *Yililok*. *Drukqs* is not in it: Ears 9 carded it with
+pile 3.
+
+## 134. Cards, pile 12: batch two
+
+The same as item 132, for the 12 records of batch two
+(`docs/ears/batch-2.md` at commit 72b13f0).
+
+## 135. Ears synthesis: piles 10 to 12
+
+Rank the sound ideas of the new cards. Sketch the best ones on the core
+with `tools/clips.mjs`, and make clips for Mikey's ears, as Ears 13 did
+(`docs/ears/batch-6.md` at commit 72b13f0). No app code. On moose only.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

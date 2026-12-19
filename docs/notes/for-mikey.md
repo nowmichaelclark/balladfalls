@@ -184,6 +184,17 @@ Each is a few minutes. Say a step's number if something is wrong.
   library, H share, X export, A advanced (K play, M mute, R roll). Where a first
   letter was taken, the next free one of the word.
 
+## On moose, for the ears
+
+- **The ears' 32 albums, once** (item 131 waits on it): on moose, open
+  drive.google.com and the folder that holds the piles. Right-click
+  `for-claude`, then Download. Do the same for `for-claude-split` and
+  `for-claude - Music Pile 2`. Leave the zips in Downloads. The session
+  unpacks them.
+- **The new piles, when you like** (nothing waits on them): piles 7 to 9
+  and 13 to 18, listed in `docs/ears/uploads.md` at commit 72b13f0. Put
+  each album in `~/Music/for-claude - pile <number>/`. No Drive upload.
+
 ## For your eyes (any device)
 
 - **The look** (item 119, #468): the card with its art on the right; the Sound

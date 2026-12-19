@@ -120,8 +120,9 @@ it.
   reverted.
 - **No album waits on Mikey.** `docs/ALBUMS.md` started fresh at 1.0.
 - **The ears are Research now** (Mikey, 2026-11-26). The ears measured piles
-  1 to 6, and their batch 6 is built. Piles 7 to 18 have no deadline: a
-  Research session takes them when Bird's-eye queues one.
+  1 to 6, and their batch 6 is built. Piles 10 to 12 are queued (items
+  131 to 135, 2026-12-19), on moose only. Piles 7 to 9 and 13 to 18 wait
+  for Mikey to put the albums on moose, with no deadline.
 - **Skills** (Mikey, 2026-11-29): the session briefs became skills in
   `.claude/skills/`, the same as in Broken Friends. Bird's-eye now runs in
   Claude Code, not in a claude.ai chat, because repo skills do not load in

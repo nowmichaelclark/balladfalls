@@ -53,10 +53,10 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | ready |
-| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | after 131 |
-| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132 |
-| 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133 |
+| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | done (PR open): GPU works; pile sessions use `--device cuda`, 6 albums each |
+| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | ready; use `--device cuda`, about 6 albums; Sowiesoso has its card; *Narkopop* is one 71-min track, `pick.py` cuts it to 25 min |
+| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132; use `--device cuda`, about 6 albums |
+| 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133; use `--device cuda`, about 6 albums |
 | 135 | Ears synthesis: piles 10 to 12 | Research | Opus 5.5, high | after 134 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |

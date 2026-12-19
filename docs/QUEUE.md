@@ -54,7 +54,7 @@ of the table is the order of the work. The session types are the skills in
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | done (PR open): GPU works; pile sessions use `--device cuda`, 6 albums each |
-| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | ready; use `--device cuda`, about 6 albums; Sowiesoso has its card; *Narkopop* is one 71-min track, `pick.py` cuts it to 25 min |
+| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | done (PR open, 2026-12-20): cards for Sowiesoso (131), BCD, Geogaddi, On Land, Narkopop, Musik von Harmonia and Inter-Dimensional Music; left for item 133's session: *Inner Song*, *Stack Music*, Monoton *Blau* (pile 10), then pile 11. 6 albums took 2 h 14 min on the GPU |
 | 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132; use `--device cuda`, about 6 albums |
 | 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133; use `--device cuda`, about 6 albums |
 | 135 | Ears synthesis: piles 10 to 12 | Research | Opus 5.5, high | after 134 |

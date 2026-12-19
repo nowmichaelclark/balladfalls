@@ -186,11 +186,6 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## On moose, for the ears
 
-- **The ears' 32 albums, once** (item 131 waits on it): on moose, open
-  drive.google.com and the folder that holds the piles. Right-click
-  `for-claude`, then Download. Do the same for `for-claude-split` and
-  `for-claude - Music Pile 2`. Leave the zips in Downloads. The session
-  unpacks them.
 - **The new piles, when you like** (nothing waits on them): piles 7 to 9
   and 13 to 18, listed in `docs/ears/uploads.md` at commit 72b13f0. Put
   each album in `~/Music/for-claude - pile <number>/`. No Drive upload.
@@ -242,8 +237,6 @@ Each is a few minutes. Say a step's number if something is wrong.
   is in `docs/archive/notes/113-words-table.md`: say a row to put it back.
 
 ## For your ears, when you like (nothing waits on it)
-
-- **The hole guard (v241, 2026-12-17).** Three before and after clips of 20 s, in the Claude Duet channel ballad-falls (`ballad-falls-hole-fix/`): piece 8 at 24:07, 55 at 10:18 and 93 at 4:06 (the join is about 12 s in). Piece 8 and 55: an "alone" join becomes a breath. Piece 93: a breath becomes a glide. If one sounds wrong, say which.
 
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of

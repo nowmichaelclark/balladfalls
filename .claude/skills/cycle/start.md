@@ -22,7 +22,8 @@ the run on Mikey's turn. The later ones wait for your "go" (step 4).
 - **Two or three sessions at once** (Mikey, 2026-11-30). Two when one of
   them is heavy, three when all are light. A heavy session builds or
   renders: `/build`, `/fix`, `/tune`, `/paint`, or a `/research lab`. The
-  other `/research` and `/hygiene` sessions are light.
+  other `/research` and `/hygiene` sessions are light, except an ears run
+  on moose (Demucs): it is heavy, and no other heavy job runs beside it.
 - **One code session at most.** `/build`, `/fix`, `/tune` and `/paint`
   change the app, the core or the data, and bump `BUILD` and `CACHE`. Only
   one of them runs at a time.

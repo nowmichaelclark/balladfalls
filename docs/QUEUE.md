@@ -28,16 +28,14 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session:** no item is ready. 131 (the ears on moose) waits for
-  the albums on moose. 107 waits for F-Droid; 37 is on hold.
+- **Next session: Research 131** (the ears on moose). Then 132 to 135 in
+  order, one at a time. An ears run is a heavy job on moose.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
-| The ears' 32 albums, on moose | Drive in a browser on moose | ten minutes, once | items 131 to 135 |
-| The hole guard's fix (v241) | your ears: 3 before and after clips (`for-mikey.md`) | a few minutes | a revert if a join sounds wrong |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
@@ -55,7 +53,7 @@ of the table is the order of the work. The session types are the skills in
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | waits for the albums on moose |
+| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | ready |
 | 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | after 131 |
 | 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132 |
 | 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133 |
@@ -67,9 +65,9 @@ of the table is the order of the work. The session types are the skills in
 
 The ears' sessions run on moose, never in the cloud (Mikey, 2026-12-19).
 They read the albums from a local folder, not through the Drive connector.
-Mikey downloads the three Drive folders `for-claude`, `for-claude-split`
-and `for-claude - Music Pile 2` once (`docs/notes/for-mikey.md`). Unpack
-them into `~/Music/for-claude - piles 10-12/`. Read
+All 32 are in `~/Music/for-claude - piles 10-12/` (unpacked 2026-12-19):
+`for-claude/` holds batch one as whole tracks, and `for-claude - Music
+Pile 2/` holds batch two in parts of about 4 minutes. Read
 `~/dev/moose/docs/coding.md` first: one heavy job at a time.
 
 - **Setup.** `~/ears12b/venv` (Python 3.13) still loads Demucs, librosa
@@ -98,7 +96,10 @@ Channel *BCD*, *Geogaddi*, *On Land*, *Sowiesoso*, *Narkopop*, Harmonia,
 Iasos, *Inner Song*, *Stack Music* and Monoton *Blau* (the old plan,
 `docs/ears/plan.md` at commit 72b13f0). The method is "Measuring a
 record" in `.claude/skills/research/SKILL.md`. On moose only, one album
-at a time. The number of sessions comes from item 131.
+at a time. A session takes the next albums with no card, in the order of
+items 132 to 134. It stops at about 2.5 hours of machine time, or sooner if
+item 131's numbers say so. It writes in its item's Status which albums have
+cards.
 
 - **Checks:** a card for each record in the wiki, under "What the ears
   found"; new rows in `tools/ears/data.csv`; `twins.py` against the

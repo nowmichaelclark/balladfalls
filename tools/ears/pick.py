@@ -25,6 +25,23 @@ FEATURES = ["sub_lt120", "low_120_500", "mid_500_2k", "pres_2k_5k", "air_gt5k",
             "tail_db_per_s", "pulse", "width_db", "chord_changes_per_min"]
 MIN_DEEP_S = 45.0
 EP_MAX = 8
+MAX_TRACK_S = 1500.0   # item 131: a track longer than 25 min is cut to its middle 25 min (see _cap)
+
+
+def _cap(path, wav_dir):
+    """Item 131: analyze.py and the stem tools hold a whole track in RAM several times over. A 71-minute
+    track (Narkopop) pushed album.py to 12 GB of swap on moose (8 GB RAM) and got the Claude app killed.
+    A track over MAX_TRACK_S is cut to its middle MAX_TRACK_S seconds (a wav in wav_dir); the card says so."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True).stdout.strip()
+    total = float(r) if r else 0.0
+    if total <= MAX_TRACK_S + 60:
+        return path
+    os.makedirs(wav_dir, exist_ok=True)
+    wav = os.path.join(wav_dir, re.sub(r"\W+", "_", os.path.splitext(os.path.basename(path))[0]) + "_mid.wav")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str((total - MAX_TRACK_S) / 2), "-t", str(MAX_TRACK_S),
+                    "-i", path, "-ar", "44100", "-ac", "2", wav], check=True)
+    return wav
 
 
 def group_tracks(album_dir, wav_dir):
@@ -41,7 +58,7 @@ def group_tracks(album_dir, wav_dir):
     for key, parts in groups.items():
         parts.sort()
         if len(parts) == 1:
-            out[key] = os.path.join(album_dir, parts[0][1])
+            out[key] = _cap(os.path.join(album_dir, parts[0][1]), wav_dir)
             continue
         os.makedirs(wav_dir, exist_ok=True)
         lst = os.path.join(wav_dir, re.sub(r"\W+", "_", key) + ".txt")
@@ -51,7 +68,7 @@ def group_tracks(album_dir, wav_dir):
         wav = os.path.join(wav_dir, re.sub(r"\W+", "_", key) + ".wav")
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                         "-ar", "44100", "-ac", "2", wav], check=True)
-        out[key] = wav
+        out[key] = _cap(wav, wav_dir)
     return out
 
 

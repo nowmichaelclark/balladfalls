@@ -1,6 +1,6 @@
 """Split a track into stems: drums, bass, other, vocals.
 
-Usage: python3 -I split.py IN OUT_DIR [--mode auto|demucs|mdx|hpss] [--seconds N] [--no-vocals]
+Usage: python3 -I split.py IN OUT_DIR [--mode auto|demucs|mdx|hpss] [--seconds N] [--no-vocals] [--device cpu|cuda]
 
 --no-vocals skips the MDX-Net vocals model (silent vocals.wav): for instrumental
 records on the MDX path; Demucs makes all four stems in one pass either way.
@@ -33,6 +33,7 @@ import soundfile as sf
 from cardlib import decode
 
 
+DEVICE = "cpu"   # item 131: --device cpu|cuda; set by split() so the Demucs calls below use it
 CHUNK_S, OVERLAP_S = 600, 10   # Ears 10: Demucs holds a whole track's stems in memory
 
 
@@ -56,7 +57,7 @@ def demucs_split_chunked(src, out_dir, total):
                         "-ar", "44100", "-ac", "2", w], check=True)
         wavs.append(w)
     t0 = time.time()
-    subprocess.run([sys.executable, "-m", "demucs", "-n", "htdemucs", "-d", "cpu",
+    subprocess.run([sys.executable, "-m", "demucs", "-n", "htdemucs", "-d", DEVICE,
                     "-o", os.path.join(tmp, "out")] + wavs, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     took = time.time() - t0
@@ -95,7 +96,7 @@ def demucs_split(src, out_dir, seconds=None):
         cmd += ["-t", str(seconds)]
     subprocess.run(cmd + [wav], check=True)
     t0 = time.time()
-    subprocess.run([sys.executable, "-m", "demucs", "-n", "htdemucs", "-d", "cpu",
+    subprocess.run([sys.executable, "-m", "demucs", "-n", "htdemucs", "-d", DEVICE,
                     "-o", os.path.join(tmp, "out"), wav], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     took = time.time() - t0
@@ -176,7 +177,11 @@ def hpss_split(src, out_dir, seconds=None):
     return time.time() - t0, x.shape[1] / sr
 
 
-def split(src, out_dir, mode="auto", seconds=None, skip_vocals=False):
+def split(src, out_dir, mode="auto", seconds=None, skip_vocals=False, device="cpu"):
+    global DEVICE
+    if device not in ("cpu", "cuda"):
+        raise ValueError("device must be cpu or cuda")
+    DEVICE = device
     used, note, pieces = None, "", 1
     if mode in ("auto", "demucs"):
         try:
@@ -203,7 +208,7 @@ def split(src, out_dir, mode="auto", seconds=None, skip_vocals=False):
         used = "hpss+bands"
     info = {"mode": used, "audio_seconds": round(dur, 1), "wall_seconds": round(took, 1),
             "speed_x_realtime": round(dur / max(took, 1e-9), 2), "note": note, "source": os.path.basename(src),
-            "vocals_skipped": bool(skip_vocals and used.startswith("mdx"))}
+            "device": DEVICE if used.startswith("demucs") else "cpu", "vocals_skipped": bool(skip_vocals and used.startswith("mdx"))}
     with open(os.path.join(out_dir, "split.json"), "w") as f:
         json.dump(info, f, indent=1)
     return info
@@ -216,7 +221,10 @@ if __name__ == "__main__":
         i = a.index("--mode"); mode = a[i + 1]; del a[i:i + 2]
     if "--seconds" in a:
         i = a.index("--seconds"); secs = float(a[i + 1]); del a[i:i + 2]
+    dev = "cpu"
+    if "--device" in a:
+        i = a.index("--device"); dev = a[i + 1]; del a[i:i + 2]
     skip_v = "--no-vocals" in a
     if skip_v:
         a.remove("--no-vocals")
-    print(split(a[0], a[1], mode, secs, skip_v))
+    print(split(a[0], a[1], mode, secs, skip_v, dev))

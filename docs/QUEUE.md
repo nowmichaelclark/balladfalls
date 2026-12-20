@@ -55,7 +55,7 @@ of the table is the order of the work. The session types are the skills in
 |---|---|---|---|---|
 | 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | done (PR open): GPU works; pile sessions use `--device cuda`, 6 albums each |
 | 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | done (PR open, 2026-12-20): cards for Sowiesoso (131), BCD, Geogaddi, On Land, Narkopop, Musik von Harmonia and Inter-Dimensional Music; left for item 133's session: *Inner Song*, *Stack Music*, Monoton *Blau* (pile 10), then pile 11. 6 albums took 2 h 14 min on the GPU |
-| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132; use `--device cuda`, about 6 albums |
+| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | after 132; use `--device cuda`. Cards so far (hub PR 92, 2026-12-21): *Inner Song*, *Stack Music* and Monoton *Blau* (pile 10 leftovers), *Neu! 2*. Running now, cards come in a second PR: *Ghosts V*, Pauline Anna Strom, Pendant, *[lust]*, *Private Parts*, *Cupid's Head*, *Orbus Terrarum*, *Yililok*. A reboot at 06:49 on 2026-12-20 killed the first chain |
 | 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | after 133; use `--device cuda`, about 6 albums |
 | 135 | Ears synthesis: piles 10 to 12 | Research | Opus 5.5, high | after 134 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |

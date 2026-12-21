@@ -256,15 +256,11 @@ Each is a few minutes. Say a step's number if something is wrong.
   4. `00-everything-without` and `00-everything-with`: all three together (the
      slow pulse). In the app, most loops would get one of them at most.
 
-- **One more idea from your records** (item 135b), about 20 minutes with
-  repeats, headphones, in `~/Music/Ballad Falls clips/ears 135b sketches 2026-12-21/`.
-  The loops start at the same times: haven, vapor, grove, dust. One high note
-  stays while the chords change. Say **yes, no or change it** (louder, higher),
-  and the vibes that it fits.
-  1. `01-highPedal-without`, then `01-highPedal-with-held`: does it tie the
-     chords together, or does it whistle? Loop 2 is the clearest.
-  2. `01-highPedal-with-struck`: struck softly every two beats. Which one, both
-     or neither?
+- **One more idea** (item 135b), 20 minutes, the same way, in
+  `~/Music/Ballad Falls clips/ears 135b sketches 2026-12-21/`: one high note
+  stays while the chords change (loops: haven, vapor, grove, dust).
+  `01-highPedal-without`, then `-with-held`: does it tie the chords together, or
+  whistle? Then `-with-struck` (every two beats): which is better?
 
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of

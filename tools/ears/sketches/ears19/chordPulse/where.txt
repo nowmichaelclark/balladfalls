@@ -1,0 +1,2 @@
+# Ears 135, chordPulse: on the chords.
+channel chords

@@ -1,0 +1,6 @@
+[
+ {"file": "00-everything", "candidate": "everything", "loops": ["haven56", "thaw10", "halcyon48", "halcyon112"], "tags": ["none", "with"], "names": {"none": "without"}},
+ {"file": "01-openFifths", "candidate": "openFifths", "loops": ["haven56", "thaw10", "clockwork27", "halcyon48"], "tags": ["none", "with"], "names": {"none": "without"}},
+ {"file": "02-swellBass", "candidate": "swellBass", "loops": ["haven56", "thaw10", "dust97", "halcyon112"], "tags": ["none", "with"], "names": {"none": "without"}},
+ {"file": "03-chordPulse", "candidate": "chordPulse", "loops": ["clockwork27", "haven56", "shrine0", "halcyon92"], "tags": ["none", "eighths", "sixteenths"], "names": {"none": "without", "eighths": "with-slow", "sixteenths": "with-fast"}}
+]

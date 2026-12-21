@@ -1,0 +1,78 @@
+[
+ {
+  "name": "swellBass-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "swellBass-haven56-with",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "bass.SWELL": 0.36
+  }
+ },
+ {
+  "name": "swellBass-thaw10-none",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "swellBass-thaw10-with",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "set": {
+   "bass.SWELL": 0.36
+  }
+ },
+ {
+  "name": "swellBass-dust97-none",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "swellBass-dust97-with",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45,
+  "set": {
+   "bass.SWELL": 0.36
+  }
+ },
+ {
+  "name": "swellBass-halcyon112-none",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "swellBass-halcyon112-with",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45,
+  "set": {
+   "bass.SWELL": 0.36
+  }
+ }
+]

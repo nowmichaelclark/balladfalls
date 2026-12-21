@@ -1,0 +1,94 @@
+[
+ {
+  "name": "everything-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "everything-haven56-with",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "chords.OPEN": 1,
+   "bass.SWELL": 0.36,
+   "pulse.RATE": 2.06667,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "everything-thaw10-none",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "everything-thaw10-with",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "chords.OPEN": 1,
+   "bass.SWELL": 0.36,
+   "pulse.RATE": 2.23333,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "everything-halcyon48-none",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "everything-halcyon48-with",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "chords.OPEN": 1,
+   "bass.SWELL": 0.36,
+   "pulse.RATE": 3.86667,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "everything-halcyon112-none",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "everything-halcyon112-with",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "chords.OPEN": 1,
+   "bass.SWELL": 0.36,
+   "pulse.RATE": 4.0,
+   "pulse.DEPTH": 0.57
+  }
+ }
+]

@@ -1,0 +1,175 @@
+--- a/core/src/tuning.rs
++++ b/core/src/tuning.rs
+@@ -41,7 +41,14 @@
+ /// - `chords.DIP_DB`: the chords' dip under the bass, in dB
+ ///   (`player::synth::CHORDS_DIP_DB`, -3.5); 0 plays the chords as they were
+ ///   before queue item 126.
+-pub const NAMES: [&str; 6] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
++/// - `chords.OPEN` (Ears 135's openFifths): 1 gives each chord of the
++///   progression as root, fifth and octave (and a 9 at four notes), no third.
++/// - `bass.SWELL` (Ears 135's swellBass): the longest rise of a bass note, in
++///   seconds; 0 (the default) keeps the strike.
++/// - `pulse.RATE`, `pulse.DEPTH` (Ears 135's chordPulse, `core/sketch/`): the
++///   pulses a second and the dip of each. `--pin sketch.rate` does nothing: a
++///   pin moves only a setting that the loop sends.
++pub const NAMES: [&str; 10] = ["chords.OPEN", "bass.SWELL", "pulse.RATE", "pulse.DEPTH", "bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
+ 
+ /// The bits of NaN, which means "not set" (every real value is a finite
+ /// number, which `set` insists on).
+--- a/core/src/generator/plan.rs
++++ b/core/src/generator/plan.rs
+@@ -405,6 +405,33 @@
+     }
+ }
+ 
++/// Ears 135's openFifths: the chord as root, fifth and octave, a 9 for a
++/// fourth note, each in the octave nearest the chord's own middle. Every note
++/// stays in the scale: with no perfect fifth over the root it takes the
++/// fourth, and with neither the chord stays as it is.
++#[cfg(feature = "sketch")]
++fn open_chord(notes: &Notes, root: f64, in_scale: impl Fn(f64) -> bool) -> Notes {
++    let middle = if in_scale(root + 7.0) {
++        7.0
++    } else if in_scale(root + 5.0) {
++        5.0
++    } else {
++        return *notes;
++    };
++    let steps = [0.0, middle, 12.0, 14.0];
++    let mut open: Notes = List::new();
++    for (i, step) in steps.iter().enumerate() {
++        if i < notes.len() && (i < 3 || in_scale(root + step)) {
++            open.push(note(root + step));
++        }
++    }
++    let shift = js::round((mean(notes) - mean(&open)) / 12.0) * 12.0;
++    for n in open.iter_mut() {
++        *n += note(shift);
++    }
++    open
++}
++
+ fn mean(notes: &[i16]) -> f64 {
+     let mut s = 0.0;
+     for &n in notes {
+@@ -584,6 +611,18 @@
+         uniq.sort_unstable();
+         let notes = uniq;
+         prev = Some(notes);
++        // Ears 135's openFifths: only the chords that sound. The slot keeps its
++        // thirds, so the tune, the bass and the texture stay as they were.
++        #[cfg(feature = "sketch")]
++        let kept = notes;
++        #[cfg(feature = "sketch")]
++        let notes = if crate::tuning::get("chords.OPEN", 0.0) == 0.0 {
++            notes
++        } else {
++            open_chord(&notes, scale_pitch(spec.root, steps, degree, 0.0), |x| {
++                (0..i32::try_from(steps.len()).unwrap_or(7)).any(|k| (scale_pitch(spec.root, steps, f64::from(k), 0.0) - x) % 12.0 == 0.0)
++            })
++        };
+ 
+         let start_step = s * slot_len;
+         let vowel = VOWEL_KEYS.get(js::index(js::floor(s / (1.0 + r.int(0.0, 2.0))) % 4.0)).copied().unwrap_or("a");
+@@ -593,6 +632,9 @@
+             start_step,
+             length_steps: slot_len,
+             degree,
++            #[cfg(feature = "sketch")]
++            notes: kept,
++            #[cfg(not(feature = "sketch"))]
+             notes,
+             root_midi,
+             bass_degree: pedal_degree,
+--- a/core/src/blocks/bass.rs
++++ b/core/src/blocks/bass.rs
+@@ -224,11 +224,17 @@
+         let f = midi_to_freq(midi);
+         let vel = vel * trim(kind) * round_trim(kind, lift_db);
+         let stop = time + dur + 0.4;
++        // Ears 135's swellBass: the note's rise in seconds, 0 for the strike.
++        // Short notes keep the strike: under 0.5 s there is no room to swell.
++        #[cfg(feature = "sketch")]
++        let swell = if dur >= 0.5 && !chug { crate::tuning::get("bass.SWELL", 0.0).min(dur * 0.45) } else { 0.0 };
++        #[cfg(not(feature = "sketch"))]
++        let swell = 0.0;
+         // A chug note lets go in under half the time.
+         let let_go = |release: f64| if chug { release * 0.45 } else { release };
+ 
+         self.main = kind != FIFTHS;
+-        self.click = kind == PLUCKBASS;
++        self.click = kind == PLUCKBASS && swell == 0.0;
+         self.sine_count = 0;
+         let mut ends = 0;
+         let mut starts = u64::MAX;
+@@ -302,7 +308,12 @@
+             let g = &mut self.gain;
+             g.reset_at(UNITY, rate);
+             g.set_value_at_time(0.0001, time);
+-            if kind == PLUCKBASS {
++            if swell > 0.0 {
++                // A straight rise to the held level, and the pluck held too.
++                let level = sustain.unwrap_or(peak * 0.6);
++                g.linear_ramp_to_value_at_time(level as f32, time + swell, time);
++                g.set_target_at_time(0.0001, time + dur, release);
++            } else if kind == PLUCKBASS {
+                 g.exponential_ramp_to_value_at_time(peak as f32, time + 0.006, time);
+                 g.set_target_at_time(0.0001, time + dur.min(0.3), release);
+             } else {
+@@ -326,7 +337,11 @@
+                 let g = &mut s.gain;
+                 g.reset_at(UNITY, rate);
+                 g.set_value_at_time(0.0001, time);
+-                g.exponential_ramp_to_value_at_time((vel * 0.13) as f32, time + 0.015, time);
++                if swell > 0.0 {
++                    g.linear_ramp_to_value_at_time((vel * 0.13) as f32, time + swell, time);
++                } else {
++                    g.exponential_ramp_to_value_at_time((vel * 0.13) as f32, time + 0.015, time);
++                }
+                 g.set_target_at_time(0.0001, time + dur, let_go(0.08));
+                 s.osc.schedule(time, stop, rate);
+                 self.sine_count = 1;
+@@ -366,7 +381,7 @@
+         }
+         // The harmonics, softly, under every voice.
+         self.harmonics.set(
+-            &harmonics::Settings { midi, time, dur, vel, release: let_go(0.09), stop },
++            &harmonics::Settings { midi, time, dur, vel, release: let_go(0.09), stop, swell },
+             rate,
+         );
+         starts = starts.min(self.harmonics.span().0);
+--- a/core/src/blocks/harmonics.rs
++++ b/core/src/blocks/harmonics.rs
+@@ -42,6 +42,8 @@
+     pub release: f64,
+     /// When the sines stop, in seconds (the bass note's own stop).
+     pub stop: f64,
++    /// How long the note rises, in seconds; 0 for the strike (Ears 135).
++    pub swell: f64,
+ }
+ 
+ /// The harmonics: one phasor at the note's frequency, from which the three
+@@ -96,8 +98,12 @@
+         let g = &mut self.gain;
+         g.reset_at(UNITY, rate);
+         g.set_value_at_time(0.0001, time);
+-        g.exponential_ramp_to_value_at_time((vel * 0.3).max(0.001) as f32, time + 0.02, time);
+-        g.set_target_at_time((vel * 0.2) as f32, time + 0.06, 0.3);
++        if s.swell > 0.0 {
++            g.linear_ramp_to_value_at_time((vel * 0.2) as f32, time + s.swell, time);
++        } else {
++            g.exponential_ramp_to_value_at_time((vel * 0.3).max(0.001) as f32, time + 0.02, time);
++            g.set_target_at_time((vel * 0.2) as f32, time + 0.06, 0.3);
++        }
+         g.set_target_at_time(0.0001, time + s.dur, s.release);
+         self.on = (frame_at(s.time, rate), frame_at(s.stop, rate));
+         self.start = self.on.0;
+@@ -116,7 +122,7 @@
+ 
+     const PROBES: &'static [Probe<Settings>] = &[Probe {
+         name: "e2",
+-        settings: Settings { midi: 40.0, time: 0.05, dur: 0.4, vel: 0.8 * 0.55, release: 0.09, stop: 0.85 },
++        settings: Settings { midi: 40.0, time: 0.05, dur: 0.4, vel: 0.8 * 0.55, release: 0.09, stop: 0.85, swell: 0.0 },
+     }];
+ 
+     fn start(&mut self, s: &Settings, cx: &Context) {

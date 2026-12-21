@@ -128,7 +128,7 @@ Bird's-eye cut the queue on 2026-12-21. Find what else grew, and cut it.
   pile steps that only a pile session needs into a file of their own.
 - The ears' Research PRs (#90 to #101) have no "Model check" line. Make the
   Research skill's end name it, as `/cycle` "End" asks.
-- 13 worktrees sit in `.claude/worktrees/`. Remove each one that is clean
+- 13 old worktrees sit on moose (`git worktree list`). Remove each one that is clean
   and merged (`git worktree remove`, `git branch -d`, never force). List
   the others for Mikey.
 - `data/choices.txt` (its head) points to `core/AGENTS.md`, "Rules for

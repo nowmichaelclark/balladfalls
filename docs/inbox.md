@@ -5,6 +5,11 @@ idea outside its item writes it here and goes on. Bird's-eye sorts the lines:
 an idea becomes a queue item, or it stays, or it leaves. This file follows
 Broken Friends' `plan/inbox.md`.
 
+- **openFifths in the core** (Mikey, 2026-12-21: yes): chords with no third as one seeded option, today's chords beside it, with a weight for each vibe. Only the chords that sound open; the tune keeps its notes. The sketch: `tools/ears/sketches/ears19/`. A first guess at the vibes is on the wiki's "The third synthesis"; Mikey named none.
+- **swellBass in the core** (Mikey, 2026-12-21: yes): long bass notes that rise slowly, as one seeded option with a weight for each vibe. The same sketch folder.
+- Open and full chords that take turns in one loop, and the same for the bass (Mikey, 2026-12-21, "perhaps maybe", when a loop is long enough). After the two items above.
+- chordPulse only in minimal loops (Mikey, 2026-12-21: no for now): he "could see it maybe" where a slow pulse is the focus and little else plays.
+- highPedal for a moment only (Mikey, 2026-12-21: no for now): "super sparingly", or for a bit in the middle or at the end, held and never through a whole loop.
 - Each sound's share, vibe by vibe (Mikey, 2026-11-17, after the Batch 6 Album): tune how often a sound plays mood by mood across the vibes, some leaning into it (the soft twang, say) and some away. The real share of loops then follows. Not before the vibes are looked at one by one.
 - 84b's 88 far-off held chords: maybe a later item, maybe never ("having differing kinds of music is okay"). If it is ever wanted, find a flip-free way to read their octave.
 - More nuance in the fiddle, accordion and drone (Mikey liked them as they are). Not now.

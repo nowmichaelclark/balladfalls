@@ -5,9 +5,13 @@
     python3 -P leads.py rise  WORKDIR [WORKDIR ...]   bass notes that swell in
     python3 -P leads.py pulse WORKDIR [WORKDIR ...]   chord layers that pulse in time
     python3 -P leads.py echo  WORKDIR [WORKDIR ...]   drum "echoes" that are only the beat
-    python3 -P leads.py rise|pulse FILE.wav ...       the same on a render (one layer's stem)
+    python3 -P leads.py held  WORKDIR [WORKDIR ...]   one high note held while the chords change
+    python3 -P leads.py rise|pulse|held FILE.wav ...  the same on a render (rise, pulse: one layer's
+                                                      stem; held: a mix with no drums and no bass)
     python3 -P leads.py --selftest
 
+`--middle S` reads only the middle S seconds of each track, and `--part K/N`
+only each Nth track from the Kth (0 first): a few light parts side by side.
 A WORKDIR is album.py's (its album folders, each with `stems/`). A track whose
 stem check calls the stem void is skipped. One track is in memory at a time.
 
@@ -24,6 +28,10 @@ pulse  the strongest 2-12 Hz line of the 150-4000 Hz envelope, over 10 s
        envelope's movement, and how often a window has the same rate.
 echo   each drum echo of techniques.json in beats: near 1/4, 1/2, 1, 3/2 or 2
        it is as likely the rhythm.
+held   the share of the real chord changes (two pitch classes or more leave or
+       enter) that lie in a run of four or more under one note of 350-2000 Hz,
+       the longest run and its note. A note that is a harmonic of a lower held
+       note does not count. Whether it is held or struck again is not read.
 """
 import json
 import os
@@ -66,9 +74,19 @@ def void(d, stem):
     return False
 
 
+MIDDLE = 0.0    # --middle: the seconds read from the middle of a file; 0 reads it whole
+
+
+def start(p):
+    """Where `mono` starts reading, in seconds."""
+    import soundfile as sf
+    return max(0.0, (sf.info(p).duration - MIDDLE) / 2) if MIDDLE else 0.0
+
+
 def mono(p):
     import soundfile as sf
-    x, sr = sf.read(p, dtype='float32', always_2d=True)
+    sr = sf.info(p).samplerate
+    x, sr = sf.read(p, start=int(start(p) * sr), frames=int(MIDDLE * sr) if MIDDLE else -1, dtype='float32', always_2d=True)
     return x.mean(1), sr
 
 
@@ -141,6 +159,54 @@ def pulse(x, sr):
             'share': round(float(np.median(b[:, 2])), 2), 'steady': round(float((abs(b[:, 0] - hz) < .15).mean()), 2)}
 
 
+def held(x, sr, seg):
+    """The high note held over the changes between the chords `seg` ({t0, t1}, seconds)."""
+    from scipy.signal import decimate, stft
+    y = decimate(x, 4, ftype='fir').astype('float32')
+    f, t, z = stft(y, sr / 4, nperseg=8192, noverlap=6144, window='blackmanharris')
+    m = (f > 95) & (f < 2100)
+    p = np.abs(z[m]).astype('float32')
+    top = p.max(0)
+    q = np.zeros_like(p, bool)
+    q[1:-1] = (p[1:-1] > p[:-2]) & (p[1:-1] > p[2:])
+    q &= (p > top * 10 ** (-18 / 20)) & (top > np.percentile(top, 95) * 10 ** (-30 / 20))
+    nn = np.round(69 + 12 * np.log2(f[m] / 440)).astype(int)
+    lo, n = nn.min(), nn.max() - nn.min() + 1
+    g = np.zeros((n, p.shape[1]))
+    i, j = np.where(q)
+    g[nn[i] - lo, j] = 1
+    s = [c for c in seg if c['t1'] - c['t0'] >= .6]
+    stay, when = [], []
+    for u, v in zip(s, s[1:]):
+        a = g[:, (t >= max(u['t0'], u['t1'] - 1.5)) & (t < u['t1'] - .1)]
+        b = g[:, (t > v['t0'] + .1) & (t <= min(v['t1'], v['t0'] + 1.5))]
+        if a.shape[1] < 4 or b.shape[1] < 4:
+            continue
+        a, b = a.mean(1) >= .55, b.mean(1) >= .55
+        ca, cb = ({(k + lo) % 12 for k in np.where(w)[0]} for w in (a, b))
+        if ca and cb and len(ca ^ cb) >= 2:
+            stay.append(a & b)
+            when.append(v['t0'])
+    real = len(stay)
+    if real < 8:
+        return {'changes': real}
+    h = np.array(stay).T
+    cover, best = np.zeros(real, bool), (0, None, None)
+    for k in range(max(0, 65 - lo), n):
+        i = 0
+        while i < real:
+            j = i
+            while j < real and h[k, j]:
+                j += 1
+            low = [k - d for d in (12, 19, 24, 28, 31, 34, 36) if k >= d]
+            if j - i >= 4 and not any(h[d, i:j].mean() >= .7 for d in low):
+                cover[i:j] = True
+                if j - i > best[0]:
+                    best = (j - i, f'{NOTES[(k + lo) % 12]}{(k + lo) // 12 - 1}', round(float(when[i]), 1))
+            i = max(j, i + 1)
+    return {'changes': real, 'held': round(float(cover.mean()), 2), 'run': best[0], 'note': best[1], 'from': best[2]}
+
+
 def beats(delay, beat):
     q = delay / beat
     return round(q, 2), min(abs(q - v) for v in (.25, .5, 1, 1.5, 2)) < .04
@@ -160,21 +226,45 @@ def selftest():
         env = np.minimum((t % 2) / (ms / 1000), 1) * np.where(t % 2 < 1.4, 1, np.exp(-(t % 2 - 1.4) / .05))
         q = rise((np.sin(2 * np.pi * 65 * t) * env).astype('float32'), sr)
         assert lo <= q[1] <= hi, (ms, q)
+    # five chords of saws, 3 s each: no held note, a held E5, a held low A2 (its harmonics are high notes)
+    k = (t // 3).astype(int) % 5
+    seg = [{'t0': 3.0 * i, 't1': 3.0 * i + 3} for i in range(13)]
+    saw = lambda n: sum(np.sin(2 * np.pi * 440 * 2 ** ((n - 69) / 12) * h * t) / h for h in range(1, 7))
+    x = sum((k == i) * sum(saw(n) for n in c) for i, c in enumerate(((57, 60, 64), (53, 57, 60), (55, 59, 62), (50, 53, 57), (52, 55, 59))))
+    for add, want in ((0, 0), (1.6 * np.sin(2 * np.pi * 659.26 * t), 1), (1.6 * saw(45), 0)):
+        r = held((.05 * (x + add)).astype('float32'), sr, seg)
+        assert r['held'] == want, r
     assert beats(.489, .488) == (1.0, True) and not beats(.599, .508)[1]
     print('ok')
 
 
 def main():
+    global MIDDLE
     if sys.argv[1:] == ['--selftest']:
         return selftest()
-    if len(sys.argv) < 3 or sys.argv[1] not in ('open', 'rise', 'pulse', 'echo'):
+    argv, part = sys.argv[1:], (0, 1)
+    while len(argv) > 1 and argv[-2] in ('--middle', '--part'):
+        if argv[-2] == '--middle':
+            MIDDLE = float(argv[-1])
+        else:
+            part = tuple(int(v) for v in argv[-1].split('/'))
+        argv = argv[:-2]
+    if len(argv) < 2 or argv[0] not in ('open', 'rise', 'pulse', 'echo', 'held'):
         sys.exit(__doc__)
-    cmd, args = sys.argv[1], sys.argv[2:]
+    cmd, args = argv[0], argv[1:]
     if args[0].endswith('.wav'):
-        for p in args:
-            print(os.path.basename(p), {'rise': rise, 'pulse': pulse}[cmd](*mono(p)))
+        for p in args[part[0]::part[1]]:
+            x, sr = mono(p)
+            if cmd == 'held':
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                import librosa
+                import theory
+                seg = theory.chords(librosa.resample(x, orig_sr=sr, target_sr=theory.SR))['segments']
+                print(os.path.basename(p), held(x, sr, seg), flush=True)
+            else:
+                print(os.path.basename(p), {'rise': rise, 'pulse': pulse}[cmd](x, sr))
         return None
-    for album, track, d, stems in tracks(args):
+    for album, track, d, stems in list(tracks(args))[part[0]::part[1]]:
         name = f'{album[:18]:18} {track[:30]:30}'
         th = load(os.path.join(d, 'theory.json'))
         if cmd == 'open':
@@ -190,6 +280,14 @@ def main():
             if len(o):
                 true = o[np.maximum(o[:, 1], o[:, 2]) < -12, 0].sum() / o[:, 0].sum() * share
                 print(name, f'labelled open {share:.0%}, no third {true:.0%}', flush=True)
+        elif cmd == 'held':
+            if not void(d, 'other'):
+                p = os.path.join(stems, 'other.wav')
+                x, sr = mono(p)
+                t0, t1 = start(p), start(p) + len(x) / sr
+                seg = [{'t0': s['t0'] - t0, 't1': s['t1'] - t0} for s in (th.get('chords') or {}).get('segments') or []
+                       if s['t0'] >= t0 and s['t1'] <= t1]
+                print(name, held(x, sr, seg), f'(read from {t0:.0f} s)', flush=True)
         elif cmd == 'echo':
             m = (th.get('meter') or {}).get('period_s')
             for e in ((load(os.path.join(d, 'techniques.json')).get('echoes') or {}).get('drums') or {}).get('delays', []):

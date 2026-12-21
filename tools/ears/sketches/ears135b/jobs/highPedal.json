@@ -1,0 +1,134 @@
+[
+ {
+  "name": "highPedal-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "highPedal-haven56-held",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1
+  }
+ },
+ {
+  "name": "highPedal-haven56-struck",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1,
+   "color.PEDAL_BEAT": 1.935483871
+  }
+ },
+ {
+  "name": "highPedal-vapor4-none",
+  "corpus": [
+   20261009,
+   4
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "highPedal-vapor4-held",
+  "corpus": [
+   20261009,
+   4
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1
+  }
+ },
+ {
+  "name": "highPedal-vapor4-struck",
+  "corpus": [
+   20261009,
+   4
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1,
+   "color.PEDAL_BEAT": 2.142857143
+  }
+ },
+ {
+  "name": "highPedal-grove47-none",
+  "corpus": [
+   20261009,
+   47
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "highPedal-grove47-held",
+  "corpus": [
+   20261009,
+   47
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1
+  }
+ },
+ {
+  "name": "highPedal-grove47-struck",
+  "corpus": [
+   20261009,
+   47
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1,
+   "color.PEDAL_BEAT": 1.142857143
+  }
+ },
+ {
+  "name": "highPedal-dust49-none",
+  "corpus": [
+   20261009,
+   49
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "highPedal-dust49-held",
+  "corpus": [
+   20261009,
+   49
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1
+  }
+ },
+ {
+  "name": "highPedal-dust49-struck",
+  "corpus": [
+   20261009,
+   49
+  ],
+  "seconds": 45,
+  "set": {
+   "color.PEDAL": 1,
+   "color.PEDAL_REL": 1.1,
+   "color.PEDAL_BEAT": 1.481481481
+  }
+ }
+]

@@ -15,3 +15,5 @@ Broken Friends' `plan/inbox.md`.
 - A sketch voice for a layer (`docs/archive/notes/83-sketch-voice.md`): option 1, sketches stay channel sources until an ears session needs a voice's note-by-note play (brain, 2026-10-31).
 - Stems for video makers (2026-11-30, from item 124): an export of each layer on its own, so an editor can duck the tune under speech. The export can already mute each of the five layers, but the master's compressor hears the whole mix, so the stems would not sum to the full mix exactly.
 - An "unmastered" 24-bit export for film mixers (2026-11-30, from item 124): no trim and no limiter, with headroom. Only if someone asks; the -14 LUFS file limits peaks by 2 dB at most (item 124c).
+- `dlrender --pin sketch.<setting>` does nothing and does not say so (item 135, 2026-12-21): a pin changes only a setting that the loop sends. Make it send the sketch's own settings, or refuse the pin.
+- More loops on one chord (item 135, 2026-12-21): 17 tracks on 8 of the 19 moose records hold one chord for 70% of the time or more. `longChords` has it ("the whole loop"), so this is a weight for a Tune session, not a new sound.

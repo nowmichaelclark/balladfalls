@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
 | For your eyes | any device | a few minutes each | nothing |
-| For your ears | headphones | when you like | nothing |
+| For your ears | headphones | item 135's clips: 20 minutes; the rest when you like | whether the three ideas get built |
 | Small calls | a few words | a minute each | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -57,7 +57,7 @@ of the table is the order of the work. The session types are the skills in
 | 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | done (PR open, 2026-12-20): cards for Sowiesoso (131), BCD, Geogaddi, On Land, Narkopop, Musik von Harmonia and Inter-Dimensional Music; left for item 133's session: *Inner Song*, *Stack Music*, Monoton *Blau* (pile 10), then pile 11. 6 albums took 2 h 14 min on the GPU |
 | 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | done in part (hub PRs 92 and 93, 2026-12-21): cards for *Inner Song*, *Stack Music*, Monoton *Blau*, *Neu! 2*, *Ghosts V*, Pauline Anna Strom, Pendant and *[lust]* (8 albums). Pile C did *Private Parts* and *Cupid's Head*; *Orbus Terrarum* and *Yililok* done by pile D (hub PR 95), so pile 11 is complete. A reboot on 2026-12-20 killed the first chain (about 23 hours lost); the second chain ran 1 h of starts |
 | 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | in part (2026-12-21, pile sessions C and D): cards for *Private Parts*, *Cupid's Head* (hub PR 94), *Orbus Terrarum* and *Yililok* (hub PR 95). **Left: batch two's 12 albums, none started**: *Incunabula*, *Biokinetics*, *Galaxy Garden*, *R Plus Seven*, *Expert Knob Twiddlers*, *amber*, *Blank Banshee 0*, *Engravings*, *Fashion Week*, *Frequencies*, *From Here We Go Sublime*, *Thousand Knives*. Pile D: *Orbus Terrarum* took 89 min and *Yililok* 72 min on the GPU, so only 2 albums fit in 2 h 20 min. Of the 14 albums handed to pile D, 2 have cards |
-| 135 | Ears synthesis: the 19 carded albums of piles 10 and 11 | Research | Opus 5.5, high | in work (2026-12-21): the ranking is on the wiki ("The third synthesis"), the clips come next |
+| 135 | Ears synthesis: the 19 carded albums of piles 10 and 11 | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis"). Three sketches (openFifths, swellBass, chordPulse) wait for Mikey's ears |
 | 135b | Ears synthesis: batch two's 12 albums, smaller | Research | Opus 5.5, high | after 134 |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -127,7 +127,9 @@ with `tools/clips.mjs`, and make clips for Mikey's ears, as Ears 13 did
 **The scope** (Mikey, 2026-12-21): item 135 covers the 19 albums that have
 cards. The 12 albums of batch two get a second, smaller synthesis when item
 134 has their cards (**135b**). It uses `tools/ears/synth.py` and
-`tools/ears/leads.py`, and it adds to the wiki's "The third synthesis".
+`tools/ears/leads.py`, and it adds to the wiki's "The third synthesis". The
+sketches, the job lists and two traps are in
+`tools/ears/sketches/ears19/README.md`.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

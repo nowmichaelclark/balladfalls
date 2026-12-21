@@ -238,6 +238,24 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **Three new ideas from your records** (item 135), headphones, about 20
+  minutes. The clips are on moose in
+  `~/Music/Ballad Falls clips/ears 135 sketches 2026-12-21/`. Each file plays
+  four loops. Loop 2 starts at 0:46, loop 3 at 1:32 and loop 4 at 2:18, so you
+  can jump between two files at the same place. For each idea, say **yes, no or
+  change it**. If yes, name the vibes that it fits.
+  1. `01-openFifths-without` and `01-openFifths-with`: the chords lose the note
+     that makes them happy or sad. Only the chords change. Is it calm and open,
+     or empty?
+  2. `02-swellBass-without` and `02-swellBass-with`: the long bass notes breathe
+     in where they were struck. Is it warm, or does the loop lose its feet?
+     Loops 3 and 4 have drums.
+  3. `03-chordPulse-without`, `03-chordPulse-with-slow` and
+     `03-chordPulse-with-fast`: the held chords pulse in time, 2 or 4 to a beat.
+     This one is quiet. Listen to the pads. Slow, fast, both or neither?
+  4. `00-everything-without` and `00-everything-with`: all three together (the
+     slow pulse). In the app, most loops would get one of them at most.
+
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

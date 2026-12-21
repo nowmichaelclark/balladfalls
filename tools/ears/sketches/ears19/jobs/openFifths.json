@@ -1,0 +1,78 @@
+[
+ {
+  "name": "openFifths-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "openFifths-haven56-with",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "chords.OPEN": 1
+  }
+ },
+ {
+  "name": "openFifths-thaw10-none",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "openFifths-thaw10-with",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "set": {
+   "chords.OPEN": 1
+  }
+ },
+ {
+  "name": "openFifths-clockwork27-none",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "openFifths-clockwork27-with",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45,
+  "set": {
+   "chords.OPEN": 1
+  }
+ },
+ {
+  "name": "openFifths-halcyon48-none",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "openFifths-halcyon48-with",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "set": {
+   "chords.OPEN": 1
+  }
+ }
+]

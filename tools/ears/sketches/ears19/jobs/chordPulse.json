@@ -1,0 +1,138 @@
+[
+ {
+  "name": "chordPulse-clockwork27-none",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "chordPulse-clockwork27-eighths",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 1.76667,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-clockwork27-sixteenths",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 3.53333,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "chordPulse-haven56-eighths",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 2.06667,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-haven56-sixteenths",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 4.13333,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-shrine0-none",
+  "corpus": [
+   20261009,
+   0
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "chordPulse-shrine0-eighths",
+  "corpus": [
+   20261009,
+   0
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 2.16667,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-shrine0-sixteenths",
+  "corpus": [
+   20261009,
+   0
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 4.33333,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-halcyon92-none",
+  "corpus": [
+   20261009,
+   92
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "chordPulse-halcyon92-eighths",
+  "corpus": [
+   20261009,
+   92
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 3.1,
+   "pulse.DEPTH": 0.57
+  }
+ },
+ {
+  "name": "chordPulse-halcyon92-sixteenths",
+  "corpus": [
+   20261009,
+   92
+  ],
+  "seconds": 45,
+  "sketch": true,
+  "set": {
+   "pulse.RATE": 6.2,
+   "pulse.DEPTH": 0.57
+  }
+ }
+]

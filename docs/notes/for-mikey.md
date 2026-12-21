@@ -33,7 +33,7 @@ hold the steps.
 - **F-Droid: try again at about the end of February 2027.** F-Droid closed
   your first merge request
   <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59136> on
-  2026-11-26: an app must be maintained for more than three months first.
+  2026-11-26: an app must be developed in public for at least three months first.
   1. At the end of February, ask a session to make the new recipe. It needs a
      commit of the new history, because the old recipe's 8b9750c is in the
      old one. Then open a new merge request from your GitLab fork

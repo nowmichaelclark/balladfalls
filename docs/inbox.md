@@ -5,9 +5,7 @@ idea outside its item writes it here and goes on. Bird's-eye sorts the lines:
 an idea becomes a queue item, or it stays, or it leaves. This file follows
 Broken Friends' `plan/inbox.md`.
 
-- **openFifths in the core** (Mikey, 2026-12-21: yes): chords with no third as one seeded option, today's chords beside it, with a weight for each vibe. Only the chords that sound open; the tune keeps its notes. The sketch: `tools/ears/sketches/ears19/`. A first guess at the vibes is on the wiki's "The third synthesis"; Mikey named none.
-- **swellBass in the core** (Mikey, 2026-12-21: yes): long bass notes that rise slowly, as one seeded option with a weight for each vibe. The same sketch folder.
-- Open and full chords that take turns in one loop, and the same for the bass (Mikey, 2026-12-21, "perhaps maybe", when a loop is long enough). After the two items above.
+- Open and full chords that take turns in one loop, and the same for the bass (Mikey, 2026-12-21, "perhaps maybe", when a loop is long enough). After items 136 and 137.
 - chordPulse only in minimal loops (Mikey, 2026-12-21: no for now): he "could see it maybe" where a slow pulse is the focus and little else plays.
 - highPedal for a moment only (Mikey, 2026-12-21: no for now): "super sparingly", or for a bit in the middle or at the end, held and never through a whole loop.
 - Each sound's share, vibe by vibe (Mikey, 2026-11-17, after the Batch 6 Album): tune how often a sound plays mood by mood across the vibes, some leaning into it (the soft twang, say) and some away. The real share of loops then follows. Not before the vibes are looked at one by one.
@@ -21,4 +19,4 @@ Broken Friends' `plan/inbox.md`.
 - Stems for video makers (2026-11-30, from item 124): an export of each layer on its own, so an editor can duck the tune under speech. The export can already mute each of the five layers, but the master's compressor hears the whole mix, so the stems would not sum to the full mix exactly.
 - An "unmastered" 24-bit export for film mixers (2026-11-30, from item 124): no trim and no limiter, with headroom. Only if someone asks; the -14 LUFS file limits peaks by 2 dB at most (item 124c).
 - `dlrender --pin sketch.<setting>` does nothing and does not say so (item 135, 2026-12-21): a pin changes only a setting that the loop sends. Make it send the sketch's own settings, or refuse the pin.
-- More loops on one chord (item 135, 2026-12-21): 17 tracks on 8 of the 19 moose records hold one chord for 70% of the time or more. `longChords` has it ("the whole loop"), so this is a weight for a Tune session, not a new sound.
+- More loops on one chord (item 135, 2026-12-21): 17 tracks on 8 of the 19 moose records hold one chord for 70% of the time or more. `longChords` has it ("the whole loop"), so this is a weight for a Tune session, not a new sound. Mikey (2026-12-21): later, after items 136 and 137.

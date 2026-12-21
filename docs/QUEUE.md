@@ -15,12 +15,10 @@ to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
 ## Phase
 
-Updated 2026-12-01. **1.0 is out** (2026-11-25): balladfalls.com, the signed
-APK on the release, the old address forwarding, and driftloom archived. The
-history started fresh on 2026-11-26: `main` begins at one commit (108e4c5),
-and the `v1.0` tag is on it. A short hash in a doc names the old history
-(`docs/archived.txt` says how to read it). F-Droid wants three months of
-upkeep first.
+Updated 2026-12-21. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+APK, the old address forwarding, and driftloom archived. `main` started fresh
+on 2026-11-26 at 108e4c5 (`docs/archived.txt`). The ears' third synthesis is
+done, and two of its sounds come into the core next.
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
@@ -28,9 +26,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Bird's-eye.** Items 131 to 135b are done, and Mikey answered
-  the clips (2026-12-21). Write Build items for `openFifths` and `swellBass`
-  (`docs/inbox.md`, first lines), and take the finished items out.
+- **Next session: Build, item 136** (openFifths). Item 137 starts when 136
+  has merged, because both change the same data files and goldens.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -40,97 +37,112 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| For your eyes | any device | a few minutes each | nothing |
-| For your ears | headphones | when you like | nothing |
-| Small calls | a few words | a minute each | nothing |
+| For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
 ## Work
 
-One line for each open item. The full text of each item is below. The order
-of the table is the order of the work. The session types are the skills in
-`.claude/skills/` (`/cycle` lists them). Write ideas for later in
-`docs/inbox.md`, one line each.
+One line for each open item, in the order of the work. The full text of
+each item is below. The types are the skills in `.claude/skills/`
+(`/cycle`). Write ideas for later in `docs/inbox.md`, one line each.
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 131 | The ears on moose: the setup and a timed trial | Research | Sonnet 5.5, medium | done (PR open): GPU works; pile sessions use `--device cuda`, 6 albums each |
-| 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | done (PR open, 2026-12-20): cards for Sowiesoso (131), BCD, Geogaddi, On Land, Narkopop, Musik von Harmonia and Inter-Dimensional Music; left for item 133's session: *Inner Song*, *Stack Music*, Monoton *Blau* (pile 10), then pile 11. 6 albums took 2 h 14 min on the GPU |
-| 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | done in part (hub PRs 92 and 93, 2026-12-21): cards for *Inner Song*, *Stack Music*, Monoton *Blau*, *Neu! 2*, *Ghosts V*, Pauline Anna Strom, Pendant and *[lust]* (8 albums). Pile C did *Private Parts* and *Cupid's Head*; *Orbus Terrarum* and *Yililok* done by pile D (hub PR 95), so pile 11 is complete. A reboot on 2026-12-20 killed the first chain (about 23 hours lost); the second chain ran 1 h of starts |
-| 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | in part (2026-12-21, pile sessions C and D): cards for *Private Parts*, *Cupid's Head* (hub PR 94), *Orbus Terrarum* and *Yililok* (hub PR 95). Session b2-a (2026-12-21, hub PRs 96 to 99): cards for *Incunabula*, *Biokinetics*, *Galaxy Garden*, *R Plus Seven*, *Expert Knob Twiddlers*, *amber*, *Blank Banshee 0* and *Engravings* (8 albums; 2 h 20 min of machine time on the GPU; the albums took 6 to 51 min each, peak RAM 2.2 to 4.4 GB; `twins.py` found no twin across albums). Session b2-b (2026-12-21, hub PRs 100 and 101): cards for *Fashion Week*, *Frequencies*, *From Here We Go Sublime* and *Thousand Knives* (4 albums, 81 min of machine time on the GPU, no failures). **Batch two is done: all 12 albums have cards.** `twins.py` found no real twin (two leads, a chunk-length coincidence and *Engravings* ~ *Lust*, not checked by ear). Pile D: *Orbus Terrarum* took 89 min and *Yililok* 72 min on the GPU, so only 2 albums fit in 2 h 20 min. Of the 14 albums handed to pile D, 2 have cards |
-| 135 | Ears synthesis: the 19 carded albums of piles 10 and 11 | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis"). Mikey's answers: openFifths yes, swellBass yes, chordPulse no |
-| 135b | Ears synthesis: batch two's 12 albums, smaller | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis", "Batch two"). Mikey's answer on the sketch highPedal: no |
-| 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
+| 136 | openFifths: open chords, one more choice | Build | Opus 5.5, medium | ready |
+| 137 | swellBass: a bass that swells in, one more choice | Build | Opus 5.5, medium | after 136 merges |
+| 138 | The workflow's weight, and the worktrees | Hygiene | Sonnet 5.5, medium | ready, beside 136 |
+| 139 | Scout: cheaper voices and reverb for weak phones | Research | Sonnet 5.5, medium | ready, low priority |
+| 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
-## 131. The ears on moose: the setup and a timed trial
+## 136. openFifths: open chords, one more choice
 
-The ears' sessions run on moose, never in the cloud (Mikey, 2026-12-19).
-They read the albums from a local folder, not through the Drive connector.
-All 32 are in `~/Music/for-claude - piles 10-12/` (unpacked 2026-12-19):
-`for-claude/` holds batch one as whole tracks, and `for-claude - Music
-Pile 2/` holds batch two in parts of about 4 minutes. Read
-`~/dev/moose/docs/coding.md` first: one heavy job at a time.
+Mikey said yes to the sketch on 2026-12-21: "I like it both ways." An open
+chord is root, fifth and octave, with a 9 for a fourth note, and no third.
+It is neither major nor minor, so it sounds calm and open, and the tune over
+it keeps its own notes. Today's chords stay the other option. The evidence
+is on the wiki's "The third synthesis" (11 of 19 records). Read
+`core/AGENTS.md`, "Rules for new sounds", first.
 
-- **Setup.** `~/ears12b/venv` (Python 3.13) still loads Demucs, librosa
-  and a CUDA build of torch, and torch sees the GTX 1650 (4 GB VRAM),
-  checked on 2026-12-19. `tools/ears/split.py` runs Demucs with `-d cpu`.
-  Give it a device choice (`--device cpu|cuda`, the default `cpu`).
-- **The trial.** Run `tools/ears/album.py` on one album of pile 10 twice:
-  Demucs on the CPU, then on the GPU. Focus mode is on and only the Claude
-  desktop app is open. Record each stage's time (`album.py`'s log), the
-  peak RAM, and `thermal-guard status` every minute. Record the session's
-  token use too, if the app's usage tool gives it.
-- **The result.** The machine time of one album and of one pile on moose,
-  on the CPU and on the GPU. How many albums fit in one session. Write
-  them in `tools/ears/README.md` and the wiki's "Measuring a record". Items
-  132 to 134 take their session count from these numbers. The trial's card
-  counts for pile 10.
-- **Checks:** both runs finish with no memory kill; the heat caps do not
-  change; every number has its `thermal-guard status`. The two runs' card
-  numbers differ no more than Demucs differs from run to run
-  (`tools/ears/README.md`, `split.py`'s row).
+- **The choice.** Add `[choice openFifths]` to `data/choices.txt`, the same
+  shape as `widePad`: `options = today 1, on 1`, `ownStream = 1`, drawn alone
+  and counted against the changes, `alone = 0.15` (Mikey, 2026-12-21). Any
+  loop that plays a chord may have it. The vibes (Mikey, "wider calm set"):
+  toward peaceful, meditative, misty, dreamy, spacious, glacial, still and
+  serene; away from jazzy, joyful and heartwarming. Take the lean sizes of
+  batch 6 (toward 1.5 to 2.5, away 0.3 to 0.5), inside `lean = 0.2 3`.
+- **The code.** Give it the next number in `[code choices]` and its options
+  in `data/codes.txt`, with the next version, as that file says. A code
+  made before it plays as before (`test/versions.test.mjs`).
+- **The sound.** Start from `open_chord` in
+  `tools/ears/sketches/ears19/ears135-sketch.patch`. Open only the chords
+  that sound. The slot keeps its thirds, so the tune, the bass and the
+  texture keep every note (the trap in that folder's README). Every note
+  stays in the scale; with no fifth or fourth in the scale, the chord stays
+  as it is.
+- **Checks:** a loop that does not play it renders exactly as before; the
+  goldens that move belong to loops that play it, about 15% of those that
+  may have it, leaned by the vibes (count them). A loop that plays it has
+  the same tune, note for note, as without it. The chords' level stays
+  within 1.2 LU of today's (the sketch's measure). The balance lock, the
+  voices' loudness check and the long pieces' table (item 130's margin)
+  pass. Item 137 re-baselines the balance lock for both. Bump `BUILD` and
+  `CACHE`.
+- **For Mikey's ears:** clips of four loops, with and without, made with
+  `tools/clips.mjs` in `~/Music/Ballad Falls clips/`. The `docs/DONE.md`
+  line names two corpus loops that play it, with a time.
 
-## 132. Cards, pile 10: batch one, part 1
+## 137. swellBass: a bass that swells in, one more choice
 
-Album cards for ten records that Ears 1 measured only at mix level: Basic
-Channel *BCD*, *Geogaddi*, *On Land*, *Sowiesoso*, *Narkopop*, Harmonia,
-Iasos, *Inner Song*, *Stack Music* and Monoton *Blau* (the old plan,
-`docs/ears/plan.md` at commit 72b13f0). The method is "Measuring a
-record" in `.claude/skills/research/SKILL.md`. On moose only, one album
-at a time. A session takes the next albums with no card, in the order of
-items 132 to 134. It stops at about 2.5 hours of machine time, or sooner if
-item 131's numbers say so. It writes in its item's Status which albums have
-cards.
+Mikey said yes on 2026-12-21, with the same words as item 136. A long bass
+note rises slowly, like a bowed string, with no strike. Do it after item
+136 merges, the same way.
 
-- **Checks:** a card for each record in the wiki, under "What the ears
-  found"; new rows in `tools/ears/data.csv`; `twins.py` against the
-  earlier piles.
+- **The choice.** `[choice swellBass]`, the shape of item 136, `alone =
+  0.15`. Any loop with a bass line may have it, except the `fifths` and
+  `rhodesbass` voices, which keep their own rise. The vibes (Mikey, "the
+  first guess"): toward dreamy, floating and restful; away from bouncy,
+  groovy and plucky. The code as in item 136.
+- **The sound.** Start from the sketch's `bass.SWELL` (the same patch): a
+  note of 0.5 s or more rises in a straight line over 0.36 s, or over 45%
+  of the note if that is shorter. Chugs and shorter notes keep the strike.
+  The harmonics and the sine under the bass rise with it.
+- **Find by rendering, not by guess:** the sketch's bass read 0.8 to
+  1.2 LU quieter. Match today's held level for the long notes, so the bass
+  decision of the sound batch (+3 dB with a kick) still holds. The sketch
+  also moved the chords' dip under the bass a little (-40 dB or less).
+  Measure it again.
+- **Checks:** those of item 136, with the bass for the chords. Also the
+  hole guard and the joins (`tools/longform.mjs`): a bass that starts
+  softer may change what a join hears. Bump `BUILD` and `CACHE`. Clips for
+  Mikey's ears, as in item 136.
 
-## 133. Cards, pile 11: batch one, part 2
+## 138. The workflow's weight, and the worktrees
 
-The same as item 132, for nine records: *Neu! 2* (all 11 tracks), *Ghosts
-V*, Pauline Anna Strom, Pendant, *[lust]*, *Private Parts*, *Cupid's
-Head*, *Orbus Terrarum* and *Yililok*. *Drukqs* is not in it: Ears 9 carded it with
-pile 3.
+`python3 tools/workflow-cost.py` (2026-12-21) says that three numbers
+climbed two weeks in a row: the words read before work (4,057 to 5,111),
+the status lines (43 to 50 of 50) and the queue's words (1,189 to 2,243).
+Bird's-eye cut the queue on 2026-12-21. Find what else grew, and cut it.
 
-## 134. Cards, pile 12: batch two
+- The longest brief is `.claude/skills/research/SKILL.md`. Move the ears'
+  pile steps that only a pile session needs into a file of their own.
+- The ears' Research PRs (#90 to #101) have no "Model check" line. Make the
+  Research skill's end name it, as `/cycle` "End" asks.
+- 13 worktrees sit in `.claude/worktrees/`. Remove each one that is clean
+  and merged (`git worktree remove`, `git branch -d`, never force). List
+  the others for Mikey.
+- `data/choices.txt` (its head) points to `core/AGENTS.md`, "Rules for
+  sound items". The heading is "Rules for new sounds". Fix the pointer.
+- **Checks:** `workflow-cost.py` shows the numbers down, or says why one
+  stays; `node tools/check-docs.mjs` passes.
 
-The same as item 132, for the 12 records of batch two
-(`docs/ears/batch-2.md` at commit 72b13f0).
+## 139. Scout: cheaper voices and reverb for weak phones
 
-## 135. Ears synthesis: piles 10 to 12
-
-Rank the sound ideas of the new cards. Sketch the best ones on the core
-with `tools/clips.mjs`, and make clips for Mikey's ears, as Ears 13 did
-(`docs/ears/batch-6.md` at commit 72b13f0). No app code. On moose only.
-
-**The scope** (Mikey, 2026-12-21): item 135 covers the 19 albums that have
-cards. The 12 albums of batch two get a second, smaller synthesis when item
-134 has their cards (**135b**). It uses `tools/ears/synth.py` and
-`tools/ears/leads.py`, and it adds to the wiki's "The third synthesis". The
-sketches, the job lists and two traps are in
-`tools/ears/sketches/ears19/README.md`.
+No scout has run since the mode was made (2026-11-29). Follow
+`.claude/skills/research/scout.md` on the hardest area that is left:
+the cost of the voices, the filters and the reverb on weak phones
+(promise 2). The inbox's SIMD line is one lead. Write the leads as
+"Lab:" lines in `docs/inbox.md`, each with its test.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

@@ -50,8 +50,18 @@ def fmt(t):
     return "%d:%04.1f" % (int(t // 60), t % 60)
 
 
+BIG = 20_000_000   # item 134: a 22-minute track made numpy's float64 rfft fill 10 GB of swap; past this many samples use scipy's float32 fft
+
+
+def _rfft(x):
+    if len(x) > BIG:
+        from scipy import fft as sfft
+        return sfft.rfft(x.astype(np.float32, copy=False), workers=1)
+    return np.fft.rfft(x)
+
+
 def band_shares(x, sr):
-    spec = np.abs(np.fft.rfft(x)) ** 2
+    spec = np.abs(_rfft(x)) ** 2
     f = np.fft.rfftfreq(len(x), 1 / sr)
     tot = spec.sum() + 1e-30
     return {k: round(float(spec[(f >= a) & (f < b)].sum() / tot), 3)
@@ -59,7 +69,7 @@ def band_shares(x, sr):
 
 
 def lines(x, sr, lo=20, hi=200, n=6):
-    spec = np.abs(np.fft.rfft(x * np.hanning(len(x)).astype(np.float32)))
+    spec = np.abs(_rfft(x * np.hanning(len(x)).astype(np.float32)))
     f = np.fft.rfftfreq(len(x), 1 / sr)
     m = (f >= lo) & (f <= hi)
     fm, sm = f[m], spec[m]

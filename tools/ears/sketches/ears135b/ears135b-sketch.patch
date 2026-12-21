@@ -1,0 +1,186 @@
+diff --git a/core/src/blocks/color_tone.rs b/core/src/blocks/color_tone.rs
+index ab96e0b..413bc83 100644
+--- a/core/src/blocks/color_tone.rs
++++ b/core/src/blocks/color_tone.rs
+@@ -78,9 +78,12 @@ struct Tone {
+     midi: f64,
+     /// The frame it lets go at.
+     until: u64,
++    /// The frame it began at (Ears 135b).
++    #[cfg(feature = "sketch")]
++    since: u64,
+ }
+ 
+-const QUIET: Tone = Tone { phase: [0.0; 3], step: [0.0; 3], gain: 0.0, peak: 0.0, on: false, midi: 0.0, until: 0 };
++const QUIET: Tone = Tone { phase: [0.0; 3], step: [0.0; 3], gain: 0.0, peak: 0.0, on: false, midi: 0.0, until: 0, #[cfg(feature = "sketch")] since: 0 };
+ 
+ /// The color: two tones, so one lets go while the next swells.
+ pub struct ColorTone {
+@@ -114,6 +117,12 @@ impl ColorTone {
+     /// the chords' RMS.
+     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // a frame, positive and far inside a u64
+     fn sound(&mut self, midi: f64, time: f64, seconds: f64) {
++        // Ears 135b's highPedal: held over the line to the next chord, and
++        // its own level.
++        #[cfg(feature = "sketch")]
++        let pedal = crate::tuning::get("color.PEDAL", 0.0) != 0.0;
++        #[cfg(feature = "sketch")]
++        let seconds = if pedal { seconds + 0.15 } else { seconds };
+         let until = (js_max0(time + seconds) * self.rate) as u64;
+         // The same note as sent before, not a computed one: compared exactly.
+         #[allow(clippy::float_cmp)]
+@@ -124,6 +133,8 @@ impl ColorTone {
+         self.let_go();
+         let f = 440.0 * math::pow(2.0, (midi - 69.0) / 12.0);
+         let peak = (self.rel * math::sqrt(self.heard)).max(self.level).min(MOST);
++        #[cfg(feature = "sketch")]
++        let peak = if pedal { (crate::tuning::get("color.PEDAL_REL", 0.55) * math::sqrt(self.heard)).max(0.004) } else { peak };
+         let rate = self.rate;
+         let t = &mut self.tones[self.next];
+         *t = Tone {
+@@ -134,6 +145,8 @@ impl ColorTone {
+             on: true,
+             midi,
+             until,
++            #[cfg(feature = "sketch")]
++            since: (js_max0(time) * self.rate) as u64,
+         };
+         self.next = 1 - self.next;
+     }
+@@ -220,16 +233,37 @@ impl Block for ColorTone {
+         }
+         let (up, down) = (self.up, self.down);
+         let tau = core::f64::consts::TAU;
++        // Ears 135b: struck again every `beat` seconds (0: held).
++        #[cfg(feature = "sketch")]
++        let beat = if crate::tuning::get("color.PEDAL", 0.0) == 0.0 { 0.0 } else { crate::tuning::get("color.PEDAL_BEAT", 0.0) * self.rate };
++        // The held note follows the chords' level, where a color keeps the
++        // one it began with (the chords have not sounded at a loop's start).
++        #[cfg(feature = "sketch")]
++        let level = if crate::tuning::get("color.PEDAL", 0.0) == 0.0 { None } else { Some((crate::tuning::get("color.PEDAL_REL", 0.55) * math::sqrt(self.heard)).max(0.004)) };
+         for t in &mut self.tones {
+             if !t.on && t.gain == 0.0 {
+                 continue;
+             }
++            #[cfg(feature = "sketch")]
++            if let Some(level) = level {
++                t.peak += 0.002 * (level - t.peak);
++            }
+             for (i, x) in signal.iter_mut().enumerate() {
+                 if t.on && block + i as u64 >= t.until {
+                     t.on = false;
+                 }
+                 t.gain = if t.on { (t.gain + up).min(1.0) } else { (t.gain - down).max(0.0) };
+                 let y = 0.5 * math::sin(tau * t.phase[0]) + 0.5 * math::sin(tau * t.phase[1]) + SECOND * math::sin(tau * t.phase[2]);
++                #[cfg(feature = "sketch")]
++                #[allow(clippy::cast_precision_loss)]
++                let y = if beat > 0.0 {
++                    let at = ((block + i as u64).saturating_sub(t.since) as f64 % beat) / self.rate;
++                    let left = beat / self.rate - at;
++                    // Up in 12 ms, away over a second or so, closed before the next.
++                    y * 1.8 * (at / 0.012).min(1.0) * math::exp(-at / 0.45) * (left / 0.03).min(1.0)
++                } else {
++                    y
++                };
+                 *x += (t.peak * t.gain * y) as f32;
+                 for k in 0..3 {
+                     t.phase[k] += t.step[k];
+diff --git a/core/src/generator/color.rs b/core/src/generator/color.rs
+index 60445c3..bf93c5b 100644
+--- a/core/src/generator/color.rs
++++ b/core/src/generator/color.rs
+@@ -166,3 +166,61 @@ pub fn colors(slots: &[Slot], chords: &[ChordEvent], spec: &Spec, shift: f64, ou
+         out.push(Color { step, dur: end - step, midi, anchor });
+     }
+ }
++
++/// Ears 135b's highPedal: one high note over every chord of the loop. The
++/// key's fifth or its tonic, whichever is a chord tone for longer (the fifth
++/// where they tie), in the lowest octave over the chords' top note, never
++/// above C6. A chord with a note a semitone from it goes without.
++#[cfg(feature = "sketch")]
++pub fn pedal(slots: &[Slot], chords: &[ChordEvent], spec: &Spec, shift: f64, out: &mut Colors) {
++    out.clear();
++    let root = whole(spec.root);
++    let rubs = |slot: &Slot, m: i32| slot.notes.iter().any(|&n| matches!(pc(i32::from(n) - m), 1 | 11));
++    let mut best: Option<(f64, i32)> = None;
++    for iv in [7, 0] {
++        if !spec.steps().iter().any(|&s| whole(s) == iv) {
++            continue;
++        }
++        let mut fit = 0.0;
++        for slot in slots {
++            if rubs(slot, root + iv) {
++                fit -= slot.length_steps;
++            } else if slot.notes.iter().any(|&n| pc(i32::from(n) - root - iv) == 0) {
++                fit += slot.length_steps;
++            }
++        }
++        if best.is_none_or(|(b, _)| fit > b) {
++            best = Some((fit, root + iv));
++        }
++    }
++    let Some((_, want)) = best else { return };
++    let mut top = 0;
++    for slot in slots {
++        let mut notes: List<i16, NOTES_MAX> = List::new();
++        for &n in slot.notes.iter() {
++            notes.push(n);
++        }
++        render::lower(&mut notes, &slot.notes, shift);
++        top = top.max(notes.iter().copied().max().map_or(0, i32::from));
++    }
++    let mut midi = top + 1 + pc(want - (top + 1));
++    while midi > i32::from(TOP) {
++        midi -= 12;
++    }
++    let Ok(midi) = i16::try_from(midi) else { return };
++    for slot in slots {
++        if rubs(slot, want) {
++            continue;
++        }
++        let mut anchor: Option<(usize, f64)> = None;
++        for (i, e) in chords.iter().enumerate() {
++            if sounds_in(e, slot) && anchor.is_none_or(|(_, at)| e.step < at) {
++                anchor = Some((i, e.step));
++            }
++        }
++        let Some((i, at)) = anchor else { continue };
++        let Ok(anchor) = u16::try_from(i) else { continue };
++        let step = js::max(slot.start_step, at);
++        out.push(Color { step, dur: slot.start_step + slot.length_steps - step, midi, anchor });
++    }
++}
+diff --git a/core/src/generator/render.rs b/core/src/generator/render.rs
+index f2a49b5..a0b0fcf 100644
+--- a/core/src/generator/render.rs
++++ b/core/src/generator/render.rs
+@@ -479,6 +479,10 @@ impl Render {
+         if self.choice("colorTone") == Some("on") {
+             color::colors(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
+         }
++        #[cfg(feature = "sketch")]
++        if crate::tuning::get("color.PEDAL", 0.0) != 0.0 {
++            color::pedal(&self.harmony.slots, &self.chords, spec, self.chord_shift, &mut self.colors);
++        }
+ 
+         let cycle = spec.cycles.of(Layer::Melody as usize).filter(|&c| c != 0.0).unwrap_or(spec.bars * spb);
+         Self::annotate_prev(cx, cycle, &mut self.melody);
+diff --git a/core/src/tuning.rs b/core/src/tuning.rs
+index 0445bff..4d0f213 100644
+--- a/core/src/tuning.rs
++++ b/core/src/tuning.rs
+@@ -41,7 +41,12 @@ use core::sync::atomic::{AtomicU64, Ordering};
+ /// - `chords.DIP_DB`: the chords' dip under the bass, in dB
+ ///   (`player::synth::CHORDS_DIP_DB`, -3.5); 0 plays the chords as they were
+ ///   before queue item 126.
+-pub const NAMES: [&str; 6] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
++/// - `color.PEDAL` (Ears 135b's highPedal): 1 holds one high note over every
++///   chord of the loop, in place of colorTone's colors (`color::pedal`).
++/// - `color.PEDAL_REL`: its level against the chord layer's (0.55).
++/// - `color.PEDAL_BEAT`: 0 (the default) holds it; else it is struck again
++///   every so many seconds, soft, from the chord's start.
++pub const NAMES: [&str; 9] = ["color.PEDAL", "color.PEDAL_REL", "color.PEDAL_BEAT", "bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
+ 
+ /// The bits of NaN, which means "not set" (every real value is a finite
+ /// number, which `set` insists on).

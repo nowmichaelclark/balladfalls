@@ -88,7 +88,7 @@ recipe as `'on'`, the new shapes as `'plus'` or by name); its header lists
 every switch. With it, `render2.mjs`'s index has an `ears8` list (what each
 load drew, and every floor drop's pass, time and shape) and `meta.e8pedal`.
 
-`ears19/` (Ears 135) has the third synthesis's three sketches on the core: openFifths, swellBass and chordPulse. Its README tells how to build them in a copy of the repo.
+`ears19/` (Ears 135) has the third synthesis's three sketches on the core: openFifths, swellBass and chordPulse. Its README tells how to build them in a copy of the repo. `ears135b/` has batch two's one sketch, highPedal.
 
 Render cost: two renders at once on a two-core workspace take about
 1–4 s per second of audio; the densest loops (cinder #16) about 4 s. Keep

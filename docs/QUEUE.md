@@ -28,8 +28,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Research 131** (the ears on moose). Then 132 to 135 in
-  order, one at a time. An ears run is a heavy job on moose.
+- **Next session: Bird's-eye.** Items 131 to 135b are done, and Mikey answered
+  the clips (2026-12-21). Write Build items for `openFifths` and `swellBass`
+  (`docs/inbox.md`, first lines), and take the finished items out.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -40,7 +41,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
 | For your eyes | any device | a few minutes each | nothing |
-| For your ears | headphones | item 135's clips: 20 minutes, and 135b's: 20 minutes; the rest when you like | whether the four ideas get built |
+| For your ears | headphones | when you like | nothing |
 | Small calls | a few words | a minute each | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -57,8 +58,8 @@ of the table is the order of the work. The session types are the skills in
 | 132 | Cards, pile 10 (batch one, part 1) | Research | Sonnet 5.5, medium | done (PR open, 2026-12-20): cards for Sowiesoso (131), BCD, Geogaddi, On Land, Narkopop, Musik von Harmonia and Inter-Dimensional Music; left for item 133's session: *Inner Song*, *Stack Music*, Monoton *Blau* (pile 10), then pile 11. 6 albums took 2 h 14 min on the GPU |
 | 133 | Cards, pile 11 (batch one, part 2) | Research | Sonnet 5.5, medium | done in part (hub PRs 92 and 93, 2026-12-21): cards for *Inner Song*, *Stack Music*, Monoton *Blau*, *Neu! 2*, *Ghosts V*, Pauline Anna Strom, Pendant and *[lust]* (8 albums). Pile C did *Private Parts* and *Cupid's Head*; *Orbus Terrarum* and *Yililok* done by pile D (hub PR 95), so pile 11 is complete. A reboot on 2026-12-20 killed the first chain (about 23 hours lost); the second chain ran 1 h of starts |
 | 134 | Cards, pile 12 (batch two) | Research | Sonnet 5.5, medium | in part (2026-12-21, pile sessions C and D): cards for *Private Parts*, *Cupid's Head* (hub PR 94), *Orbus Terrarum* and *Yililok* (hub PR 95). Session b2-a (2026-12-21, hub PRs 96 to 99): cards for *Incunabula*, *Biokinetics*, *Galaxy Garden*, *R Plus Seven*, *Expert Knob Twiddlers*, *amber*, *Blank Banshee 0* and *Engravings* (8 albums; 2 h 20 min of machine time on the GPU; the albums took 6 to 51 min each, peak RAM 2.2 to 4.4 GB; `twins.py` found no twin across albums). Session b2-b (2026-12-21, hub PRs 100 and 101): cards for *Fashion Week*, *Frequencies*, *From Here We Go Sublime* and *Thousand Knives* (4 albums, 81 min of machine time on the GPU, no failures). **Batch two is done: all 12 albums have cards.** `twins.py` found no real twin (two leads, a chunk-length coincidence and *Engravings* ~ *Lust*, not checked by ear). Pile D: *Orbus Terrarum* took 89 min and *Yililok* 72 min on the GPU, so only 2 albums fit in 2 h 20 min. Of the 14 albums handed to pile D, 2 have cards |
-| 135 | Ears synthesis: the 19 carded albums of piles 10 and 11 | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis"). Three sketches (openFifths, swellBass, chordPulse) wait for Mikey's ears |
-| 135b | Ears synthesis: batch two's 12 albums, smaller | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis", "Batch two"). One new sketch, highPedal, waits for Mikey's ears |
+| 135 | Ears synthesis: the 19 carded albums of piles 10 and 11 | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis"). Mikey's answers: openFifths yes, swellBass yes, chordPulse no |
+| 135b | Ears synthesis: batch two's 12 albums, smaller | Research | Opus 5.5, high | done (2026-12-21): the ranking and the measurements are on the wiki ("The third synthesis", "Batch two"). Mikey's answer on the sketch highPedal: no |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (a new request, about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 

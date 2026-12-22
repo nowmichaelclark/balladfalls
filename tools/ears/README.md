@@ -2,7 +2,7 @@
 
 Measuring records and Ballad Falls renders the same way. Built by the ears
 sessions; since 2026-11-26 Research sessions run them
-(`.claude/skills/research/SKILL.md`). What they found, and each measure's limits,
+(`.claude/skills/research/ears.md`). What they found, and each measure's limits,
 are on the wiki's "Ballad Falls/What the ears found" and its subpages. Python needs
 `pip install --break-system-packages librosa soundfile` and ffmpeg; the
 renderer needs Playwright's Chromium. Run everything from a working folder
@@ -46,7 +46,7 @@ audio.
 | `longform.py` | **Ears 10:** how a long piece moves, from the mix in 10 s windows: level and brightness swells (smoothed over 60 s; count, spacing, depth, autocorrelation period), sections at the minute scale (a novelty curve, boundaries 60 s apart or more), returns (a window as close to one at least 120 s earlier as neighboring windows are to each other), travel from the opening, how often the strongest pitch class changes, width and change rate (spectral flux) over time, and a one-line-a-minute timeline: `python3 -P longform.py AUDIO OUT.json`. `--selftest` (about 2 minutes) reads a 120 s level swell as 120 s, a 240 s filter swing as 240 s, and an A-B-A form's boundaries exactly (180 and 360 s); not calibrated beyond that |
 | `twins.py` | **Ears 6b:** probable twin tracks across albums (length within 3 s, loudness within 0.6 LU, tone alike) from the picker rows in a workdir and, with `--csv tools/ears/data.csv --artist Aphex`, from earlier piles: `python3 -I twins.py WORKDIR [--csv FILE] [--artist TEXT]` |
 | `synth.py` | **Item 135:** one row for each deep-pass track over many albums, for a synthesis: tempo, chords, echoes, pumping, width and the rest from the card tools' JSON. It leaves out the numbers that `check_stems.py` calls void: `python3 -P synth.py OUT.json WORKDIR...` |
-| `leads.py` | **Item 135:** checks a lead on the stems before a sketch is built on a card's number: `open` (chords with no third at all), `rise` (bass notes that swell), `pulse` (a chord layer that pulses in time), `echo` (drum echoes that are only the beat), and `held` (**item 135b:** one high note held while the chords change). `rise`, `pulse` and `held` read a render's WAV too. `--middle 150` and `--part K/N` make a first look take about a minute. On the 19 moose albums, 47 tracks have chords labelled open for 30% of the time or more, and only 16 of them have no third for 25% or more. About 12 minutes a run for 90 tracks |
+| `leads.py` | **Item 135:** checks a lead on the stems before a sketch is built on a card's number: `open` (chords with no third at all), `rise` (bass notes that swell), `pulse` (a chord layer that pulses in time), `echo` (drum echoes that are only the beat), and `held` (**item 135b:** one high note held while the chords change). `held` does not say if the note is held or struck again. `rise`, `pulse` and `held` read a render's WAV too. `--middle 150` and `--part K/N` make a first look take about a minute. On the 19 moose albums, 47 tracks have chords labelled open for 30% of the time or more, and only 16 of them have no third for 25% or more. About 12 minutes a run for 90 tracks |
 | `cardlib.py`, `calsig.py` | Shared helpers; the test-signal makers |
 | `calibrate.py`, `cal_*.py` | Calibration: test signals with known answers through every card tool; `python3 -I calibrate.py [--out FILE]` (about 80 s). Rows with tolerance `"limit"` are reported, not graded |
 

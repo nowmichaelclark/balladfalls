@@ -3,7 +3,7 @@ name: research
 description: Use when Mikey starts a Research session. Writes what is known as articles in the Workshop Wiki, researches before a queue item, and measures records that Mikey loves against Ballad Falls with tools/ears/. With lab, tests one idea with a prototype and a measurement. With scout, looks for new techniques, math and tools that could beat what the app does now. Changes no app code.
 argument-hint: "[a question, scout [area], or lab [idea]]"
 disable-model-invocation: true
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 ---
 
@@ -26,6 +26,11 @@ If Mikey starts the session with `lab` (`/research lab`, with or without an
 idea), follow `.claude/skills/research/lab.md` instead of the steps below.
 A row or item whose name starts with "Lab:" or "Scout:" uses that mode.
 
+## Ears mode
+
+To measure a record, or to card a pile of albums, follow
+`.claude/skills/research/ears.md` instead of the steps below.
+
 ## Steps
 
 1. Write the question that the item or Bird's-eye asks, in one sentence.
@@ -39,21 +44,6 @@ A row or item whose name starts with "Lab:" or "Scout:" uses that mode.
    you read, leave it out.
 5. Follow the wiki's `finish` skill (`~/dev/hub/.claude/skills/finish/SKILL.md`).
 6. Link the article from the item, or from `docs/inbox.md`.
-
-## Measuring a record
-
-The ears' work is a Research session (Mikey, 2026-11-26). The question is
-then "how does this record differ from Ballad Falls?"
-
-1. Read the wiki pages "Ballad Falls/What the ears found" and "Measuring a
-   record". They give the method, the limits of each measure and the traps.
-2. Run the tools in `tools/ears/` on the record and on Ballad Falls
-   renders, the same way. `tools/ears/README.md` says how. Use
-   `python3 -P` on downloaded audio.
-3. Give each difference a yardstick that a Build session can test.
-4. Write the findings in the wiki. Put the raw numbers in
-   `tools/ears/data.csv` if they are new rows.
-5. Never build a sound in the app. Sketch it offline. Bird's-eye queues it.
 
 ## Find what is new
 
@@ -101,4 +91,5 @@ item with checks. Background articles in the wiki use settled sources only
 
 ## End
 
-Follow "End" in `/cycle`. Name the new articles in the PR body.
+Follow "End" in `/cycle`. Name the new articles in the PR body. Each PR
+body has a "Model check" line, in every mode and for a status-only PR too.

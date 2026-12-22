@@ -2154,10 +2154,11 @@ async function codeRows(browser) {
   await paste('DL1-0C088-1GE08-60511-HBCQY-R4DR4-V7RDR');
   let t = await toast();
   row('codes: a version 1 code pasted: it is from an older Ballad Falls and can\'t be opened', t === 'Code too old', t);
+  // Version 4's head: the newest is 3 (item 136), so this needs a newer build.
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   let h = 0;
-  for (const c of 'GRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
-  await paste(`GRiSNBA${A[h & 63]}${A[h >> 6]}`);
+  for (const c of 'IRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
+  await paste(`IRiSNBA${A[h & 63]}${A[h >> 6]}`);
   t = await toast();
   row('codes: a newer build\'s code pasted: it needs a newer Ballad Falls', t === 'Needs update', t);
 
@@ -2424,11 +2425,12 @@ async function linkRows(browser) {
   await tab.close();
 
   // The plain lines: a code from a newer build, and one from an older.
+  // Version 4's head, as above.
   tab = await fresh(`${ORIGIN}/`);
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   let h = 0;
-  for (const c of 'GRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
-  const newer = `GRiSNBA${A[h & 63]}${A[h >> 6]}`;
+  for (const c of 'IRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
+  const newer = `IRiSNBA${A[h & 63]}${A[h >> 6]}`;
   const newerTab = await fresh(`${ORIGIN}/#c=${newer}`);
   st = await state(newerTab);
   row('links: a link from a newer build says it needs a newer Ballad Falls', st.toast === 'Needs update', st.toast);

@@ -5,7 +5,7 @@
 
 use super::asked;
 use super::choices::lean_of;
-use super::data::{self, MAX_BARS, PEDAL};
+use super::data::{self, MAX_BARS, PEDAL, SWELLBASS};
 use super::js;
 use super::list::{Empty, List, Word};
 use super::plan::{Cx, Notes, Slot, slot_at, SLOTS_MAX};
@@ -48,6 +48,41 @@ pub type Bass = List<BassEvent, BASS_MAX>;
 pub struct BassOut {
     pub style: Word,
     pub voice: Word,
+}
+
+/// Whether bass voice `voice` can swell (swellBass, queue item 137): the
+/// `fifths` and `rhodesbass` voices keep a rise of their own.
+#[must_use]
+pub fn swells(voice: &str) -> bool {
+    voice != "fifths" && voice != "rhodesbass"
+}
+
+/// How long a bass note held `seconds` rises, in seconds, in a loop that
+/// plays swellBass (`[setting swellbass]`); 0 for one that keeps its strike:
+/// a chug, a short note, a voice that can't swell. The sequencer plays by
+/// it, and the joins and the level's estimate read the notes by it.
+#[must_use]
+pub fn bass_rise(voice: &str, seconds: f64, chug: bool) -> f64 {
+    if chug || !swells(voice) || !(seconds >= SWELLBASS.from) {
+        return 0.0;
+    }
+    js::min(SWELLBASS.rise, SWELLBASS.share * seconds)
+}
+
+/// The line of `[longform loudness]` that a bass note is heard by: its
+/// voice's own, or as the voice swells where the note rises (`bass_rise`).
+#[must_use]
+pub fn bass_line(voice: &'static str, seconds: f64, chug: bool) -> &'static str {
+    if bass_rise(voice, seconds, chug) > 0.0 {
+        match voice {
+            "round" => "roundswell",
+            "pluckbass" => "pluckbassswell",
+            "moogbass" => "moogbassswell",
+            _ => "subswell",
+        }
+    } else {
+        voice
+    }
 }
 
 /// The kits a profile with none of its own draws from.

@@ -863,6 +863,9 @@ impl Render {
             // openFifths: any loop that plays a chord, but not over
             // colorTone's colors (drawn first), which bring a third back.
             "openFifths" => plays_chords && self.choice("colorTone") != Some("on"),
+            // swellBass: any loop with a bass line, but in a voice that
+            // keeps a rise of its own.
+            "swellBass" => self.bass.iter().any(|e| e.vel != 0.0 && layers::swells(e.voice.get())),
             "wash" | "arc" => true,
             // tripletKit: any loop with a kit, but in 6/8,
             // whose beat's thirds are the eighths it already plays.

@@ -22,10 +22,12 @@ use super::synth::Synth;
 /// The voices a probe can ask for in each layer, in `Layer`'s order: the
 /// drums by hit, the bass's, the chords' and the melody's as the request
 /// names them (`request::VOICE_ORDER`) with the sung ones, the texture's as
-/// the synth names its kinds.
+/// the synth names its kinds. A bass voice with `swell` after it is the voice
+/// in a loop that plays swellBass (its line in `[longform loudness]`,
+/// `layers::bass_line`).
 pub const VOICES: [&[&str]; 5] = [
     &["kick", "softkick", "snare", "clap", "rim", "hat", "ohat", "shaker", "frame", "tap", "jingle", "ojingle"],
-    &["sub", "round", "pluckbass", "moogbass", "fifths", "rhodesbass"],
+    &["sub", "round", "pluckbass", "moogbass", "fifths", "rhodesbass", "subswell", "roundswell", "pluckbassswell", "moogbassswell"],
     &[
         "keys", "pad", "harp", "accordion", "piano", "rhodes", "moogpad", "softpad", "analogpad", "prepared", "musicbox", "kalimba", "marimba",
         "vowel", "hum", "choir", "templebell", "tubular", "stab", "nylon",
@@ -95,7 +97,8 @@ impl Room {
         r.chords.clear();
         r.melody.clear();
         r.texture.clear();
-        let voice = note.voice.into();
+        let swells = matches!(note.layer, Layer::Bass) && note.voice.ends_with("swell");
+        let voice = (if swells { note.voice.trim_end_matches("swell") } else { note.voice }).into();
         let vowel = VOWELS[note.vowel % 4];
         match note.layer {
             // A roll takes no humanizing jitter, so the hit lands where it is put.
@@ -119,6 +122,7 @@ impl Room {
         }
         self.seq = Sequencer::new();
         self.seq.bpm = BPM;
+        self.seq.swell_bass = swells;
         self.seq.next_step_time = at;
         let lp = Loop { spec: &self.spec, base: &self.render, pass: None, settings: &Load::EMPTY, step: 0.0, second: None };
         self.seq.schedule_step(host, synth, &lp, 0.0);

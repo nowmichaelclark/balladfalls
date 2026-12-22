@@ -15,10 +15,10 @@ to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
 ## Phase
 
-Updated 2026-12-21. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+Updated 2026-12-22. **1.0 is out** (2026-11-25): balladfalls.com, the signed
 APK, the old address forwarding, and driftloom archived. `main` started fresh
 on 2026-11-26 at 108e4c5 (`docs/archived.txt`). The ears' third synthesis is
-done, and two of its sounds come into the core next.
+done, and two of its sounds are in the core (items 136 and 137).
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
@@ -26,9 +26,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Build, item 137** (swellBass). Item 136 (openFifths) has
-  merged. Item 137 takes the next code id. It re-baselines the balance lock
-  for both items.
+- **Next session: Bird's-eye.** Items 136 (openFifths) and 137 (swellBass)
+  have merged. It builds a listening album from their lines in
+  `docs/DONE.md`, sorts the inbox and writes the next items.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -49,44 +49,10 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 137 | swellBass: a bass that swells in, one more choice | Build | Opus 5.5, medium | ready |
-| 138 | The workflow's weight, and the worktrees | Hygiene | Sonnet 5.5, medium | ready, beside 137 |
+| 138 | The workflow's weight, and the worktrees | Hygiene | Sonnet 5.5, medium | ready |
 | 139 | Scout: cheaper voices and reverb for weak phones | Research | Sonnet 5.5, medium | ready, low priority |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 137. swellBass: a bass that swells in, one more choice
-
-Mikey said yes on 2026-12-21, with the same words as item 136
-(openFifths, merged). A long bass note rises slowly, like a bowed string,
-with no strike. Do it the way item 136 did. Its PR shows the choice, the
-code at version 3, the pins from 88 and the dummy at version 4.
-
-- **The choice.** `[choice swellBass]`, the shape of item 136, `alone =
-  0.15`. Any loop with a bass line may have it, except the `fifths` and
-  `rhodesbass` voices, which keep their own rise. The vibes (Mikey, "the
-  first guess"): toward dreamy, floating and restful; away from bouncy,
-  groovy and plucky. The code: `swellBass 17 3`, its options at 3 (version 3
-  is still open, so `newest` stays 3), pin 89, and the dummy's choice ids
-  one on.
-- **The sound.** Start from the sketch's `bass.SWELL` (the same patch): a
-  note of 0.5 s or more rises in a straight line over 0.36 s, or over 45%
-  of the note if that is shorter. Chugs and shorter notes keep the strike.
-  The harmonics and the sine under the bass rise with it.
-- **Find by rendering, not by guess:** the sketch's bass read 0.8 to
-  1.2 LU quieter. Match today's held level for the long notes, so the bass
-  decision of the sound batch (+3 dB with a kick) still holds. The sketch
-  also moved the chords' dip under the bass a little (-40 dB or less).
-  Measure it again.
-- **Checks:** item 136's, with the bass for the chords. A loop that does
-  not play it renders as before. Only loops that play it move, about 15% of
-  those that may have it (`node tools/choice-goldens.mjs swellBass`). The
-  tune is the same, note for note. The long bass notes hold today's level.
-  The balance lock passes (re-baseline it for 136 and 137 at `--n 10000`),
-  and so do the voices' loudness check and the long pieces' table. Also the
-  hole guard and the joins (`tools/longform.mjs`): a bass that starts
-  softer may change what a join hears. Bump `BUILD` and `CACHE`. Clips for
-  Mikey's ears, as in item 136.
 
 ## 138. The workflow's weight, and the worktrees
 

@@ -16,7 +16,8 @@
 //! The note's `parts` are the voice (`SUB` and the rest) with the flags
 //! `GLIDE` and `CHUG`; its first two extra values, the pluck's click's
 //! rate and offset draws; its third, the loop's bass lift in dB
-//! (`LIFT_SLOT`), which the core stamps from `Core::bass_lift`.
+//! (`LIFT_SLOT`), which the core stamps from `Core::bass_lift`; its fourth,
+//! how long the note rises (`SWELL_SLOT`, swellBass).
 
 // Web Audio's parameters are 32-bit floats, set from the host's 64-bit
 // numbers: a voice narrows every value it hands one.
@@ -66,6 +67,31 @@ pub const CHUG: u32 = 16;
 /// from the setting the host sent for the loop; a note without one (the kit's
 /// probe, a golden list) reads it as 0 dB, today's level.
 pub const LIFT_SLOT: usize = 2;
+
+/// The note's extra value that holds how long it rises, in seconds
+/// (swellBass, queue item 137): a straight rise in place of the strike, for
+/// the main oscillator, the sine under it and the harmonics together. No
+/// number, or 0, is the strike. The host decides which notes rise. `fifths`
+/// has a rise of its own and does not read it.
+pub const SWELL_SLOT: usize = 3;
+/// Where a plucked note that rises is held, as a share of its peak: today's
+/// is gone by then, and only its harmonics hold.
+const PLUCK_HOLD: f64 = 0.35;
+
+/// An envelope's level `t` seconds into a note, on its way from `peak` to
+/// `held` since `from` with the time constant `tau`: where a rise that ends
+/// at `t` meets the struck note's envelope, so that from there on the two
+/// are one.
+pub(super) fn settling(peak: f64, held: f64, from: f64, tau: f64, t: f64) -> f64 {
+    held + (peak - held) * math::exp(-(t - from).max(0.0) / tau)
+}
+
+/// The kit's probes of a note that rises: over 0.18 s of their 0.4.
+const RISES: [f64; crate::EXTRA] = {
+    let mut x = NO_EXTRA;
+    x[SWELL_SLOT] = 0.18;
+    x
+};
 
 /// The trims, each voice's measured level (`TRIM` in `bass()`).
 fn trim(kind: u32) -> f64 {
@@ -215,6 +241,7 @@ impl Bass {
         draws: (f64, f64),
         noise: usize,
         lift_db: f64,
+        swell: f64,
         rate: f64,
     ) {
         let kind = parts & KIND;
@@ -228,7 +255,7 @@ impl Bass {
         let let_go = |release: f64| if chug { release * 0.45 } else { release };
 
         self.main = kind != FIFTHS;
-        self.click = kind == PLUCKBASS;
+        self.click = kind == PLUCKBASS && swell <= 0.0;
         self.sine_count = 0;
         let mut ends = 0;
         let mut starts = u64::MAX;
@@ -302,7 +329,17 @@ impl Bass {
             let g = &mut self.gain;
             g.reset_at(UNITY, rate);
             g.set_value_at_time(0.0001, time);
-            if kind == PLUCKBASS {
+            if swell > 0.0 {
+                // A straight rise to where the struck note is by then, and
+                // on as it does. The pluck is held, as a bowed one is.
+                if let Some(level) = sustain {
+                    g.linear_ramp_to_value_at_time(settling(peak, level, 0.05, 0.25, swell) as f32, time + swell, time);
+                    g.set_target_at_time(level as f32, time + swell, 0.25);
+                } else {
+                    g.linear_ramp_to_value_at_time((peak * PLUCK_HOLD) as f32, time + swell, time);
+                }
+                g.set_target_at_time(0.0001, time + dur, release);
+            } else if kind == PLUCKBASS {
                 g.exponential_ramp_to_value_at_time(peak as f32, time + 0.006, time);
                 g.set_target_at_time(0.0001, time + dur.min(0.3), release);
             } else {
@@ -326,7 +363,11 @@ impl Bass {
                 let g = &mut s.gain;
                 g.reset_at(UNITY, rate);
                 g.set_value_at_time(0.0001, time);
-                g.exponential_ramp_to_value_at_time((vel * 0.13) as f32, time + 0.015, time);
+                if swell > 0.0 {
+                    g.linear_ramp_to_value_at_time((vel * 0.13) as f32, time + swell, time);
+                } else {
+                    g.exponential_ramp_to_value_at_time((vel * 0.13) as f32, time + 0.015, time);
+                }
                 g.set_target_at_time(0.0001, time + dur, let_go(0.08));
                 s.osc.schedule(time, stop, rate);
                 self.sine_count = 1;
@@ -366,7 +407,7 @@ impl Bass {
         }
         // The harmonics, softly, under every voice.
         self.harmonics.set(
-            &harmonics::Settings { midi, time, dur, vel, release: let_go(0.09), stop },
+            &harmonics::Settings { midi, time, dur, vel, release: let_go(0.09), stop, swell },
             rate,
         );
         starts = starts.min(self.harmonics.span().0);
@@ -394,14 +435,20 @@ impl Block for Bass {
         Probe { name: "fifths", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, FIFTHS, NO_EXTRA) },
         Probe { name: "pluck", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, PLUCKBASS, NO_EXTRA) },
         Probe { name: "moog", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, MOOGBASS, NO_EXTRA) },
+        Probe { name: "sub-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, SUB, RISES) },
+        Probe { name: "round-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, ROUND, RISES) },
+        Probe { name: "pluck-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, PLUCKBASS, RISES) },
+        Probe { name: "moog-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, MOOGBASS, RISES) },
     ];
 
     fn start(&mut self, note: &Note, cx: &Context) {
-        let [a, b, lift, ..] = note.extra;
+        let [a, b, lift, swell, ..] = note.extra;
         let (noise, rate) = (cx.noise.len(), cx.rate);
         // No lift stamped (the kit's probe) is today's level.
         let lift = if lift.is_finite() { lift } else { 0.0 };
-        self.play(note.parts, note.midi, note.time, note.dur, note.vel, (a, b), noise, lift, rate);
+        // Nor a rise: the strike.
+        let swell = if swell > 0.0 && note.parts & KIND != FIFTHS { swell } else { 0.0 };
+        self.play(note.parts, note.midi, note.time, note.dur, note.vel, (a, b), noise, lift, swell, rate);
     }
 
     fn span(&self) -> (u64, u64) {

@@ -163,6 +163,15 @@ pub struct Pedal {
     pub high: f64,
 }
 
+/// swellBass's settings (`[setting swellbass]`), in seconds: the shortest
+/// note that rises, the longest rise, and the most of a note it takes.
+#[derive(Clone, Copy, Debug)]
+pub struct SwellBass {
+    pub from: f64,
+    pub rise: f64,
+    pub share: f64,
+}
+
 /// The arc's swing periods in seconds, by the pace a loop's vibes pick
 /// (`period.*`; `arcPace`).
 #[derive(Clone, Copy, Debug)]
@@ -565,7 +574,7 @@ pub struct VoiceCosts {
 mod tables {
     use super::{
         Arc, ArcPeriods, BassLift, Character, Choice, ColorTone, Degree, Dotted, Echo, Energy, FloorDrop, Gait, Joins, Kick, LateFloor, Mood, NumPool, PadSweep, Pedal,
-        Ids, Longform, LowBellDraw, Member, Numbers, Progression, Progressions, SubDuck, SweepRanges, Tuning, TwangDraw, Vibe, VoiceCosts, Wow, f,
+        Ids, Longform, LowBellDraw, Member, Numbers, Progression, Progressions, SubDuck, SweepRanges, SwellBass, Tuning, TwangDraw, Vibe, VoiceCosts, Wow, f,
     };
     include!(concat!(env!("OUT_DIR"), "/gen_data.rs"));
 }

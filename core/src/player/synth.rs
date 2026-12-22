@@ -826,9 +826,11 @@ impl Synth {
         self.budget.hold(time, drum_hold(inst), cost);
     }
 
-    /// `bass(midi, time, dur, vel, glide, voice, chug)`.
+    /// `bass(midi, time, dur, vel, glide, voice, chug)`, rising over `rise`
+    /// seconds in a loop that plays swellBass (`layers::bass_rise`; 0 the
+    /// strike).
     #[allow(clippy::too_many_arguments)] // the bass note's own fields
-    pub fn bass<H: Host>(&mut self, host: &mut H, key: Key, midi: f64, time: f64, dur: f64, vel: f64, glide: bool, voice: &str, chug: bool) {
+    pub fn bass<H: Host>(&mut self, host: &mut H, key: Key, midi: f64, time: f64, dur: f64, vel: f64, glide: bool, voice: &str, chug: bool, rise: f64) {
         let cost = cost_or(voice, 8.0);
         if !self.budget.ask(host, time, false, cost) {
             return;
@@ -841,7 +843,11 @@ impl Synth {
             self.fm(host, key, midi, time, dur, vel * 0.8, &fm);
         } else {
             let parts = bass_kind(voice) | if glide { bass::GLIDE } else { 0 } | if chug { bass::CHUG } else { 0 };
-            self.note(host, key, BASS, BASS_CHANNEL, time, midi, dur, vel, parts, NONE);
+            let mut x = NONE;
+            if rise > 0.0 {
+                x[bass::SWELL_SLOT] = rise;
+            }
+            self.note(host, key, BASS, BASS_CHANNEL, time, midi, dur, vel, parts, x);
         }
         self.budget.hold(time, hold, cost);
     }

@@ -15,6 +15,7 @@
 #![allow(clippy::cast_precision_loss)]
 
 use super::data::LOUDNESS;
+use super::layers::bass_line;
 use super::load::Load;
 use crate::blocks::limiter::ESTIMATE;
 use super::js;
@@ -73,8 +74,11 @@ pub fn powers(spec: &Spec, base: &Render) -> [f64; 5] {
     for e in base.drums.iter().filter(|e| e.vel > 0.0) {
         sums[Layer::Drums as usize] += e.vel * e.vel * life(&table(Layer::Drums, e.inst.get()), 0.0, LIFE);
     }
+    // (A loop that plays swellBass reads its long notes as they rise.)
+    let swells = base.choice("swellBass") == Some("on");
     for e in base.bass.iter().filter(|e| e.vel > 0.0) {
-        sums[Layer::Bass as usize] += e.vel * e.vel * held(&table(Layer::Bass, e.voice.get()), e.dur);
+        let name = if swells { bass_line(e.voice.get(), e.dur * step, e.chug) } else { e.voice.get() };
+        sums[Layer::Bass as usize] += e.vel * e.vel * held(&table(Layer::Bass, name), e.dur);
     }
     for e in base.chords.iter().filter(|e| e.vel > 0.0) {
         let n = e.notes.len() as f64;

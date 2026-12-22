@@ -606,7 +606,7 @@ impl Reader<'_> {
 /// The choices and every setting they draw from:
 /// the draw's counts and leans, each choice's options and vibes, and the
 /// settings of the arc, the tuned kick, subDuck, lateFloor, the floor drop's
-/// shapes, the pedal, padSweep, padWow, the echo time, the tuning, the
+/// shapes, the pedal, swellBass, padSweep, padWow, the echo time, the tuning, the
 /// progression's kind, lowBell, twang and the bass's level, each block's keys exactly the
 /// ones `js/choices.js` reads.
 #[allow(clippy::too_many_lines)] // every setting, key by key, in the file's order
@@ -735,6 +735,15 @@ fn choices(out: &mut String, blocks: &[Block]) {
         pedal.need_range("share"),
         pedal.need_num("low"),
         pedal.need_num("high")
+    );
+    let swell = find("setting", "swellbass");
+    swell.only(&["from", "rise", "share"]);
+    let _ = writeln!(
+        out,
+        "/// swellBass's settings (`[setting swellbass]`).\npub static SWELLBASS: SwellBass = SwellBass {{ from: {}, rise: {}, share: {} }};",
+        swell.need_num("from"),
+        swell.need_num("rise"),
+        swell.need_num("share")
     );
     let pad = find("setting", "padsweep");
     let kinds = ["wide", "fast"];

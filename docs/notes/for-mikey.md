@@ -252,6 +252,15 @@ Each is a few minutes. Say a step's number if something is wrong.
   2.5 and 1.8 LU louder than before (#45 is 1.4 LU quieter). The item's limit
   was 1.2 LU, and the other 50 of 53 loops are within it.
 
+- **swellBass** (item 137): a long bass note rises slowly, with no strike, in
+  about 15% of the loops with a bass line. Corpus loops that draw it:
+  doan-kaith `GJgm7vBoJ` (#10), from 0:02, and feith-var `Gwav2oD07` (#112),
+  from the start. Clips with and without: `node tools/clips.mjs
+  tools/ears/sketches/ears19/jobs/swellBass-core.json "$HOME/Music/Ballad
+  Falls clips/item 137 swellBass" --opus`. Listen most to the plucked bass
+  (suir-dai `GZwXYxDUv`, #63): the sketch's clips had none. Say if it is too
+  soft, or if a plucked bass should keep its strike.
+
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

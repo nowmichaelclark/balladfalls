@@ -1,0 +1,112 @@
+[
+ {
+  "name": "swellBass-haven56-without",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "today"
+  }
+ },
+ {
+  "name": "swellBass-haven56-with",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "on"
+  }
+ },
+ {
+  "name": "swellBass-thaw10-without",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "today"
+  }
+ },
+ {
+  "name": "swellBass-thaw10-with",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "on"
+  }
+ },
+ {
+  "name": "swellBass-dust97-without",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "today"
+  }
+ },
+ {
+  "name": "swellBass-dust97-with",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "on"
+  }
+ },
+ {
+  "name": "swellBass-halcyon112-without",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "today"
+  }
+ },
+ {
+  "name": "swellBass-halcyon112-with",
+  "corpus": [
+   20261009,
+   112
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "on"
+  }
+ },
+ {
+  "name": "swellBass-pluck63-without",
+  "corpus": [
+   20261009,
+   63
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "today"
+  }
+ },
+ {
+  "name": "swellBass-pluck63-with",
+  "corpus": [
+   20261009,
+   63
+  ],
+  "seconds": 45,
+  "force": {
+   "swellBass": "on"
+  }
+ }
+]

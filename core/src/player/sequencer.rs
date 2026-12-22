@@ -16,7 +16,7 @@ use crate::generator::data;
 use crate::generator::js;
 use crate::generator::list::Biased;
 use crate::generator::heard::{self, tune};
-use crate::generator::layers::{BassEvent, DrumEvent};
+use crate::generator::layers::{self, BassEvent, DrumEvent};
 use crate::generator::melody::MelodyEvent;
 use crate::generator::piece::Piece;
 use crate::generator::load::{Load, Stab};
@@ -454,6 +454,8 @@ pub struct Sequencer {
     /// The loop's: glass on, a choir's ensemble, and the tuned kick's kind
     /// this pass plays.
     glass: bool,
+    /// The loop's long bass notes rise (swellBass, queue item 137).
+    pub(super) swell_bass: bool,
     choir: bool,
     kick_kind: Option<&'static str>,
     /// Whether the listener set the tone while the loop plays (the Sound
@@ -528,6 +530,7 @@ impl Sequencer {
             twang_zero: 0.0,
             organ_fall: Biased::DEFAULT,
             glass: false,
+            swell_bass: false,
             choir: false,
             kick_kind: None,
             tone_held: false,
@@ -593,6 +596,7 @@ impl Sequencer {
         self.twang_next = 0;
         self.twang_zero = at;
         self.glass = on("glass");
+        self.swell_bass = on("swellBass");
         self.choir = lp.spec.choir().is_some();
         self.bpm = lp.spec.bpm;
         // A new loop has no plan on its levels or its tone.
@@ -656,6 +660,7 @@ impl Sequencer {
         self.color_change = colors != self.had_color;
         self.had_color = colors;
         self.glass = on("glass");
+        self.swell_bass = on("swellBass");
         self.choir = lp.spec.choir().is_some();
         synth.set_tone(host, lp.spec.tone, now);
         synth.set_level(host, s.level.get(), now);
@@ -1145,7 +1150,9 @@ impl Sequencer {
                 if drone {
                     synth.budget.keep();
                 }
-                synth.bass(host, key, midi, t, e.dur * sd, vel, e.glide, lp.voice(Layer::Bass, e.voice.get()), e.chug);
+                let voice = lp.voice(Layer::Bass, e.voice.get());
+                let rise = if self.swell_bass { layers::bass_rise(voice, e.dur * sd, e.chug) } else { 0.0 };
+                synth.bass(host, key, midi, t, e.dur * sd, vel, e.glide, voice, e.chug, rise);
                 sound(&mut self.sounded, Layer::Bass, vel, synth.budget.end());
             }
         }

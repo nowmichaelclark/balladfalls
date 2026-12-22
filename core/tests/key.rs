@@ -107,8 +107,12 @@ fn pinned() {
         let key = r.pick_index(12);
         let scale = r.pick_index(SCALES.len());
         // (Today's progression: a planed one leaves the mode on purpose, its
-        // notes in each chord's own scale.)
-        let request = Request::new().with_keys(1 << key).expect("a key").with_scales(1 << scale).expect("a mode").with_pin(today(), 0.0).expect("a pin");
+        // notes in each chord's own scale. Today's chords too: openFifths
+        // adds no note outside the mode, the same 7 as without it, but its
+        // chords sound fewer notes, which moves the share; tests/open.rs
+        // holds its notes in their chord's scale.)
+        let open = request::Pins::number("openFifths").expect("a pin");
+        let request = Request::new().with_keys(1 << key).expect("a key").with_scales(1 << scale).expect("a mode").with_pin(today(), 0.0).expect("a pin").with_pin(open, 0.0).expect("a pin");
         let p = new_spec(seed, &request).character().lead;
         if loops >= 200 && led[p] >= 12 {
             continue;

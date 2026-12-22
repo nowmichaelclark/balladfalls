@@ -183,11 +183,12 @@ function coreNotes(tracks, layer) {
 }
 
 // The page's record without the share-code version it keeps (the core's
-// spec has no such field: the version is the request's). This build has one
-// version, so the record's is 2 (test/versions.test.mjs plays a later one).
+// spec has no such field: the version is the request's). A fresh record's is
+// this build's newest (test/versions.test.mjs plays a later one).
+const NEWEST = newSpec(1).version;
 function drawn(spec) {
   const { version, ...rest } = spec;
-  return version === 2 ? rest : spec;
+  return version === NEWEST ? rest : spec;
 }
 
 // The page's record and notes, and what the player describes, against the

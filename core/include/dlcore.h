@@ -110,7 +110,8 @@ uint32_t dl_player_newest(void);
    arc.period, arc.from, arc.floor, kick.note, kick.short, kick.long,
    subDuck.depth, subDuck.recover, lateFloor.order, lateFloor.seconds,
    lateFloor.gap, padSweep.lo, padSweep.oct, padSweep.period, padSweep.q,
-   echo.beats), then the space recipe's from 48 (core/src/space.rs). A word
+   echo.beats), then the space recipe's from 48 (core/src/space.rs), then
+   the choices past the first 16 from 88 (openFifths is 88). A word
    (a choice's option, an arc's shape, lateFloor's order) is its place in
    its list. Each is held to what the loop could draw ("a setting outside
    its range"). */

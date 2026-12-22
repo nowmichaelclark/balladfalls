@@ -3,19 +3,25 @@
 //! 2026-11-17). Built with the `dummy` feature only (`cargo test --features
 //! dummy --test dummy`, in the gate's core part): `build.rs` lays
 //! `tests/dummy/*.txt` over `data/` (its README says what): a member of
-//! each kind that joins at version 3, a setting drawn per loop and counted
-//! against a loop's changes among them, a member of each kind taken out,
-//! and fields that took more once. Every generation golden, written as a
-//! version 2 code and read back, still makes its hashes bit for bit; a
-//! version 3 loop draws each addition; a version 2 code that names one is
-//! refused, and one that names what was taken out reads, and plays its
-//! stand-in or goes without.
+//! each kind that joins at the dummy's version (`LATER`, one past the real
+//! data's newest), a setting drawn per loop and counted against a loop's
+//! changes among them, a member of each kind taken out, and fields that
+//! took more once. Every generation golden, written as a code of the real
+//! newest (`NOW`) and read back, still makes its hashes bit for bit; a
+//! `LATER` loop draws each addition; a code before it that names one is
+//! refused, and a version 2 one that names what was taken out reads, and
+//! plays its stand-in or goes without.
 #![cfg(feature = "dummy")]
 
 use dlcore::code::{self, ALPHABET, Loop, NEEDS_NEWER, NOT_A_CODE};
 use dlcore::generator::request::Request;
 use dlcore::generator::rng::Rng;
 use dlcore::generator::{Generator, Layer, Part, canon, choices, data};
+
+/// The dummy's version, where its additions join (`tests/dummy/codes.txt`).
+const LATER: u32 = data::CODE_NEWEST;
+/// The real data's newest (`data/codes.txt`), whose loops the goldens hold.
+const NOW: u32 = LATER - 1;
 
 fn roomy(f: impl FnOnce() + Send + 'static) {
     std::thread::Builder::new().stack_size(64 << 20).spawn(f).expect("a thread").join().expect("the test");
@@ -42,15 +48,15 @@ fn coded(l: &Loop) -> Loop {
 }
 
 #[test]
-fn the_additions_are_at_version_3() {
-    assert_eq!(data::CODE_NEWEST, 3);
+fn the_additions_are_one_version_past_the_real_newest() {
+    assert_eq!(data::CODE_NEWEST, 4);
     assert_eq!(data::CODE_RELEASED, 2);
     assert!(data::vibe_index("dummyvibe").is_some());
     assert!(data::character_index("dummyland").is_some());
 }
 
 #[test]
-fn every_golden_as_a_version_2_code_is_as_it_was() {
+fn every_golden_as_a_code_of_the_real_newest_is_as_it_was() {
     roomy(|| {
         let goldens = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/golden/generation.hashes")).expect("the goldens");
         let mut g = Box::new(Generator::new());
@@ -58,9 +64,9 @@ fn every_golden_as_a_version_2_code_is_as_it_was() {
         for line in goldens.lines().filter(|l| !l.is_empty() && !l.starts_with('#')) {
             let fields: Vec<&str> = line.split(' ').collect();
             let seed: u32 = fields[1].parse().expect("a seed");
-            let request = Request::parse(fields[2]).and_then(|r| r.with_version(2)).expect("a request");
+            let request = Request::parse(fields[2]).and_then(|r| r.with_version(NOW)).expect("a request");
             let back = coded(&Loop { request, ..Loop::of(seed) });
-            assert_eq!(back.request.version(), 2);
+            assert_eq!(back.request.version(), NOW);
             g.load_with(back.seed, &back.request);
             for part in Part::ALL {
                 let want = part.in_line(line).expect("the part's hash");
@@ -74,7 +80,7 @@ fn every_golden_as_a_version_2_code_is_as_it_was() {
 }
 
 #[test]
-fn a_version_3_loop_draws_each_addition() {
+fn a_later_loop_draws_each_addition() {
     roomy(|| {
         // Where each is seen: a part of what a loop generates, and its text.
         let draws: [(&str, Part, &str); 12] = [
@@ -95,50 +101,53 @@ fn a_version_3_loop_draws_each_addition() {
         let mut seen = [0; 12];
         let (mut setting, mut gave_way) = (0, 0);
         for seed in 0..300u32 {
-            for version in [3, 2] {
+            for version in [LATER, NOW, 2] {
                 let l = coded(&Loop { request: Request::parse("bars=512").and_then(|r| r.with_version(version)).expect("a request"), ..Loop::of(seed) });
                 g.load_with(l.seed, &l.request);
-                if version == 2 {
+                if version != LATER {
                     for part in Part::ALL {
                         let text = text(&mut g, part);
-                        assert!(!text.contains("dummy"), "{seed} {part:?}: a version 2 loop drew an addition: {text}");
+                        assert!(!text.contains("dummy"), "{seed} {part:?}: a version {version} loop drew an addition: {text}");
                     }
                     // Nor in its piece: no related key is a later mode.
                     let mut map = Text(String::new());
                     g.form().expect("a long piece").write(&mut canon::Writer::new(&mut map));
-                    assert!(!map.0.contains("dummy"), "{seed}: a version 2 piece went to a later mode: {}", map.0);
-                    assert!(!choices::dummy_of(seed, l.request.pins(), 2), "{seed}: a setting drawn below its version");
+                    assert!(!map.0.contains("dummy"), "{seed}: a version {version} piece went to a later mode: {}", map.0);
+                    assert!(!choices::dummy_of(seed, l.request.pins(), version), "{seed}: a setting drawn below its version");
                     continue;
                 }
                 for (n, &(_, part, find)) in seen.iter_mut().zip(draws.iter()) {
                     *n += usize::from(text(&mut g, part).contains(find));
                 }
-                if choices::dummy_of(seed, l.request.pins(), 3) {
+                if choices::dummy_of(seed, l.request.pins(), LATER) {
                     setting += 1;
                     // Counted against its changes: held to today's it frees
                     // one for the list, where the list has one to give.
                     let changes = |g: &Generator| g.render().choices.iter().filter(|w| !w.get().is_empty() && w.get() != "today").count();
                     let with = changes(&g);
-                    let off = Request::parse("bars=512,version=3,dummy.kind=today").expect("a pin");
+                    let off = Request::parse(&format!("bars=512,version={LATER},dummy.kind=today")).expect("a pin");
                     g.load_with(seed, &off);
                     gave_way += usize::from(changes(&g) > with);
                 }
             }
         }
         for ((what, _, _), n) in draws.iter().zip(seen) {
-            assert!(n > 0, "no version 3 loop drew the dummy {what}");
+            assert!(n > 0, "no version {LATER} loop drew the dummy {what}");
         }
-        assert!(setting > 0, "no version 3 loop drew the dummy setting");
+        assert!(setting > 0, "no version {LATER} loop drew the dummy setting");
         assert!(gave_way > 0, "the dummy setting was counted against no loop's changes");
-        // The vibe: asked at version 3, it round-trips; a version 2 code
-        // can't name it, and a request at version 2 that asks it is refused.
+        // The vibe: asked at the dummy's version, it round-trips; a code
+        // before it can't name it, and a request before it that asks it is
+        // refused.
         let i = data::vibe_index("dummyvibe").expect("the vibe");
         let l = coded(&Loop { request: Request::new().with(i), ..Loop::of(5) });
         assert_eq!(l.request.vibe(i), Some(None));
-        assert_eq!(l.request.version(), 3);
+        assert_eq!(l.request.version(), LATER);
         let mut out = [0u8; 64];
-        let at_2 = Loop { request: Request::new().with(i).with_version(2).expect("a version"), ..Loop::of(5) };
-        assert_eq!(code::write_loop(&at_2, &mut out).err(), Some(code::NOT_AT_VERSION));
+        for version in [NOW, 2] {
+            let before = Loop { request: Request::new().with(i).with_version(version).expect("a version"), ..Loop::of(5) };
+            assert_eq!(code::write_loop(&before, &mut out).err(), Some(code::NOT_AT_VERSION), "{version}");
+        }
     });
 }
 
@@ -177,7 +186,7 @@ fn id(list: data::Ids, name: &str) -> String {
 }
 
 #[test]
-fn a_version_2_code_naming_an_addition_is_refused() {
+fn a_code_before_the_dummys_naming_an_addition_is_refused() {
     let one = uv(1);
     let voice = |layer: u64, name: &str| format!("{}{}{one}{}", uv(11), uv(layer), id(data::CODE_VOICES[usize::try_from(layer).expect("a layer")], name));
     for fields in [
@@ -194,7 +203,9 @@ fn a_version_2_code_naming_an_addition_is_refused() {
         format!("{}{}{}", uv(16), id(data::CODE_SETTINGS, "lowBell.kind"), id(data::words_of("lowBell.kind").expect("words"), "dummybell")),
         format!("{}{}{}", uv(16), id(data::CODE_SETTINGS, "dummy.kind"), uv(1)),
     ] {
-        assert_eq!(code::read_loop(sealed(2, &fields).as_bytes()).err(), Some(NOT_A_CODE), "{fields}");
+        for version in [2, NOW] {
+            assert_eq!(code::read_loop(sealed(u64::from(version), &fields).as_bytes()).err(), Some(NOT_A_CODE), "{version} {fields}");
+        }
     }
 }
 
@@ -282,8 +293,8 @@ fn a_version_2_code_naming_what_was_taken_out_plays_something_close() {
             assert_eq!(g.lost(), 0, "{what}");
             // It reads the same in a code of the version now open, and in an
             // album: a track's, and the picks of one from one seed.
-            let open = code::read_loop(sealed(3, &fields).as_bytes()).unwrap_or_else(|e| panic!("{what} at 3: {e}"));
-            assert_eq!(open.request.version(), 3);
+            let open = code::read_loop(sealed(u64::from(LATER), &fields).as_bytes()).unwrap_or_else(|e| panic!("{what} at {LATER}: {e}"));
+            assert_eq!(open.request.version(), LATER);
             let mut album = [0u8; 256];
             let n = code::write_album([(code.as_bytes(), code::Pace::On)].into_iter(), &code::Name::NONE, &mut album).expect("an album");
             assert_eq!(code::read_album(&album[..n]).map(|a| a.count), Ok(1), "{what}");
@@ -309,10 +320,12 @@ fn an_id_with_no_row_is_a_newer_builds() {
     ] {
         // At the version still open, which newer builds share; a released
         // version's ids are all here.
-        assert_eq!(code::read_loop(sealed(3, &fields).as_bytes()).err(), Some(NEEDS_NEWER), "{fields}");
+        for version in [NOW, LATER] {
+            assert_eq!(code::read_loop(sealed(u64::from(version), &fields).as_bytes()).err(), Some(NEEDS_NEWER), "{version} {fields}");
+        }
         assert_eq!(code::read_loop(sealed(2, &fields).as_bytes()).err(), Some(NOT_A_CODE), "{fields}");
     }
-    assert_eq!(code::read_loop(sealed(4, "").as_bytes()).err(), Some(NEEDS_NEWER));
+    assert_eq!(code::read_loop(sealed(u64::from(LATER) + 1, "").as_bytes()).err(), Some(NEEDS_NEWER));
 }
 
 #[test]
@@ -361,7 +374,7 @@ fn codes_of_anything_never_panic() {
         }
         let (mut read, mut made) = (0, 0);
         for fields in &bodies {
-            for version in [2, 3] {
+            for version in [2, u64::from(LATER)] {
                 let code = sealed(version, fields);
                 let _ = code::read_album(code.as_bytes());
                 let Ok(l) = code::read_loop(code.as_bytes()) else { continue };

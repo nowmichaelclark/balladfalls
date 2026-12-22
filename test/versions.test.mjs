@@ -4,7 +4,7 @@
 // and share again as the same code.
 //
 // The later build is the dummy build (core/tests/dummy/: members that join at
-// version 3, heavily weighted). This test plays the 1.0 codes
+// version 4, one past this build's newest, heavily weighted). This test plays the 1.0 codes
 // (core/golden/frozen-codes.txt) on this build, then on the dummy build in a
 // child process, through the page's own modules:
 //
@@ -15,8 +15,9 @@
 //   - what the worklet and the export ask of the core (`ask` in
 //     js/worklet.js and js/export-render.js, from `askOf`) makes the same
 //     loop on both builds;
-//   - a loop made fresh on the dummy build is a version 3 one, and so is its
-//     code.
+//   - a loop made fresh on this build is a version 3 one (openFifths joined
+//     at 3, queue item 136), and one on the dummy build a version 4 one, and
+//     so is its code.
 //
 // Needs `tools/build-core.sh --dummy` (core/target/dldummy.wasm).
 
@@ -121,7 +122,7 @@ if (CHILD) {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const count = (test) => here.filter((h, i) => !test(h, later.played[i])).map((h) => h.code);
 
-  console.log(`\n${codes.length} codes of 1.0, on this build and on the dummy build (version 3)`);
+  console.log(`\n${codes.length} codes of 1.0, on this build and on the dummy build (version 4)`);
   // A code that a tool made may share again in another form (the page
   // writes the shortest request: js/share.js `recipe`). What matters is that
   // both builds write the same code.
@@ -140,8 +141,8 @@ if (CHILD) {
   // its own version.
   const moved = later.played.filter((l) => l.newest !== l.export).length;
   check('the dummy build moves some of these codes at its newest version', moved > 0, `${moved} moved`);
-  check('a fresh loop on this build is a version 2 one', fresh().version === 2);
-  check('a fresh loop on the dummy build is a version 3 one, and so is its code', later.fresh.version === 3 && /(^|,)version=3(,|$)/.test(later.fresh.request), JSON.stringify(later.fresh));
+  check('a fresh loop on this build is a version 3 one', fresh().version === 3);
+  check('a fresh loop on the dummy build is a version 4 one, and so is its code', later.fresh.version === 4 && /(^|,)version=4(,|$)/.test(later.fresh.request), JSON.stringify(later.fresh));
 
   console.log(failures ? `\n${failures} failed` : '\nall passed');
   process.exit(failures ? 1 : 0);

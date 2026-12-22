@@ -1,4 +1,4 @@
-# What joins dust's pools at version 3, heavily weighted so a newer loop
+# What joins dust's pools at version 4, heavily weighted so a newer loop
 # meets each: a mode, a bass style, and a voice in each layer but the kit's.
 [character dust]
 scales = dummymode 40
@@ -12,7 +12,7 @@ textures = dummyair 40
 [character tide]
 kits = dummykit 40
 
-# A profile that joins at version 3, heavily weighted.
+# A profile that joins at version 4, heavily weighted.
 [character dummyland]
 label = Dummyland
 weight = 60

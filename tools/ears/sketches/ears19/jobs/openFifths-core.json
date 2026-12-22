@@ -1,0 +1,90 @@
+[
+ {
+  "name": "openFifths-haven56-without",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "today"
+  }
+ },
+ {
+  "name": "openFifths-haven56-with",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "on"
+  }
+ },
+ {
+  "name": "openFifths-thaw10-without",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "today"
+  }
+ },
+ {
+  "name": "openFifths-thaw10-with",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "on"
+  }
+ },
+ {
+  "name": "openFifths-clockwork27-without",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "today"
+  }
+ },
+ {
+  "name": "openFifths-clockwork27-with",
+  "corpus": [
+   20261009,
+   27
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "on"
+  }
+ },
+ {
+  "name": "openFifths-halcyon48-without",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "today"
+  }
+ },
+ {
+  "name": "openFifths-halcyon48-with",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "force": {
+   "openFifths": "on"
+  }
+ }
+]

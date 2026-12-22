@@ -2,6 +2,8 @@
 # core/tests/codes.rs (natively) and test/codes.test.mjs (the tools' wasm)
 # write each and read it back. From 1.0 on a line here never changes: a
 # change that moves one is a change to the format, which codes can't have.
+# A line is a version 2 code unless its request names a version (`version=3`
+# since queue item 136): a fresh loop's version moves on as members join.
 #
 #   loop SEED REQUEST MUTES SALT NAME CODE    (REQUEST "-" for nothing)
 #   album NAME CODE,CODE,... CODE             (NAME "-" for none; a track's
@@ -30,6 +32,8 @@ loop 77 theme=1234 0 0 - ENBAAAAOSTAAAAEv
 loop 77 organ=on,tunedKick=long,arc.shape=dip,space.room=0.8,tuning.cents=-12.5 0 0 - ENBAAAAPCBPFCQABQS5HBQZQBKr
 loop 77 edit.seed.drums=99,edit.roll.bass=7,edit.warmth=0.6,edit.space=0.25,edit.bpm=88.5 5 123456 - ENBAAAARAjBAAAARDHAAAAASAMBSByBDTq3BBUCABVAJeAAAmV
 loop 77 version=2,cozy 0 0 - ENBAAAABN3P
+loop 20261009 version=3 0 0 - GRiSNBAsl
+loop 77 version=3,openFifths=on 0 0 - GNBAAAAPQBid
 loop 77 - 0 0 Rainy%20Sunday ENBAAAAeMUmFpbnkgU3VuZGF53c
 loop 77 - 0 0 ฝนตกที่กรุงเทพ ENBAAAAeqB4Lid4LiZ4LiV4LiB4LiX4Li14LmI4LiB4Lij4Li44LiH4LmA4LiX4LieQR
 loop 77 glacial,cozy,bars=64 0 0 เพลงรักริมทะเล%20🌊 ENBAAAABNBbF_BevB4LmA4Lie4Lil4LiH4Lij4Lix4LiB4Lij4Li04Lih4LiX4Liw4LmA4LilIPCfjIoA7

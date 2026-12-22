@@ -1,16 +1,16 @@
 # The corpus's first 80 loops (corpus seed 1) played from their seeds by the core's
 # player (tools/seeds.sh --update): 45 s at 44.1 kHz, full, mono, wander 1. One line
 # a loop, as dlrender --corpus 1:80 prints it. The same on every target.
-0 seed=2693262067 name=reisk-waith quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=bda9c29d hash=70eaa9ef546af9ad
+0 seed=2693262067 name=reisk-waith quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=9785051c hash=20f07e6c1f0f81e2
 1 seed=11749833 name=yui-deng quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=f9328522 hash=990a83a0cef4281f
 2 seed=2265367787 name=toask-ha quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=8311dfcc hash=73de3ccb0a8860c3
-3 seed=4213581821 name=theith-yaing quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=fccc6387 hash=67a619b318a9d5f0
+3 seed=4213581821 name=theith-yaing quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=8dfb3b3f hash=265f00ec398a7245
 4 seed=4159151403 name=hai-waim quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c18d404c hash=07d0a3d67aea10ed
 5 seed=1207330352 name=kor-thu quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=430e291b hash=7ecf271375a35ae2
-6 seed=2632122864 name=reisk-foa quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=bc86868c hash=3e46a324d5c65ac7
+6 seed=2632122864 name=reisk-foa quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=40f9d38c hash=4f8704f9047f137b
 7 seed=3095568220 name=dith-shuisk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=6badbb71 hash=1b47e3b5d9d0d937
 8 seed=1828783984 name=neir-luin quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=63759b94 hash=495f1b541f9be03b
-9 seed=4272732017 name=noan-nou quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=9b9d83ba hash=e2cef2eaa891ea58
+9 seed=4272732017 name=noan-nou quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=d7d45d55 hash=aa674f14112b3300
 10 seed=1955374602 name=mul-voa quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=388323d7 hash=b8a290cb86d09eca
 11 seed=2099329838 name=shil-doask quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=ddbbacfb hash=768d00a57c01410c
 12 seed=596715197 name=broa-naisk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=acc75807 hash=0c4645303eb31277
@@ -37,15 +37,15 @@
 33 seed=1950499338 name=taing-doan quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=debc12bc hash=6cfbd02370766cb3
 34 seed=3308902181 name=brum-nosk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c6e426b4 hash=8f55e03b024a1e5e
 35 seed=4271491011 name=koth-loar quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=bdaa45f8 hash=1d837e4ff59936d4
-36 seed=1027928796 name=shaisk-sha quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=7ccfb578 hash=0e8e87f3518db03c
+36 seed=1027928796 name=shaisk-sha quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=2964bbb6 hash=1953f2d734e3261a
 37 seed=3251295801 name=vei-koan quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=97a9fafe hash=333f17eeef5f20ea
-38 seed=658293683 name=vin-ten quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=26a3ba9c hash=2122c71b54e04ef8
+38 seed=658293683 name=vin-ten quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c5cbbc99 hash=4e6d35f7a69388c3
 39 seed=1388698732 name=leisk-tom quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=e9f5d31d hash=957f07a4efb947e2
 40 seed=1774667495 name=fu-glur quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=f8f5c59e hash=6591150d7b820fd3
 41 seed=1070360220 name=sei-vu quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=b08847a7 hash=eb6c0de397ffd963
 42 seed=653214154 name=fe-brom quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=3bc88aa2 hash=0499e468341b57ea
 43 seed=3118596494 name=si-sui quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=eda639f2 hash=a187663a2e31c046
-44 seed=2475367674 name=deim-yo quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=cc3b600c hash=fb36435918b73c19
+44 seed=2475367674 name=deim-yo quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=365a19b9 hash=84d11d37a7aec604
 45 seed=546366535 name=nong-lu quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=deee3922 hash=c7a3963588d239d3
 46 seed=1136695837 name=theith-glith quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=6d0f9a1f hash=085e841647f225ca
 47 seed=209265687 name=sheing-shoa quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=dc4733c6 hash=f6cc4c1a4a1f621d
@@ -57,18 +57,18 @@
 53 seed=1727856300 name=wou-sou quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=1bfad171 hash=bf3c53a3113b3785
 54 seed=1298681497 name=der-sui quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=9615c15f hash=1d7233afa06b22dd
 55 seed=2908616039 name=rain-deng quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=e96f3134 hash=36f7413e655c0a0b
-56 seed=4091520877 name=brosk-hem quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=66a99ba4 hash=bf0c1214edbe2fc1
+56 seed=4091520877 name=brosk-hem quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=1862bf23 hash=59e81e73bdf09273
 57 seed=3965677218 name=heir-dan quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=e102a160 hash=cf6312ce46fd7c9c
-58 seed=2975311856 name=futh-doan quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=f54a7bfd hash=dc86bedafb650143
+58 seed=2975311856 name=futh-doan quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=1974329e hash=3effde1b3e3f4696
 59 seed=3946575761 name=breir-their quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=cc8ece46 hash=eb94f4555426c915
-60 seed=3583814619 name=nim-suth quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=5905d959 hash=278afc6056c86087
+60 seed=3583814619 name=nim-suth quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=d8fe8b7d hash=8c219470d06632fe
 61 seed=4010804905 name=ni-va quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=1b2fe543 hash=e3b4f581c59a058d
 62 seed=493086551 name=ril-lein quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=3b6e6d1a hash=b56eaa492231c3ed
 63 seed=169427896 name=fui-theith quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=f6fc7f34 hash=2b0e15d6cf2e661e
 64 seed=3730978585 name=ku-fui quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=8f56cd09 hash=d76a06422428133b
 65 seed=1264764461 name=routh-your quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=d786b9b0 hash=7612c0d31cd811d3
 66 seed=3784839131 name=non-wir quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=8bb775d7 hash=3b140fcf1763755a
-67 seed=2190685139 name=gle-ko quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c0c957c0 hash=9b166017a23e8ac8
+67 seed=2190685139 name=gle-ko quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=ea705bdc hash=4684de6daf71c62b
 68 seed=4019635200 name=hith-teil quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=d47a71f9 hash=3189577e9fe209e7
 69 seed=3025355066 name=fom-rask quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=a88e7f4d hash=596f0fc5dc4b3c5d
 70 seed=714069137 name=task-glei quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=b8ada45c hash=ee13342655da2b5f

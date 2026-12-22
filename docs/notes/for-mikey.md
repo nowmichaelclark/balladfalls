@@ -238,6 +238,17 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **openFifths** (item 136): open chords (root, fifth, octave, a 9), no
+  third, in about 15% of the loops that play chords. Two corpus loops (seed
+  20261009) that draw it, paste the code: sith-fai `GLNV-qBDh` (#1), from the
+  start, and sith-si `GE5xPQDEg` (#12), from 0:07. Clips with and without, the
+  sketch's four loops: `node tools/clips.mjs
+  tools/ears/sketches/ears19/jobs/openFifths-core.json "$HOME/Music/Ballad
+  Falls clips/item 136 openFifths" --opus`. I made two calls. A loop that
+  plays colorTone never opens, because its 13th or 11th brings a third back.
+  The core opens a chord after its octave move, so no note sounds twice (the
+  sketch could play the root twice). Say if either sounds wrong.
+
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

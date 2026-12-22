@@ -707,8 +707,8 @@ fn pins(w: &mut Out, p: &Pins, version: u32) -> Result<(), &'static str> {
     for number in 0..request::PINS_MAX {
         let Some(x) = p.at(number) else { continue };
         let place = crate::generator::js::index(x);
-        if number < request::CHOICE_PINS {
-            let c = CHOICES.get(number).ok_or(NOT_AT_VERSION)?;
+        if let Some(i) = Pins::choice_of(number) {
+            let c = CHOICES.get(i).ok_or(NOT_AT_VERSION)?;
             let option = c.options.get(place).ok_or(NOT_AT_VERSION)?.0;
             choices[nc] = (id_of(data::CODE_CHOICES, c.id, version)?, id_of(data::options_of(c.id), option, version)?);
             nc += 1;
@@ -914,17 +914,15 @@ fn read_choice(r: &mut In, req: &mut Request, key: u64, version: u32) -> Result<
     let choice = member(data::CODE_CHOICES, id32(key), version)?;
     let option = member(data::options_of(choice.name), r.id()?, version)?;
     let Some(number) = placed(choice, |name| CHOICES.iter().position(|c| c.id == name))? else { return Ok(()) };
-    if number >= request::CHOICE_PINS {
-        return Err(NEEDS_NEWER);
-    }
-    if !choice.own && req.pins().at(number).is_some() {
+    let Some(pin) = Pins::choice_number(number) else { return Err(NEEDS_NEWER) };
+    if !choice.own && req.pins().at(pin).is_some() {
         return Ok(());
     }
     let found = option.plays.and_then(|name| CHOICES[number].options.iter().position(|o| o.0 == name));
     if found.is_none() && choice.own && option.own {
         return Err(NEEDS_NEWER);
     }
-    *req = met(req.with_pin(number, crate::generator::js::num(found.unwrap_or(0))))?;
+    *req = met(req.with_pin(pin, crate::generator::js::num(found.unwrap_or(0))))?;
     Ok(())
 }
 

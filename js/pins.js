@@ -73,16 +73,22 @@ const span = (...ranges) => [Math.min(...ranges.map((r) => r[0])), Math.max(...r
 const sweep = (key) => span(PADSWEEP[key], PADSWEEP.wide[key], PADSWEEP.fast[key]);
 
 // Every pin, in its frozen order (append only). A share code writes them by
-// name, and the core's hosts by number. The choices come first, in CHOICES'
-// order, then the settings, then the space recipe's. Each pin is { name,
+// name, and the core's hosts by number. The list is in the numbers' order:
+// the first choices, in CHOICES' order, then the settings, then the space
+// recipe's, then the later choices. Each pin is { name,
 // number, words } (the words it takes, by number), { name, number, range,
 // whole } or { name, number, values }. The numbers come in blocks, so that
 // a choice or a setting added later moves none of the numbers already
 // given: the choices from 0 (room for CHOICE_PINS), the settings from
-// SETTING_PINS, and the space's from SPACE_PINS.
+// SETTING_PINS, the space's from SPACE_PINS, and the choices past the first
+// CHOICE_PINS from MORE_CHOICE_PINS (room for MORE_CHOICES; openFifths,
+// queue item 136, was the first).
 export const CHOICE_PINS = 16;
 export const SETTING_PINS = 16;
 export const SPACE_PINS = 48;
+export const MORE_CHOICE_PINS = 88;
+export const MORE_CHOICES = 8;
+const choiceNumber = (i) => (i < CHOICE_PINS ? i : MORE_CHOICE_PINS + i - CHOICE_PINS);
 const SETTINGS = [
   { name: 'arc.shape', words: ids(ARC.shapes) },
   { name: 'arc.period', range: [Math.min(...periods.map((p) => p[0])), Math.max(...periods.map((p) => p[1]))] },
@@ -122,12 +128,12 @@ const SETTINGS = [
   // (data/codes.txt).
   { name: 'twang.kind', words: ['today', ...ids(TWANG.kinds)], gone: { slow: 'soft', bright: 'soft' } },
 ];
-if (CHOICES.length > CHOICE_PINS || SETTING_PINS + SETTINGS.length > SPACE_PINS) throw new Error('js/pins.js: a block of pins is full');
+if (CHOICES.length > CHOICE_PINS + MORE_CHOICES || SETTING_PINS + SETTINGS.length > SPACE_PINS || SPACE_PINS + SPACE_SETTINGS.length > MORE_CHOICE_PINS) throw new Error('js/pins.js: a block of pins is full');
 export const PINS = [
-  ...CHOICES.map((c, i) => ({ name: c.id, number: i, words: ids(c.options) })),
+  ...CHOICES.map((c, i) => ({ name: c.id, number: choiceNumber(i), words: ids(c.options) })),
   ...SETTINGS.map((p, i) => ({ ...p, number: SETTING_PINS + i })),
   ...SPACE_SETTINGS.map(([name, lo, hi], i) => ({ name: `space.${name}`, number: SPACE_PINS + i, range: [lo, hi] })),
-];
+].sort((a, b) => a.number - b.number); // the table's order is the numbers', as the core writes them
 
 const BY_NAME = new Map(PINS.map((p, i) => [p.name, i]));
 

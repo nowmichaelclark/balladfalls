@@ -125,6 +125,11 @@ fn every_member_has_an_id_and_a_version() {
     let mut settings = Vec::new();
     let mut worded = Vec::new();
     for number in request::CHOICE_PINS..request::PINS_MAX {
+        // The choices past the first 16 (`request::MORE_CHOICE_PINS`) are
+        // the choices' rows, above.
+        if Pins::choice_of(number).is_some() {
+            continue;
+        }
         let Some((prefix, name)) = Pins::name(number) else { continue };
         let full: &'static str = Box::leak(format!("{prefix}{name}").into_boxed_str());
         settings.push(full);
@@ -835,7 +840,8 @@ fn twelve_tracks_of_two_minutes_cost_a_few_characters() {
 fn an_album_has_one_code_for_its_paces() {
     let tracks: Vec<String> = (0..3).map(|s| write(&Loop::of(s * 7))).collect();
     let bodies: Vec<String> = tracks.iter().map(|t| t[1..t.len() - 2].to_string()).collect();
-    let head = |n: usize| format!("{}{}{}", uv(5), uv(0), uv(n as u64));
+    // An album's version is its newest track's: a fresh loop's, the newest.
+    let head = |n: usize| format!("{}{}{}", uv(u64::from(data::CODE_NEWEST) * 2 + 1), uv(0), uv(n as u64));
     let track = |b: &str, extra: &str| format!("{}{b}{extra}", uv((b.len() + extra.len()) as u64));
     let pace = |p: u64| format!("{}{}", uv(22), uv(p));
     // What the writer writes reads: two minutes fading out shared (480), a
@@ -1135,7 +1141,12 @@ fn the_formats_fixtures_are_its_bytes() {
     // core/golden/share-codes.txt: the format held to its bytes, the same lines
     // test/codes.test.mjs holds the web build to. From 1.0 on none changes.
     let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/golden/share-codes.txt")).expect("the fixtures");
-    let req = |r: &str| if r == "-" { Request::new() } else { Request::parse(r).expect("a request") };
+    // A line is a version 2 code unless its request names a version: a
+    // fresh loop's version moves on as members join (`data/codes.txt`).
+    let req = |r: &str| {
+        let asked = if r == "-" { Request::new() } else { Request::parse(r).expect("a request") };
+        if r.split(',').any(|x| x.starts_with("version=")) { asked } else { asked.with_version(2).expect("version 2") }
+    };
     let title = |t: &str| if t == "-" { Name::NONE } else { name(&unescape(t)) };
     let mut out = vec![0u8; 8192];
     let mut lines = 0;

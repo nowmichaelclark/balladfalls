@@ -51,7 +51,6 @@ each item is below. The types are the skills in `.claude/skills/`
 |---|---|---|---|---|
 | 137 | swellBass: a bass that swells in, one more choice | Build | Opus 5.5, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
-| 139 | Scout: cheaper voices and reverb for weak phones | Research | Sonnet 5.5, medium | ready, low priority |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
@@ -92,14 +91,6 @@ code at version 3, the pins from 88 and the dummy at version 4.
 
 13 old worktrees sat on moose on 2026-12-21. A cloud session cannot reach
 them. On moose, do step 8 of `/hygiene`, and list the others for Mikey.
-
-## 139. Scout: cheaper voices and reverb for weak phones
-
-No scout has run since the mode was made (2026-11-29). Follow
-`.claude/skills/research/scout.md` on the hardest area that is left:
-the cost of the voices, the filters and the reverb on weak phones
-(promise 2). The inbox's SIMD line is one lead. Write the leads as
-"Lab:" lines in `docs/inbox.md`, each with its test.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

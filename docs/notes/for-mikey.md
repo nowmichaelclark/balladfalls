@@ -248,6 +248,9 @@ Each is a few minutes. Say a step's number if something is wrong.
   plays colorTone never opens, because its 13th or 11th brings a third back.
   The core opens a chord after its octave move, so no note sounds twice (the
   sketch could play the root twice). Say if either sounds wrong.
+  Listen also to corpus #5 and #20: their chords moved in register and are
+  2.5 and 1.8 LU louder than before (#45 is 1.4 LU quieter). The item's limit
+  was 1.2 LU, and the other 50 of 53 loops are within it.
 
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of

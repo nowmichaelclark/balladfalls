@@ -13,18 +13,38 @@
 # (.claude/skills/finish/merge-policy.md): core, docs, longform, fdroid
 # and android, and the export workflow's jobs except `long` (its rows), where
 # the PR runs them. It does not wait for export's `long` job or the nightly.
-# Needs gh.
+# Needs gh. A failed API call reads as "not started", so it waits on.
 set -u
 pr=${1:?usage: tools/wait-ci.sh <pr> [minutes]}
 limit=${2:-60}
 need='^(core|docs|longform|fdroid|android)$'
 end=$(( $(date +%s) + limit * 60 ))
 rows=
+# REST only: a cloud session refuses GraphQL, which `gh pr checks` uses.
+api() { gh api "repos/{owner}/{repo}/$1" "${@:2}"; }
+ok='IN("success", "neutral", "skipped")'
+state="if .status != \"completed\" then \"pending\" elif (.conclusion | $ok) then \"pass\" else \"fail\" end"
+# One line for each check of the PR's last commit: "bucket<TAB>workflow / name".
+list() {
+  local sha runs id name bucket
+  sha=$(api "pulls/$pr" --jq .head.sha) || return
+  # The newest run of each workflow and event.
+  runs=$(api "actions/runs?head_sha=$sha&per_page=100" --jq "
+    [.workflow_runs[] | select((.name | test(\"$need\")) or .name == \"export\")]
+    | group_by([.name, .event]) | map(max_by(.run_number))[]
+    | \"\(.id) \(.name) \($state)\"") || return
+  while read -r id name bucket; do
+    [[ -n $id ]] || continue
+    if [[ $name != export ]]; then
+      printf '%s\t%s / run %s\n' "$bucket" "$name" "$id"
+    else
+      api "actions/runs/$id/jobs?per_page=100" \
+        --jq ".jobs[] | select(.name != \"long\") | \"\($state)\texport / \(.name)\"" || return
+    fi
+  done <<<"$runs"
+}
 while :; do
-  # gh exits non-zero while checks are pending or red, so read stdout only.
-  rows=$(gh pr checks "$pr" --json workflow,name,bucket \
-    --jq ".[] | select((.workflow | test(\"$need\")) or (.workflow == \"export\" and .name != \"long\")) | \"\(.bucket)\t\(.workflow) / \(.name)\"" \
-    2>/dev/null) || true
+  rows=$(list 2>/dev/null) || true
   # core and docs run on every PR. Until both show, CI has not started.
   if grep -q $'\tcore / ' <<<"$rows" && grep -q $'\tdocs / ' <<<"$rows" \
     && ! grep -q '^pending' <<<"$rows"; then
@@ -38,7 +58,7 @@ while :; do
   sleep 30
 done
 printf '%s\n' "$rows" | sort
-if grep -qE '^(fail|cancel)' <<<"$rows"; then
+if grep -qE '^fail' <<<"$rows"; then
   echo "PR $pr: RED. Do not merge."
   exit 1
 fi

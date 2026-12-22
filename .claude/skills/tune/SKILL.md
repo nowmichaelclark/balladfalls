@@ -2,7 +2,7 @@
 name: tune
 description: Use when Mikey starts a Tune session after he has listened. Turns his listening notes into changes of data and defaults, measures before and after, and says which loops to hear again.
 disable-model-invocation: true
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 ---
 

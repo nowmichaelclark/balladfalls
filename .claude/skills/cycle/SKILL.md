@@ -35,13 +35,13 @@ fresh sessions, under Mikey's rules there, until Mikey stops it.
 
 | Type | Job | Model, effort | Queue "Type" |
 |---|---|---|---|
-| `/build` | Does one queue item: code, checks, PR, merge | Opus 5.5, medium | Build |
-| `/fix` | Finds, shows and fixes one known issue or a red nightly | Opus 5.5, medium | Fix |
-| `/tune` | Turns Mikey's listening notes into data and defaults | Sonnet 5.5, medium | Tune |
-| `/hygiene` | Docs, tests, CI, tools, weak spots | Sonnet 5.5, medium | Hygiene |
-| `/research` | Wiki articles, research for an item, records measured | Sonnet 5.5, medium | Research |
-| `/paint` | Brings a design into the app (`docs/PAINTER.md`) | Opus 5.5, medium | Paint |
-| `/birdseye` | Checks results, red-teams, builds albums, writes the queue | Opus 5.5, high | none |
+| `/build` | Does one queue item: code, checks, PR, merge | Opus 5.6, medium | Build |
+| `/fix` | Finds, shows and fixes one known issue or a red nightly | Opus 5.6, medium | Fix |
+| `/tune` | Turns Mikey's listening notes into data and defaults | Sonnet 5.6, medium | Tune |
+| `/hygiene` | Docs, tests, CI, tools, weak spots | Sonnet 5.6, medium | Hygiene |
+| `/research` | Wiki articles, research for an item, records measured | Sonnet 5.6, medium | Research |
+| `/paint` | Brings a design into the app (`docs/PAINTER.md`) | Opus 5.6, medium | Paint |
+| `/birdseye` | Checks results, red-teams, builds albums, writes the queue | Opus 5.6, high | none |
 
 The model and the effort are in the `model` and `effort` lines of each
 skill. They apply to the turn that the command starts. If you change this
@@ -100,7 +100,7 @@ queue's "Next session" which type is next.
   when it ends. If a loop must wait for a process, keep its PID (`$!`) and
   test it with `kill -0 "$pid"`. Never wait in a loop on `pgrep -f
   <pattern>`. The loop's own command line holds the pattern, so pgrep finds
-  the loop and the wait never ends. This cost item 124c almost two hours.
+  the loop and the wait never ends.
   Give every wait loop a time limit.
 - Do not change the permission settings. If many prompts slow the work,
   tell Mikey which commands repeat, and let him decide. Only `/hygiene`

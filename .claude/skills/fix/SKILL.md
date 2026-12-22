@@ -2,7 +2,7 @@
 name: fix
 description: Use when Mikey starts a Fix session. Finds one known issue or a red nightly, shows it, fixes the cause, and keeps it fixed. Can run at any time, with an issue name (/fix K1) or a bug in Mikey's words.
 disable-model-invocation: true
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 argument-hint: "[K1, or a bug in one line]"
 ---

@@ -50,7 +50,7 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 137 | swellBass: a bass that swells in, one more choice | Build | Opus 5.5, medium | ready |
-| 138 | The workflow's weight, and the worktrees | Hygiene | Sonnet 5.5, medium | ready, beside 137 |
+| 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 139 | Scout: cheaper voices and reverb for weak phones | Research | Sonnet 5.5, medium | ready, low priority |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -88,24 +88,10 @@ code at version 3, the pins from 88 and the dummy at version 4.
   softer may change what a join hears. Bump `BUILD` and `CACHE`. Clips for
   Mikey's ears, as in item 136.
 
-## 138. The workflow's weight, and the worktrees
+## 138. Remove the old worktrees on moose
 
-`python3 tools/workflow-cost.py` (2026-12-21) says that three numbers
-climbed two weeks in a row: the words read before work (4,057 to 5,111),
-the status lines (43 to 50 of 50) and the queue's words (1,189 to 2,243).
-Bird's-eye cut the queue on 2026-12-21. Find what else grew, and cut it.
-
-- The longest brief is `.claude/skills/research/SKILL.md`. Move the ears'
-  pile steps that only a pile session needs into a file of their own.
-- The ears' Research PRs (#90 to #101) have no "Model check" line. Make the
-  Research skill's end name it, as `/cycle` "End" asks.
-- 13 old worktrees sit on moose (`git worktree list`). Remove each one that is clean
-  and merged (`git worktree remove`, `git branch -d`, never force). List
-  the others for Mikey.
-- `data/choices.txt` (its head) points to `core/AGENTS.md`, "Rules for
-  sound items". The heading is "Rules for new sounds". Fix the pointer.
-- **Checks:** `workflow-cost.py` shows the numbers down, or says why one
-  stays; `node tools/check-docs.mjs` passes.
+13 old worktrees sat on moose on 2026-12-21. A cloud session cannot reach
+them. On moose, do step 8 of `/hygiene`, and list the others for Mikey.
 
 ## 139. Scout: cheaper voices and reverb for weak phones
 

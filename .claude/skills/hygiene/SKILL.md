@@ -2,7 +2,7 @@
 name: hygiene
 description: Use when Mikey starts a Hygiene session. Cleans after a wave. Keeps docs, tests, tools and the inbox true and small, turns weak spots into lines, and fixes what the checks report. Adds no features.
 disable-model-invocation: true
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 ---
 

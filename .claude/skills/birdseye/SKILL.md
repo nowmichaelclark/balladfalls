@@ -2,7 +2,7 @@
 name: birdseye
 description: Use when Mikey starts a Bird's-eye session, every week or after he listens. Looks at the whole project, checks the results of merged PRs, red-teams the queue, sorts the inbox, builds listening albums, asks the taste questions and writes the queue again.
 disable-model-invocation: true
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 

@@ -2,7 +2,7 @@
 name: build
 description: Use when Mikey starts a Build session. Does one queue item, with the code, the checks, one PR and the merge. With no argument it takes the first ready Build line of the queue. With an item (/build 75) it does that item.
 disable-model-invocation: true
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 argument-hint: "[item number, for example 75]"
 ---

@@ -2,7 +2,7 @@
 name: paint
 description: Use when Mikey starts a Painter session (design). Brings a design into the app, or restyles a screen that is built plain. Keeps the rules of docs/PAINTER.md, shows each change as screenshots, and ends with one PR. Changes no core and no data.
 disable-model-invocation: true
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 argument-hint: "[a design, a screen, or an item number]"
 ---

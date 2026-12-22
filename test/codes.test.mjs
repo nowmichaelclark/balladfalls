@@ -26,7 +26,12 @@ console.log('\ncore/golden/share-codes.txt, on the web build');
 const lines = fs.readFileSync(new URL('../core/golden/share-codes.txt', import.meta.url), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
 for (const line of lines) {
   const f = line.split(' ');
-  const req = (r) => (r === '-' ? '' : r);
+  // A line is a version 2 code unless its request names a version: a fresh
+  // loop's version moves on as members join (data/codes.txt).
+  const req = (r) => {
+    const asked = r === '-' ? '' : r;
+    return asked.split(',').some((x) => x.startsWith('version=')) ? asked : asked ? `version=2,${asked}` : 'version=2';
+  };
   // A name: "-" for none, `%20` a space, `%25` a percent sign.
   const named = (t) => (t === '-' ? '' : t.replace(/%20/g, ' ').replace(/%25/g, '%'));
   if (f[0] === 'loop') {
@@ -56,9 +61,9 @@ for (const line of lines) {
 
 console.log('\nRefusals');
 {
-  // A code from a newer build: version 3's head, sealed with its check.
+  // A code from a newer build: version 4's head (the newest is 3, item 136), sealed with its check.
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  const chars = 'GRiSNBA';
+  const chars = 'IRiSNBA';
   let h = 0;
   for (const c of chars) h = (h * 64 + A.indexOf(c) + 1) % 4093;
   const newer = chars + A[h & 63] + A[h >> 6];

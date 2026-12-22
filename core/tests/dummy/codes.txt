@@ -1,50 +1,50 @@
-# The dummy build's rows (queue item 105e): what joins at version 3, and a
+# The dummy build's rows (queue item 105e): what joins at version 4, and a
 # member of each kind taken out, as a version 2 code could name it: with a
 # stand-in and without. `released` stays 2.
 [code version]
-newest = 3
+newest = 4
 
 [code vibes]
-ids = dummyvibe 88 3, dummyfaded 89 2 gone mellow, dummylost 90 2 gone
+ids = dummyvibe 88 4, dummyfaded 89 2 gone mellow, dummylost 90 2 gone
 
 [code profiles]
-ids = dummyland 16 3, dummymoor 17 2 gone tide, dummyheath 18 2 gone
+ids = dummyland 16 4, dummymoor 17 2 gone tide, dummyheath 18 2 gone
 
 [code moods]
-ids = dummymood 8 3, dummyspleen 9 2 gone
+ids = dummymood 8 4, dummyspleen 9 2 gone
 
 [code scales]
-ids = dummymode 19 3, dummymajor 20 2 gone ionian, dummyodd 21 2 gone
+ids = dummymode 19 4, dummymajor 20 2 gone ionian, dummyodd 21 2 gone
 
 [code journeys]
 ids = dummyroam 2 2 gone wander, dummytour 3 2 gone
 
 [voices drums]
-ids = dummykit 4 3, dummybroom 5 2 gone brush
+ids = dummykit 4 4, dummybroom 5 2 gone brush
 
 [voices bass]
-ids = dummybass 6 3, dummytuba 7 2 gone round
+ids = dummybass 6 4, dummytuba 7 2 gone round
 
 [voices chords]
-ids = dummychords 20 3, dummyzither 21 2 gone harp
+ids = dummychords 20 4, dummyzither 21 2 gone harp
 
 [voices melody]
-ids = dummyvoice 28 3, dummyreed 29 2 gone flute, dummykazoo 30 2 gone
+ids = dummyvoice 28 4, dummyreed 29 2 gone flute, dummykazoo 30 2 gone
 
 [voices texture]
-ids = dummyair 7 3, dummygale 8 2 gone wind
+ids = dummyair 7 4, dummygale 8 2 gone wind
 
 [code bassStyles]
-ids = dummystyle 5 3, dummyplod 6 2 gone held
+ids = dummystyle 5 4, dummyplod 6 2 gone held
 
 [options glass]
-ids = dummy 2 3, dummyclink 3 2 gone, dummyshine 4 2 gone on
+ids = dummy 2 4, dummyclink 3 2 gone, dummyshine 4 2 gone on
 
 [code choices]
-ids = dummyAlone 16 3, dummyWas 17 2 gone organ, dummyGone 18 2 gone
+ids = dummyAlone 17 4, dummyWas 18 2 gone organ, dummyGone 19 2 gone
 
 [options dummyAlone]
-ids = today 0 3, on 1 3
+ids = today 0 4, on 1 4
 
 [options dummyWas]
 ids = today 0 2, on 1 2
@@ -53,15 +53,15 @@ ids = today 0 2, on 1 2
 ids = today 0 2, on 1 2
 
 [code settings]
-ids = dummy.kind 63 3, dummy.oldBell 64 2 gone lowBell.kind,
+ids = dummy.kind 63 4, dummy.oldBell 64 2 gone lowBell.kind,
     dummy.oldKind 65 2 gone, dummy.oldCents 66 2 gone tuning.cents,
     dummy.oldSize 67 2 gone
 
 [words lowBell.kind]
-ids = dummybell 3 3, dummyrung 4 2 gone swell, dummyhum 5 2 gone
+ids = dummybell 3 4, dummyrung 4 2 gone swell, dummyhum 5 2 gone
 
 [words dummy.kind]
-ids = today 0 3, on 1 3
+ids = today 0 4, on 1 4
 
 [words dummy.oldBell]
 ids = today 0 2, struck 1 2

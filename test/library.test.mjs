@@ -140,8 +140,8 @@ check('a version 1 album code: from an older build', codeKind('DLA1-0C7N0-T31ED'
 {
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   let h = 0;
-  for (const c of 'GRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
-  check('a newer build\'s code: says so', codeKind(`GRiSNBA${A[h & 63]}${A[h >> 6]}`) === 'newer');
+  for (const c of 'IRiSNBA') h = (h * 64 + A.indexOf(c) + 1) % 4093;
+  check('a newer build\'s code: says so', codeKind(`IRiSNBA${A[h & 63]}${A[h >> 6]}`) === 'newer');
 }
 for (const t of ['', 'hello', 'hellohello', 'ERiSNBA2l', 'https://example.com']) check(`no code: ${JSON.stringify(t)}`, codeKind(t) === null);
 

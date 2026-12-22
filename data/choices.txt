@@ -268,6 +268,27 @@ vibes = jazzy 2.5, intricate 2, mellow 1.5, velvety 1.5, dreamy 1.5,
     cosmic 1.5, bubbly 1.5, golden 1.5, minimal 0.4, still 0.5, reverent 0.5,
     earthy 0.5
 
+# openFifths (queue item 136; Ears 135's sketch, approved by Mikey
+# 2026-12-21): the chords that sound are open, the root, the fifth and the
+# octave, with a 9 for a fourth note, and no third, so the chord is neither
+# major nor minor (core/src/generator/open.rs). Only the chords layer opens:
+# the progression keeps its thirds, so the tune, the bass and the texture
+# keep every note. Every note stays in the chord's scale; with no perfect
+# fifth over the root it takes the fourth, and with neither the chord stays
+# as it is. For any loop that plays a chord, but not one that holds
+# colorTone's colors (drawn first): a 13th or an 11th over an open chord
+# brings back the color it takes out (for Mikey's ears). Drawn alone,
+# counted against the changes (above), on a stream of its own, for 15% of
+# the loops that may have it before the vibes lean it (Mikey, 2026-12-21).
+# The vibes are Mikey's "wider calm set", with batch 6's lean sizes.
+[choice openFifths]
+options = today 1, on 1
+ownStream = 1
+alone = 0.15
+vibes = peaceful 2, meditative 2, dreamy 2, spacious 2, misty 1.5,
+    glacial 1.5, still 1.5, serene 1.5, jazzy 0.3, joyful 0.5,
+    heartwarming 0.5
+
 # The arc's settings (queue items 63 and 63b; Mikey, 2026-10-21 and 22):
 # every variable of the arc, named, with the range a loop draws it from, in
 # this one place, so phase 2's requests can pin them (docs/CORE.md, promises

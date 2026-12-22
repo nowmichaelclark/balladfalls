@@ -1,4 +1,4 @@
-# A vibe that joins at version 3.
+# A vibe that joins at version 4.
 [order vibes]
 ids = dummyvibe
 

@@ -961,15 +961,24 @@ pub const BAD_SETTING: &str = "a bad setting";
 pub const SETTING_OUT: &str = "a setting outside its range";
 
 /// Room for the choices' pins: pin numbers 0 to 15 (`CHOICE_PINS` in
-/// `js/pins.js`), the choices in `data::CHOICES`' order.
+/// `js/pins.js`), the first 16 choices in `data::CHOICES`' order; the
+/// choices after them are pinned from `MORE_CHOICE_PINS`.
 pub const CHOICE_PINS: usize = 16;
 /// The settings' first number (`SETTING_PINS`).
 pub const SETTING_PINS: usize = 16;
 /// The space recipe's first number (`SPACE_PINS`), its settings in
 /// `space::SETTINGS`' order.
 pub const SPACE_PINS: usize = 48;
+/// The choices past the first 16 (openFifths, queue item 136, and those
+/// after it): their pins from this number on, after the space recipe's, so a
+/// choice added moves no number already given (`MORE_CHOICE_PINS` in
+/// `js/pins.js`). A space setting added later starts a block of its own.
+pub const MORE_CHOICE_PINS: usize = 88;
+/// Room for the choices past the first 16.
+pub const MORE_CHOICES: usize = 8;
+const _: () = assert!(SPACE_PINS + space::n::COUNT <= MORE_CHOICE_PINS, "the space recipe's pins run into the choices' second block");
 /// How many pin numbers there are room for.
-pub const PINS_MAX: usize = SPACE_PINS + space::n::COUNT;
+pub const PINS_MAX: usize = MORE_CHOICE_PINS + MORE_CHOICES;
 const _: () = assert!(PINS_MAX <= 128, "the pins' bits are a u128");
 
 /// The settings' pins, by number from `SETTING_PINS` (`js/pins.js`, the
@@ -1036,12 +1045,36 @@ impl Pins {
     /// Nothing pinned.
     pub const NONE: Pins = Pins { values: [0.0; PINS_MAX], pinned: 0 };
 
+    /// The pin number of choice `index` (`data::CHOICES`): its place for the
+    /// first 16, then from `MORE_CHOICE_PINS`; `None` past the room.
+    #[must_use]
+    pub fn choice_number(index: usize) -> Option<usize> {
+        if index < CHOICE_PINS {
+            Some(index)
+        } else {
+            (index - CHOICE_PINS < MORE_CHOICES).then_some(MORE_CHOICE_PINS + index - CHOICE_PINS)
+        }
+    }
+
+    /// The choice (its place in `data::CHOICES`) that pin `number` pins, or
+    /// `None` for a setting's number.
+    #[must_use]
+    pub fn choice_of(number: usize) -> Option<usize> {
+        if number < CHOICE_PINS {
+            Some(number)
+        } else if (MORE_CHOICE_PINS..PINS_MAX).contains(&number) {
+            Some(number - MORE_CHOICE_PINS + CHOICE_PINS)
+        } else {
+            None
+        }
+    }
+
     /// Pin `number`'s name ("organ", "arc.period"), or `None`; a space
     /// setting's is its name in `space::SETTINGS`, "space." before it.
     #[must_use]
     pub fn name(number: usize) -> Option<(&'static str, &'static str)> {
-        if number < CHOICE_PINS {
-            CHOICES.get(number).map(|c| ("", c.id))
+        if let Some(i) = Self::choice_of(number) {
+            CHOICES.get(i).map(|c| ("", c.id))
         } else if number < SPACE_PINS {
             SETTINGS.get(number - SETTING_PINS).map(|&n| ("", n))
         } else {
@@ -1058,13 +1091,14 @@ impl Pins {
         CHOICES
             .iter()
             .position(|c| c.id == name)
+            .and_then(Self::choice_number)
             .or_else(|| SETTINGS.iter().position(|&n| n == name).map(|i| SETTING_PINS + i))
     }
 
     /// What pin `number` takes.
     fn allowed(number: usize) -> Option<Allowed> {
-        if number < CHOICE_PINS {
-            return CHOICES.get(number).map(|c| Allowed::Words(c.options));
+        if let Some(i) = Self::choice_of(number) {
+            return CHOICES.get(i).map(|c| Allowed::Words(c.options));
         }
         if number >= SPACE_PINS {
             return space::SETTINGS.get(number - SPACE_PINS).map(|s| Allowed::Range([s.lo, s.hi], false));
@@ -1246,10 +1280,7 @@ impl Pins {
     /// its place, or `None`.
     #[must_use]
     pub fn choice(&self, index: usize) -> Option<usize> {
-        if index >= CHOICE_PINS {
-            return None;
-        }
-        self.at(index).map(js::index)
+        self.at(Self::choice_number(index)?).map(js::index)
     }
 
     /// The space recipe's setting `which` (`space::n`) pinned, or `None`.

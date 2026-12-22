@@ -64,6 +64,7 @@ pub mod list;
 pub mod load;
 pub mod longform;
 pub mod melody;
+pub mod open;
 pub mod piece;
 pub mod plan;
 pub mod planing;

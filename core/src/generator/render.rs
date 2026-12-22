@@ -16,6 +16,7 @@ use super::planing;
 use super::layers::{self, Bass, BassEvent, BassOut, DrumEvent, Drums, DrumsOut, PedalOut, Texture, TextureEvent};
 use super::list::{List, Maybe, Word};
 use super::melody::{self, Depth, Melody, MelodyOut, Over};
+use super::open;
 use super::plan::{self, CHORD_EVENTS_MAX, ChordEvent, Cx, Form, Gap, Harmony, Plan};
 use super::rng::Rng;
 use super::spec::Metre;
@@ -472,6 +473,11 @@ impl Render {
         if self.chord_shift != 0.0 {
             self.shift_chords(self.chord_shift);
         }
+        // openFifths: the chords layer opened where the
+        // chords' octave put it, the harmony as it was.
+        if self.choice("openFifths") == Some("on") {
+            open::open_chords(&self.harmony, spec, &mut self.chords);
+        }
         if self.harmony.slots.iter().any(|s| s.steps.is_some()) {
             self.spell_over(cx);
         }
@@ -854,6 +860,9 @@ impl Render {
             "organ" | "padWow" | "widePad" => plays_chords,
             // colorTone: a chord that can take a color.
             "colorTone" => color::colorable(&self.harmony.slots, &self.chords, cx.spec),
+            // openFifths: any loop that plays a chord, but not over
+            // colorTone's colors (drawn first), which bring a third back.
+            "openFifths" => plays_chords && self.choice("colorTone") != Some("on"),
             "wash" | "arc" => true,
             // tripletKit: any loop with a kit, but in 6/8,
             // whose beat's thirds are the eighths it already plays.

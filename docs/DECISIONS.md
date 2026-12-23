@@ -15,6 +15,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## The music
 
+- 2026-12-23 -- **swellBass merges with one long piece past the step limit, and a slower start is still the same note** (item 137, #108). Corpus 20261009 #10 as an arc of 64 bars steps 2.14 LU (limit 2, before 1.97, the sketch 2.20). Claude recommended to merge it as it is, and to teach the check that a bass note's rise is not a changed note, so item 130's margin applies. Mikey: "yes, in agreement with you".
 - 2026-12-21 -- **Open chords and the swelling bass go in, beside today's sound** (items 136 and 137): "I like it both ways." 15% of the loops that may have each, at first. openFifths: toward peaceful, meditative, misty, dreamy, spacious, glacial, still, serene; away jazzy, joyful, heartwarming. swellBass: toward dreamy, floating, restful; away bouncy, groovy, plucky.
 - 2026-12-21 -- **The pulsing chords and the high held note stay out** (items 135 and 135b, `chordPulse` and `highPedal`). The pulse made most loops "too busy or muddy"; the note "takes too much of the center stage".
 - 2026-12-17 -- **The hole guard hears what the engine plays** (v241): "Yes, let's fix this in the correct way". `Heard::under` ends a note where its voice starts to fade (`RELEASES`) and counts the bass lift. 39 of 34,200 corpus joins move. Mikey heard the clips on 2026-12-19: fine.

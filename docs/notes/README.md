@@ -22,5 +22,3 @@ The notes here now:
   toasts and the screen-reader lines fit together.
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
-- `137-step-check.md`: why swellBass (PR #108) waits: one long piece steps
-  2.14 LU against a limit of 2, and Mikey decides.

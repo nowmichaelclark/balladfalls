@@ -152,9 +152,10 @@ impl Clip {
                 return Err(format!("--set: no constant '{name}' (one of {})", dlcore::tuning::NAMES.join(", ")));
             }
         }
+        // `today` is forced like any other option: a loop that drew the
+        // choice plays without it (item 140b). A lever puts it at "off".
         for (id, option) in &self.force {
-            let option = (option != "today").then_some(option.as_str());
-            player.force_choice(id, option).map_err(|e| format!("--force {id}={}: {e}", option.unwrap_or("today")))?;
+            player.force_choice(id, Some(option.as_str())).map_err(|e| format!("--force {id}={option}: {e}"))?;
         }
         for &(which, lo, hi) in &self.spaces {
             if !core.space_range(which, lo, hi) {

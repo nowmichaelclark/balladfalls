@@ -1,19 +1,20 @@
 //! swellBass (`generator::layers::bass_rise`, queue item 137): a long bass
 //! note rises slowly, with no strike; a choice drawn by itself (`alone`), on
 //! a stream of its own. What it holds to: it goes only to loops with a bass
-//! line in a voice that has no rise of its own, for about its share of them;
+//! note that would rise (`bass_rise`: long, no chug, and a voice that is not
+//! plucked and has no rise of its own), for about its share of them;
 //! a code made before it never draws it; and where it plays, every note of
 //! the loop is the one it is without it, at its time and its velocity. Only
-//! how a long bass note starts moves: chugs, short notes, `fifths` and
-//! `rhodesbass` are as they were. That a rising note is held at today's
-//! level is the core's own test (`lib.rs`), and that no other choice moved
+//! how a long bass note starts moves: chugs, short notes, `pluckbass`,
+//! `fifths` and `rhodesbass` are as they were. That a rising note is held at
+//! today's level is the core's own test (`lib.rs`), and that no other choice moved
 //! is the generation goldens'.
 
 #![allow(clippy::cast_precision_loss)] // counts of loops, as shares
 
 use dlcore::blocks::bass;
 use dlcore::generator::Generator;
-use dlcore::generator::layers::{bass_rise, swells};
+use dlcore::generator::layers::bass_rise;
 use dlcore::generator::request::Request;
 use dlcore::generator::rng::Rng;
 use dlcore::player::host::Host;
@@ -35,10 +36,11 @@ fn ask(t: &str) -> Request {
     Request::parse(t).expect("a request")
 }
 
-/// Whether the loop `g` made may have it: a bass note heard, in a voice that
-/// can swell.
+/// Whether the loop `g` made may have it: a bass note heard that would rise,
+/// by the player's own rule.
 fn may(g: &Generator) -> bool {
-    g.render().bass.iter().any(|e| e.vel != 0.0 && swells(e.voice.get()))
+    let step = 60.0 / g.spec().bpm / 4.0;
+    g.render().bass.iter().any(|e| e.vel != 0.0 && bass_rise(e.voice.get(), e.dur * step, e.chug) > 0.0)
 }
 
 #[test]
@@ -53,11 +55,31 @@ fn it_goes_to_its_share_of_the_loops_that_may_have_it() {
                 of += 1;
                 on += usize::from(plays);
             } else {
-                assert!(!plays, "seed {seed}: no bass that can swell, and it plays");
+                assert!(!plays, "seed {seed}: no bass note that rises, and it plays");
             }
         }
         let f = on as f64 / of as f64;
-        assert!(of > 1000 && (0.11..=0.21).contains(&f), "{on} of {of} ({f:.3}), not near 15%");
+        assert!(of > 600 && (0.11..=0.21).contains(&f), "{on} of {of} ({f:.3}), not near 15%");
+    });
+}
+
+/// A bass drawn slow enough to rise at one tempo is too short at another:
+/// the choice follows the loop as it is played, asked for or not.
+#[test]
+fn asked_for_it_plays_only_where_a_note_rises() {
+    roomy(|| {
+        let mut g = Box::new(Generator::new());
+        let (mut on, mut off) = (0, 0);
+        for seed in corpus(300) {
+            for text in ["swellBass=on", "swellBass=on,bpm=50", "swellBass=on,bpm=120", "swellBass=on,pedalBass=on,bpm=110"] {
+                g.load_with(seed, &ask(text));
+                let plays = g.render().choice("swellBass") == Some("on");
+                assert!(!plays || may(&g), "seed {seed}, {text}: no bass note that rises, and it plays");
+                on += i32::from(plays);
+                off += i32::from(!plays);
+            }
+        }
+        assert!(on > 100 && off > 100, "{on} play it, {off} do not");
     });
 }
 
@@ -78,7 +100,7 @@ fn only_long_notes_rise() {
     let near = |a: f64, b: f64| (a - b).abs() < 1e-12;
     assert!(near(bass_rise("sub", 2.0, false), 0.36));
     assert!(near(bass_rise("moogbass", 0.5, false), 0.225), "45% of a shorter note");
-    for (voice, seconds, chug) in [("sub", 0.499, false), ("round", 2.0, true), ("fifths", 2.0, false), ("rhodesbass", 2.0, false)] {
+    for (voice, seconds, chug) in [("sub", 0.499, false), ("round", 2.0, true), ("pluckbass", 2.0, false), ("fifths", 2.0, false), ("rhodesbass", 2.0, false)] {
         assert!(near(bass_rise(voice, seconds, chug), 0.0), "{voice}, {seconds} s, chug {chug}");
     }
 }
@@ -153,7 +175,7 @@ fn every_note_is_the_one_it_was_but_for_its_rise() {
                 assert_eq!(&same, y, "seed {seed}: a note moved");
                 let is_bass = x.voice == BASS && x.channel == BASS_CHANNEL;
                 let rise = f64::from_bits(x.extra[bass::SWELL_SLOT]);
-                if is_bass && x.dur >= 0.5 && x.parts & bass::KIND != bass::FIFTHS && x.parts & bass::CHUG == 0 {
+                if is_bass && x.dur >= 0.5 && !matches!(x.parts & bass::KIND, bass::FIFTHS | bass::PLUCKBASS) && x.parts & bass::CHUG == 0 {
                     assert!((rise - f64::min(0.36, 0.45 * x.dur)).abs() < 1e-12, "seed {seed}: rises {rise} s of {}", x.dur);
                     swelled += 1;
                 } else {

@@ -27,7 +27,7 @@ use super::synth::Synth;
 /// `layers::bass_line`).
 pub const VOICES: [&[&str]; 5] = [
     &["kick", "softkick", "snare", "clap", "rim", "hat", "ohat", "shaker", "frame", "tap", "jingle", "ojingle"],
-    &["sub", "round", "pluckbass", "moogbass", "fifths", "rhodesbass", "subswell", "roundswell", "pluckbassswell", "moogbassswell"],
+    &["sub", "round", "pluckbass", "moogbass", "fifths", "rhodesbass", "subswell", "roundswell", "moogbassswell"],
     &[
         "keys", "pad", "harp", "accordion", "piano", "rhodes", "moogpad", "softpad", "analogpad", "prepared", "musicbox", "kalimba", "marimba",
         "vowel", "hum", "choir", "templebell", "tubular", "stab", "nylon",

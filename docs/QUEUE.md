@@ -27,7 +27,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix, item 141.** Then Research, item 142.
+- **Next session: Research, item 142** (`/research lab`).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -48,39 +48,10 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 141 | swellBass only where a bass note swells, and never on a plucked bass | Fix | Opus 5.6, medium | ready |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 141. swellBass only where a bass note swells, and never on a plucked bass
-
-Two changes to who can have swellBass (`eligible` in
-`core/src/generator/render.rs`, `swells` in `core/src/generator/layers.rs`):
-
-- **A plucked bass keeps its strike** (Mikey, 2026-12-23, `docs/DECISIONS.md`).
-  Take `pluckbass` out of `swells`. (`fifths` and `rhodesbass` are out already.)
-  Take out what only it used: the line `bass.pluckbassswell` in
-  `data/longform.txt`, its probe and its clip pair in `swellBass-core.json`.
-- **A loop needs at least one bass note that would rise.** Now `eligible` asks
-  only for a bass line, but a note swells from 0.5 s. Use the player's own
-  rule (`bass_rise`: the voice, no chug, the seconds).
-
-In 1,500 loops of corpus 20261009, 189 draw swellBass now. 42 of them have no
-note that swells. Of the other 147, 42 have a plucked bass. So 105 should keep
-it. The share stays 15% of the loops that may have it.
-
-**Before the next release,** because it moves loops at code version 3, which
-is still open (`released = 2` in `data/codes.txt`).
-
-**Checks:** on the 1,500 loops, the 105 keep swellBass and the other 84 lose
-it (each can get another change back). No other loop moves. A tempo edit
-changes a note's seconds: say in the PR if it can add or remove the choice
-(`lateFloor` has the same case). The rest is `/build`'s rules for a sound
-change: the goldens, the baseline, the balance lock, `longform`. In
-`CHANGELOG.md`, "one new loop in ten" becomes the new share. In
-`docs/ALBUMS.md`, track 8 no longer swells.
 
 ## 142. Lab: the same sound with less work on phones
 

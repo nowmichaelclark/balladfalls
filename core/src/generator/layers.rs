@@ -51,10 +51,11 @@ pub struct BassOut {
 }
 
 /// Whether bass voice `voice` can swell (swellBass, queue item 137): the
-/// `fifths` and `rhodesbass` voices keep a rise of their own.
+/// `fifths` and `rhodesbass` voices keep a rise of their own, and a plucked
+/// bass keeps its strike (Mikey, 2026-12-23).
 #[must_use]
 pub fn swells(voice: &str) -> bool {
-    voice != "fifths" && voice != "rhodesbass"
+    !matches!(voice, "fifths" | "rhodesbass" | "pluckbass")
 }
 
 /// How long a bass note held `seconds` rises, in seconds, in a loop that
@@ -76,7 +77,6 @@ pub fn bass_line(voice: &'static str, seconds: f64, chug: bool) -> &'static str 
     if bass_rise(voice, seconds, chug) > 0.0 {
         match voice {
             "round" => "roundswell",
-            "pluckbass" => "pluckbassswell",
             "moogbass" => "moogbassswell",
             _ => "subswell",
         }

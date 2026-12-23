@@ -293,8 +293,9 @@ vibes = peaceful 2, meditative 2, dreamy 2, spacious 2, misty 1.5,
 # 2026-12-21): a long bass note rises slowly, like a bowed string, with no
 # strike ([setting swellbass], below). Chugs and short notes keep theirs.
 # Only how a note starts moves: every note, its time and its velocity stay.
-# For any loop with a bass line, but not in the fifths or rhodesbass voice,
-# which keep their own rise. Drawn alone, counted against the changes
+# For any loop with a bass note that would rise: not in the fifths or
+# rhodesbass voice, which keep their own rise, nor on a plucked bass, which
+# keeps its strike (Mikey, 2026-12-23, item 141). Drawn alone, counted against the changes
 # (above), on a stream of its own, for 15% of the loops that may have it
 # before the vibes lean it (Mikey, 2026-12-21). The vibes are Mikey's "first
 # guess", with batch 6's lean sizes.

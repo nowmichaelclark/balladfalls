@@ -291,7 +291,6 @@ bass.fifths = -27 -26 -25 -25 -25 -26 -26
 bass.rhodesbass = -21 -21 -22 -24 -26 -33 -33
 bass.subswell = -42 -34 -28 -28 -29 -29 -29
 bass.roundswell = -39 -30 -25 -25 -26 -26 -26
-bass.pluckbassswell = -39 -30 -25 -25 -26 -26 -26
 bass.moogbassswell = -39 -30 -25 -25 -25 -25 -25
 chords.keys = -24 -24 -25 -26 -29 -36 -36
 chords.pad = -43 -39 -33 -25 -29 -42 -48

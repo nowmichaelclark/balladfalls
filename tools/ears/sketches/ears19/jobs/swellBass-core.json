@@ -86,27 +86,5 @@
   "force": {
    "swellBass": "on"
   }
- },
- {
-  "name": "swellBass-pluck63-without",
-  "corpus": [
-   20261009,
-   63
-  ],
-  "seconds": 45,
-  "force": {
-   "swellBass": "today"
-  }
- },
- {
-  "name": "swellBass-pluck63-with",
-  "corpus": [
-   20261009,
-   63
-  ],
-  "seconds": 45,
-  "force": {
-   "swellBass": "on"
-  }
  }
 ]

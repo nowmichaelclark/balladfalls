@@ -2811,8 +2811,7 @@ mod tests {
 
     /// swellBass (queue item 137): a note that rises has no strike, and once
     /// it is up it is held at the struck note's level, to a hundredth of a
-    /// dB (the pluck, whose strike is most of it, within 1.5 dB). `fifths`
-    /// does not read the rise.
+    /// dB. `fifths` and the pluck do not read the rise.
     #[test]
     fn a_bass_note_that_rises_is_held_at_the_struck_notes_level() {
         let play = |parts: u32, rise: Option<f64>| -> Vec<f32> {
@@ -2829,14 +2828,15 @@ mod tests {
             let s = &x[(a * RATE) as usize..(b * RATE) as usize];
             (s.iter().map(|v| f64::from(*v).powi(2)).sum::<f64>() / s.len() as f64).sqrt()
         };
-        for (parts, near) in [(bass::SUB, 0.01), (bass::ROUND, 0.01), (bass::MOOGBASS, 0.01), (bass::PLUCKBASS, 1.5)] {
+        for parts in [bass::SUB, bass::ROUND, bass::MOOGBASS] {
             let (today, swell) = (play(parts, None), play(parts, Some(0.36)));
             let held = 20.0 * (rms(&swell, 0.4, 2.0) / rms(&today, 0.4, 2.0)).log10();
-            assert!(held.abs() < near, "voice {parts} is held {held:.3} dB from today's");
+            assert!(held.abs() < 0.01, "voice {parts} is held {held:.3} dB from today's");
             let start = 20.0 * (rms(&swell, 0.0, 0.06) / rms(&today, 0.0, 0.06)).log10();
             assert!(start < -15.0, "voice {parts} starts {start:.1} dB under the strike");
         }
         assert_eq!(play(bass::FIFTHS, None), play(bass::FIFTHS, Some(0.36)), "fifths has its own rise");
+        assert_eq!(play(bass::PLUCKBASS, None), play(bass::PLUCKBASS, Some(0.36)), "the pluck keeps its strike");
     }
 
     /// subDuck: the bass channel dips at each kick of the

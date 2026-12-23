@@ -91,7 +91,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Hold the core's sound to the stored baseline | `node tools/baseline.mjs [--update]` | 40 loops; a change meant to move the sound runs `--update` and says what moved |
 | Check the golden renders on one target | `tools/golden.sh --strict <target>`, `node tools/golden-wasm.mjs` | six targets; each needs its toolchain |
 | Check the generator against the generation goldens | `node tools/gen-golden.mjs [--check]`, `tools/gen-core.sh` | needs `tools/build-core.sh --tools` first |
-| See what a new choice moved in the generation goldens: only cases that play it, and never the tune (item 136) | `node tools/choice-goldens.mjs CHOICE [--ref REF] [--keep PART,...]` | against the goldens at REF (default `origin/main`); needs `tools/build-core.sh --tools` first |
+| See what a new choice, or a change to who gets one (`--was`, item 141), moved in the generation goldens: only cases that play it or did, and never the tune | `node tools/choice-goldens.mjs CHOICE [--ref REF] [--keep PART,...] [--was OLD_WASM]` | against the goldens at REF (default `origin/main`); needs `tools/build-core.sh --tools` first |
 | Render loops from their seeds on one target | `tools/seeds.sh`, `node tools/player-wasm.mjs` | the corpus's first 80 loops |
 | Play the core at other sample rates | `node tools/rates.mjs` | promise 4 only |
 

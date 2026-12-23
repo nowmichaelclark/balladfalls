@@ -423,6 +423,13 @@ impl Render {
                 }
             }
             self.pedal = Some((out, n0));
+            // swellBass was drawn on the bass the pedal replaced: a pedal of
+            // short notes has none that rises.
+            if !self.bass_rises(cx)
+                && let Some(x) = CHOICES.iter().position(|c| c.id == "swellBass").and_then(|i| self.choices.get_mut(i))
+            {
+                *x = "today".into();
+            }
         }
         self.kit_choices(cx);
     }
@@ -863,9 +870,9 @@ impl Render {
             // openFifths: any loop that plays a chord, but not over
             // colorTone's colors (drawn first), which bring a third back.
             "openFifths" => plays_chords && self.choice("colorTone") != Some("on"),
-            // swellBass: any loop with a bass line, but in a voice that
-            // keeps a rise of its own.
-            "swellBass" => self.bass.iter().any(|e| e.vel != 0.0 && layers::swells(e.voice.get())),
+            // swellBass: a loop with a bass note that would rise, by the
+            // rule the player plays by (its voice, no chug, its seconds).
+            "swellBass" => self.bass_rises(cx),
             "wash" | "arc" => true,
             // tripletKit: any loop with a kit, but in 6/8,
             // whose beat's thirds are the eighths it already plays.
@@ -890,6 +897,13 @@ impl Render {
             #[cfg(feature = "dummy")] "dummyAlone" => true,
             _ => false,
         }
+    }
+
+    /// Whether a bass note that sounds would rise in a loop that plays
+    /// swellBass (`layers::bass_rise`): with none, the choice changes nothing.
+    fn bass_rises(&self, cx: &Cx) -> bool {
+        let step = 60.0 / cx.spec.bpm / 4.0;
+        self.bass.iter().any(|e| e.vel != 0.0 && layers::bass_rise(e.voice.get(), e.dur * step, e.chug) > 0.0)
     }
 
     /// `notesPerSecond(spec, tracks)`: how many notes a second the loop

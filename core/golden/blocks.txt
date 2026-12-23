@@ -185,5 +185,4 @@ limiter/ceiling a49355d899d16b3d -20.29 -8.81 33.9
 limiter/press 0ebd11c26cb7617f -22.02 -12.10 33.9
 bass/sub-swell 783d26d410367c80 -30.50 -19.99 0.0
 bass/round-swell 96d6c4bf69b20b4d -26.90 -14.88 0.0
-bass/pluck-swell 22f4a44df3f2bf37 -27.02 -15.91 0.0
 bass/moog-swell c0f7f9b924680a37 -26.76 -16.19 0.0

@@ -22,12 +22,12 @@ track: keep, tune or drop.
 | 5 | shoun-hisk | open chords, as stabs |
 | 6 | hu-de | swelling bass (sub) |
 | 7 | dou-hir | open chords, very slow |
-| 8 | mil-nui | swelling bass (plucked), until item 141 |
+| 8 | mil-nui | nothing now: a plucked bass with its strike |
 | 9 | le-ra | neither: the control |
 | 10 | rail-te | both |
 
-Item 141 gives track 8 its strike back (Mikey, 2026-12-23). Its other swelling
-tracks have a long bass note, so they stay.
+Track 8 no longer swells: since v244 a plucked bass keeps its strike (item
+141; Mikey, 2026-12-23). Tracks 2, 4, 6 and 10 still swell.
 
 **Started fresh at 1.0 (Mikey, 2026-11-26).** The four
 albums that were out (the three in the app, Phase 3 Control, Full Room and

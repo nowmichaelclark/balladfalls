@@ -27,8 +27,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix, item 140c,** then Fix, item 141. Then
-  Research, item 142.
+- **Next session: Fix, item 141.** Then Research, item 142.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -49,29 +48,11 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 140 | A check that misleads: a green job (a and b are done) | Fix | Opus 5.6, medium | ready |
-| 141 | swellBass only where a bass note swells, and never on a plucked bass | Fix | Opus 5.6, medium | ready, after 140 |
+| 141 | swellBass only where a bass note swells, and never on a plucked bass | Fix | Opus 5.6, medium | ready |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 140. Three checks that mislead
-
-Tools and tests only: no app change, no `BUILD` bump. Split it into a, b and
-c if that is cleaner.
-
-- **c. The long pieces' table job stays green when a new piece fails.** It
-  counts the check, not the piece (`against` in `tools/longform.mjs`). So when
-  `main` already fails a check on one piece, a second one is only a line in
-  the log ("past the margin"). Make the job fail when a piece fails that `main`
-  passed.
-
-Parts a (the jump test's rail, #112) and b (`--force X=today`, #113) are
-done.
-
-**Checks:** c: a test in `test/longform-margin.test.mjs` with one
-old and one new failing piece.
 
 ## 141. swellBass only where a bass note swells, and never on a plucked bass
 

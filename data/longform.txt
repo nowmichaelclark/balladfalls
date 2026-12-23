@@ -269,6 +269,8 @@ hole = 12
 # layer's own path and the channel's gain. Measured, not tuned:
 # `node tools/voice-loudness.mjs` writes these lines and `--check` holds
 # them to the voices. A voice not here is heard as its layer's first.
+# A bass voice with `swell` after it is the voice's long note in a loop that
+# plays swellBass (core/src/generator/layers.rs, `bass_line`).
 drums.kick = -12 -37 -67 -99 -99 -99 -99
 drums.softkick = -11 -39 -73 -99 -99 -99 -99
 drums.snare = -29 -91 -99 -99 -99 -99 -99
@@ -287,6 +289,10 @@ bass.pluckbass = -21 -20 -23 -27 -27 -27 -27
 bass.moogbass = -24 -24 -24 -25 -25 -25 -25
 bass.fifths = -27 -26 -25 -25 -25 -26 -26
 bass.rhodesbass = -21 -21 -22 -24 -26 -33 -33
+bass.subswell = -42 -34 -28 -28 -29 -29 -29
+bass.roundswell = -39 -30 -25 -25 -26 -26 -26
+bass.pluckbassswell = -39 -30 -25 -25 -26 -26 -26
+bass.moogbassswell = -39 -30 -25 -25 -25 -25 -25
 chords.keys = -24 -24 -25 -26 -29 -36 -36
 chords.pad = -43 -39 -33 -25 -29 -42 -48
 chords.harp = -23 -24 -25 -28 -30 -41 -41

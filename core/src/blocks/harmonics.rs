@@ -42,6 +42,9 @@ pub struct Settings {
     pub release: f64,
     /// When the sines stop, in seconds (the bass note's own stop).
     pub stop: f64,
+    /// How long they rise, in seconds, with a bass note that swells
+    /// (`bass::SWELL_SLOT`); 0 for the strike.
+    pub swell: f64,
 }
 
 /// The harmonics: one phasor at the note's frequency, from which the three
@@ -96,8 +99,15 @@ impl Harmonics {
         let g = &mut self.gain;
         g.reset_at(UNITY, rate);
         g.set_value_at_time(0.0001, time);
-        g.exponential_ramp_to_value_at_time((vel * 0.3).max(0.001) as f32, time + 0.02, time);
-        g.set_target_at_time((vel * 0.2) as f32, time + 0.06, 0.3);
+        if s.swell > 0.0 {
+            // To where the struck note's are by then, and on as they do.
+            let at = super::bass::settling(vel * 0.3, vel * 0.2, 0.06, 0.3, s.swell);
+            g.linear_ramp_to_value_at_time(at as f32, time + s.swell, time);
+            g.set_target_at_time((vel * 0.2) as f32, time + s.swell, 0.3);
+        } else {
+            g.exponential_ramp_to_value_at_time((vel * 0.3).max(0.001) as f32, time + 0.02, time);
+            g.set_target_at_time((vel * 0.2) as f32, time + 0.06, 0.3);
+        }
         g.set_target_at_time(0.0001, time + s.dur, s.release);
         self.on = (frame_at(s.time, rate), frame_at(s.stop, rate));
         self.start = self.on.0;
@@ -116,7 +126,7 @@ impl Block for Harmonics {
 
     const PROBES: &'static [Probe<Settings>] = &[Probe {
         name: "e2",
-        settings: Settings { midi: 40.0, time: 0.05, dur: 0.4, vel: 0.8 * 0.55, release: 0.09, stop: 0.85 },
+        settings: Settings { midi: 40.0, time: 0.05, dur: 0.4, vel: 0.8 * 0.55, release: 0.09, stop: 0.85, swell: 0.0 },
     }];
 
     fn start(&mut self, s: &Settings, cx: &Context) {

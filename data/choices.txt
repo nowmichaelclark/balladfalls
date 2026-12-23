@@ -4,7 +4,7 @@
 # and each choice's eligibility test (which loops can have it).
 #
 # Mikey's rules for every choice (2026-10-18; core/AGENTS.md, "Rules for
-# sound items"): today's behavior stays one option of every choice, never
+# new sounds"): today's behavior stays one option of every choice, never
 # replaced; each choice is drawn per loop, from the loop's seed on a stream
 # of its own, so no other draw moves and a loop replays the same way; most
 # loops get one or two of the changes.
@@ -289,6 +289,21 @@ vibes = peaceful 2, meditative 2, dreamy 2, spacious 2, misty 1.5,
     glacial 1.5, still 1.5, serene 1.5, jazzy 0.3, joyful 0.5,
     heartwarming 0.5
 
+# swellBass (queue item 137; Ears 135's sketch, approved by Mikey
+# 2026-12-21): a long bass note rises slowly, like a bowed string, with no
+# strike ([setting swellbass], below). Chugs and short notes keep theirs.
+# Only how a note starts moves: every note, its time and its velocity stay.
+# For any loop with a bass line, but not in the fifths or rhodesbass voice,
+# which keep their own rise. Drawn alone, counted against the changes
+# (above), on a stream of its own, for 15% of the loops that may have it
+# before the vibes lean it (Mikey, 2026-12-21). The vibes are Mikey's "first
+# guess", with batch 6's lean sizes.
+[choice swellBass]
+options = today 1, on 1
+ownStream = 1
+alone = 0.15
+vibes = dreamy 2, floating 2, restful 2, bouncy 0.3, groovy 0.4, plucky 0.3
+
 # The arc's settings (queue items 63 and 63b; Mikey, 2026-10-21 and 22):
 # every variable of the arc, named, with the range a loop draws it from, in
 # this one place, so phase 2's requests can pin them (docs/CORE.md, promises
@@ -472,6 +487,14 @@ stutter = 3 4
 longSeconds = 12
 longBars = 4 8
 wholeUnder = 8
+
+# swellBass's settings (queue item 137; the sketch's `bass.SWELL`): a note
+# held `from` seconds or more rises in a straight line over `rise` seconds,
+# or over `share` of its length where that is shorter.
+[setting swellbass]
+from = 0.5
+rise = 0.36
+share = 0.45
 
 # pedalBass's settings (queue item 71; Ears 8's pedalBass, approved by Mikey
 # 2026-10-18): the bass holds the key's tonic in a rhythm while the chords

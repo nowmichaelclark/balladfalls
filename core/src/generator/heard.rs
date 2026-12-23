@@ -90,6 +90,7 @@ use super::canon::{Sink, Writer};
 use super::character::Names;
 use super::data::{ENERGY, JOINS, LONGFORM, LOUDNESS};
 use super::js;
+use super::layers::bass_line;
 use super::list::{Empty, Word};
 use super::longform::{self, Form, Join, Key, Relation, Role, Span, State, Theme, Variation};
 use super::melody::{MELODY_MAX, Melody};
@@ -843,6 +844,7 @@ impl Heard {
             let v = u.voice[layer as usize].get();
             if v.is_empty() { own } else { v }
         };
+        let swells = base.choice("swellBass") == Some("on");
         // The kit, the bass, the chords and the texture, one walk: each
         // event's voice, its length and its power at its velocity (every
         // note of a chord, a swell's).
@@ -871,6 +873,12 @@ impl Heard {
                 // The unit's voice where it plays another (the kit and the
                 // texture keep theirs).
                 let heard = if matches!(layer, Layer::Bass | Layer::Chords) { voice(layer, name) } else { name };
+                // (A long bass note as it rises, where the loop plays
+                // swellBass: a softer start leaves a join less to keep.)
+                let (name, heard) = match base.bass.get(i) {
+                    Some(e) if swells && layer == Layer::Bass => (bass_line(name, dur * step, e.chug), bass_line(heard, dur * step, e.chug)),
+                    _ => (name, heard),
+                };
                 // (Its voices and its piece looked up only where it sounds.)
                 let mut looked: Option<Looked> = None;
                 places(layer, at, dur, &mut |s| {

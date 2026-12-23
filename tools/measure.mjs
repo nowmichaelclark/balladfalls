@@ -338,7 +338,11 @@ function probeJobs(names) {
     jobs.push({ layer, voice, low, high, tone });
   };
   for (const layer of ['melody', 'chords', 'bass', 'texture']) {
-    for (const voice of known[layer]) if (all || names.includes(voice)) add(layer, voice, layer === 'melody');
+    // 'all' leaves out the bass voices as they swell (swellBass, item 137): a
+    // short note keeps its strike, so they would only count their voices
+    // twice in the layer's median. By name (subswell) with --note 1 or longer.
+    const again = (voice) => layer === 'bass' && voice.endsWith('swell');
+    for (const voice of known[layer]) if (all && !again(voice) || names.includes(voice)) add(layer, voice, layer === 'melody');
   }
   for (const voice of names) if (!all && !jobs.some((j) => j.voice === voice)) fail(`the probe has no voice '${voice}'`);
   add(PROBE_REFERENCE.layer, PROBE_REFERENCE.voice, false);

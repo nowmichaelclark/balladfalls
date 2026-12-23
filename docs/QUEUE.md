@@ -74,7 +74,7 @@ c if that is cleaner.
   the log ("past the margin"). Make the job fail when a piece fails that `main`
   passed.
 
-Part a (the jump test's rail) is done (#PR140A).
+Part a (the jump test's rail) is done (#112).
 
 **Checks:** b: each "without"
 clip of both `-core.json` files differs from its "with" clip, and lists no

@@ -1,7 +1,7 @@
 # The albums that the ears still need
 
 43 albums in 9 piles (items 143 and 144). On 2026-12-23 none of them was on
-moose or in Drive. Piles 1 to 6 and 10 to 12 are done.
+moose or in Drive. Piles 1 to 6, 10 to 12 and 14 are done.
 
 **For Mikey:** put each album in its pile's folder on moose, one folder for
 each album. Whole albums, in any format (FLAC, MP3, M4A). Any pile can go
@@ -78,11 +78,11 @@ Folder: `~/Music/for-claude - pile 13/`
 
 Folder: `~/Music/for-claude - pile 14/`
 
-- [ ] Kraftwerk, *Trans Europa Express*
-- [ ] Hans-Joachim Roedelius, *Selbstportrait II*
-- [ ] Conrad Schnitzler, *Blau* (Not Monoton's *Blau*, which is measured)
-- [ ] Günter Schickert, *Überfällig*
-- [ ] Franco Battiato, *Clic*
+- [x] Kraftwerk, *Trans Europa Express*
+- [x] Hans-Joachim Roedelius, *Selbstportrait II*
+- [x] Conrad Schnitzler, *Blau* (Not Monoton's *Blau*, which is measured)
+- [x] Günter Schickert, *Überfällig*
+- [x] Franco Battiato, *Clic*
 
 ## Pile 15: Strings, keys and hands
 

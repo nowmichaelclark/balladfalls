@@ -4,11 +4,12 @@
 // What it holds: a piece within the limits passes; a piece past them
 // passes when it plays the same notes as on main and steps at most 0.3 LU
 // past main's own step there; a piece whose notes changed keeps the fixed
-// limits; and the cases that stopped items 126, 127 and 129 read as Mikey's
-// decision of 2026-12-06 says.
+// limits; the cases that stopped items 126, 127 and 129 read as Mikey's
+// decision of 2026-12-06 says; and a check that main fails too is lost when
+// a piece fails that main passed (item 140c).
 
 import assert from 'node:assert/strict';
-import { judgeStep, judgeSteps, notesHash } from '../tools/longform-margin.mjs';
+import { STEP_CHECK, judgeStep, judgeSteps, judgeTable, notesHash } from '../tools/longform-margin.mjs';
 
 const piece = (seed, length, stepOwn, step, notes = 'n1') => ({ seed, length, stepOwn, step, notes });
 
@@ -56,5 +57,27 @@ const struck = notesHash(`event 1\n${note(22, 'x3fe1', 'nan')}`);
 assert.equal(notesHash(note(22, 'x3fe1', 'x3fd70a3d70a3d70a')), struck);
 assert.notEqual(notesHash(note(22, 'x3fe2', 'nan')), struck);
 assert.notEqual(notesHash(note(14, 'x3fe1', 'x3fd7')), notesHash(note(14, 'x3fe1', 'nan')));
+
+// The table against main's (item 140c): main already fails the step check on
+// one piece. A run that fails it on that piece and on one main passed loses
+// the check; a run that fails it on the old piece alone keeps it.
+{
+  const mainPieces = [piece(1, 'bars=256', 2.5, 2.5, 'a'), piece(2, 'bars=256', 1.5, 1.5, 'b')];
+  const kept = { checks: [{ name: STEP_CHECK, seen: 2, failed: 1, first: '1 bars=256' }], pieces: mainPieces };
+  const old = [piece(1, 'bars=256', 2.6, 2.6, 'a2'), piece(2, 'bars=256', 1.5, 1.5, 'b')];
+  const both = [piece(1, 'bars=256', 2.6, 2.6, 'a2'), piece(2, 'bars=256', 2.4, 2.4, 'b2')];
+  const tableOf = (failed) => [{ name: STEP_CHECK, seen: 2, failed, first: '1 bars=256' }];
+  assert.equal(judgeTable(tableOf(1), kept, old).lost.length, 0, 'the old piece alone: the check is kept');
+  const lost = judgeTable(tableOf(2), kept, both).lost;
+  assert.equal(lost.length, 1, 'a new piece fails that main passed: the check is lost');
+  assert.match(lost[0].first, /^2 bars=256/);
+}
+// Another check keeps no pieces: more of its pieces fail than on main, of
+// as many seen, and one of them passed on main.
+{
+  const kept = { checks: [{ name: 'played: x', seen: 10, failed: 1, first: 's1' }] };
+  assert.equal(judgeTable([{ name: 'played: x', seen: 10, failed: 1, first: 's1' }], kept, []).lost.length, 0);
+  assert.equal(judgeTable([{ name: 'played: x', seen: 10, failed: 2, first: 's1' }], kept, []).lost.length, 1);
+}
 
 console.log('longform-margin: ok');

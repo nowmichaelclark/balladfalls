@@ -68,3 +68,56 @@ export function judgeSteps(pieces, mainPieces) {
   }
   return { failed, byMargin };
 }
+
+/**
+ * The pieces that fail the step check here (`judgeStep`) and passed it on
+ * main (within the limits), or that main did not play: one line each.
+ */
+export function newlyFailing(pieces, mainPieces) {
+  const main = new Map((mainPieces ?? []).map((p) => [pieceKey(p), p]));
+  const lines = [];
+  for (const p of pieces) {
+    const m = main.get(pieceKey(p));
+    const v = judgeStep(p, m);
+    if (!v.ok && (!m || (m.stepOwn <= LIMIT_OWN && m.step <= LIMIT_ANY))) lines.push(`${pieceKey(p)}: ${p.stepOwn.toFixed(2)} / ${p.step.toFixed(2)} LU, ${v.why}; main passed it`);
+  }
+  return lines;
+}
+
+/**
+ * A table against one kept (main's): `table` is this run's checks
+ * ({ name, seen, failed, first }), `kept` main's table ({ checks, pieces }),
+ * `pieces` this run's arc pieces. The arc's step check is judged piece by
+ * piece (`judgeSteps`), where main's table kept its pieces. A check that main
+ * fails too is lost when a piece fails here that main passed: for the step
+ * check, by its pieces; for another, when more fail of as many seen. Returns the
+ * checks main kept that fail here (`lost`), kept but not run here
+ * (`notRun`), failing on both (`still`, pairs of main's and this run's),
+ * fixed here (`fixed`), new here (`fresh`), and the step check's judgment
+ * (`margin`, or null).
+ */
+export function judgeTable(table, kept, pieces) {
+  const here = new Map(table.map((c) => [c.name, c]));
+  const step = here.get(STEP_CHECK);
+  const margin = step && step.failed && kept.pieces ? judgeSteps(pieces, kept.pieces) : null;
+  if (margin && !margin.failed.length) here.set(STEP_CHECK, { ...step, failed: 0, first: null });
+  const lost = [];
+  const notRun = [];
+  const still = [];
+  for (const c of kept.checks) {
+    const h = here.get(c.name);
+    if (!h) {
+      if (!c.failed) notRun.push(c);
+    } else if (!c.failed && h.failed) lost.push(h);
+    else if (c.failed && h.failed) {
+      // Main fails it too, but a piece may fail here that main passed
+      // (item 140c): then the check is lost all the same.
+      const first = c.name === STEP_CHECK && kept.pieces ? newlyFailing(pieces, kept.pieces)[0] : h.seen === c.seen && h.failed > c.failed ? h.first : null;
+      if (first) lost.push({ ...h, first, onMain: c.failed });
+      else still.push([c, h]);
+    }
+  }
+  const fixed = kept.checks.filter((c) => c.failed && here.get(c.name) && !here.get(c.name).failed);
+  const fresh = table.filter((c) => !kept.checks.some((k) => k.name === c.name));
+  return { lost, notRun, still, fixed, fresh, margin };
+}

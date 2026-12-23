@@ -26,7 +26,7 @@
 //     "track": "bars=120",           // the length slider (dlrender --track: bars=N or passes=N),
 //                                    //   the core's own next loop after its end, as in the app
 //     "lite": false,                 // the lite mix (a phone's)
-//     "force": { "lateFloor": "on" },        // choices forced ("today": none); tripletKit and dottedPulse are
+//     "force": { "lateFloor": "on" },        // choices forced ("today": without it); tripletKit and dottedPulse are
 //     "set": { "bass.LIFT_DB": 3 },          // constants moved (core/src/tuning.rs)
 //     "pin": { "sub_duck.depth": 0.5 },      // a channel block's setting pinned
 //     "space": { "spread-chords": 1.4 },     // a space setting pinned, past its range if you like;
@@ -288,6 +288,17 @@ for (const j of jobs) {
     lufs: loudness(wav),
     hash: get('hash'),
   };
+  // Each forced choice or lever shows in what the loop drew as it was forced:
+  // "today" not at all, "on" as its id, any other option as `id:option`.
+  // Item 140b: `today` was no force, and a loop that drew the choice kept it,
+  // so a "without" clip was its "with" clip, bit for bit.
+  for (const [id, option] of Object.entries(row.forced)) {
+    const drew = row.choices.filter((c) => c === id || c.startsWith(`${id}:`));
+    const want = option === 'today' ? [] : [option === 'on' ? id : `${id}:${option}`];
+    if (drew.join() !== want.join()) {
+      throw new Error(`${j.name}: forced ${id}=${option}, but the loop drew ${drew.join(',') || `no ${id}`}`);
+    }
+  }
   if (opus) {
     const out = path.join(OUT, `${j.name}.opus`);
     run('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-c:a', 'libopus', '-b:a', '96k', out]);

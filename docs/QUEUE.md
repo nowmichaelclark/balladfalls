@@ -67,7 +67,8 @@ the highest priority for me". The albums are in `docs/notes/143-ears-albums.md`.
 On moose only, never in the cloud. Follow `.claude/skills/research/ears.md` and
 the wiki's "Measuring a record".
 
-- **Start with any pile that has albums** in `~/Music/for-claude - pile <N>/`.
+- **Follow the order in the note,** over items 143 and 144 together. If the next
+  pile has no music yet, take any pile that has some.
   Do not wait for a complete pile. If a pile of item 144 is there first, do it.
 - **One album at a time,** with `album.py --device cuda`. Read
   `~/dev/moose/docs/coding.md` first. A session stops at about 2.5 hours of

@@ -10,6 +10,29 @@ first, and a pile does not have to be complete. No Drive upload.
 **For a session:** tick an album when its card is in the wiki. The list comes
 from `docs/ears/uploads.md` at commit 72b13f0.
 
+**The folders exist** (2026-12-23): each pile has one empty folder for each
+album. A session skips an album folder that is still empty.
+
+## The order
+
+The calm piles come first, because they are nearest to what the app plays.
+Open chords and the swelling bass came from records like those in pile 14.
+
+| Session | Pile | Albums |
+|---|---|---|
+| 1 | 14, the kosmische circle | 5 |
+| 2 | 13, drone and long tones | 5 |
+| 3 | 16, ambient techno and dub | 5 |
+| 4 | 8, Aphex Twin, later, and kin | 6 |
+| 5 | A small synthesis of 1 to 4, with clips (item 145) | - |
+| 6 | 17, Detroit, electro and deep house | 5 |
+| 7 | 15 and 18, strings and keys, live and strange | 7 |
+| 8 | 7, big and orchestral | 5 |
+| 9 | 9, harsh and strange | 5 |
+| 10 | The last synthesis, with clips (item 145) | - |
+
+If a later pile is ready first, do that one.
+
 ## Pile 7: Big and orchestral
 
 Folder: `~/Music/for-claude - pile 7/`

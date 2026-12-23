@@ -8,7 +8,7 @@
 // decision of 2026-12-06 says.
 
 import assert from 'node:assert/strict';
-import { judgeStep, judgeSteps } from '../tools/longform-margin.mjs';
+import { judgeStep, judgeSteps, notesHash } from '../tools/longform-margin.mjs';
 
 const piece = (seed, length, stepOwn, step, notes = 'n1') => ({ seed, length, stepOwn, step, notes });
 
@@ -48,5 +48,13 @@ assert.equal(run.byMargin.length, 1);
 assert.match(run.byMargin[0], /^2 bars=256/);
 assert.equal(run.failed.length, 1);
 assert.match(run.failed[0], /^3 bars=256: .*notes changed/);
+
+// The notes hash: a bass note's rise alone (swellBass, PR #108) is the same
+// note; its velocity, or the same value on another voice, is not.
+const note = (voice, vel, rise) => `note ${voice} 2 x3ffd 38 x3ff9 ${vel} 1 nan nan nan ${rise} nan nan nan nan nan nan nan nan`;
+const struck = notesHash(`event 1\n${note(22, 'x3fe1', 'nan')}`);
+assert.equal(notesHash(note(22, 'x3fe1', 'x3fd70a3d70a3d70a')), struck);
+assert.notEqual(notesHash(note(22, 'x3fe2', 'nan')), struck);
+assert.notEqual(notesHash(note(14, 'x3fe1', 'x3fd7')), notesHash(note(14, 'x3fe1', 'nan')));
 
 console.log('longform-margin: ok');

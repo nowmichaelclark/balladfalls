@@ -24,7 +24,8 @@ Mikey decides this section.
   against main, piece by piece. A piece passes within the limits, or, when
   it plays the same notes as on main (the table's notes hash), within main's
   own step for that piece plus 0.3 LU. A piece whose notes changed keeps the
-  fixed limits. `tools/longform-margin.mjs` holds the rule, and the table job
+  fixed limits. A bass note that only starts slower (swellBass) is the same
+  note (Mikey, 2026-12-23, PR #108). `tools/longform-margin.mjs` holds the rule, and the table job
   prints each piece that passes only by the margin.
 - (Mikey, 2026-11-18) The `export` workflow is not part of the gate, but the
   hands usually wait for it to pass before they merge. They can merge without

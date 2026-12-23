@@ -31,7 +31,6 @@
 // or more, and the whole within the catalog's spread).
 
 import { execFileSync } from 'node:child_process';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -40,6 +39,7 @@ import { LAYERS, newSpec, parts, pieceMap, playedJoins, render } from './gen-lib
 import { SCALES } from '../js/theory.js';
 
 const SCALE_STEPS = Object.fromEntries(Object.entries(SCALES).map(([id, s]) => [id, s.steps]));
+import { notesHash } from './longform-margin.mjs';
 import { kWeighting, fft } from './meter.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -549,7 +549,7 @@ export function arcChecks(seed, request, { extra = 20, rate = 44100, wander = 1 
   // What the piece plays, before any sound is made: every note and hit
   // (time, pitch, length, velocity, voice). A change to the tone keeps it;
   // a change to what is played moves it (item 130's margin reads it).
-  const notes = crypto.createHash('sha1').update(calls.split('\n').filter((l) => l.startsWith('note ')).join('\n')).digest('hex').slice(0, 16);
+  const notes = notesHash(calls);
   fs.rmSync(wavFile, { force: true });
   fs.rmSync(callFile, { force: true });
   const start = 0.05;

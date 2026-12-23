@@ -67,7 +67,7 @@ c if that is cleaner.
   the log ("past the margin"). Make the job fail when a piece fails that `main`
   passed.
 
-Parts a (the jump test's rail, #112) and b (`--force X=today`, #PR140B) are
+Parts a (the jump test's rail, #112) and b (`--force X=today`, #113) are
 done.
 
 **Checks:** c: a test in `test/longform-margin.test.mjs` with one

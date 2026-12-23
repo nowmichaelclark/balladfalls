@@ -123,17 +123,20 @@ it.
   141 (PR #115) does what it says: of 1,500 loops, 105 keep swellBass, 84 lose
   it, and no other loop moves. A plucked bass that lost it plays today's strike
   bit for bit (4 loops). #115 waited for #116, which mends its one red check.
-- **The order of work** (`docs/QUEUE.md`, "Work"): 142 (the Lab), then 138 (on
-  moose). 107 waits for F-Droid. 37 is on hold. After them the queue is empty.
-  Bird's-eye offered four next jobs and the 1.2 release on 2026-12-23. Mikey: "I
-  don't want to do any of this at least not yet". They are in `docs/inbox.md`.
+- **The ears come first** (Mikey, 2026-12-23: "the highest priority for me").
+  43 albums are left (`docs/notes/143-ears-albums.md`). None was on moose or in
+  Drive that day, so items 143 to 145 wait for his files.
+- **The order of work** (`docs/QUEUE.md`, "Work"): 143 to 145, then 142 (the
+  Lab) and 138 (on moose). 107 waits for F-Droid. 37 is on hold. Bird's-eye also
+  offered four other jobs and the 1.2 release. Mikey: "I don't want to do any of
+  this at least not yet". They are in `docs/inbox.md`.
 - **Phone checks** in `docs/notes/for-mikey.md` wait for Mikey. None of them
   holds any work, because each checks something that shipped and can be
   reverted.
 - **The ears are Research now** (Mikey, 2026-11-26). The ears measured piles
   1 to 6, and their batch 6 is built. Piles 10 to 12 have cards and a
-  synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and 13 to 18 wait
-  for Mikey to put the albums on moose, with no deadline.
+  synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and
+  13 to 18 are items 143 and 144.
 - **Skills** (Mikey, 2026-11-29): the session briefs became skills in
   `.claude/skills/`, the same as in Broken Friends. Bird's-eye now runs in
   Claude Code, not in a claude.ai chat, because repo skills do not load in

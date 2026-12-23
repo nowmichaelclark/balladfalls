@@ -186,9 +186,10 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## On moose, for the ears
 
-- **The new piles, when you like** (nothing waits on them): piles 7 to 9
-  and 13 to 18, listed in `docs/ears/uploads.md` at commit 72b13f0. Put
-  each album in `~/Music/for-claude - pile <number>/`. No Drive upload.
+- **The albums for the ears** (your top priority, 2026-12-23): the checklist is
+  `docs/notes/143-ears-albums.md`, 43 albums. Put each one in
+  `~/Music/for-claude - pile <number>/`. No Drive upload. When one pile has some
+  albums, type `/research` and say which pile.
 
 ## For your eyes (any device)
 

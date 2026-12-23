@@ -119,16 +119,24 @@ it.
   on 2026-11-26, because an app must be developed in public for at least
   three months first. Mikey sends a new request at about the end of February
   2027, with a recipe on a commit of the new history.
-- **The order of work** (`docs/QUEUE.md`, "Work"): 140 (three checks that
-  mislead), 141 (who can have swellBass), then 142 (the Lab). 138 needs a
-  session on moose. 107 waits for F-Droid. 37 is on hold.
+- **Second check of 2026-12-23:** items 140a to 140c are merged and hold. Item
+  141 (PR #115) does what it says: of 1,500 loops, 105 keep swellBass, 84 lose
+  it, and no other loop moves. A plucked bass that lost it plays today's strike
+  bit for bit (4 loops). #115 waited for #116, which mends its one red check.
+- **The ears come first** (Mikey, 2026-12-23: "the highest priority for me").
+  43 albums are left (`docs/notes/143-ears-albums.md`). None was on moose or in
+  Drive that day, so items 143 to 145 wait for his files.
+- **The order of work** (`docs/QUEUE.md`, "Work"): 143 to 145, then 142 (the
+  Lab) and 138 (on moose). 107 waits for F-Droid. 37 is on hold. Bird's-eye also
+  offered four other jobs and the 1.2 release. Mikey: "I don't want to do any of
+  this at least not yet". They are in `docs/inbox.md`.
 - **Phone checks** in `docs/notes/for-mikey.md` wait for Mikey. None of them
   holds any work, because each checks something that shipped and can be
   reverted.
 - **The ears are Research now** (Mikey, 2026-11-26). The ears measured piles
   1 to 6, and their batch 6 is built. Piles 10 to 12 have cards and a
-  synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and 13 to 18 wait
-  for Mikey to put the albums on moose, with no deadline.
+  synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and
+  13 to 18 are items 143 and 144.
 - **Skills** (Mikey, 2026-11-29): the session briefs became skills in
   `.claude/skills/`, the same as in Broken Friends. Bird's-eye now runs in
   Claude Code, not in a claude.ai chat, because repo skills do not load in
@@ -142,9 +150,10 @@ it.
 - **Vibe edits** move the generation goldens and `js/dlplayer.wasm` too
   (`docs/VIBES.md`, "How to edit a vibe"). Bird's-eye can do both steps in a
   vibe PR (`.claude/skills/birdseye/vibes-and-tracks.md`).
-- **Next Painter work:** the tempo, key and scale, style and voices pickers,
-  the "can't do that" line, and how a long piece shows (`docs/PAINTER.md`,
-  section 2). Mikey answered the design's two open questions on 2026-10-14
+- **Next Painter work:** a design for what is built plain: the tempo, key and
+  scale, style and voices pickers, the "can't do that" line, and how a long
+  piece shows (`docs/PAINTER.md`, "Built plain: ready for a design"). Mikey
+  answered the design's two open questions on 2026-10-14
   (`design/next-picks.md`, "Decided").
 - **Before phase 5:** the catalogue of block ideas for Mikey (the charter,
   promise 5).

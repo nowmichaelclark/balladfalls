@@ -15,10 +15,11 @@ to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
 ## Phase
 
-Updated 2026-12-22. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+Updated 2026-12-23. **1.0 is out** (2026-11-25): balladfalls.com, the signed
 APK, the old address forwarding, and driftloom archived. `main` started fresh
-on 2026-11-26 at 108e4c5 (`docs/archived.txt`). The ears' third synthesis is
-done, and two of its sounds are in the core (items 136 and 137).
+on 2026-11-26 at 108e4c5 (`docs/archived.txt`). Two sounds of the ears' third
+synthesis are in the app (v242 openFifths, v243 swellBass). Their album is
+out (`docs/ALBUMS.md`).
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
@@ -26,9 +27,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Bird's-eye.** Items 136 (openFifths) and 137 (swellBass)
-  have merged. It builds a listening album from their lines in
-  `docs/DONE.md`, sorts the inbox and writes the next items.
+- **Next session: Fix, item 140,** then Fix, item 141. Item 140 comes first
+  because its flaky test is in the gate of every PR.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -49,9 +49,67 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
+| 140 | Three checks that mislead: a flaky test, a clip lever, a green job | Fix | Opus 5.6, medium | ready |
+| 141 | swellBass only where a bass note is long enough | Fix | Opus 5.6, medium | ready, after 140 |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
+
+## 140. Three checks that mislead
+
+Tools and tests only: no app change, no `BUILD` bump. Split it into a, b and
+c if that is cleaner.
+
+- **a. `test/jump.test.mjs` fails on a busy machine.** The part "A short
+  loop's rail" keeps the worst block of one pass. With three other tests
+  beside it, it failed in 3 runs of 3, always with late 0 and missed 0. The
+  block took 1,554 to 4,181 us. The limit is about 1,200. The long-piece part
+  did not fail: `jumpCosts` keeps each block's least time over three runs. Do
+  the same in the short part. Do not raise the limit.
+- **b. `dlrender --force X=today` does nothing on a loop that draws X.**
+  `core/examples/dlrender/clip.rs` (`apply`) turns `today` into "no force".
+  So 3 of the 5 pairs of `ears19/jobs/swellBass-core.json` (#10, #63, #112)
+  are the same file, bit for bit. Force a choice's option `today` like any
+  other. A lever that is not in the data (`core/src/levers.rs`) keeps "off".
+  Until then, `"request": "swellBass=today"` in a job works. In that job
+  file, change the plucked pair from #63 to #133 and #49, where the change is
+  larger. The older job files are not affected: no loop there draws its
+  choice.
+- **c. The long pieces' table job stays green when a new piece fails.** It
+  counts the check, not the piece (`against` in `tools/longform.mjs`). So when
+  `main` already fails a check on one piece, a second one is only a line in
+  the log ("past the margin"). Make the job fail when a piece fails that `main`
+  passed.
+
+**Checks:** a: three runs with three busy tests beside it, and three alone,
+all pass. A block that is slow in every run still fails it. b: each "without"
+clip of both `-core.json` files differs from its "with" clip, and lists no
+forced choice in "drew". c: a test in `test/longform-margin.test.mjs` with one
+old and one new failing piece.
+
+## 141. swellBass only where a bass note is long enough
+
+A bass note swells from 0.5 s (`[setting swellbass]`, `from`). `eligible` in
+`core/src/generator/render.rs` asks only for a bass line. In 1,500 loops of
+corpus 20261009, 189 draw swellBass, and 42 of those sound as before. The
+choice still takes the place of another change.
+
+Let only a loop with at least one bass note that would rise have it. Use the
+same rule as the player (`bass_rise` in `core/src/generator/layers.rs`: the
+voice, no chug, the seconds). The share stays 15% of the loops that may have
+it. The loops where you can hear it stay the same (147 of 1,500), because the
+draw has its own stream. The share that you hear does not change, so this is
+not a taste question.
+
+**Before the next release,** because it moves loops at code version 3, which
+is still open (`released = 2` in `data/codes.txt`).
+
+**Checks:** on the 1,500 loops, the 147 keep swellBass and the 42 lose it
+(each can get another change back). No other loop moves. No loop that draws it
+is without a rising note. A tempo edit changes a note's seconds: say in the PR
+if it can add or remove the choice (`lateFloor` has the same case). The rest
+is `/build`'s rules for a sound change: the goldens, the baseline, the balance
+lock, `longform`.
 
 ## 138. Remove the old worktrees on moose
 

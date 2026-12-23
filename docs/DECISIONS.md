@@ -15,6 +15,7 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 
 ## The music
 
+- 2026-12-23 -- **A plucked bass keeps its strike,** with no swellBass (item 141): "Yes to all three".
 - 2026-12-21 -- **Open chords and the swelling bass go in, beside today's sound** (items 136 and 137): "I like it both ways." 15% of the loops that may have each, at first. openFifths: toward peaceful, meditative, misty, dreamy, spacious, glacial, still, serene; away jazzy, joyful, heartwarming. swellBass: toward dreamy, floating, restful; away bouncy, groovy, plucky.
 - 2026-12-21 -- **The pulsing chords and the high held note stay out** (items 135 and 135b, `chordPulse` and `highPedal`). The pulse made most loops "too busy or muddy"; the note "takes too much of the center stage".
 - 2026-12-17 -- **The hole guard hears what the engine plays** (v241): "Yes, let's fix this in the correct way". `Heard::under` ends a note where its voice starts to fade (`RELEASES`) and counts the bass lift. 39 of 34,200 corpus joins move. Mikey heard the clips on 2026-12-19: fine.
@@ -141,7 +142,6 @@ adds one line to the wiki. The size limit (24 KB) is checked in CI.
 - 2026-11-26 -- **No baked design spec is kept.** `design/test-kit/bake.mjs` makes one when a Painter session needs it.
 - 2026-11-26 -- **DONE and ALBUMS start fresh at 1.0.**
 - 2026-11-26 -- **No listening gate:** work goes on while albums wait for him.
-- 2026-11-26 -- **The history is rewritten to make clones smaller,** once F-Droid lists 1.0 (queue item H1).
 - 2026-11-25 -- **The nightly stays nightly.** Nothing over about 30 minutes holds a merge: not the nightly's renders, not the export workflow's `long` job. A red nightly is fixed by the next session that sees it.
 - 2026-11-25 -- **Codes are frozen at 1.0** (session 31). Version 2 is 1.0's (`released = 2`). `test/frozen-codes.test.mjs` fails if any frozen code in `core/golden/frozen-codes.txt` decodes differently.
 - 2026-11-25 -- **The release key is his own,** made on his computer, now in the repository's secrets so the release workflow signs each release. SHA-256 `76cb75b5f0256bf8903ee4eef2627fe5cfece78e5b2f13911064b24c672c91b2` (for the recipe's `--signed-by`). The release id is `com.balladfalls.app`; test builds keep the working id.

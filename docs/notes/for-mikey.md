@@ -242,13 +242,6 @@ Each is a few minutes. Say a step's number if something is wrong.
   each. The code and the list are in `docs/ALBUMS.md`. One word a track: keep,
   tune or drop. Two calls to judge. A loop with colorTone never opens, because its 13th
   or 11th brings a third back. And no open chord plays a note twice.
-- **The plucked bass that swells** (item 137): too soft, or fine? In the album
-  it is track 8. The session of 2026-12-23 sent two loops as clips at one
-  level. A is as it plays now, B keeps its strike, C has the bass 2 dB up. Do not
-  use `swellBass-core.json` for this before item 140: three of its five pairs
-  are the same file twice. Over a loop, the swelling bass is 0.6 to 1.2 LU
-  quieter than the struck one, and the plucked one 0.8 to 3.3 LU.
-
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of
   128 bars, about 9:40 a round: theme B comes in a fifth up at 3:01 and the peak

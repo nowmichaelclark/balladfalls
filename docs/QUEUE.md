@@ -28,7 +28,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 ## Next session (`/cycle`)
 
 - **Next session: Fix, item 140,** then Fix, item 141. Item 140 comes first
-  because its flaky test is in the gate of every PR.
+  because its flaky test is in the gate of every PR. Then Research, item 142.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -50,7 +50,8 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 140 | Three checks that mislead: a flaky test, a clip lever, a green job | Fix | Opus 5.6, medium | ready |
-| 141 | swellBass only where a bass note is long enough | Fix | Opus 5.6, medium | ready, after 140 |
+| 141 | swellBass only where a bass note swells, and never on a plucked bass | Fix | Opus 5.6, medium | ready, after 140 |
+| 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
@@ -67,14 +68,12 @@ c if that is cleaner.
   did not fail: `jumpCosts` keeps each block's least time over three runs. Do
   the same in the short part. Do not raise the limit.
 - **b. `dlrender --force X=today` does nothing on a loop that draws X.**
-  `core/examples/dlrender/clip.rs` (`apply`) turns `today` into "no force".
-  So 3 of the 5 pairs of `ears19/jobs/swellBass-core.json` (#10, #63, #112)
-  are the same file, bit for bit. Force a choice's option `today` like any
-  other. A lever that is not in the data (`core/src/levers.rs`) keeps "off".
-  Until then, `"request": "swellBass=today"` in a job works. In that job
-  file, change the plucked pair from #63 to #133 and #49, where the change is
-  larger. The older job files are not affected: no loop there draws its
-  choice.
+  `core/examples/dlrender/clip.rs` (`apply`) turns `today` into "no force". So
+  3 of the 5 pairs of `ears19/jobs/swellBass-core.json` (#10, #63, #112) are
+  the same file, bit for bit. Force a choice's option `today` like any other.
+  A lever that is not in the data (`core/src/levers.rs`) keeps "off". Until
+  then, `"request": "swellBass=today"` in a job works. The older job files are
+  not affected: no loop there draws its choice.
 - **c. The long pieces' table job stays green when a new piece fails.** It
   counts the check, not the piece (`against` in `tools/longform.mjs`). So when
   `main` already fails a check on one piece, a second one is only a line in
@@ -87,29 +86,51 @@ clip of both `-core.json` files differs from its "with" clip, and lists no
 forced choice in "drew". c: a test in `test/longform-margin.test.mjs` with one
 old and one new failing piece.
 
-## 141. swellBass only where a bass note is long enough
+## 141. swellBass only where a bass note swells, and never on a plucked bass
 
-A bass note swells from 0.5 s (`[setting swellbass]`, `from`). `eligible` in
-`core/src/generator/render.rs` asks only for a bass line. In 1,500 loops of
-corpus 20261009, 189 draw swellBass, and 42 of those sound as before. The
-choice still takes the place of another change.
+Two changes to who can have swellBass (`eligible` in
+`core/src/generator/render.rs`, `swells` in `core/src/generator/layers.rs`):
 
-Let only a loop with at least one bass note that would rise have it. Use the
-same rule as the player (`bass_rise` in `core/src/generator/layers.rs`: the
-voice, no chug, the seconds). The share stays 15% of the loops that may have
-it. The loops where you can hear it stay the same (147 of 1,500), because the
-draw has its own stream. The share that you hear does not change, so this is
-not a taste question.
+- **A plucked bass keeps its strike** (Mikey, 2026-12-23, `docs/DECISIONS.md`).
+  Take `pluckbass` out of `swells`. (`fifths` and `rhodesbass` are out already.)
+  Take out what only it used: the line `bass.pluckbassswell` in
+  `data/longform.txt`, its probe and its clip pair in `swellBass-core.json`.
+- **A loop needs at least one bass note that would rise.** Now `eligible` asks
+  only for a bass line, but a note swells from 0.5 s. Use the player's own
+  rule (`bass_rise`: the voice, no chug, the seconds).
+
+In 1,500 loops of corpus 20261009, 189 draw swellBass now. 42 of them have no
+note that swells. Of the other 147, 42 have a plucked bass. So 105 should keep
+it. The share stays 15% of the loops that may have it.
 
 **Before the next release,** because it moves loops at code version 3, which
 is still open (`released = 2` in `data/codes.txt`).
 
-**Checks:** on the 1,500 loops, the 147 keep swellBass and the 42 lose it
-(each can get another change back). No other loop moves. No loop that draws it
-is without a rising note. A tempo edit changes a note's seconds: say in the PR
-if it can add or remove the choice (`lateFloor` has the same case). The rest
-is `/build`'s rules for a sound change: the goldens, the baseline, the balance
-lock, `longform`.
+**Checks:** on the 1,500 loops, the 105 keep swellBass and the other 84 lose
+it (each can get another change back). No other loop moves. A tempo edit
+changes a note's seconds: say in the PR if it can add or remove the choice
+(`lateFloor` has the same case). The rest is `/build`'s rules for a sound
+change: the goldens, the baseline, the balance lock, `longform`. In
+`CHANGELOG.md`, "one new loop in ten" becomes the new share. In
+`docs/ALBUMS.md`, track 8 no longer swells.
+
+## 142. Lab: the same sound with less work on phones
+
+Mikey said yes on 2026-12-23. Run it with `/research lab`. It tests leads 1
+and 2 of the scout of 2026-12-22 (`docs/inbox.md`). Both must keep every
+sample the same, so his ears are not needed.
+
+- **Hypothesis:** the full-quality render costs at least 5% less, with the same
+  bits. Less than that, or one changed sample, and the idea loses.
+- **The saturator** (lead 1): sum the upsampler's four outputs at a time
+  (`Up::process`, `core/src/resample.rs`). Look at the downsampler's FFT too.
+- **The envelopes** (lead 2): work out each segment's step once per event, not
+  in every block (`Param::fill`, `core/src/param.rs`).
+- **Measure** each one alone, then both: the goldens, the core baseline, and
+  the wasm player's time for a block before and after, in Node. Lite does not
+  use the saturator, so give its number apart.
+- A phone's number needs `speed.html` on the Moto. Add it to
+  `docs/notes/for-mikey.md` only if the Lab wins. Nothing waits on it.
 
 ## 138. Remove the old worktrees on moose
 

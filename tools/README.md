@@ -165,6 +165,11 @@ The "Limits" column says what a tool cannot do, or what it needs.
 - If a tool was wrong or weak, write that in its "Limits" cell. Fix it if
   the fix is small.
 - If you want a tool that does not exist, write it under "Wishes".
+- A check that times blocks plays the same blocks over several runs, and
+  judges each block's least time (`leastTimes` in `test/jump.test.mjs`).
+  One run's worst block is the machine's noise, not the core's cost. Use
+  more runs when the check judges many blocks (item 140a: the rail's 1,400
+  blocks failed 3 runs of 3 beside busy work).
 - If Mikey can use a tool, add it to "Tools you can run" in
   `docs/notes/for-mikey.md`, with the exact command.
 

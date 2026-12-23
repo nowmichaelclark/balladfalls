@@ -23,6 +23,7 @@ const QUANTUM = 128;
 const RATE = 44100;
 const DEADLINE_US = (QUANTUM / RATE) * 1e6;
 const BURN_US = 1700;
+const RAIL_RUNS = 5;
 const wasm = fs.readFileSync(fileURLToPath(new URL('../js/dlplayer.wasm', import.meta.url)));
 const module = new WebAssembly.Module(wasm);
 
@@ -61,6 +62,22 @@ function playing(seed, bars, full) {
   return { x, render, now };
 }
 
+// Each block's least time over the runs, one array of block times for each
+// run of the same blocks: the slowest of them is the machine's noise (a
+// moment the OS took the core away), and a block that is slow in every run
+// stays slow.
+function leastTimes(runs) {
+  return runs.reduce((least, times) => least.map((v, i) => Math.min(v, times[i] ?? Infinity)));
+}
+
+console.log('Block times over three runs: the noise goes, a slow block stays');
+{
+  const noisy = leastTimes([[100, 9000, 120], [100, 200, 9000], [9000, 210, 110]]);
+  check(`one run's spike on each block is noise (${noisy})`, Math.max(...noisy) === 200);
+  const slow = leastTimes([[100, 5000, 120], [100, 4000, 110], [100, 4500, 9000]]);
+  check(`a block slow in every run keeps its least time (${slow})`, Math.max(...slow) === 4000);
+}
+
 // The slowest of `runs` renders of the same blocks is the machine's noise:
 // each block's least time over the runs.
 function jumpCosts(seed, bars, full, to, runs = 3) {
@@ -83,8 +100,8 @@ function jumpCosts(seed, bars, full, to, runs = 3) {
     }
     const after = [];
     for (let i = 0; i < 2000; i++) after.push(p.render().us);
-    least = least ? least.map((v, i) => Math.min(v, during[i] ?? Infinity)) : during;
-    own = own ? own.map((v, i) => Math.min(v, before[i])) : before;
+    least = least ? leastTimes([least, during]) : during;
+    own = own ? leastTimes([own, before]) : before;
     heard = jump ? jump.time - asked : Infinity;
     landed = { jump, x: p.x };
   }
@@ -120,22 +137,36 @@ console.log("A short loop's rail: a step, playing and paused");
 for (const seed of LOOPS) {
   for (const full of [false, true]) {
     const label = `${seed} ${full ? 'full' : 'lite'}`;
-    const p = playing(seed, null, full);
-    for (let i = 0; i < 2000; i++) p.render();
     // Back to a step no phrase line is on: 2 bars, 1 beat and a step in.
     const target = 2 * 16 + 5;
-    const asked = p.now();
-    check(`${label}: the step asked is taken`, p.x.dl_play_jump(JUMP.step, target) === 1);
-    let jump = null;
-    let worst = 0;
-    for (let i = 0; i < 400 && !jump; i++) {
-      const { us, out } = p.render();
-      worst = Math.max(worst, us);
-      jump = out.find((e) => e.kind === KIND.jump) || null;
+    // The same blocks over runs, as a long piece's (`jumpCosts`): each
+    // block's least time; the checks read the last run. Five runs, not three:
+    // the rail judges some 1,400 blocks where a jump judges a few, so on a
+    // busy machine the same block can be slow in three runs of three.
+    const times = [];
+    let p;
+    let taken;
+    let jump;
+    let asked;
+    for (let r = 0; r < RAIL_RUNS; r++) {
+      p = playing(seed, null, full);
+      for (let i = 0; i < 2000; i++) p.render();
+      asked = p.now();
+      taken = p.x.dl_play_jump(JUMP.step, target) === 1;
+      jump = null;
+      const run = [];
+      for (let i = 0; i < 400 && !jump; i++) {
+        const { us, out } = p.render();
+        run.push(us);
+        jump = out.find((e) => e.kind === KIND.jump) || null;
+      }
+      for (let i = 0; i < 1000; i++) run.push(p.render().us);
+      times.push(run);
     }
+    const worst = Math.max(...leastTimes(times));
+    check(`${label}: the step asked is taken`, taken);
     const heard = jump ? jump.time - asked : Infinity;
     check(`${label}: playing, it lands on step ${target} (${jump && jump.step}), heard within 0.06 s (${heard.toFixed(4)} s)`, jump && jump.step === target && heard < 0.06);
-    for (let i = 0; i < 1000; i++) worst = Math.max(worst, p.render().us);
     check(`${label}: no late note, none missed; its busiest block ${Math.round(worst)} us, room for the slow case`, p.x.dl_late() === 0 && p.x.dl_missed() === 0 && worst + BURN_US < DEADLINE_US, `late ${p.x.dl_late()} missed ${p.x.dl_missed()}`);
     // Paused: held, the place says it, nothing lands until Play.
     p.x.dl_play_stop();

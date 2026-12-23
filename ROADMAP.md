@@ -80,6 +80,10 @@ its reservation) at fast tempos, keep room in the budget for the melody (as
 the soft cap does for the accompaniment), or keep the long bells out of fast
 blends.
 
+**Measured again on 2026-12-23** (full quality, about 200 loops): the bells
+did not show up. The two loops that lost over 5% of their tune, shoa-mil and
+shoa-wu, both play it on the soft pad (`docs/inbox.md`).
+
 **A related fix, at the same priority.** Every bass voice except `fifths`
 reserves budget for 0.8 s after its note, but stops sounding at 0.4 s. So the
 bass holds room that it does not use, in every loop. `wayfare`'s chug already

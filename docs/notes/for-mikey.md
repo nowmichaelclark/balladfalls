@@ -57,9 +57,9 @@ hold the steps.
 
 Each is a few minutes. Say a step's number if something is wrong.
 
-1. **The 1.0 APK, ten minutes with the screen off** (after 1.0, you said,
-   2026-11-25; promise 1 on a phone): install `balladfalls-1.0.apk` from
-   <https://github.com/nowmichaelclark/balladfalls/releases/tag/v1.0> (no
+1. **The 1.1 APK, ten minutes with the screen off** (after 1.0, you said,
+   2026-11-25; promise 1 on a phone): install `balladfalls-1.1.apk` from
+   <https://github.com/nowmichaelclark/balladfalls/releases/tag/v1.1> (no
    sign-in needed; it installs beside a test build, as its own app). Play
    E9T-ZxDxj, then the Batch 6 album (<https://balladfalls.com/#c=FAPJKOYsYDW0FJ7ZatZAW0HGfJIxZAJ4c7hKCWkMJu7pCOAWsHJKky18BWgJJHbNWxCWwHJXpKi6AWkLJ63vuPBW8HJxTa0wAW4IJTYm7NBWwJJH3VwoDWkGJ8i3bEBW0GGCVXKDBJFzdmMAWwKWgIeSQmF0Y2ggNiBpbiB0aGUgYXBwTr>): screen off for ten minutes, then a few minutes behind the home screen. No
    gap, no crackle, the loops changing on their time. Then Diagnostics,
@@ -186,9 +186,10 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## On moose, for the ears
 
-- **The new piles, when you like** (nothing waits on them): piles 7 to 9
-  and 13 to 18, listed in `docs/ears/uploads.md` at commit 72b13f0. Put
-  each album in `~/Music/for-claude - pile <number>/`. No Drive upload.
+- **The albums for the ears** (your top priority, 2026-12-23): the checklist is
+  `docs/notes/143-ears-albums.md`, 43 albums. Put each one in
+  `~/Music/for-claude - pile <number>/`. No Drive upload. When one pile has some
+  albums, type `/research` and say which pile.
 
 ## For your eyes (any device)
 

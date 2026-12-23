@@ -875,8 +875,10 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
     await sleep(500);
     done = (await tev(() => window.__rows.exports)).find((x) => x.type === 'done' || x.type === 'failed');
   }
+  // The export's own blob, not a picture: the tab goes on to the next loop when
+  // its minute of track ends, and that loop's cover (a PNG) can come first.
   const got = await tev(async (n) => {
-    const b = window.__rows.blobs[n];
+    const b = window.__rows.blobs.slice(n).find((x) => !x.type.startsWith('image/'));
     return b ? { size: b.size, head: [...new Uint8Array(await b.slice(0, 42).arrayBuffer())] } : null;
   }, blobs);
   const start = await tev(() => window.__rows.exportStart);
@@ -925,7 +927,7 @@ async function exportRows({ page, ev, probe, level, diag, clickId, browser }) {
     done2 = (await tev(() => window.__rows.exports)).slice(n1).find((x) => x.type === 'done' || x.type === 'failed');
   }
   const got2 = await tev(async (n) => {
-    const b = window.__rows.blobs[n];
+    const b = window.__rows.blobs.slice(n).find((x) => !x.type.startsWith('image/'));
     if (!b) return null;
     const u = new Uint8Array(await b.arrayBuffer());
     let bin = '';

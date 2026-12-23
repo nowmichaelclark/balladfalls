@@ -27,12 +27,15 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Research, item 142** (`/research lab`).
+- **Next session: Research, item 143,** as soon as one pile's albums are on
+  moose. The ears come first (Mikey, 2026-12-23).
+- Until then: Research, item 142 (`/research lab`).
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
+| **The albums for the ears** (`docs/notes/143-ears-albums.md`) | moose, your music | as you find them | items 143 to 145 |
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
@@ -48,10 +51,43 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
+| 143 | Ears: cards for piles 7 to 9 (16 albums) | Research | Sonnet 5.6, medium | waits for the albums on moose |
+| 144 | Ears: cards for piles 13 to 18 (27 albums) | Research | Sonnet 5.6, medium | waits for the albums on moose |
+| 145 | Ears: the last synthesis, with clips for Mikey | Research | Sonnet 5.6, medium | after 143 and 144 |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
+
+## 143. Ears: cards for piles 7 to 9
+
+Mikey, 2026-12-23: "the main thing I want to do is finish ear sessions; that's
+the highest priority for me". The albums are in `docs/notes/143-ears-albums.md`.
+On moose only, never in the cloud. Follow `.claude/skills/research/ears.md` and
+the wiki's "Measuring a record".
+
+- **Start with any pile that has albums** in `~/Music/for-claude - pile <N>/`.
+  Do not wait for a complete pile. If a pile of item 144 is there first, do it.
+- **One album at a time,** with `album.py --device cuda`. Read
+  `~/dev/moose/docs/coding.md` first. A session stops at about 2.5 hours of
+  machine time, which is about six albums (item 131's trial). So the 16 albums
+  are about three sessions. Tell Mikey before each one starts.
+- **Checks:** a card in the wiki for each album, under "What the ears found";
+  new rows in `tools/ears/data.csv`; `twins.py` against the earlier piles; the
+  album ticked in the note.
+
+## 144. Ears: cards for piles 13 to 18
+
+The same as item 143, for 27 albums: about five sessions. The note marks the
+very long ones (Radigue, *Nah und fern*, *AE_LIVE 2022*).
+
+## 145. Ears: the last synthesis
+
+The same as item 135 (its text: this file at commit 0d61676), for the cards of
+items 143 and 144. Rank the sound ideas with `tools/ears/synth.py` and
+`tools/ears/leads.py`, sketch the best ones, and make clips for Mikey's ears. Add
+to the wiki's "The third synthesis", or start a fourth. If Mikey wants to hear
+something sooner, do a small one after item 143, as item 135b did.
 
 ## 142. Lab: the same sound with less work on phones
 
@@ -73,8 +109,11 @@ sample the same, so his ears are not needed.
 
 ## 138. Remove the old worktrees on moose
 
-13 old worktrees sat on moose on 2026-12-21. A cloud session cannot reach
-them. On moose, do step 8 of `/hygiene`, and list the others for Mikey.
+12 old worktrees sat on moose on 2026-12-23, all with no uncommitted file. A
+cloud session cannot reach them. On moose, do step 8 of `/hygiene`. Seven are
+merged. Five have one commit each that `main` holds as the same change under
+another hash (`git cherry` shows `-`), so `git branch -d` can refuse them. List
+those five for Mikey.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

@@ -238,25 +238,16 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **openFifths** (item 136): open chords (root, fifth, octave, a 9), no
-  third, in about 15% of the loops that play chords. Two corpus loops (seed
-  20261009) that draw it, paste the code: sith-fai `GLNV-qBDh` (#1), from the
-  start, and sith-si `GE5xPQDEg` (#12), from 0:07. Clips with and without, the
-  sketch's four loops: `node tools/clips.mjs
-  tools/ears/sketches/ears19/jobs/openFifths-core.json "$HOME/Music/Ballad
-  Falls clips/item 136 openFifths" --opus`. I made two calls. A loop that
-  plays colorTone never opens, because its 13th or 11th brings a third back.
-  The core opens a chord after its octave move, so no note sounds twice (the
-  sketch could play the root twice). Say if either sounds wrong.
-  Listen also to corpus #5 and #20: their chords moved in register and are
-  2.5 and 1.8 LU louder than before (#45 is 1.4 LU quieter). The item's limit
-  was 1.2 LU, and the other 50 of 53 loops are within it.
-
-- **swellBass** (item 137): a long bass note rises slowly, with no strike, in
-  about 15% of the loops with a bass line. Clips with and without: `node
-  tools/clips.mjs tools/ears/sketches/ears19/jobs/swellBass-core.json
-  "$HOME/Music/Ballad Falls clips/item 137 swellBass" --opus`. Listen most
-  to pluck63: is the plucked bass too soft, or should it keep its strike?
+- **The album "Open and Swelling"** (items 136 and 137): ten loops, a minute
+  each. The code and the list are in `docs/ALBUMS.md`. One word a track: keep,
+  tune or drop. Two calls to judge. A loop with colorTone never opens, because its 13th
+  or 11th brings a third back. And no open chord plays a note twice.
+- **The plucked bass that swells** (item 137): too soft, or fine? In the album
+  it is track 8. The session of 2026-12-23 sent two loops as clips at one
+  level. A is as it plays now, B keeps its strike, C has the bass 2 dB up. Do not
+  use `swellBass-core.json` for this before item 140: three of its five pairs
+  are the same file twice. Over a loop, the swelling bass is 0.6 to 1.2 LU
+  quieter than the struck one, and the plucked one 0.8 to 3.3 LU.
 
 - **"Any bars" is sometimes a long piece** (item 117, #462), corpus seed
   20261009, nothing picked, paste the code: soath-wa `EKky18BHD` (#27), an arc of

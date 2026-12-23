@@ -92,19 +92,21 @@ it.
   `measure.mjs` takes a second or two for each loop, so 100 loops take a
   few minutes.
 
-## State: 2026-12-21
+## State: 2026-12-23
 
 ### Start here
 
-- **The open chords and the swelling bass come next** (Bird's-eye,
-  2026-12-21). Mikey said yes to both sketches of the third synthesis, and
-  chose their vibes and a 15% share (`docs/DECISIONS.md`, "The music").
-  Items 136 (openFifths) and 137 (swellBass) are Build items, one after the
-  other, because both touch `data/choices.txt`, the codes and the goldens.
-  Each ends with clips for Mikey's ears.
-- **The last app change is v241** (the hole guard, 2026-12-17). Mikey heard
-  its clips: fine. Since then only tools and docs merged (the ears' piles
-  10 to 12, items 131 to 135b). No album waits on him.
+- **openFifths (v242) and swellBass (v243) are in the app.** Bird's-eye
+  checked them on 2026-12-23, on corpus loops 0 to 79. 60 render bit for bit
+  as before v242, and the other 20 all draw a new choice. Mikey has not heard
+  them in the app. Their album is out ("Open and Swelling",
+  `docs/ALBUMS.md`), and nothing waits on it.
+- **The committed swellBass clip pairs were wrong:** three of five were the
+  same file twice (item 140). No earlier verdict of Mikey's used that lever on
+  a loop that draws its choice.
+- **Open with Mikey:** the plucked bass that swells, and a first Lab. The Lab
+  is leads 1 and 2 of the scout of 2026-12-22 (`docs/inbox.md`): the same
+  sound with less work.
 - **1.0 is out** (2026-11-25). The history started fresh on 2026-11-26:
   `main` begins at one commit (108e4c5), and the old history is under
   `refs/archive/main-before-fresh-start` (`docs/archived.txt`). The `v1.0` tag
@@ -118,13 +120,12 @@ it.
   on 2026-11-26, because an app must be developed in public for at least
   three months first. Mikey sends a new request at about the end of February
   2027, with a recipe on a commit of the new history.
-- **The order of work** (`docs/QUEUE.md`, "Work"): 136, 137, then a Hygiene
-  item (the workflow's cost climbed two weeks in a row) and a first Scout.
-  Item 107 waits for F-Droid; item 37 is on hold. K2 and item 75 are done.
+- **The order of work** (`docs/QUEUE.md`, "Work"): 140 (three checks that
+  mislead), then 141 (swellBass only where a note is long enough). 138 needs a
+  session on moose. 107 waits for F-Droid. 37 is on hold.
 - **Phone checks** in `docs/notes/for-mikey.md` wait for Mikey. None of them
   holds any work, because each checks something that shipped and can be
   reverted.
-- **No album waits on Mikey.** `docs/ALBUMS.md` started fresh at 1.0.
 - **The ears are Research now** (Mikey, 2026-11-26). The ears measured piles
   1 to 6, and their batch 6 is built. Piles 10 to 12 have cards and a
   synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and 13 to 18 wait

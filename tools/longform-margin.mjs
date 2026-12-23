@@ -5,6 +5,27 @@
 // it plays the same notes as on main, within main's own step for that
 // piece plus 0.3 LU. A piece whose notes changed keeps the fixed limits.
 
+import crypto from 'node:crypto';
+
+/**
+ * What a piece plays, as one hash: every note and hit the player sent
+ * (`dlrender --calls`: "note VOICE CHANNEL TIME MIDI DUR VEL PARTS EXTRA..."),
+ * before any sound is made. A bass note's rise (swellBass, the BASS voice's
+ * `SWELL_SLOT` in core/src/blocks/bass.rs) is left out: a slower start is
+ * the same note (Mikey, 2026-12-23, PR #108).
+ */
+export function notesHash(calls) {
+  const BASS = '22'; // core/src/blocks/mod.rs
+  const RISE = 8 + 3; // eight fields, then the extra values from 0
+  const lines = calls.split('\n').filter((l) => l.startsWith('note ')).map((l) => {
+    const f = l.split(' ');
+    if (f[1] !== BASS || f.length <= RISE) return l;
+    f[RISE] = 'nan';
+    return f.join(' ');
+  });
+  return crypto.createHash('sha1').update(lines.join('\n')).digest('hex').slice(0, 16);
+}
+
 /** The check's name, as tools/longform.mjs makes it. */
 export const STEP_CHECK = "arc played: no step past 2 LU between neighboring units of the loop's own notes, 3 LU between any (the arc's own)";
 export const LIMIT_OWN = 2;

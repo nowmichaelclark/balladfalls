@@ -102,8 +102,11 @@ sample the same, so his ears are not needed.
 
 ## 138. Remove the old worktrees on moose
 
-13 old worktrees sat on moose on 2026-12-21. A cloud session cannot reach
-them. On moose, do step 8 of `/hygiene`, and list the others for Mikey.
+12 old worktrees sat on moose on 2026-12-23, all with no uncommitted file. A
+cloud session cannot reach them. On moose, do step 8 of `/hygiene`. Seven are
+merged. Five have one commit each that `main` holds as the same change under
+another hash (`git cherry` shows `-`), so `git branch -d` can refuse them. List
+those five for Mikey.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

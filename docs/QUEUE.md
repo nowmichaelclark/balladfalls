@@ -27,8 +27,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Fix, item 140,** then Fix, item 141. Item 140 comes first
-  because its flaky test is in the gate of every PR. Then Research, item 142.
+- **Next session: Fix, item 140b and c,** then Fix, item 141. Then
+  Research, item 142.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -49,7 +49,7 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 140 | Three checks that mislead: a flaky test, a clip lever, a green job | Fix | Opus 5.6, medium | ready |
+| 140 | Two checks that mislead: a clip lever, a green job (a is done) | Fix | Opus 5.6, medium | ready |
 | 141 | swellBass only where a bass note swells, and never on a plucked bass | Fix | Opus 5.6, medium | ready, after 140 |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
@@ -61,12 +61,6 @@ each item is below. The types are the skills in `.claude/skills/`
 Tools and tests only: no app change, no `BUILD` bump. Split it into a, b and
 c if that is cleaner.
 
-- **a. `test/jump.test.mjs` fails on a busy machine.** The part "A short
-  loop's rail" keeps the worst block of one pass. With three other tests
-  beside it, it failed in 3 runs of 3, always with late 0 and missed 0. The
-  block took 1,554 to 4,181 us. The limit is about 1,200. The long-piece part
-  did not fail: `jumpCosts` keeps each block's least time over three runs. Do
-  the same in the short part. Do not raise the limit.
 - **b. `dlrender --force X=today` does nothing on a loop that draws X.**
   `core/examples/dlrender/clip.rs` (`apply`) turns `today` into "no force". So
   3 of the 5 pairs of `ears19/jobs/swellBass-core.json` (#10, #63, #112) are
@@ -80,8 +74,9 @@ c if that is cleaner.
   the log ("past the margin"). Make the job fail when a piece fails that `main`
   passed.
 
-**Checks:** a: three runs with three busy tests beside it, and three alone,
-all pass. A block that is slow in every run still fails it. b: each "without"
+Part a (the jump test's rail) is done (#112).
+
+**Checks:** b: each "without"
 clip of both `-core.json` files differs from its "with" clip, and lists no
 forced choice in "drew". c: a test in `test/longform-margin.test.mjs` with one
 old and one new failing piece.

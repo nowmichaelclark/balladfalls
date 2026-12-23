@@ -60,7 +60,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Rng } from '../js/rng.js';
-import { STEP_CHECK, judgeSteps } from './longform-margin.mjs';
+import { STEP_CHECK, judgeTable } from './longform-margin.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -722,29 +722,15 @@ function report(w, out, R, elapsed) {
  * The table against one kept (main's): every check it kept, kept here. The
  * arc's step check is judged piece by piece against main's pieces, where
  * the table kept them (`tools/longform-margin.mjs`, item 130): a piece that
- * plays the same notes may step up to 0.3 LU past main's own step there.
+ * plays the same notes may step up to 0.3 LU past main's own step there. A
+ * check main fails too is lost when a piece main passed fails here (item 140c).
  */
 function against(table, kept, pieces) {
-  const here = new Map(table.map((c) => [c.name, c]));
-  const step = here.get(STEP_CHECK);
-  const margin = step && step.failed && kept.pieces ? judgeSteps(pieces, kept.pieces) : null;
-  if (margin && !margin.failed.length) here.set(STEP_CHECK, { ...step, failed: 0, first: null });
-  const lost = [];
-  const notRun = [];
-  const still = [];
-  for (const c of kept.checks) {
-    const h = here.get(c.name);
-    if (!h) {
-      if (!c.failed) notRun.push(c);
-    } else if (!c.failed && h.failed) lost.push(h);
-    else if (c.failed && h.failed) still.push([c, h]);
-  }
-  const fixed = kept.checks.filter((c) => c.failed && here.get(c.name) && !here.get(c.name).failed);
-  const fresh = table.filter((c) => !kept.checks.some((k) => k.name === c.name));
+  const { lost, notRun, still, fixed, fresh, margin } = judgeTable(table, kept, pieces);
   const from = kept.commit ? `main at ${kept.commit.slice(0, 7)}${kept.date ? `, ${kept.date}` : ''}` : 'the table kept';
   console.log('');
   if (JSON.stringify(kept.options) !== JSON.stringify(OPTIONS)) console.log(`longform: ${from} was run with other options (${JSON.stringify(kept.options)}); the comparison is loose`);
-  for (const c of lost) console.log(`  LOST  ${c.name}: ${c.failed} of ${c.seen} fail here, none on ${from}   first: ${c.first}`);
+  for (const c of lost) console.log(`  LOST  ${c.name}: ${c.failed} of ${c.seen} fail here, ${c.onMain ? `${c.onMain} on ${from}, and one that passed there fails here` : `none on ${from}`}   first: ${c.first}`);
   for (const c of notRun) console.log(`  GONE  ${c.name}: kept on ${from}, not run here`);
   for (const [c, h] of still) console.log(`  also on main  ${c.name}: ${h.failed} of ${h.seen} fail here, ${c.failed} of ${c.seen} on ${from}`);
   for (const c of fixed) console.log(`  fixed  ${c.name}: ${c.failed} of ${c.seen} failed on ${from}, none here`);

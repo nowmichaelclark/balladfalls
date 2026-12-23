@@ -19,6 +19,8 @@ run.
   `node tools/longform.mjs --shard`, `--merge` and `--against`. The arc's
   step check is judged against main piece by piece, with item 130's 0.3 LU
   margin for a piece with the same notes (`tools/longform-margin.mjs`).
+  A check that `main` fails too still fails the job when a piece fails that
+  `main` passed (item 140c; before, it was only a "past the margin" line).
 - **Tests** (Node 22): `worklet`, `core-host`, `data`, `dials`, `fit`,
   `golden`, `picks`, `quality`, `player` and `asks` (the three asks make
   the same calls of the core). Run each as

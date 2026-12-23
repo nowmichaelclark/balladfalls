@@ -14,7 +14,7 @@
 10 seed=1955374602 name=mul-voa quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=388323d7 hash=b8a290cb86d09eca
 11 seed=2099329838 name=shil-doask quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=ddbbacfb hash=768d00a57c01410c
 12 seed=596715197 name=broa-naisk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=acc75807 hash=0c4645303eb31277
-13 seed=1734070562 name=shoar-brol quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=999fc39f hash=f771346e3843a120
+13 seed=1734070562 name=shoar-brol quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=06584741 hash=c3fa3d424945061e
 14 seed=1063107040 name=foang-shou quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=83960870 hash=06856f5280c802f8
 15 seed=663542962 name=rei-saisk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=58cf9da4 hash=4ad3e056dc27ab02
 16 seed=2100857034 name=sang-hoth quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=974c03e1 hash=32ad70de3ad6cdca
@@ -42,7 +42,7 @@
 38 seed=658293683 name=vin-ten quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c5cbbc99 hash=4e6d35f7a69388c3
 39 seed=1388698732 name=leisk-tom quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=e9f5d31d hash=957f07a4efb947e2
 40 seed=1774667495 name=fu-glur quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=f8f5c59e hash=6591150d7b820fd3
-41 seed=1070360220 name=sei-vu quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=be2265a5 hash=411eabaa79339410
+41 seed=1070360220 name=sei-vu quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=b08847a7 hash=eb6c0de397ffd963
 42 seed=653214154 name=fe-brom quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=3bc88aa2 hash=0499e468341b57ea
 43 seed=3118596494 name=si-sui quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=eda639f2 hash=a187663a2e31c046
 44 seed=2475367674 name=deim-yo quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=365a19b9 hash=84d11d37a7aec604
@@ -52,7 +52,7 @@
 48 seed=2672414727 name=glui-shith quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=67ae27a9 hash=617fe4246824b44f
 49 seed=3718462709 name=brath-glask quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=16a446d2 hash=f13861c3b21e4bdc
 50 seed=1024324814 name=brur-nosk quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=715a9bd0 hash=cc8589ba2f0b50a5
-51 seed=4249343954 name=bruing-foung quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=c13a087d hash=471b6e06c2ad9802
+51 seed=4249343954 name=bruing-foung quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=d47ceb32 hash=43376d87cda56f59
 52 seed=3085097013 name=yon-reil quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=9df8524e hash=e7d0525b2a9a4fd5
 53 seed=1727856300 name=wou-sou quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=1bfad171 hash=bf3c53a3113b3785
 54 seed=1298681497 name=der-sui quality=full layout=mono seconds=45 rate=44100 wander=1 frames=1984500 out=7258f17b hash=1c87484f3bccb594

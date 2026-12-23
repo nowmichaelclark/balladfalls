@@ -72,11 +72,8 @@ pub const LIFT_SLOT: usize = 2;
 /// (swellBass, queue item 137): a straight rise in place of the strike, for
 /// the main oscillator, the sine under it and the harmonics together. No
 /// number, or 0, is the strike. The host decides which notes rise. `fifths`
-/// has a rise of its own and does not read it.
+/// has a rise of its own and the pluck keeps its strike: they do not read it.
 pub const SWELL_SLOT: usize = 3;
-/// Where a plucked note that rises is held, as a share of its peak: today's
-/// is gone by then, and only its harmonics hold.
-const PLUCK_HOLD: f64 = 0.35;
 
 /// An envelope's level `t` seconds into a note, on its way from `peak` to
 /// `held` since `from` with the time constant `tau`: where a rise that ends
@@ -255,7 +252,7 @@ impl Bass {
         let let_go = |release: f64| if chug { release * 0.45 } else { release };
 
         self.main = kind != FIFTHS;
-        self.click = kind == PLUCKBASS && swell <= 0.0;
+        self.click = kind == PLUCKBASS;
         self.sine_count = 0;
         let mut ends = 0;
         let mut starts = u64::MAX;
@@ -329,15 +326,13 @@ impl Bass {
             let g = &mut self.gain;
             g.reset_at(UNITY, rate);
             g.set_value_at_time(0.0001, time);
-            if swell > 0.0 {
+            if swell > 0.0
+                && let Some(level) = sustain
+            {
                 // A straight rise to where the struck note is by then, and
-                // on as it does. The pluck is held, as a bowed one is.
-                if let Some(level) = sustain {
-                    g.linear_ramp_to_value_at_time(settling(peak, level, 0.05, 0.25, swell) as f32, time + swell, time);
-                    g.set_target_at_time(level as f32, time + swell, 0.25);
-                } else {
-                    g.linear_ramp_to_value_at_time((peak * PLUCK_HOLD) as f32, time + swell, time);
-                }
+                // on as it does.
+                g.linear_ramp_to_value_at_time(settling(peak, level, 0.05, 0.25, swell) as f32, time + swell, time);
+                g.set_target_at_time(level as f32, time + swell, 0.25);
                 g.set_target_at_time(0.0001, time + dur, release);
             } else if kind == PLUCKBASS {
                 g.exponential_ramp_to_value_at_time(peak as f32, time + 0.006, time);
@@ -437,7 +432,6 @@ impl Block for Bass {
         Probe { name: "moog", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, MOOGBASS, NO_EXTRA) },
         Probe { name: "sub-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, SUB, RISES) },
         Probe { name: "round-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, ROUND, RISES) },
-        Probe { name: "pluck-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, PLUCKBASS, RISES) },
         Probe { name: "moog-swell", settings: Note::probe(crate::BASS, crate::BASS_CHANNEL, 40.0, MOOGBASS, RISES) },
     ];
 
@@ -446,8 +440,8 @@ impl Block for Bass {
         let (noise, rate) = (cx.noise.len(), cx.rate);
         // No lift stamped (the kit's probe) is today's level.
         let lift = if lift.is_finite() { lift } else { 0.0 };
-        // Nor a rise: the strike.
-        let swell = if swell > 0.0 && note.parts & KIND != FIFTHS { swell } else { 0.0 };
+        // Nor a rise: the strike. The pluck keeps its own always.
+        let swell = if swell > 0.0 && !matches!(note.parts & KIND, FIFTHS | PLUCKBASS) { swell } else { 0.0 };
         self.play(note.parts, note.midi, note.time, note.dur, note.vel, (a, b), noise, lift, swell, rate);
     }
 

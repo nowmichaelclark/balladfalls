@@ -305,21 +305,21 @@
     "seed": 1734070562,
     "profile": "undertow",
     "seconds": 45,
-    "out": "999fc39f",
+    "out": "06584741",
     "layers": {
      "drums": "96989d37",
      "bass": "1ff3f7dd",
-     "chords": "f3e87f35",
+     "chords": "f4d8629f",
      "melody": "2ba3f5d5",
      "texture": "2917b4f4"
     },
-    "lufs": -21.68,
+    "lufs": -21.76,
     "trim": 2.61,
-    "peakDb": -2.74,
+    "peakDb": -2.73,
     "layerLufs": {
      "drums": -21.46,
      "bass": -28.4,
-     "chords": -34.9,
+     "chords": -34.72,
      "melody": null,
      "texture": -34.35
     }
@@ -1227,21 +1227,21 @@
     "seed": 1734070562,
     "profile": "undertow",
     "seconds": 45,
-    "out": "72cad8e6",
+    "out": "90b0394a",
     "layers": {
      "drums": "4bf530e4",
      "bass": "4274ce69",
-     "chords": "d3ce0e46",
+     "chords": "51a281fd",
      "melody": "2ba3f5d5",
      "texture": "01668c79"
     },
-    "lufs": -21.74,
+    "lufs": -21.79,
     "trim": 2.61,
-    "peakDb": -2.7,
+    "peakDb": -2.69,
     "layerLufs": {
      "drums": -21.46,
      "bass": -28.4,
-     "chords": -35.2,
+     "chords": -35.01,
      "melody": null,
      "texture": -34.35
     }
@@ -1953,12 +1953,12 @@
     "sideMidDb": -21.16
    },
    "shoar-brol": {
-    "left": "d515ba9b",
-    "right": "9ceb6cab",
+    "left": "08440b2f",
+    "right": "3487a02a",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -75.94,
-    "sideMidDb": -21.16
+    "foldResidDb": -75.62,
+    "sideMidDb": -20.95
    },
    "foang-shou": {
     "left": "b4fe2998",
@@ -2275,12 +2275,12 @@
     "sideMidDb": -22.3
    },
    "shoar-brol": {
-    "left": "aed5eeda",
-    "right": "9763111c",
+    "left": "41f29f75",
+    "right": "7900e85f",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -76.13,
-    "sideMidDb": -21.13
+    "foldResidDb": -75.82,
+    "sideMidDb": -20.88
    },
    "foang-shou": {
     "left": "0f1a5c79",
@@ -2576,9 +2576,9 @@
    },
    "shoar-brol": {
     "seed": 1734070562,
-    "out": "999fc39f",
-    "left": "d515ba9b",
-    "right": "9ceb6cab"
+    "out": "06584741",
+    "left": "08440b2f",
+    "right": "3487a02a"
    },
    "foang-shou": {
     "seed": 1063107040,
@@ -2818,9 +2818,9 @@
    },
    "shoar-brol": {
     "seed": 1734070562,
-    "out": "72cad8e6",
-    "left": "aed5eeda",
-    "right": "9763111c"
+    "out": "90b0394a",
+    "left": "41f29f75",
+    "right": "7900e85f"
    },
    "foang-shou": {
     "seed": 1063107040,
@@ -3356,7 +3356,7 @@
    "loops": 100,
    "asked": {
     "drums": 4464,
-    "bass": 1564,
+    "bass": 1534,
     "chords": 5120,
     "melody": 2624,
     "texture": 323
@@ -3371,7 +3371,7 @@
    "letGo": {
     "drums": 0,
     "bass": 10,
-    "chords": 1646,
+    "chords": 1629,
     "melody": 26,
     "texture": 24
    },
@@ -3382,7 +3382,7 @@
    "loops": 100,
    "asked": {
     "drums": 4464,
-    "bass": 1564,
+    "bass": 1534,
     "chords": 5120,
     "melody": 2624,
     "texture": 323
@@ -3390,14 +3390,14 @@
    "refused": {
     "drums": 0,
     "bass": 1,
-    "chords": 1283,
+    "chords": 1252,
     "melody": 0,
     "texture": 122
    },
    "letGo": {
     "drums": 0,
     "bass": 23,
-    "chords": 2922,
+    "chords": 2954,
     "melody": 56,
     "texture": 30
    },

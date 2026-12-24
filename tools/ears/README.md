@@ -47,6 +47,7 @@ audio.
 | `twins.py` | **Ears 6b:** probable twin tracks across albums (length within 3 s, loudness within 0.6 LU, tone alike) from the picker rows in a workdir and, with `--csv tools/ears/data.csv --artist Aphex`, from earlier piles: `python3 -I twins.py WORKDIR [--csv FILE] [--artist TEXT]` |
 | `synth.py` | **Item 135:** one row for each deep-pass track over many albums, for a synthesis: tempo, chords, echoes, pumping, width and the rest from the card tools' JSON. It leaves out the numbers that `check_stems.py` calls void: `python3 -P synth.py OUT.json WORKDIR...` |
 | `leads.py` | **Item 135:** checks a lead on the stems before a sketch is built on a card's number: `open` (chords with no third at all), `rise` (bass notes that swell), `pulse` (a chord layer that pulses in time), `echo` (drum echoes that are only the beat), and `held` (**item 135b:** one high note held while the chords change). `held` does not say if the note is held or struck again. `rise`, `pulse` and `held` read a render's WAV too. `--middle 150` and `--part K/N` make a first look take about a minute. On the 19 moose albums, 47 tracks have chords labelled open for 30% of the time or more, and only 16 of them have no third for 25% or more. About 12 minutes a run for 90 tracks |
+| `breathe.py` | **Item 145a:** finds a tempo that leans in and relaxes, from whole mixes (no stems needed). The low and the high half of the sound must drift together. `python3 -P breathe.py [--part K/N] FOLDER...`; `--selftest` reads a 4% lean as 3.2% and a steady beat as 0. It makes no claim on music in free time. 249 tracks took 96 s in four parts |
 | `cardlib.py`, `calsig.py` | Shared helpers; the test-signal makers |
 | `calibrate.py`, `cal_*.py` | Calibration: test signals with known answers through every card tool; `python3 -I calibrate.py [--out FILE]` (about 80 s). Rows with tolerance `"limit"` are reported, not graded |
 
@@ -88,7 +89,7 @@ recipe as `'on'`, the new shapes as `'plus'` or by name); its header lists
 every switch. With it, `render2.mjs`'s index has an `ears8` list (what each
 load drew, and every floor drop's pass, time and shape) and `meta.e8pedal`.
 
-`ears19/` (Ears 135) has the third synthesis's three sketches on the core: openFifths, swellBass and chordPulse. Its README tells how to build them in a copy of the repo. `ears135b/` has batch two's one sketch, highPedal.
+`ears19/` (Ears 135) has the third synthesis's three sketches on the core: openFifths, swellBass and chordPulse. Its README tells how to build them in a copy of the repo. `ears135b/` has batch two's one sketch, highPedal. `ears145a/` has the one from piles 14 and 15, breathTempo.
 
 Render cost: two renders at once on a two-core workspace take about
 1–4 s per second of audio; the densest loops (cinder #16) about 4 s. Keep

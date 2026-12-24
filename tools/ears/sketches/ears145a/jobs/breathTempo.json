@@ -1,0 +1,122 @@
+[
+ {
+  "name": "breathTempo-haven56-none",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "breathTempo-haven56-gentle",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.02
+  }
+ },
+ {
+  "name": "breathTempo-haven56-deep",
+  "corpus": [
+   20261009,
+   56
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.04
+  }
+ },
+ {
+  "name": "breathTempo-thaw10-none",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "breathTempo-thaw10-gentle",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.02
+  }
+ },
+ {
+  "name": "breathTempo-thaw10-deep",
+  "corpus": [
+   20261009,
+   10
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.04
+  }
+ },
+ {
+  "name": "breathTempo-dust97-none",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "breathTempo-dust97-gentle",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.02
+  }
+ },
+ {
+  "name": "breathTempo-dust97-deep",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.04
+  }
+ },
+ {
+  "name": "breathTempo-halcyon48-none",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45
+ },
+ {
+  "name": "breathTempo-halcyon48-gentle",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.02
+  }
+ },
+ {
+  "name": "breathTempo-halcyon48-deep",
+  "corpus": [
+   20261009,
+   48
+  ],
+  "seconds": 45,
+  "set": {
+   "tempo.BREATH": 0.04
+  }
+ }
+]

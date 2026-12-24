@@ -54,9 +54,9 @@ each item is below. The types are the skills in `.claude/skills/`
 |---|---|---|---|---|
 | 143 | Ears: cards for piles 7 to 9 (16 albums) | Research | Sonnet 5.6, medium | waits for the albums on moose |
 | 144 | Ears: cards for piles 13 to 18 (18 albums left) | Research | Sonnet 5.6, medium | waits for albums; piles 14 and 15 done |
-| 145 | Ears: the last synthesis, with clips for Mikey | Research | Sonnet 5.6, medium | after 143 and 144 |
+| 145 | Ears: the last synthesis, with clips for Mikey | Research | Sonnet 5.6, medium | after 143 and 144; 145a (piles 14 and 15) done |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
-| 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
+| 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
@@ -92,6 +92,10 @@ items 143 and 144. Rank the sound ideas with `tools/ears/synth.py` and
 to the wiki's "The third synthesis", or start a fourth. If Mikey wants to hear
 something sooner, do a small one after item 143, as item 135b did.
 
+**145a is done** (2026-12-24, Mikey asked for it early): piles 14 and 15, and one
+sketch, breathTempo. The last synthesis can use its numbers and
+`tools/ears/breathe.py`. Mikey's answer to the clips decides if it becomes a Build item.
+
 ## 142. Lab: the same sound with less work on phones
 
 Mikey said yes on 2026-12-23. Run it with `/research lab`. It tests leads 1
@@ -112,11 +116,13 @@ sample the same, so his ears are not needed.
 
 ## 138. Remove the old worktrees on moose
 
-12 old worktrees sat on moose on 2026-12-23, all with no uncommitted file. A
-cloud session cannot reach them. On moose, do step 8 of `/hygiene`. Seven are
-merged. Five have one commit each that `main` holds as the same change under
-another hash (`git cherry` shows `-`), so `git branch -d` can refuse them. List
-those five for Mikey.
+On 2026-12-24, eight merged worktrees left. Five wait for Mikey's yes:
+`126-chords-under-bass-d90681`, `128-fm-attack-lab-ff2994`,
+`129-mid-reverb-35c909`, `nostalgic-wiles-e6f2a6` and `optimistic-bose-8ba7eb`.
+They hold only build files, and `main` has each one's commit under another hash
+(`git cherry` shows `-`). Git also refused to delete two branches,
+`claude/nervous-antonelli-08381b` and `claude/pensive-noether-4c18b6`: they are
+merged, but their old copies on GitHub differ. Never force.
 
 ## 107. The Android app, on F-Droid (a new request, about end of February 2027)
 

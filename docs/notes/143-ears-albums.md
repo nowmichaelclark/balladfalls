@@ -1,7 +1,7 @@
 # The albums that the ears still need
 
 43 albums in 9 piles (items 143 and 144). On 2026-12-23 none of them was on
-moose or in Drive. Piles 1 to 6, 10 to 12 and 14 are done.
+moose or in Drive. Piles 1 to 6, 10 to 12, 14 and 15 are done.
 
 **For Mikey:** put each album in its pile's folder on moose, one folder for
 each album. Whole albums, in any format (FLAC, MP3, M4A). Any pile can go
@@ -88,10 +88,10 @@ Folder: `~/Music/for-claude - pile 14/`
 
 Folder: `~/Music/for-claude - pile 15/`
 
-- [ ] John Fahey, *Volume 6: Days Have Gone By*
-- [ ] Doug Snyder & Bob Thompson, *Daily Dance*
-- [ ] Conlon Nancarrow, *Studies for Player Piano* (Many volumes exist; one or two are enough)
-- [ ] Takeshi Muto, *Expect More From a Past Life*
+- [x] John Fahey, *Volume 6: Days Have Gone By*
+- [x] Doug Snyder & Bob Thompson, *Daily Dance*
+- [x] Conlon Nancarrow, *Studies for Player Piano* (Many volumes exist; one or two are enough)
+- [x] Takeshi Muto, *Expect More From a Past Life*
 
 ## Pile 16: Ambient techno and dub
 

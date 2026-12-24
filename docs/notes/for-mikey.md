@@ -239,6 +239,10 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **breathTempo** (item 145a): on moose, `~/Music/Ballad Falls clips/ears 145a
+  sketch 2026-12-24/`. Three files, the same four loops (at 0:00, 0:46, 1:32 and
+  2:18): without, gentle, deep. Does the music breathe, or does it stumble?
+
 - **The album "Open and Swelling"** (items 136 and 137): ten loops, a minute
   each. The code and the list are in `docs/ALBUMS.md`. One word a track: keep,
   tune or drop. Two calls to judge. A loop with colorTone never opens, because its 13th

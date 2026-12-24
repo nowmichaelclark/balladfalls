@@ -16,5 +16,5 @@ Rebuild the clips as `../ears135b/README.md` says, with this folder's patch,
 `jobs/breathTempo.json` and `clip_plan.json`.
 
 **A limit:** only the beat moves. Note lengths and the echo keep the steady
-tempo, and `player/mod.rs` still works out a jump, a track's end and the next
-loop from an even step. A build must handle those.
+tempo. `player/mod.rs` still works out a jump, a track's end and the next loop
+from an even step. A build must handle those.

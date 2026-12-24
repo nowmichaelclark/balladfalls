@@ -27,9 +27,10 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Research, item 144, pile 15.** Its four albums are on moose
-  (checked 2026-12-24). The ears come first (Mikey, 2026-12-23).
-- Until then: Research, item 142 (`/research lab`).
+- **Next session: Research, item 142** (`/research lab`). No other ears pile
+  has music on moose (checked 2026-12-24).
+- The ears come first (Mikey, 2026-12-23): items 143 and 144 go ahead of 142
+  as soon as a pile has music.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
@@ -52,7 +53,7 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 143 | Ears: cards for piles 7 to 9 (16 albums) | Research | Sonnet 5.6, medium | waits for the albums on moose |
-| 144 | Ears: cards for piles 13 to 18 (22 albums left) | Research | Sonnet 5.6, medium | pile 14 done 2026-12-24 |
+| 144 | Ears: cards for piles 13 to 18 (18 albums left) | Research | Sonnet 5.6, medium | waits for albums; piles 14 and 15 done |
 | 145 | Ears: the last synthesis, with clips for Mikey | Research | Sonnet 5.6, medium | after 143 and 144 |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | needs a session on moose |
@@ -79,8 +80,8 @@ the wiki's "Measuring a record".
 
 ## 144. Ears: cards for piles 13 to 18
 
-The same as item 143, for 27 albums: about five sessions. Pile 14 is done
-(2026-12-24, five albums, 2 h 42 min of machine time). The note marks the
+The same as item 143, for 27 albums: about five sessions. Piles 14 and 15
+are done (2026-12-24: five albums in 2 h 42 min, four in 1 h 56 min). The note marks the
 very long ones (Radigue, *Nah und fern*, *AE_LIVE 2022*).
 
 ## 145. Ears: the last synthesis

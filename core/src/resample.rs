@@ -143,10 +143,11 @@ impl Fft {
 
     /// Forward (e^-i) or, with `inverse`, backward (e^+i, unscaled).
     fn run(&self, re: &mut [f32; FFT], im: &mut [f32; FFT], inverse: bool) {
-        for i in 0..FFT {
-            let j = (i as u32).reverse_bits() >> (32 - FFT_BITS);
-            let j = j as usize;
-            if j > i {
+        // Lab 142: the bit reversal as a table of pairs, and each stage's
+        // butterflies over split slices, so nothing is checked per sample.
+        for &(i, j) in &SWAPS {
+            let (i, j) = (usize::from(i), usize::from(j));
+            if i < FFT && j < FFT {
                 re.swap(i, j);
                 im.swap(i, j);
             }
@@ -156,33 +157,41 @@ impl Fft {
         while len <= FFT {
             let half = len / 2;
             let stride = FFT / len;
-            let mut start = 0;
-            while start < FFT {
-                for k in 0..half {
-                    let (Some(&wr), Some(&wi)) = (self.cos.get(k * stride), self.sin.get(k * stride)) else {
-                        continue;
-                    };
+            for (re, im) in re.chunks_exact_mut(len).zip(im.chunks_exact_mut(len)) {
+                let (ar, br) = re.split_at_mut(half);
+                let (ai, bi) = im.split_at_mut(half);
+                let w = self.cos.iter().step_by(stride).zip(self.sin.iter().step_by(stride));
+                for ((((ar, br), ai), bi), (&wr, &wi)) in ar.iter_mut().zip(br).zip(ai).zip(bi).zip(w) {
                     let wi = sign * wi;
-                    let (a, b) = (start + k, start + k + half);
-                    let (Some(&br), Some(&bi), Some(&ar), Some(&ai)) = (re.get(b), im.get(b), re.get(a), im.get(a)) else {
-                        continue;
-                    };
-                    let tr = br * wr - bi * wi;
-                    let ti = br * wi + bi * wr;
-                    if let (Some(x), Some(y)) = (re.get_mut(b), im.get_mut(b)) {
-                        *x = ar - tr;
-                        *y = ai - ti;
-                    }
-                    if let (Some(x), Some(y)) = (re.get_mut(a), im.get_mut(a)) {
-                        *x = ar + tr;
-                        *y = ai + ti;
-                    }
+                    let tr = *br * wr - *bi * wi;
+                    let ti = *br * wi + *bi * wr;
+                    *br = *ar - tr;
+                    *bi = *ai - ti;
+                    *ar += tr;
+                    *ai += ti;
                 }
-                start += len;
             }
             len *= 2;
         }
     }
+}
+
+/// The pairs the bit reversal swaps: every index below its reverse.
+const SWAP_COUNT: usize = (FFT - (1 << FFT_BITS.div_ceil(2))) / 2;
+const SWAPS: [(u16, u16); SWAP_COUNT] = swaps();
+
+const fn swaps() -> [(u16, u16); SWAP_COUNT] {
+    let mut out = [(0, 0); SWAP_COUNT];
+    let (mut i, mut n) = (0u32, 0);
+    while (i as usize) < FFT {
+        let j = i.reverse_bits() >> (32 - FFT_BITS);
+        if j > i {
+            out[n] = (i as u16, j as u16);
+            n += 1;
+        }
+        i += 1;
+    }
+    out
 }
 
 #[derive(Clone)]

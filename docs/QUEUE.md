@@ -26,8 +26,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Lab item 148 runs now** (`/cycle start`, 2026-12-25). When it ends, the
-  **next session is `/birdseye`:** it writes item 149 from the result.
+- **Two sessions run now** (`/cycle start`, 2026-12-25): lab item 152 (mixed
+  moods) and fix item 153 (the heavy low end). Then the **next session is
+  `/birdseye`:** it writes item 149 from items 148 and 152.
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
 
@@ -39,6 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
+| The listening page: ten loops, two comparisons | where the bass was too heavy | about 10 minutes | items 148 and 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 

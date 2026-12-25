@@ -239,9 +239,12 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **breathTempo** (item 146): the tempo leans in and relaxes, in about 15% of
-  the loops that may have it. Corpus loops that draw it: luir-wo `GTYm7NBjA`
-  (#97), gentle, and thei-loa `GEAR_wBOa` (#72), deep, both from the start.
+- **breathTempo** (item 146, in the app since v245): the tempo leans in and
+  relaxes, in about 15% of the loops that may have it. The first question is
+  if it still feels natural after some minutes. The five-minute clip is in item
+  146's session: gentle, then deep from 2:34. Corpus loops that draw it:
+  luir-wo `GTYm7NBjA` (#97), gentle, and thei-loa `GEAR_wBOa` (#72), deep, both
+  from the start.
   Clips of #97 with and without: `node tools/clips.mjs
   tools/ears/sketches/ears145a/jobs/breathTempo-core.json "$HOME/Music/Ballad
   Falls clips/item 146 breathTempo" --opus`. Four calls to judge, each a number

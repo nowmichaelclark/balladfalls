@@ -26,8 +26,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: `/cycle start`,** with Build item 146 and Research item 147
-  side by side. They share no files. Item 148 waits for both.
+- **Lab item 148 runs now** (`/cycle start`, 2026-12-25). When it ends, the
+  **next session is `/birdseye`:** it writes item 149 from the result.
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
 
@@ -35,7 +35,6 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
-| One long breathTempo clip, from item 146 (sent in its session): gentle, then deep from 2:34 | headphones | about five minutes | the merge of item 146 |
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
@@ -51,7 +50,6 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 146 | breathTempo: the tempo leans in and relaxes | Build | Opus 5.6, high | built, in its PR; waits for Mikey's answer to the clip |
 | 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | after 146 and 147 |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
@@ -60,57 +58,6 @@ each item is below. The types are the skills in `.claude/skills/`
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 146. breathTempo: the tempo leans in and relaxes
-
-Mikey heard the clips of item 145a and likes all three, without, gentle and
-deep: "seems like it should be yet another weight / knob" (2026-12-25). So it
-joins as one more choice, beside today's steady tempo. Read `core/AGENTS.md`,
-"Rules for new sounds", and `tools/ears/sketches/ears145a/README.md` first.
-
-- **The choice.** `[choice breathTempo]` in `data/choices.txt`, in the shape of
-  `openFifths`: today, gentle and deep, on a stream of its own, `alone = 0.15`.
-  Gentle comes about twice as often as deep. The vibes: toward dreamy, floating,
-  restful, peaceful and misty; away from groovy, bouncy and plucky. It takes the
-  next code version, so an old code plays as before. A request can pin it. There
-  is no slider yet.
-- **Who may have it.** Leave out a loop whose kit drives with a steady kick.
-  Choose the rule by a count, and mark it "for Mikey's ears".
-- **The sound.** Gentle leans 2% either way, and deep 4%. **No two breaths are
-  the same** (Mikey: "differ in a way that feels and sounds natural"). Each one
-  differs a little in length (about 8 bars), depth and shape, from the seed. The
-  mean tempo stays the same.
-- **The clock.** The sketch moved only the beat. `core/src/player/mod.rs` and
-  `ahead.rs` work out a jump, a track's end and the next loop from an even step.
-  Make the time of a step one function of the seed and the step's number, and
-  use it in all those places. It must cost the same at step one and at step one
-  billion. Then look at the playhead, the exports, the MIDI file, and notes and
-  echoes that take their length from the step.
-- **Checks:** a loop without it renders exactly as before; in a loop with it, the
-  notes are the same and only their times move; a jump, a track's end, a crossfade
-  and an export land on the beat. `tools/ears/breathe.py` reads the lean back
-  from a render. The balance lock, the hole guard and the long pieces' table pass.
-- **One clip before the merge.** Render one loop for about five minutes, gentle
-  and then deep. Mikey answers one question: does it still feel natural after some
-  minutes? The merge waits for that answer (promised to him, 2026-12-25).
-
-## The mood words: items 147 to 151
-
-Mikey, 2026-12-25: "we should aim for getting what a human selects when they
-select various mood words". His ears are tired, so Claude does the careful part
-and brings him little to hear. His words and the principles are in
-`docs/MOODS.md`, "Decided (Mikey, 2026-12-25)".
-
-**What stands in the way today** (read in `data/vibes.txt`, `docs/VIBES.md` and
-`core/src/generator/character.rs`):
-
-- **Each word has one recipe,** so each word has one way to sound. *Merry* is
-  always the fiddle, the whistle and 6/8. Nothing in it can sound like Christmas.
-- **A mix is an average.** The leans of all the words multiply together, each by
-  its share. `docs/VIBES.md` says that five words "average out".
-- **A lean cannot bring in a voice** that the profile lacks.
-- **Nobody measured most words against a listener.** In the 181 rankings, a fit
-  guessed Mikey's first word 32% of the time. Chance was 20%.
 
 ## 148. Lab: several ways for each word, and a better mix
 
@@ -152,6 +99,24 @@ each family, when he likes.
   A listener can pick any number, and up to five lean on each loop.
 - Make the limit clear, and show what a loop holds. A share on a label stays only
   if it is measured (`docs/MOODS.md`).
+
+## The mood words: items 147 to 151
+
+Mikey, 2026-12-25: "we should aim for getting what a human selects when they
+select various mood words". His ears are tired, so Claude does the careful part
+and brings him little to hear. His words and the principles are in
+`docs/MOODS.md`, "Decided (Mikey, 2026-12-25)".
+
+**What stands in the way today** (read in `data/vibes.txt`, `docs/VIBES.md` and
+`core/src/generator/character.rs`):
+
+- **Each word has one recipe,** so each word has one way to sound. *Merry* is
+  always the fiddle, the whistle and 6/8. Nothing in it can sound like Christmas.
+- **A mix is an average.** The leans of all the words multiply together, each by
+  its share. `docs/VIBES.md` says that five words "average out".
+- **A lean cannot bring in a voice** that the profile lacks.
+- **Nobody measured most words against a listener.** In the 181 rankings, a fit
+  guessed Mikey's first word 32% of the time. Chance was 20%.
 
 ## 143. Ears: cards for piles 7 to 9
 

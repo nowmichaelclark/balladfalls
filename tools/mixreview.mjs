@@ -31,6 +31,10 @@
 //            against the whole: the long-term spectrum
 //   tilt     the slope of a line fitted through the octaves from 63 Hz to
 //            8 kHz, in dB an octave
+//   lufs     the integrated loudness; a loop plays at the level that the app
+//            gives it (dlrender --ahead), -17.5 or under
+//   lowHits  the low end's hits against the loudness, in dB
+//            (tools/fidelity.mjs, lowHitsOf)
 //   width    the side against the mid, in dB, all of it and above 200 Hz,
 //            and the correlation of left and right (stereo only)
 //   crest    the sample peak over the RMS, in dB; plr the sample peak
@@ -63,6 +67,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fft, loudnessOf } from './meter.mjs';
+import { lowHitsOf } from './fidelity.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORE = path.join(ROOT, 'core');
@@ -215,6 +220,7 @@ function measureSides(sides, rate) {
   const l = loudnessOf(cut, rate);
   out.lufs = l.integrated;
   out.plr = out.peak - l.integrated;
+  out.lowHits = lowHitsOf(cut, rate) - l.integrated - (cut.length === 1 ? 10 * Math.log10(2) : 0);
   out.lra = l.lra;
   out.st = shortTermSpread(cut, rate);
   return out;
@@ -437,7 +443,8 @@ function attacksOf(callsFile, stems, rate, names) {
 async function measureLoop(loop, gains) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'mixreview-'));
   try {
-    const main = await render(loop, path.join(work, 'mix'));
+    // At the level that the app gives the loop (a render ahead, item 153).
+    const main = await render(loop, path.join(work, 'mix'), ['--ahead']);
     const { rate, sides } = readWav(main.wav);
     const out = { name: main.name, ...measureSides(sides, rate) };
     if (main.calls) out.tone = toneOf(main.calls);
@@ -482,6 +489,8 @@ const FIGURES = [
   ['bass', (r) => r.balance.bass],
   ['lowMid', (r) => r.balance.lowMid],
   ['air', (r) => r.balance.air],
+  ['lufs', (r) => r.lufs],
+  ['lowHits', (r) => r.lowHits],
   ['tilt', (r) => r.tilt],
   ['width', (r) => r.width],
   ['widthHigh', (r) => r.widthHigh],

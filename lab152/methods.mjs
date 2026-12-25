@@ -97,3 +97,8 @@ const fits = (hw, w) => { const mid = (x) => Math.sqrt(band(x)[0] * band(x)[1]);
 /** the clear way of `w` nearest to home's way in the fixed table */
 const nearest = (hw, w, home) => WAYS[w].filter((x) => CLEAR[w].includes(x.name)).sort((a, b) => FAR[`${home}/${hw.name}`][`${w}/${a.name}`] - FAR[`${home}/${hw.name}`][`${w}/${b.name}`])[0];
 Object.assign(METHODS, { sameway: (m) => closer(m, { same: 'way' }), sameword: (m) => closer(m, { same: 'word' }), p0: (m) => closer(m), onetempo: (m) => closer(m, { visit: fits, tempo: 'one' }), near: (m) => closer(m, { visit: nearest }) });
+Object.assign(METHODS, { holdair: (m) => closer(m, { hold: ['texture'] }), holdbass: (m) => closer(m, { hold: ['bass'] }) });
+// what passed, together: near ways, and one tempo where the ways allow it (no gap over 0.06 octaves), else the pulse. Only ways with a clearness of 0.75 or more.
+const over2 = (a, b) => Math.max(0, Math.log2(Math.max(a[0], b[0]) / Math.min(a[1], b[1]))), sure = (w) => WAYS[w].filter((x) => FULL[w][x.name] >= 0.75), dist = (a, hw, w, x) => FAR[`${a}/${hw.name}`][`${w}/${x.name}`];
+const steady = (hw, w, home) => (sure(w).length ? sure(w) : WAYS[w].filter((x) => CLEAR[w].includes(x.name))).sort((a, b) => dist(home, hw, w, a) + 3 * Math.min(1, over2(band(hw), band(a)) / 0.12) - dist(home, hw, w, b) - 3 * Math.min(1, over2(band(hw), band(b)) / 0.12))[0];
+METHODS.steady = (m) => { const one = closer(m, { visit: steady, tempo: 'one' }); return one[0].plan.off < 0.02 ? one : closer(m, { visit: steady }); };

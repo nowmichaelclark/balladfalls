@@ -139,3 +139,18 @@ After the end, with no change to the form:
 - Mikey's page: today's clips now play as long as the new clip of the same mix (107 to 123 s, 901 s in all).
 - The mix check on 24 full renders of each kind (results/mixcheck.txt, today then the form): bass against the mids 14.7 and 13.4 dB,
   low mids 12.2 and 11.5 dB, low hits -0.5 and 0.4 dB, clicks 6 in 2 tracks and 6 in 4. One of the form's six clicks is on a join, at -69 dB.
+
+# Phase 2: one piece, for the plain form (120 tuning mixes, seed 152170; the plain form there: neighbors 0.93, uneven 7.9, sound 15.5)
+
+## Round 8: one tempo (`onetempo`)
+
+Result: neighbors 0.81 (nearer in 68% of the mixes). Error 13.2, uneven 12.8, largest right 89%, lost 14%, sound 19.7. The prediction
+(0.88 and 14) was right about the shares and too careful about the parts. DROP as it is: error and lost words are over the floor.
+Where it breaks: where the tempo lies inside every way's band the error is 10.2, and where it lies 0.12 octaves off or more, 17.1. And
+the vague ways: "Out to sea" loses its word in 67% of its visits (clearness 0.63), "Late-night keys", "Far-off pulse", "Ocarina by the
+fire" and "Under the water" in 33 to 42%. The ways with a clearness of 0.75 or more hold.
+
+## Round 9: near ways from a fixed table (`near`)
+
+Result: neighbors 0.83 (0.10 nearer, 95% range 0.07 to 0.13; nearer in 63% of the mixes, the same in 12%). Error 8.8, uneven 9.1,
+largest right 86%, lost 4.5%, slope 0.95, sound 16.4. Better than the prediction (0.87 and 10). KEEP: it meets every target.

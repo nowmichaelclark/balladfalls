@@ -1,0 +1,24 @@
+== r5u0.1: 80 tracks
+  both  err 4.7  err_uneven 5.0  top 97.9  order 93.8  lost 0.4  slope 1.11  strength 0.97
+  sound err 18.1  err_uneven 19.0  top 72.9  order 34.4  lost 24.6  slope 1.14  strength 0.92
+  notes err 3.0  err_uneven 2.8  top 97.9  order 96.9  lost 0.0  slope 1.06  strength 0.97
+    50/30/20                 asked [50, 30, 20] measured [51, 31, 18] (spread [8, 7, 5]); error a track 4.6; largest right 94; strength 0.97
+    60/30/10                 asked [60, 30, 10] measured [64, 28, 8] (spread [6, 5, 3]); error a track 4.3; largest right 100; strength 0.97
+    70/30                    asked [70, 30] measured [72, 28] (spread [8, 8]); error a track 6.1; largest right 100; strength 0.98
+    40/30/30                 asked [40, 30, 30] measured [41, 29, 29] (spread [3, 4, 4]); error a track 2.9; largest right 100; strength 0.97
+    equal                    asked [33, 33, 33] measured [38, 30, 32] (spread [7, 8, 6]); error a track 5.8; largest right 50; strength 0.97
+  energy under 120 Hz -5.99 dB, 120 to 500 Hz -3.09 dB (of the whole); in the worst tenth -2.39 and -1.29; the longest parts of the tracks lie 0.94 of the catalog apart
+  one piece: neighbors 0.76 apart (7.0 raw); step over a join 1.5 dB (worst tenth 4.7); hole -6.6 dB (worst tenth -23.8)
+  by word, measured less asked, and how often lost: {'happy': (-1, '0%'), 'joyful': (2, '0%'), 'merry': (0, '0%'), 'glacial': (2, '0%'), 'bubbly': (-2, '6%'), 'adventurous': (-1, '0%'), 'moonlit': (-1, '0%'), 'peaceful': (1, '0%'), 'heartwarming': (-1, '0%'), 'mysterious': (0, '0%')}
+== r5u0.4: 80 tracks
+  both  err 6.9  err_uneven 7.1  top 89.6  order 84.4  lost 0.9  slope 1.02  strength 0.97
+  sound err 22.3  err_uneven 24.0  top 56.2  order 31.2  lost 27.2  slope 0.78  strength 0.93
+  notes err 4.4  err_uneven 4.0  top 95.8  order 93.8  lost 0.4  slope 1.04  strength 0.94
+    50/30/20                 asked [50, 30, 20] measured [49, 34, 17] (spread [10, 9, 5]); error a track 6.3; largest right 81; strength 0.96
+    60/30/10                 asked [60, 30, 10] measured [59, 31, 10] (spread [11, 9, 6]); error a track 7.2; largest right 88; strength 0.98
+    70/30                    asked [70, 30] measured [71, 29] (spread [9, 9]); error a track 7.9; largest right 100; strength 0.99
+    40/30/30                 asked [40, 30, 30] measured [42, 28, 29] (spread [5, 5, 5]); error a track 3.9; largest right 94; strength 0.96
+    equal                    asked [33, 33, 33] measured [39, 34, 26] (spread [12, 12, 8]); error a track 9.3; largest right 44; strength 0.94
+  energy under 120 Hz -6.82 dB, 120 to 500 Hz -3.03 dB (of the whole); in the worst tenth -2.08 and -1.18; the longest parts of the tracks lie 0.93 of the catalog apart
+  one piece: neighbors 0.70 apart (6.5 raw); step over a join 1.7 dB (worst tenth 6.1); hole -7.2 dB (worst tenth -23.9)
+  by word, measured less asked, and how often lost: {'happy': (0, '0%'), 'joyful': (1, '0%'), 'merry': (-4, '5%'), 'glacial': (2, '0%'), 'bubbly': (-6, '6%'), 'adventurous': (4, '0%'), 'moonlit': (1, '0%'), 'peaceful': (4, '0%'), 'heartwarming': (-4, '0%'), 'mysterious': (1, '0%')}

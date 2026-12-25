@@ -1,0 +1,1 @@
+the app's own long pieces, 48: neighbors 0.27 apart (2.4 raw); step over a join 0.9 dB (worst tenth 3.2); hole -8.5 dB (worst tenth -40.1)

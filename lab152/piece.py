@@ -4,6 +4,7 @@ pulse: tempo ratio between neighbors off the grid 1, 2, 1/2. low: energy under 1
 import sys,json,os,subprocess,tempfile,numpy as np,soundfile as sf; from multiprocessing import Pool
 sys.path.insert(0,sys.path[0]); from ears import ears,SR
 D,BIN,names=sys.argv[1:4]; K=int(sys.argv[4]) if len(sys.argv)>4 else 40
+def half(m): c=np.r_[0,np.cumsum(m.astype('float64')**2)]; i=np.arange(0,len(m),SR//20); w=SR//4; return (c[np.minimum(i+w,len(m))]-c[np.maximum(i-w,0)])/(SR//2)
 def play(g):
     w=tempfile.mktemp('.wav',dir=D); a=[BIN,'--seed',str(g[0]['seed']),'--request',g[0]['request'],'--seconds',f"{sum(j['t'] for j in g)+.2:.2f}",'--rate',str(SR),'--stereo','--wav',w]
     for j in g[1:]:
@@ -12,7 +13,7 @@ def play(g):
 def one(g):
     y=play(g); m=y.mean(1); c=np.cumsum([0]+[j['t'] for j in g]); X=[]
     for a,b in zip(c,c[1:]): a,b=max(a,4)*SR,b*SR; n=max(1,round((b-a)/SR/8)); e=np.linspace(a,b,n+1).astype(int); X.append(np.nan_to_num(np.mean([list(ears(y[p:q]).values()) for p,q in zip(e,e[1:])],0)))
-    r=np.sqrt(np.convolve(m**2,np.ones(SR//2)/(SR//2),'same')[::SR//20]+1e-12); db=20*np.log10(r); at=lambda t:int(t*20); lev=20*np.log10(np.sqrt(np.mean(m[4*SR:]**2))+1e-9)
+    r=np.sqrt(half(m)+1e-12); db=20*np.log10(r); at=lambda t:int(t*20); lev=20*np.log10(np.sqrt(np.mean(m[4*SR:]**2))+1e-9)
     st=[10*np.log10(np.mean(m[int((t+.5)*SR):int((t+8)*SR)]**2)+1e-12)-10*np.log10(np.mean(m[int((t-8)*SR):int(t*SR)]**2)+1e-12) for t in c[1:-1]]; ho=[db[at(t-2):at(t+2)].min()-lev for t in c[1:-1]]; return np.array(X),st,ho
 if __name__=='__main__':
     T=np.load(f'{D}/teach.npz'); J=[json.loads(l) for l in open(f'{D}/teach.jsonl')]; N=np.nan_to_num(T['X'].astype('float64').mean(1))[[i for i,j in enumerate(J) if j['set']=='none']]; m,sd=N.mean(0),N.std(0)+1e-6

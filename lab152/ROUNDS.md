@@ -83,3 +83,18 @@ Idea: the parts share the tune itself, its key, its metre and its pulse, and whe
 17 to 22% of the parts had none). Each word keeps its own voices. Loops that get along (UNITY 0.3) do the rest. The second
 arm (`r6ts`) keeps home's tune voice too, for the comparison. Crossfade 4 s in both.
 Prediction: `r6s` by the sound 16 on uneven splits, by both under 6, neighbors 0.80. `r6ts` 18 and 0.72.
+Result of round 5's other arms: UNITY 0.4 with a 4 s crossfade: off by 6.9, by the sound 22.3, neighbors 0.70. No choice among
+candidates (`clear`: the three clearest ways and the asked times as they are): 9.7, uneven 8.7, sound 19.1, neighbors 0.84.
+Result of round 6 (80 mixes): `r6s` off by 4.4, uneven 4.2, largest right 96%, order 88%, lost 1%, slope 0.92, strength 0.98,
+neighbors 0.83. By the sound alone 16.5, uneven 19.2, slope 0.58; a visit now reads 71% as itself and 16% as home. On known
+mixes the sound half itself is off by 14.7, uneven 15.9, slope 0.60: so this is near the most that it can say. `r6ts` 5.4,
+uneven 5.7, sound 19.4, neighbors 0.77. KEEP `sung`, DROP the shared voices.
+The yardstick (`yard.py`, 48 of the app's own long pieces): neighbors 0.27 apart, step 0.9 dB (worst tenth 3.2), hole -8.5 dB
+(worst tenth -40). So the holes at our joins (-8.0, worst tenth -28) are no fault. The steps (1.6, worst tenth 6.3) are larger.
+
+## Round 7: sound first, and each part at its own measured level (new mixes: 120, seed 152160)
+
+Idea: weigh the clear ways more (CLEARW 0.5, from 0.15), choose from 60 candidates, UNITY 0.2. Every loop of the track is
+measured ahead, as the app does (`--ahead`), so that the level steps less at a join. `r7a` is round 6 as it was, on the
+same new mixes; `r7b` is the new form.
+Prediction: `r7b` by the sound 16 on uneven splits against 18 for `r7a`; by both the same (about 4.5); steps near 1.2 dB.

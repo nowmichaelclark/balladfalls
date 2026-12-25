@@ -2,7 +2,7 @@
 The steering ruler (notes only, seeds of its own) reads each word's loop once. Then the times of the sections move, a phrase at a time, until the track reads nearest to the shares;
 no word gets less than 0.7 or more than 1.4 of its asked time. The cost: the error, a lack of strength, UNITY x how far neighbors' notes lie apart, and how badly the sound tells the ways used (CLEAR, measured on the tuning set)."""
 import sys,json,pickle,itertools,numpy as np; sys.path.insert(0,sys.path[0]); from ruler2 import *; from ruler import KEEP
-D,OUT,U,CL=sys.argv[1:5]; U=float(U); clear=None if CL=='-' else json.load(open(CL)); r=pickle.load(open(f'{D}/ruler-steer.pkl','rb')); C=[json.loads(l) for f in sys.argv[5:] for l in open(f'{D}/{f}.jsonl')]
+D,OUT,U,CL=sys.argv[1:5]; U=float(U); import os; MW=float(os.environ.get('CLEARW','.15')); MOST=int(os.environ.get('MOST','999')); clear=None if CL=='-' else json.load(open(CL)); r=pickle.load(open(f'{D}/ruler-steer.pkl','rb')); C=[json.loads(l) for f in sys.argv[5:] for l in open(f'{D}/{f}.jsonl')]
 n0=load(D,'nteach',False)[2]; nm,ns=n0.mean(0),n0.std(0)+1e-6; z=lambda x:np.clip((x-nm)/ns,-4,4); FAR=np.mean(np.linalg.norm(z(n0[:2000])-z(n0[2000:4000]),axis=1))
 N=np.array([v for c in C for v in c['notes']],float)[:,KEEP]; RAW=r.raw(None,N); at=np.cumsum([0]+[len(c['words']) for c in C]); LO,HI=100,190
 def lay(c,q):
@@ -24,10 +24,11 @@ def lay(c,q):
     return best
 best={}; al=[]
 for ci,c in enumerate(C):
+    if c['cand']>=MOST: continue
     ix=range(at[ci],at[ci+1]); A=[IX[w] for w in c['words']]+[10]; q=np.stack([r.one(RAW,i,A) for i in ix]); e,n,x=lay(c,q)
     if x is None: continue
     Z=z(N[list(ix)]); near=np.mean([np.linalg.norm(Z[a]-Z[b]) for a,b in zip(c['order'],c['order'][1:])])/FAR; g=(np.array(c['shares'])*q.sum(1)).sum(); m=0 if clear is None else sum(s*(1-clear[w][y]) for s,w,y in zip(c['shares'],c['words'],c['plan']['ways']))
-    tot=e+.3*max(0,.95-g)+U*near+.15*m; al.append((e,near,m))
+    tot=e+.3*max(0,.95-g)+U*near+MW*m; al.append((e,near,m))
     if c['mix'] not in best or tot<best[c['mix']][0]: best[c['mix']]=(tot,c,n,x,g,e,near,m)
 out=[]
 for mix in sorted(best):

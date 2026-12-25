@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from ears import 
 BIN=sys.argv[3]; CROSS=sys.argv[5] if len(sys.argv)>5 else '1'
 def half(m): c=np.r_[0,np.cumsum(m.astype('float64')**2)]; i=np.arange(0,len(m),SR//20); w=SR//4; return (c[np.minimum(i+w,len(m))]-c[np.maximum(i-w,0)])/(SR//2)   # the mean square of the half second around each twentieth
 def one(g):
-    w=tempfile.mktemp('.wav',dir=os.environ.get('TMPD','/tmp')); total=sum(j['t'] for j in g)+.2; a=[BIN,'--seed',str(g[0]['seed']),'--request',g[0]['request'],'--seconds',f'{total:.2f}','--rate',str(SR),'--stereo','--cross',CROSS,'--wav',w]
+    w=tempfile.mktemp('.wav',dir=os.environ.get('TMPD','/tmp')); total=sum(j['t'] for j in g)+.2; a=[BIN,'--seed',str(g[0]['seed']),'--request',g[0]['request'],'--seconds',f'{total:.2f}','--rate',str(SR),'--stereo','--cross',CROSS,'--wav',w]+(['--ahead'] if os.environ.get('AHEAD') else [])
     for j in g[1:]: a+=['--then',f"{j['at']}:{j['seed']}:{j['request']}"]
     r=subprocess.run(a,capture_output=True,text=True)
     if r.returncode: return None,r.stderr[:300]

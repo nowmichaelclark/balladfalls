@@ -181,3 +181,6 @@ So there is no second page for Mikey. `album2.mjs` and `page2.html` can make it,
 ways are a small option for item 149: a fixed table, no ruler.
 Mikey's two mixes (60 tracks): neighbors 0.95 against 1.00 for plain, error 6.0, the largest word right in all of them. The third judge agrees on the
 shares: plain 8.1 by the notes and 14.2 by the sound, near ways 9.5 and 16.2 (results/final-near.txt).
+`nearair` on the same 200, for the comparison only: neighbors 0.84, nearer in 76% of the mixes, uneven 8.9, lost 6.2%, sound alone 16.6 (plain 13.0). It
+meets the unity target and fails the sound line by more (3.6 points, 2 allowed). So closer parts cost clear words by the sound, each time.
+Phase 2 ends here.

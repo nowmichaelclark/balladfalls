@@ -22,3 +22,7 @@ z-p0         sound err 14.2  err_uneven 15.2  top 72.5  order 51.2  lost 13.2  s
 z-p0         notes err 8.1  err_uneven 7.5  top 91.7  order 67.5  lost 5.9  slope 0.95  strength 0.92
 z-near       sound err 16.2  err_uneven 16.6  top 72.5  order 50.0  lost 16.2  slope 0.71  strength 0.95
 z-near       notes err 9.5  err_uneven 8.9  top 88.3  order 68.8  lost 7.9  slope 1.00  strength 0.92
+z-nearair    200 tracks  neighbors 0.84 (-0.104, 95% -0.129 to -0.082; nearer in 76% of mixes, the same in 2%)
+    both  err 8.9  err_uneven 8.9  top 86.7  order 66.2  lost 6.2  slope 0.96  strength 0.92
+    sound err 16.6  err_uneven 15.9  top 76.7  order 50.0  lost 18.2  slope 0.82
+    loudness over a join 0.9 LU (worst tenth 4.4); under 120 Hz -7.03 dB

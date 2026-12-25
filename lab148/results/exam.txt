@@ -1,0 +1,10 @@
+heartwarming (8, 4, 512) 17.8 s
+ primary (10.0, 12) [0.193 0.31  0.231 0.23  0.309 0.36  0.354 0.301]
+ relative (9.0, 12) [-0.009  0.061 -0.021  0.021  0.057  0.039  0.054  0.055]
+ by template [9.0, 10.0, 9.0] relative [7.0, 10.0, 10.0]
+ best of ten ['glacial', 'peaceful', 'bubbly', 'bubbly', 'heartwarming', 'peaceful', 'peaceful', 'glacial']
+joyful (8, 4, 512) 17.0 s
+ primary (6.0, 12) [0.21  0.271 0.243 0.268 0.238 0.177 0.233 0.256]
+ relative (8.0, 12) [-0.053 -0.013 -0.097 -0.037  0.006 -0.12  -0.025 -0.028]
+ by template [6.0, 7.0, 6.0] relative [8.0, 8.0, 8.0]
+ best of ten ['bubbly', 'bubbly', 'moonlit', 'glacial', 'glacial', 'peaceful', 'bubbly', 'glacial']

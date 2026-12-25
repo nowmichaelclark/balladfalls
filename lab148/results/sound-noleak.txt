@@ -1,0 +1,8 @@
+loops heard 2216
+today named by a judge taught by today: 18% (se 1.9); beats both neighbors 42% (chance 33) {'happy': 13, 'joyful': 10, 'merry': 12, 'glacial': 48, 'bubbly': 26, 'adventurous': 16, 'moonlit': 24, 'peaceful': 15, 'heartwarming': 12, 'mysterious': 9}
+leans named by a judge taught by today: 17% (se 2.6); beats both neighbors 41% (chance 33) {'happy': 14, 'joyful': 8, 'merry': 4, 'glacial': 37, 'bubbly': 26, 'adventurous': 16, 'moonlit': 23, 'peaceful': 19, 'heartwarming': 12, 'mysterious': 8}
+ways named by a judge taught by today: 22% (se 2.1); beats both neighbors 42% (chance 33) {'happy': 20, 'joyful': 11, 'merry': 13, 'glacial': 28, 'bubbly': 34, 'adventurous': 32, 'moonlit': 26, 'peaceful': 11, 'heartwarming': 20, 'mysterious': 24}
+both named by a judge taught by today: 24% (se 2.1); beats both neighbors 46% (chance 33) {'happy': 26, 'joyful': 10, 'merry': 14, 'glacial': 42, 'bubbly': 36, 'adventurous': 28, 'moonlit': 32, 'peaceful': 17, 'heartwarming': 22, 'mysterious': 16}
+ways that beat both neighbors least and most often (n about 16 to 20 loops each):
+['moonlit: Late-night keys 2', 'merry: Music box 9', 'bubbly: Popping clockwork 14', 'mysterious: Dream logic 14', 'peaceful: Evening bells 14', 'joyful: A fountain of harps 20', 'joyful: Bells across the valley 20', 'merry: Bells in the snow 26', 'glacial: Far-off pulse 28', 'moonlit: Moon on water 29', 'adventurous: Open road 34', 'glacial: Light through ice 34']
+['peaceful: Slow river 60', 'moonlit: Nocturne 65', 'bubbly: Under the water 66', 'heartwarming: A hummed tune 70', 'glacial: Ice field 72', 'mysterious: Creeping pulse 78', 'bubbly: Fizzing synth 79', 'happy: Wooden toys 90']

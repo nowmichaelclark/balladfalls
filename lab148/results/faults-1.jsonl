@@ -1,0 +1,25 @@
+{"word":"happy","arm":"none","any":44,"faults":{"minor mode":33,"large empty room":17,"stab over a kit":5},"reached":{"style":11,"tempo":24,"tune":11,"mode":42,"all":1}}
+{"word":"happy","arm":"today","any":29,"faults":{"minor mode":18,"large empty room":12,"stab over a kit":2},"reached":{"style":13,"tempo":27,"tune":14,"mode":56,"all":2}}
+{"word":"happy","arm":"leans","any":22,"faults":{"minor mode":13,"large empty room":9,"stab over a kit":1},"reached":{"style":52,"tempo":41,"tune":64,"mode":82,"all":23}}
+{"word":"happy","arm":"ways","any":2,"faults":{"minor mode":0,"large empty room":2,"stab over a kit":0},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"happy","arm":"both","any":2,"faults":{"minor mode":0,"large empty room":2,"stab over a kit":0},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"joyful","arm":"none","any":65,"faults":{"stab tune":3,"slow":44,"flat line":29,"no third":13},"reached":{"style":9,"tempo":18,"tune":20,"mode":33,"all":0}}
+{"word":"joyful","arm":"today","any":37,"faults":{"stab tune":0,"slow":10,"flat line":25,"no third":10},"reached":{"style":19,"tempo":30,"tune":40,"mode":55,"all":3}}
+{"word":"joyful","arm":"leans","any":53,"faults":{"stab tune":1,"slow":25,"flat line":30,"no third":13},"reached":{"style":46,"tempo":37,"tune":60,"mode":77,"all":17}}
+{"word":"joyful","arm":"ways","any":38,"faults":{"stab tune":0,"slow":0,"flat line":28,"no third":13},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"joyful","arm":"both","any":30,"faults":{"stab tune":0,"slow":0,"flat line":23,"no third":10},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"merry","arm":"none","any":46,"faults":{"strange mode":18,"long soft tune":21,"sub bass under a kit":15},"reached":{"style":7,"tempo":25,"tune":11,"mode":32,"all":1}}
+{"word":"merry","arm":"today","any":31,"faults":{"strange mode":9,"long soft tune":15,"sub bass under a kit":11},"reached":{"style":17,"tempo":21,"tune":14,"mode":49,"all":1}}
+{"word":"merry","arm":"leans","any":27,"faults":{"strange mode":4,"long soft tune":20,"sub bass under a kit":7},"reached":{"style":48,"tempo":33,"tune":57,"mode":80,"all":12}}
+{"word":"merry","arm":"ways","any":22,"faults":{"strange mode":0,"long soft tune":18,"sub bass under a kit":5},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"merry","arm":"both","any":16,"faults":{"strange mode":0,"long soft tune":12,"sub bass under a kit":5},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"glacial","arm":"none","any":95,"faults":{"busy tune":34,"chord every bar":81,"close room":20,"bounce":22,"cozy keys":44},"reached":{"style":4,"tempo":8,"tune":27,"mode":60,"all":1}}
+{"word":"glacial","arm":"today","any":65,"faults":{"busy tune":9,"chord every bar":42,"close room":0,"bounce":13,"cozy keys":31},"reached":{"style":12,"tempo":26,"tune":36,"mode":66,"all":3}}
+{"word":"glacial","arm":"leans","any":86,"faults":{"busy tune":27,"chord every bar":67,"close room":12,"bounce":24,"cozy keys":31},"reached":{"style":32,"tempo":18,"tune":57,"mode":89,"all":12}}
+{"word":"glacial","arm":"ways","any":54,"faults":{"busy tune":6,"chord every bar":36,"close room":0,"bounce":21,"cozy keys":9},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"glacial","arm":"both","any":51,"faults":{"busy tune":4,"chord every bar":35,"close room":0,"bounce":14,"cozy keys":9},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"bubbly","arm":"none","any":35,"faults":{"long notes":18,"sawtooth":3,"kick on every beat":9,"dark mode, big room":9},"reached":{"style":7,"tempo":21,"tune":11,"mode":42,"all":1}}
+{"word":"bubbly","arm":"today","any":28,"faults":{"long notes":17,"sawtooth":1,"kick on every beat":9,"dark mode, big room":4},"reached":{"style":12,"tempo":26,"tune":17,"mode":57,"all":2}}
+{"word":"bubbly","arm":"leans","any":28,"faults":{"long notes":18,"sawtooth":0,"kick on every beat":9,"dark mode, big room":5},"reached":{"style":41,"tempo":35,"tune":58,"mode":85,"all":19}}
+{"word":"bubbly","arm":"ways","any":23,"faults":{"long notes":18,"sawtooth":0,"kick on every beat":3,"dark mode, big room":5},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}
+{"word":"bubbly","arm":"both","any":21,"faults":{"long notes":17,"sawtooth":0,"kick on every beat":3,"dark mode, big room":5},"reached":{"style":100,"tempo":100,"tune":100,"mode":100,"all":100}}

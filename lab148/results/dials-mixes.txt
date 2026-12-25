@@ -1,0 +1,32 @@
+== detectors taught by today; alone {'adventurous': 42, 'bubbly': 38, 'glacial': 85, 'happy': 24, 'heartwarming': 35, 'joyful': 46, 'merry': 46, 'moonlit': 72, 'mysterious': 55, 'peaceful': 37}
+  mikey average  picked heard 30%, not picked 23%, carried 0.96 words; loops with 0,1,2,3+ [29, 53, 17] 1 ; 2 or more 18 
+  mikey lead     picked heard 21%, not picked 19%, carried 0.09 words; loops with 0,1,2,3+ [47, 43, 10] 0 ; 2 or more 10   lead word heard 36%, the others 13%  words that got a part: heard 20%, left out: -
+  mix3  average  picked heard 29%, not picked 21%, carried 0.94 words; loops with 0,1,2,3+ [37, 43, 17] 3 ; 2 or more 20 
+  mix3  lead     picked heard 24%, not picked 17%, carried 0.42 words; loops with 0,1,2,3+ [46, 38, 14] 2 ; 2 or more 16   lead word heard 33%, the others 19%  words that got a part: heard 24%, left out: -
+  mix3  soft     picked heard 33%, not picked 19%, carried 1.35 words; loops with 0,1,2,3+ [29, 46, 21] 3 ; 2 or more 24   lead word heard 53%, the others 22%
+  mix3  one      picked heard 30%, not picked 18%, carried 1.02 words; loops with 0,1,2,3+ [34, 45, 18] 2 ; 2 or more 21   lead word heard 50%, the others 19%
+  mix5  average  picked heard 27%, not picked 21%, carried 1.26 words; loops with 0,1,2,3+ [22, 36, 29] 13 ; 2 or more 42 
+  mix5  lead     picked heard 21%, not picked 19%, carried 0.21 words; loops with 0,1,2,3+ [34, 35, 24] 7 ; 2 or more 31   lead word heard 33%, the others 18%  words that got a part: heard 22%, left out: 17%
+  mix5  soft     picked heard 29%, not picked 17%, carried 1.54 words; loops with 0,1,2,3+ [19, 36, 30] 15 ; 2 or more 45   lead word heard 52%, the others 22%
+  mix5  one      picked heard 25%, not picked 19%, carried 0.80 words; loops with 0,1,2,3+ [28, 34, 26] 11 ; 2 or more 38   lead word heard 47%, the others 18%
+  mix8  average  picked heard 25%, not picked 21%, carried 1.34 words; loops with 0,1,2,3+ [12, 24, 32] 32 ; 2 or more 64 
+  mix8  lead     picked heard 19%, not picked 16%, carried -0.24 words; loops with 0,1,2,3+ [22, 29, 29] 20 ; 2 or more 49   lead word heard 33%, the others 17%  words that got a part: heard 22%, left out: 16%
+  mix8  soft     picked heard 23%, not picked 19%, carried 0.98 words; loops with 0,1,2,3+ [15, 23, 32] 29 ; 2 or more 61   lead word heard 50%, the others 19%
+  mix8  one      picked heard 23%, not picked 15%, carried 0.76 words; loops with 0,1,2,3+ [16, 27, 28] 29 ; 2 or more 57   lead word heard 53%, the others 18%
+  no word at all: a random three gives 2 or more 3
+== detectors taught by ways; alone {'adventurous': 82, 'bubbly': 77, 'glacial': 88, 'happy': 77, 'heartwarming': 88, 'joyful': 91, 'merry': 94, 'moonlit': 91, 'mysterious': 97, 'peaceful': 85}
+  mikey average  picked heard 22%, not picked 18%, carried 0.07 words; loops with 0,1,2,3+ [45, 47, 7] 1 ; 2 or more 8 
+  mikey lead     picked heard 27%, not picked 19%, carried 0.35 words; loops with 0,1,2,3+ [31, 56, 11] 1 ; 2 or more 12   lead word heard 50%, the others 16%  words that got a part: heard 27%, left out: -
+  mix3  average  picked heard 23%, not picked 19%, carried 0.15 words; loops with 0,1,2,3+ [45, 42, 13] 1 ; 2 or more 14 
+  mix3  lead     picked heard 35%, not picked 19%, carried 0.69 words; loops with 0,1,2,3+ [24, 48, 26] 2 ; 2 or more 28   lead word heard 56%, the others 24%  words that got a part: heard 35%, left out: -
+  mix3  soft     picked heard 42%, not picked 20%, carried 0.97 words; loops with 0,1,2,3+ [7, 64, 27] 3 ; 2 or more 29   lead word heard 88%, the others 18%
+  mix3  one      picked heard 43%, not picked 20%, carried 1.03 words; loops with 0,1,2,3+ [7, 60, 30] 3 ; 2 or more 33   lead word heard 88%, the others 20%
+  mix5  average  picked heard 23%, not picked 17%, carried 0.19 words; loops with 0,1,2,3+ [29, 37, 27] 7 ; 2 or more 34 
+  mix5  lead     picked heard 28%, not picked 19%, carried 0.57 words; loops with 0,1,2,3+ [21, 33, 33] 12 ; 2 or more 46   lead word heard 49%, the others 22%  words that got a part: heard 29%, left out: 19%
+  mix5  soft     picked heard 34%, not picked 18%, carried 1.07 words; loops with 0,1,2,3+ [6, 34, 45] 15 ; 2 or more 60   lead word heard 85%, the others 21%
+  mix5  one      picked heard 33%, not picked 20%, carried 1.00 words; loops with 0,1,2,3+ [5, 42, 39] 15 ; 2 or more 54   lead word heard 88%, the others 19%
+  mix8  average  picked heard 20%, not picked 18%, carried 0.06 words; loops with 0,1,2,3+ [20, 28, 25] 26 ; 2 or more 52 
+  mix8  lead     picked heard 24%, not picked 18%, carried 0.45 words; loops with 0,1,2,3+ [14, 22, 34] 31 ; 2 or more 64   lead word heard 49%, the others 20%  words that got a part: heard 28%, left out: 18%
+  mix8  soft     picked heard 28%, not picked 20%, carried 0.97 words; loops with 0,1,2,3+ [3, 22, 34] 41 ; 2 or more 75   lead word heard 86%, the others 19%
+  mix8  one      picked heard 30%, not picked 20%, carried 1.15 words; loops with 0,1,2,3+ [2, 17, 38] 43 ; 2 or more 81   lead word heard 88%, the others 21%
+  no word at all: a random three gives 2 or more 5

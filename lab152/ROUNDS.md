@@ -128,3 +128,12 @@ clips are rendered at 48 kHz, where no join was late: the clips came out the sam
 
 The share targets are met on the unseen set, so the rounds stop here. Not met: unity (target 6). What tells two words apart,
 the style, the tempo and the mode, is also what sets two parts apart. Mikey's ears decide if it is one piece.
+
+After the end, with no change to the form:
+- `final2` (the timing fixed, 200 of 200 whole): off by 3.1, uneven 3.4, sound alone 12.7. The frozen run stays the main figure.
+- The second judge learned from the ruler's own loops, so it is another method and not other data. `judge3.py` learned from 1,500
+  loops that the ruler never learned from (results/third-judge.txt): notes 33.0 today, 9.8 plain, 5.0 full; sound 34.9, 15.6, 14.0.
+  The table of clear ways was scored in part on those loops.
+- The choice among 60 costs about 1.2 s a track on one core here, and the steering ruler is 360 MB as it is.
+- A blend inside one loop is not measured: the ruler cannot read one. Rounds 1 and 2 do not show that blends fail.
+- Mikey's page: today's clips now play as long as the new clip of the same mix (107 to 123 s, 901 s in all).

@@ -1,0 +1,9 @@
+taught on 1500 loops
+known mixes  sound err 16.4  err_uneven 17.5  top 66.0  order 41.0  lost 17.1  slope 0.55
+known mixes  notes err 7.1  err_uneven 7.4  top 85.7  order 71.2  lost 4.5  slope 0.81
+ftoday       sound err 34.9  err_uneven 35.8  top 51.7  order 7.5  lost 47.7  slope 0.31  strength 0.78
+ftoday       notes err 33.0  err_uneven 33.4  top 53.3  order 12.5  lost 43.9  slope 0.27  strength 0.55
+final        sound err 14.0  err_uneven 14.8  top 73.9  order 54.4  lost 11.8  slope 0.78  strength 0.95
+final        notes err 5.0  err_uneven 5.2  top 91.6  order 87.3  lost 1.3  slope 1.02  strength 0.97
+fplain       sound err 15.6  err_uneven 16.0  top 70.8  order 52.5  lost 15.9  slope 0.60  strength 0.94
+fplain       notes err 9.8  err_uneven 10.9  top 77.5  order 60.0  lost 6.6  slope 0.87  strength 0.91

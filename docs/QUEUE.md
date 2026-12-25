@@ -15,11 +15,10 @@ to its end. `node tools/check-docs.mjs` holds it to 50 lines.
 
 ## Phase
 
-Updated 2026-12-23. **1.0 is out** (2026-11-25): balladfalls.com, the signed
+Updated 2026-12-25. **1.0 is out** (2026-11-25): balladfalls.com, the signed
 APK, the old address forwarding, and driftloom archived. `main` started fresh
-on 2026-11-26 at 108e4c5 (`docs/archived.txt`). Two sounds of the ears' third
-synthesis are in the app (v242 openFifths, v243 swellBass). Their album is
-out (`docs/ALBUMS.md`).
+on 2026-11-26 at 108e4c5 (`docs/archived.txt`). **The mood words come next**
+(Mikey, 2026-12-25): a loop should sound like the words that a listener picks.
 
 **Two tracks:** app work (fixes, redesigns, vibe tuning, new controls) goes
 on next to the core track, in separate PRs. App-track sessions stay out of
@@ -27,16 +26,16 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Next session: Research, item 142** (`/research lab`). No other ears pile
-  has music on moose (checked 2026-12-24).
-- The ears come first (Mikey, 2026-12-23): items 143 and 144 go ahead of 142
-  as soon as a pile has music.
+- **Next session: `/cycle start`,** with Build item 146 and Research item 147
+  side by side. They share no files. Item 148 waits for both.
+- **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
+  Do not start items 143 to 145 until he asks.
 
 ## Waits on Mikey (`docs/notes/for-mikey.md` has the steps)
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
-| **The albums for the ears** (`docs/notes/143-ears-albums.md`) | moose, your music | as you find them | items 143 to 145 |
+| One long breathTempo clip, from item 146 | headphones | about five minutes | the merge of item 146 |
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
@@ -52,15 +51,143 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 143 | Ears: cards for piles 7 to 9 (16 albums) | Research | Sonnet 5.6, medium | waits for the albums on moose |
-| 144 | Ears: cards for piles 13 to 18 (18 albums left) | Research | Sonnet 5.6, medium | waits for albums; piles 14 and 15 done |
-| 145 | Ears: the last synthesis, with clips for Mikey | Research | Sonnet 5.6, medium | after 143 and 144; 145a (piles 14 and 15) done |
+| 146 | breathTempo: the tempo leans in and relaxes | Build | Opus 5.6, high | ready |
+| 147 | Moods: what the words mean, a pilot of ten | Research | Opus 5.6, high | ready |
+| 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | after 146 and 147 |
+| 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
+| 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
+| 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
 | 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
+| 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
 
+## 146. breathTempo: the tempo leans in and relaxes
+
+Mikey heard the clips of item 145a and likes all three, without, gentle and
+deep: "seems like it should be yet another weight / knob" (2026-12-25). So it
+joins as one more choice, beside today's steady tempo. Read `core/AGENTS.md`,
+"Rules for new sounds", and `tools/ears/sketches/ears145a/README.md` first.
+
+- **The choice.** `[choice breathTempo]` in `data/choices.txt`, in the shape of
+  `openFifths`: today, gentle and deep, on a stream of its own, `alone = 0.15`.
+  Gentle comes about twice as often as deep. The vibes: toward dreamy, floating,
+  restful, peaceful and misty; away from groovy, bouncy and plucky. It takes the
+  next code version, so an old code plays as before. A request can pin it. There
+  is no slider yet.
+- **Who may have it.** Leave out a loop whose kit drives with a steady kick.
+  Choose the rule by a count, and mark it "for Mikey's ears".
+- **The sound.** Gentle leans 2% either way, and deep 4%. **No two breaths are
+  the same** (Mikey: "differ in a way that feels and sounds natural"). Each one
+  differs a little in length (about 8 bars), depth and shape, from the seed. The
+  mean tempo stays the same.
+- **The clock.** The sketch moved only the beat. `core/src/player/mod.rs` and
+  `ahead.rs` work out a jump, a track's end and the next loop from an even step.
+  Make the time of a step one function of the seed and the step's number, and
+  use it in all those places. It must cost the same at step one and at step one
+  billion. Then look at the playhead, the exports, the MIDI file, and notes and
+  echoes that take their length from the step.
+- **Checks:** a loop without it renders exactly as before; in a loop with it, the
+  notes are the same and only their times move; a jump, a track's end, a crossfade
+  and an export land on the beat. `tools/ears/breathe.py` reads the lean back
+  from a render. The balance lock, the hole guard and the long pieces' table pass.
+- **One clip before the merge.** Render one loop for about five minutes, gentle
+  and then deep. Mikey answers one question: does it still feel natural after some
+  minutes? The merge waits for that answer (promised to him, 2026-12-25).
+
+## The mood words: items 147 to 151
+
+Mikey, 2026-12-25: "we should aim for getting what a human selects when they
+select various mood words". His ears are tired, so Claude does the careful part
+and brings him little to hear. His words and the principles are in
+`docs/MOODS.md`, "Decided (Mikey, 2026-12-25)".
+
+**What stands in the way today** (read in `data/vibes.txt`, `docs/VIBES.md` and
+`core/src/generator/character.rs`):
+
+- **Each word has one recipe,** so each word has one way to sound. *Merry* is
+  always the fiddle, the whistle and 6/8. Nothing in it can sound like Christmas.
+- **A mix is an average.** The leans of all the words multiply together, each by
+  its share. `docs/VIBES.md` says that five words "average out".
+- **A lean cannot bring in a voice** that the profile lacks.
+- **Nobody measured most words against a listener.** In the 181 rankings, a fit
+  guessed Mikey's first word 32% of the time. Chance was 20%.
+
+## 147. Moods: what the words mean, a pilot of ten
+
+Research only: wiki pages, and no app change. The pilot finds the method before
+the other 78 words use it. **The ten:** happy, joyful, merry, glacial, bubbly,
+adventurous, moonlit, peaceful, heartwarming and mysterious. They hold near
+neighbors, a hard mix, Mikey's own examples and two words that move a loop only a
+little today.
+
+- **Research each word.** Use studies of music and emotion, how people describe
+  and tag music, and the ears' cards. Name the sources. Where they disagree with
+  Mikey's words in `docs/MOODS.md`, his words win.
+- **Write a page for each word** in the wiki, under "Mood words and vibes": what a
+  listener expects; **three to five ways it can sound** that differ from each other
+  (merry: a village dance, bells in the snow, a music box, a warm tavern); what all
+  the ways share; what breaks the word; and how it differs from its near neighbors.
+  Copy no real tune.
+- **Say each way in the app's terms:** profile, tempo, mode, rhythm, voices, space,
+  form and choices. If the app has no sound for it, list the missing sound.
+- **Measure today.** Draw loops for each word alone, and measure them with
+  `tools/stats.mjs --vibe-each` and `tools/dials.mjs`. Say which words are hard
+  to tell apart, and which ones always sound the same. Do the same for the mix of
+  bubbly, adventurous and moonlit.
+- **Find a second listener.** Claude cannot hear. Look for a free model that scores
+  audio against words, and that runs on moose (8 GB of RAM). Give its license, size
+  and source. Ask Mikey before a download. Look for his 181 rankings too: they are
+  not in the repo and were not found on moose (2026-12-25), so they may be in the
+  browser where he used `/rank`. They can show if the model agrees with him.
+- **Checks:** ten pages with sources, the measured table, and a short plan for
+  item 148 that names what would prove it wrong.
+
+## 148. Lab: several ways for each word, and a better mix
+
+Use `/research lab`, on the pilot's ten words. Nothing goes in the app.
+
+- **Hypothesis:** with several ways for each word, loops of one word differ more
+  from each other, and still fit the word better than its near neighbors.
+- **Ways.** A word holds several small recipes, and each loop draws one of them.
+- **Mixes.** Compare today's average with at least two others. In one, a word leads and
+  the others color single parts (the tune, the space, the rhythm). In the other, the
+  words take turns over time, as in Mikey's balloon (*bouncy* and *floating*,
+  `docs/MOODS.md`). Try 1, 3, 5 and 8 words. Say how many a loop can carry before
+  the words stop being heard.
+- **Judge** with the dials, with the ear tools on rendered audio, and with item
+  147's second listener if it agreed with Mikey's rankings. A number alone does
+  not prove a mood.
+- **For Mikey's ears:** one album of ten loops at most, with a yes or a no for
+  each. Nothing else waits on him.
+
+## 149. Moods: the winning recipe form in the core
+
+Bird's-eye writes this item from the result of item 148. It must cover the format
+of `data/vibes.txt`, the mix, the number of words, and the share codes (old codes:
+`docs/DECISIONS.md`, 2026-11-10). It must also give developers a way to ask for a
+word, a way of that word, or a weighted mix. The pilot's ten words come with it.
+
+## 150. Moods: the other 78 words, family by family
+
+About five sessions, with near neighbors in the same session, so that they are told
+apart. Each one uses item 147's method, writes the wiki pages, then changes the
+recipes in one PR and measures before and after. Mikey hears one short album for
+each family, when he likes.
+
+## 151. Moods: the app shows the words of a loop honestly
+
+- Today the card shows the words that steered a loop, not what it sounds like, and
+  three at most (`feelParts` in `js/ui.js`). The vibe key shows three picked words
+  and then "…" (`moodsText` in `js/picks.js`). So it looks as if three is the limit.
+  A listener can pick any number, and up to five lean on each loop.
+- Make the limit clear, and show what a loop holds. A share on a label stays only
+  if it is measured (`docs/MOODS.md`).
+
 ## 143. Ears: cards for piles 7 to 9
+
+**On hold with items 144 and 145** (Mikey, 2026-12-25), until he asks.
 
 Mikey, 2026-12-23: "the main thing I want to do is finish ear sessions; that's
 the highest priority for me". The albums are in `docs/notes/143-ears-albums.md`.
@@ -93,8 +220,8 @@ to the wiki's "The third synthesis", or start a fourth. If Mikey wants to hear
 something sooner, do a small one after item 143, as item 135b did.
 
 **145a is done** (2026-12-24, Mikey asked for it early): piles 14 and 15, and one
-sketch, breathTempo. The last synthesis can use its numbers and
-`tools/ears/breathe.py`. Mikey's answer to the clips decides if it becomes a Build item.
+sketch, breathTempo (now item 146). The last synthesis can use its numbers and
+`tools/ears/breathe.py`.
 
 ## 142. Lab: the same sound with less work on phones
 

@@ -243,7 +243,24 @@ pub fn render_seed(seed: u32, way: &Way, calls: bool) -> Result<Rendered, String
     // A render ahead (`--ahead`): a second core plays the loop's first
     // seconds with no trim, and its meter's reading goes to the player.
     let measured = if way.ahead { Some(crate::notelist::roomy(stack, || measure_ahead(seed, way, &request))?) } else { None };
-    crate::notelist::roomy(stack, || render_on(seed, way, &request, frames, calls, measured))
+    // Lab 152: the loops that follow in the track are measured ahead too, each request once.
+    let mut read: Vec<(u32, String, (f64, f64))> = Vec::new();
+    let mut levels = Vec::new();
+    if let (true, Some((then, _))) = (way.ahead, THEN.get()) {
+        for (_, s, text) in then {
+            let found = read.iter().find(|r| r.0 == *s && r.1 == *text).map(|r| r.2);
+            let level = if let Some(l) = found {
+                l
+            } else {
+                let r = Request::parse(text).map_err(str::to_string)?;
+                let l = crate::notelist::roomy(stack, || measure_ahead(*s, way, &r))?;
+                read.push((*s, text.clone(), l));
+                l
+            };
+            levels.push(level);
+        }
+    }
+    crate::notelist::roomy(stack, || render_on(seed, way, &request, frames, calls, measured, &levels))
 }
 
 /// The render ahead, as the page's Worker makes it (`js/export-render.js`'s
@@ -297,7 +314,7 @@ fn measure_ahead(seed: u32, way: &Way, request: &Request) -> Result<(f64, f64), 
 }
 
 #[allow(clippy::too_many_lines)] // one render, as the web host plays it, step by step
-fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool, measured: Option<(f64, f64)>) -> Result<Rendered, String> {
+fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool, measured: Option<(f64, f64)>, levels: &[(f64, f64)]) -> Result<Rendered, String> {
     let mut core = Box::new(Core::new());
     let mut player = Box::new(Player::new());
     let mut lines = String::new();
@@ -360,6 +377,10 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
                     player.change(*seed, &r, dlcore::player::Moment::Phrase, dlcore::player::Handover::Crossfade(cross));
                 } else {
                     eprintln!("--then: cannot ask {text}");
+                }
+                if let Some(&(level, peak)) = levels.get(asked) {
+                    let mut host = Tracer { core: &mut *core, lines: &mut block, pins: &way.clip.pins, hot: way.hot, holds: &way.clip.holds, drops: &way.clip.drops };
+                    player.set_measured(&mut host, *seed, level, peak);
                 }
                 asked += 1;
             }

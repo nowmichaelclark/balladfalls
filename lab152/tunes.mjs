@@ -1,0 +1,8 @@
+// node lab152/tunes.mjs DIR NAME [N] : is it the same tune on both sides of a join? The first two bars of the tune in both sections: the share of onsets that agree (by sixteenth), and of notes that agree in onset and scale step or pitch class; beside the same for sections of different tracks.
+import fs from 'node:fs'; import { newSpec, render } from '../tools/gen-lib.mjs';
+const [dir, name, n = 60] = process.argv.slice(2), J = fs.readFileSync(`${dir}/${name}.jsonl`, 'utf8').trim().split('\n').map(JSON.parse).filter((j) => j.mix < +n);
+const M = J.map((j) => { const s = newSpec(j.seed, j.request), p = render(s); if (s.mutes.melody) return null; const b = p.tracks.melody.filter((x) => x.vel > 0).sort((a, c) => a.step - c.step), k = b[0]?.step ?? 0, w = Math.floor(k / p.stepsPerBar) * p.stepsPerBar; return b.filter((x) => x.step >= w && x.step < w + 2 * p.stepsPerBar).map((x) => [Math.round(x.step - w), x.midi % 12]); });
+const same = (a, b, f) => { if (!a?.length || !b?.length) return null; const A = new Set(a.map(f)), B = new Set(b.map(f)); let c = 0; for (const x of A) if (B.has(x)) c++; return c / Math.max(A.size, B.size); };
+const mean = (a) => { a = a.filter((x) => x != null); return `${(100 * a.reduce((x, y) => x + y, 0) / a.length).toFixed(0)}% (${a.length})`; }, near = [], far = [];
+for (let i = 1; i < J.length; i++) if (J[i].mix === J[i - 1].mix) near.push([M[i - 1], M[i]]); for (let i = 0; i + 9 < J.length; i++) far.push([M[i], M[i + 9]]);
+for (const [w, P] of [['side by side', near], ['different tracks', far]]) console.log(`${name} ${w}: onsets agree ${mean(P.map(([a, b]) => same(a, b, (x) => x[0])))}, onset and note agree ${mean(P.map(([a, b]) => same(a, b, (x) => x.join())))}`);

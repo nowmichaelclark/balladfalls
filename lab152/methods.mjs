@@ -1,4 +1,5 @@
 // The ways to make a mix. Each takes { words, shares, seed } and gives the loops of the track: [{ request, t (its share of the time), plan }].
+import fs from 'node:fs';
 import { WAYS, wayOf } from '../lab148/ways.mjs';
 import { Rng } from '../js/rng.js';
 import { newSpec as SPEC, render } from '../tools/gen-lib.mjs';
@@ -37,7 +38,10 @@ export function visits(shares) {
 export function lay(plan, phraseSec, lo = 100, hi = 190) {
   let best = null; for (let total = lo; total <= hi; total += 2) { const n = plan.map(([i, s]) => Math.max(1, Math.round((s * total) / phraseSec[i]))), sec = n.map((k, j) => k * phraseSec[plan[j][0]]), t = sec.reduce((a, b) => a + b, 0); if (t > hi * 1.15) continue;
     const e = plan.reduce((a, [, s], j) => a + Math.abs(sec[j] / t - s), 0) + 0.0002 * t; if (!best || e < best.e) best = { e, sec, n }; } return best; }
+const CLEAR = JSON.parse(fs.readFileSync(new URL('./results/clear-ways.json', import.meta.url)));
 export const METHODS = {
+  // round 5 without a choice among candidates: home's voices, only the three clearest ways of a word, and the asked times as they are
+  clear: (m) => threads(m, ['tune', 'chords', 'bass'], (w, n) => CLEAR[w].includes(n)),
   // the app now: the words with their weights
   today: ({ words, shares }) => [{ request: `${ask(words, shares)},${HOLD}` }],
   // item 148's advice, for the comparison: the whole loop is one word, drawn by the shares, as one of its ways
@@ -60,10 +64,10 @@ export function loops({ words, shares, seed }, keep, usable = () => true) {
   const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w].filter((x) => usable(w, x.name)))), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, h = shares.indexOf(Math.max(...shares));
   const req = (i, over) => `${words[i]},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}`, ...over })},theme=${seed},key=${KEYS[key]},${HOLD}`;
   const home = SPEC(seed, req(h, {})), p = render(home), over = {}, voice = (l) => { const e = p.tracks[l].find((n) => n.vel > 0) ?? p.tracks[l][0]; return e?.voice ?? e?.kind; };
-  for (const k of keep) if (VOICE[k]) { const v = voice(VOICE[k]); const n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (k === 'air' ? can('texture', n) : can(VOICE[k], v)) over[`voice.${VOICE[k]}`] = k === 'air' ? n : v; } else if (k === 'kit') over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; else if (k === 'tone') for (const [a, b] of Object.entries(home.tone)) over[`edit.${a}`] = +b.toFixed(2);
+  for (const k of keep) if (VOICE[k]) { const v = voice(VOICE[k]); const n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (k === 'air' ? can('texture', n) : can(VOICE[k], v)) over[`voice.${VOICE[k]}`] = k === 'air' ? n : v; } else if (k === 'sung') over['layer.melody'] = home.mutes.melody || !p.tracks.melody.length ? 'off' : 'on'; else if (k === 'kit') over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; else if (k === 'tone') for (const [a, b] of Object.entries(home.tone)) over[`edit.${a}`] = +b.toFixed(2);
   return { requests: words.map((_, i) => req(i, i === h ? {} : over)), plan: { bpm, m, off: +off.toFixed(3), keep, ways: ways.map((w) => w.name) } };
 }
-export function threads(m, keep) { const { requests, plan } = loops(m, keep); return track(m.words, m.shares, requests, m.words.map(() => m.seed), plan); }
+export function threads(m, keep, usable) { const { requests, plan } = loops(m, keep, usable); return track(m.words, m.shares, requests, m.words.map(() => m.seed), plan); }
 const text = (parts) => Object.entries(parts).map(([k, v]) => `${k}=${v}`).join(',');
 /** the sections of a track as jobs: `at` is when to ask for the section (half a bar before its phrase line) */
 export const phraseOf = (s) => ((s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars) * s.stepsPerBar * 15) / s.bpm;

@@ -57,6 +57,11 @@ sections of round 3 keep home's tune voice (V), also its chord and bass voices (
 and its kit (A).
 Prediction: V and VV bring neighbors from about 0.95 to 0.75 apart at a cost under 2 points. T and A bring them
 to 0.6, and make home too large, because the tone and the kit do tell words.
+Result, on the same 80 mixes (round 3 there: off by 9.7, uneven 9.6, sound 20.0, neighbors 0.93):
+V 10.6, uneven 10.0, sound 22.0, neighbors 0.86. VV 12.0, uneven 11.1, sound 23.7, neighbors 0.82, order 56%.
+T and A were read by the notes only: 16.4 and 18.2 off, slope 1.4 to 1.5, 20 to 23% lost, so they were not rendered.
+Half of the prediction was wrong: voices bring the parts of a track only a little nearer. What sets two sections apart
+is the style, the tempo and the mode, which are the same traits that tell the words. KEEP the voices (cheap), DROP T and A.
 
 ## Round 5: loops that get along (`pool.mjs`, `choose.py`)
 
@@ -67,3 +72,14 @@ each word's loop once, the times move by whole phrases (a word keeps 0.7 to 1.4 
 has the least error plus UNITY x the distance of its neighbors' notes. Two arms: UNITY 0.1 with a crossfade of 1 s, and
 0.4 with 4 s.
 Prediction: by both halves 6 to 7 points, by the sound alone 17 (from 19.5). Neighbors 0.8 (arm 1) and 0.7 (arm 2).
+Result of arm 1 (80 mixes): off by 4.7, uneven 5.0, largest right 98%, order 94%, lost 0.4%, slope 1.11, strength 0.97,
+neighbors 0.76. By the sound alone 18.1, uneven 19.0: still over the line of 17. Why: in round 3 a visit reads by the
+sound 61% as itself and 22% as home. With home's tune voice it reads 50 and 30. With home's three voices 48 and 32. So the
+groundwork's "a voice tells nothing" is true for the notes half only. To the sound a shared voice pulls a visit to home.
+
+## Round 6: no shared voices, the tune kept in every part (`sung`)
+
+Idea: the parts share the tune itself, its key, its metre and its pulse, and whether there is a tune at all (in round 5,
+17 to 22% of the parts had none). Each word keeps its own voices. Loops that get along (UNITY 0.3) do the rest. The second
+arm (`r6ts`) keeps home's tune voice too, for the comparison. Crossfade 4 s in both.
+Prediction: `r6s` by the sound 16 on uneven splits, by both under 6, neighbors 0.80. `r6ts` 18 and 0.72.

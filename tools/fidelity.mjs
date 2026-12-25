@@ -48,6 +48,18 @@
 // (150-500 Hz, where a mix gets muddy) and the air against the mids, beside
 // the corpus's middle half (`BALANCE_REF`).
 //
+// And two checks from item 153, after Mikey heard two clips as "a subwoofer
+// that's way too loud":
+//   level     the integrated loudness. A loop renders as the app plays it, at
+//             its measured level (dlrender --ahead). Without it, 6 of 60
+//             corpus loops played 0.8 dB or more over the target, 2.4 at most.
+//             The two clips were such renders, the loudest two of their ten
+//   low hits  the 25-120 Hz band in windows of 0.4 s, its 97th percentile,
+//             against the loudness (`lowHitsOf`): a kick that lands with a
+//             low bass note, again and again. A figure, not a verdict: at one
+//             level the two clips are at 2.1 and 1.5, and two clips that he
+//             did not name are higher (4.0 and 2.8)
+//
 // The stages that --why holds are dlrender's `--hold` names
 // (core/examples/dlrender/clip.rs, `HOLDS`): bypass (the bus compressor and
 // the limiter), tails (the reverb and the echo), reverb, wow, flutter, drive
@@ -58,6 +70,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loudnessOf } from './meter.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CORE = path.join(ROOT, 'core');
@@ -74,6 +87,14 @@ const TAILS_PARAM = 6; // core/src/mix.rs, TAILS
 // (2026-12-05). A loop above the low mids' upper quartile is thicker than
 // three loops in four; Mikey heard mang-fei (16.9) as muddy.
 const BALANCE_REF = { lowMid: [7.8, 15.0], air: [-44.2, -14.6] };
+
+// The low hits on corpus 20261009's first 60 loops, 48 s each, measured by
+// tools/mixreview.mjs (2026-12-25): the quartiles, and the line that one in ten passes.
+const LOW_HITS_REF = { half: [-3.6, 1.2], line: 2.2 };
+// The live target (data/loudness.txt, [loudness trim]), and how far over it a
+// render is said to be too loud.
+const TARGET = -17.5;
+const LOUD_BY = 0.7;
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -329,6 +350,49 @@ export function balanceOf(sides, rate, skip = 5) {
   return { bass: rel(band(40, 150)), lowMid: rel(band(150, 500)), air: rel(band(4000, 16000)) };
 }
 
+/** A second-order section's output over `x`: RBJ's lowpass or highpass. */
+function pass(x, rate, hz, q, high) {
+  const w = (2 * Math.PI * hz) / rate;
+  const cos = Math.cos(w);
+  const alpha = Math.sin(w) / (2 * q);
+  const a0 = 1 + alpha;
+  const b1 = (high ? -(1 + cos) : 1 - cos) / a0;
+  const b0 = Math.abs(b1) / 2;
+  const a1 = (-2 * cos) / a0;
+  const a2 = (1 - alpha) / a0;
+  const out = new Float64Array(x.length);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) {
+    const y = b0 * x[i] + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1; x1 = x[i]; y2 = y1; y1 = y;
+    out[i] = y;
+  }
+  return out;
+}
+
+/**
+ * How hard the low end hits, in dB: the mid's 25-120 Hz band (fourth-order
+ * Butterworth on each side) in windows of 0.4 s, stepped by 50 ms, the 97th
+ * percentile. The strongest hits count, not the average, and not one alone.
+ */
+export function lowHitsOf(sides, rate) {
+  const n = sides[0].length;
+  let x = Float64Array.from({ length: n }, (_, i) => sides.reduce((a, s) => a + s[i], 0) / sides.length);
+  for (const q of [0.5412, 1.3066]) x = pass(pass(x, rate, 120, q, false), rate, 25, q, true);
+  const hop = Math.round(rate / 20);
+  const hops = [];
+  for (let at = 0; at + hop <= n; at += hop) {
+    let e = 0;
+    for (let i = at; i < at + hop; i++) e += x[i] * x[i];
+    hops.push(e / hop);
+  }
+  const wins = [];
+  for (let j = 7; j < hops.length; j++) wins.push(hops.slice(j - 7, j + 1).reduce((a, b) => a + b, 0) / 8);
+  if (!wins.length) return -Infinity;
+  wins.sort((a, b) => a - b);
+  return 10 * Math.log10(wins[Math.round(0.97 * (wins.length - 1))] + 1e-30);
+}
+
 // ------------------------------------------------- the render and its calls
 
 let dlrender = opt('--dlrender', null);
@@ -349,6 +413,7 @@ function render(loop, dir, extra = []) {
   if (loop.request) a.push('--request', loop.request);
   if (loop.salt) a.push('--salt', String(loop.salt));
   a.push('--seconds', String(loop.seconds), '--rate', String(loop.rate));
+  a.push('--ahead');
   if (!loop.mono) a.push('--stereo');
   if (loop.lite) a.push('--lite');
   if (loop.drop?.length) a.push('--drop', loop.drop.join(','));
@@ -524,13 +589,21 @@ async function main() {
   const bal = balanceOf(sides, rate);
   const ref = BALANCE_REF;
   console.log(`balance against the mids: bass ${bal.bass.toFixed(1)} dB, low mids ${bal.lowMid.toFixed(1)} dB (the corpus: ${ref.lowMid.join(' to ')}), air ${bal.air.toFixed(1)} dB (${ref.air.join(' to ')})`);
+  // After 5 s, as the balance. A mono render is heard by two speakers, 3 dB up.
+  const cut = sides.map((s) => s.subarray(Math.min(5 * rate, Math.max(0, s.length - rate))));
+  const lufs = loudnessOf(cut, rate).integrated + (cut.length === 1 ? 10 * Math.log10(2) : 0);
+  const lowHits = lowHitsOf(cut, rate) - lufs;
+  const loud = !opt('--wav') && lufs > TARGET + LOUD_BY;
+  console.log(`level: ${lufs.toFixed(1)} LUFS${opt('--wav') ? ` (the app plays ${TARGET}, an export -14)` : ` (the target: ${TARGET})`}${loud ? '  TOO LOUD' : ''}`);
+  const low = LOW_HITS_REF;
+  console.log(`low hits against the loudness: ${lowHits.toFixed(1)} dB (the corpus: ${low.half.join(' to ')}; one in ten passes ${low.line})`);
   console.log(`${clicks.length} clicks (ratio over ${RATIO}, not an attack)${clicks.length ? `; the ${shown.length} sharpest:` : ''}`);
   for (const c of shown) {
     const why = c.stage ? `  stage: ${c.stage} (${Object.entries(c.held).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(', ')})` : '';
     console.log(`  ${c.at.toFixed(3).padStart(8)} s ${c.side.padEnd(2)}  ratio ${c.ratio.toFixed(1).padStart(5)}  size ${c.size.toFixed(0)} dB  level ${c.level.toFixed(0)} dB${c.near?.length ? `  near: ${c.near.join('; ')}` : ''}${why}${c.clip ? `  clip: ${c.clip}` : ''}`);
   }
   const jsonFile = opt('--json');
-  if (jsonFile) fs.writeFileSync(jsonFile, `${JSON.stringify({ label, rate, notes, levels: lv, balance: bal, clicks, shown: shown.map((c) => c.frame) }, null, 1)}\n`);
+  if (jsonFile) fs.writeFileSync(jsonFile, `${JSON.stringify({ label, rate, notes, levels: lv, balance: bal, lufs, lowHits, clicks, shown: shown.map((c) => c.frame) }, null, 1)}\n`);
   fs.rmSync(work, { recursive: true, force: true });
 }
 

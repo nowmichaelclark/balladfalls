@@ -53,6 +53,7 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | measured; Mikey's ten answers decide |
+| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud; waits for Mikey's ears at one level |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
@@ -82,6 +83,27 @@ clear picture of the word, with no loss of variety.
 - **Open:** ten loops went to Mikey on 2026-12-25 (`docs/notes/for-mikey.md`). The key is
   `lab148/album-key.json` on the branch. When he answers, count the yes answers of each
   kind. Then this item leaves.
+
+## 153. The low end is overwhelming in some loops
+
+Mikey, 2026-12-25, about item 148's clips 04 and 05: "like listening to a
+subwoofer that's way too loud". Two complaints are little data.
+
+- **Measured:** the clips' `dlrender` command had no `--ahead`, so their level was a
+  guess from the notes. 04 played at -15.9 LUFS and 05 at -16.7. The other eight were
+  at -17.4 or less. At the level that the app gives them, both play at -17.4.
+- **In the corpus** (20261009, 60 loops), a plain render is 0.8 dB or more over the
+  target in 6 loops, 2.4 dB at most. With `--ahead`, in none.
+- **No low-end figure singles out the two clips.** At one level, 08 and 10 have harder low
+  hits. In 04 and 05 the kick lands with a low bass note, so extra level is heard there.
+- **Done:** `clips.mjs`, `fidelity.mjs` and `mixreview.mjs` render with `--ahead`.
+- **Open:** the conductor's page has 04 and 05 as he heard them, at the app's level, and
+  with less drums and bass. His picks tell level from balance. If the app's level is
+  fine, this item leaves.
+- **If they are still too much:** one fixed kick cut a loop, set from the low end that the
+  render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
+  down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB
+  (2026-10-29) adds about 0.6 dB, so it can stay.
 
 ## 149. Moods: the winning recipe form in the core
 
@@ -229,6 +251,14 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
+- **K5. The first loop can start too loud or too quiet in the app** (item 153). The page
+  asks for the measured level when it starts a loop (`js/player.js`, `load` and
+  `_begin`). So a loop that was not armed starts on the guess from its notes. The trim
+  then glides at 0.5 dB a second. In Chromium in a container, the first Play's reading
+  came 1.85 s after the start. Next plays the armed loop, and the page asks for its level
+  earlier. The guess is more than 1.5 dB too loud in 20 of 200 corpus loops (4.6 dB at
+  most), and more than 1.5 dB too quiet in 23. A phone is slower [unverified]. Idea:
+  measure the loaded loop before Play.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

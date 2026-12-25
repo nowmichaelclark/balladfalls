@@ -1,0 +1,7 @@
+{
+  joins: 216,
+  tuneSameMedian: 0.6666666666666666,
+  tuneMostlySame: 0.48148148148148145,
+  tempoRatioMedian: 1.4204545454545454,
+  metreChanges: 0
+}

@@ -26,9 +26,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Two sessions run now** (`/cycle start`, 2026-12-25): lab item 152 (mixed
-  moods) and fix item 153 (the heavy low end). Then the **next session is
-  `/birdseye`:** it writes item 149 from items 148 and 152.
+- **Lab item 152 is measured** (2026-12-25). Fix item 153 (the heavy low end) waits
+  for Mikey's ears on the listening page. Then the **next session is `/birdseye`:** it
+  writes item 149 from items 148 and 152.
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
 
@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| The listening page: ten loops, two comparisons | where the bass was too heavy | about 10 minutes | items 148 and 153 |
+| Two listening pages: ten loops and two comparisons, then eight mixed tracks | where the bass was too heavy | 10 and 15 minutes | items 148, 152 and 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -57,6 +57,7 @@ each item is below. The types are the skills in `.claude/skills/`
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
+| 152 | Lab: mixed moods, do the shares sound true? | Research | Opus 5.6, high | measured; Mikey's eight answers decide |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
@@ -128,7 +129,34 @@ each family, when he likes.
 - Make the limit clear, and show what a loop holds. A share on a label stays only
   if it is measured (`docs/MOODS.md`).
 
-## The mood words: items 147 to 151
+## 152. Lab: mixed moods, do the shares sound true?
+
+Mikey, 2026-12-25: "Does a track that is 20% mood X, 30% mood Y and 50% mood Z
+actually sound like that?" The full result is in the wiki, "Ballad Falls/Experiments/Do
+the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
+
+- **Today: no.** A track is 31 points off its shares, close to a loop with no word (33).
+  The order of the words is right in 14%, and 38% of the words are lost.
+- **Time works.** Each word gets its share of the track's time, as one of its ways. The
+  largest word is home, and the others are visits from it. All parts share the tune, the
+  home note, the meter and one pulse (the tempo stays, doubles or halves).
+- **On unseen mixes:** 4 points off, the order right in 95%, 0.2% lost. That form picks the
+  best of 60 candidates. The plain form picks nothing, and it is easy to build: 9 points
+  off, the order right in 66%, 5% lost. Both use only the three clearest ways of a word.
+- **Shared instruments fail:** the visits then sound like the main word. A blend inside
+  one loop is open: the ruler reads known blends no better than chance.
+- **Not met: one piece.** Parts side by side sound 0.87 apart, where 1 is two different
+  tracks. The app's own long pieces read 0.27.
+- **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.
+- **The join itself is calm,** but the tempo doubles or halves at 51% of the joins. So the
+  jump is in the whole section.
+- **Open:** Mikey's eight answers (`docs/notes/for-mikey.md`). If the tracks feel like one
+  piece, item 149 gets shares of time for weighted mixes. The page has only the form with
+  the choice, whose ruler is 360 MB. So the plain form needs a short listen first. If
+  not, item 148's one word a loop stays, with the turns dealt by the shares. Then this
+  item leaves.
+
+## The mood words: items 147 to 152
 
 Mikey, 2026-12-25: "we should aim for getting what a human selects when they
 select various mood words". His ears are tired, so Claude does the careful part

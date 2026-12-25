@@ -39,8 +39,10 @@ When a session needs answers from Mikey's ears, it gives him a page, not loose f
 
 1. Copy it. Change `WORDS`, `ITEMS`, the questions and the text. Put MP3 files in
    `clips/` with neutral names and no tags. Do not write the key in the page.
-2. For versions of one loop, match the loudness (`ffmpeg`, `ebur128`), shuffle the
-   letters, and check that the files differ.
+2. Render each clip with `dlrender --ahead`. Without it the level is a guess from the
+   notes, not the app's level, and the loudest clip sounds "too heavy" (item 153).
+   Shuffle the letters of versions of one loop, and check that the files differ.
+   In a blind test, all clips have one length, or the length gives the kind away.
 3. Create it as a private artifact and declare the `db` capability. The answers are in
    the collection `answers`: read them with `db_list`.
 4. Test it in a browser first: play, switch, tap, reload.

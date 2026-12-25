@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| Two listening pages: ten loops and two comparisons, then eight mixed tracks | where the bass was too heavy | about 10 minutes each | items 148, 152 and 153 |
+| Two listening pages: ten loops and two comparisons, then eight mixed tracks | where the bass was too heavy | 10 and 15 minutes | items 148, 152 and 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -143,13 +143,18 @@ the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
 - **On unseen mixes:** 4 points off, the order right in 95%, 0.2% lost. That form picks the
   best of 60 candidates. The plain form picks nothing, and it is easy to build: 9 points
   off, the order right in 66%, 5% lost. Both use only the three clearest ways of a word.
-- **A blend inside one loop fails,** and so do shared instruments.
+- **Shared instruments fail:** the visits then sound like the main word. A blend inside
+  one loop is open: the ruler reads known blends no better than chance.
 - **Not met: one piece.** Parts side by side sound 0.87 apart, where 1 is two different
   tracks. The app's own long pieces read 0.27.
 - **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.
+- **The join itself is calm,** but the tempo doubles or halves at 51% of the joins. So the
+  jump is in the whole section.
 - **Open:** Mikey's eight answers (`docs/notes/for-mikey.md`). If the tracks feel like one
-  piece, item 149 gets the plain form for weighted mixes. If not, item 148's one word a
-  loop stays, with the turns dealt by the shares. Then this item leaves.
+  piece, item 149 gets shares of time for weighted mixes. The page has only the form with
+  the choice, whose ruler is 360 MB. So the plain form needs a short listen first. If
+  not, item 148's one word a loop stays, with the turns dealt by the shares. Then this
+  item leaves.
 
 ## The mood words: items 147 to 152
 

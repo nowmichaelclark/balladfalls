@@ -137,3 +137,5 @@ After the end, with no change to the form:
 - The choice among 60 costs about 1.2 s a track on one core here, and the steering ruler is 360 MB as it is.
 - A blend inside one loop is not measured: the ruler cannot read one. Rounds 1 and 2 do not show that blends fail.
 - Mikey's page: today's clips now play as long as the new clip of the same mix (107 to 123 s, 901 s in all).
+- The mix check on 24 full renders of each kind (results/mixcheck.txt, today then the form): bass against the mids 14.7 and 13.4 dB,
+  low mids 12.2 and 11.5 dB, low hits -0.5 and 0.4 dB, clicks 6 in 2 tracks and 6 in 4. One of the form's six clicks is on a join, at -69 dB.

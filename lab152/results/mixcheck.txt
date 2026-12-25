@@ -1,0 +1,2 @@
+ftoday 24 full renders: clicks 6 in 2 tracks; bass against the mids 14.7 (worst tenth 23.4); low mids 12.2 ; low hits -0.5 (worst tenth 1.9); LUFS -17.7
+final2 24 full renders: clicks 6 in 4 tracks; bass against the mids 13.4 (worst tenth 19.3); low mids 11.5 ; low hits 0.4 (worst tenth 1.8); LUFS -17.5

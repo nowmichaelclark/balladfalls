@@ -179,3 +179,5 @@ By the plan's rule it is NOT clearly better. The gain is real, and every share f
 0.85 was asked, nearer in 59% where 60% was asked, and the sound 2.3 points worse where 2 were allowed. The tuning mixes flattered it (0.83).
 So there is no second page for Mikey. `album2.mjs` and `page2.html` can make it, if he asks. The plain form stays as it is, and near
 ways are a small option for item 149: a fixed table, no ruler.
+Mikey's two mixes (60 tracks): neighbors 0.95 against 1.00 for plain, error 6.0, the largest word right in all of them. The third judge agrees on the
+shares: plain 8.1 by the notes and 14.2 by the sound, near ways 9.5 and 16.2 (results/final-near.txt).

@@ -1,0 +1,24 @@
+windows a loop 3 ; one unit is 9.23
+z-p0         200 tracks  neighbors 0.94
+    both  err 7.2  err_uneven 7.2  top 87.5  order 67.5  lost 4.5  slope 0.90  strength 0.92
+    sound err 13.0  err_uneven 13.4  top 77.5  order 58.8  lost 12.0  slope 0.73
+    loudness over a join 1.0 LU (worst tenth 4.0); under 120 Hz -6.79 dB
+z-near       200 tracks  neighbors 0.87 (-0.070, 95% -0.095 to -0.048; nearer in 59% of mixes, the same in 14%)
+    both  err 8.6  err_uneven 8.7  top 86.7  order 65.0  lost 6.1  slope 0.95  strength 0.92
+    sound err 15.3  err_uneven 15.5  top 75.8  order 48.8  lost 15.5  slope 0.78
+    loudness over a join 0.9 LU (worst tenth 4.4); under 120 Hz -6.99 dB
+zm-p0        60 tracks  neighbors 1.00
+    both  err 5.7  err_uneven 5.1  top 100.0  order 66.7  lost 3.3  slope 1.02  strength 0.93
+    sound err 8.8  err_uneven 8.4  top 96.7  order 60.0  lost 8.3  slope 1.21
+    loudness over a join 1.1 LU (worst tenth 5.5); under 120 Hz -6.68 dB
+zm-near      60 tracks  neighbors 0.95 (-0.052, 95% -0.094 to -0.012; nearer in 52% of mixes, the same in 17%)
+    both  err 6.0  err_uneven 4.9  top 100.0  order 73.3  lost 2.2  slope 1.15  strength 0.94
+    sound err 11.4  err_uneven 11.7  top 100.0  order 63.3  lost 12.8  slope 1.59
+    loudness over a join 0.9 LU (worst tenth 5.3); under 120 Hz -7.52 dB
+taught on 1500 loops
+known mixes  sound err 16.4  err_uneven 17.5  top 66.0  order 41.0  lost 17.1  slope 0.55
+known mixes  notes err 7.1  err_uneven 7.4  top 85.7  order 71.2  lost 4.5  slope 0.81
+z-p0         sound err 14.2  err_uneven 15.2  top 72.5  order 51.2  lost 13.2  slope 0.60  strength 0.95
+z-p0         notes err 8.1  err_uneven 7.5  top 91.7  order 67.5  lost 5.9  slope 0.95  strength 0.92
+z-near       sound err 16.2  err_uneven 16.6  top 72.5  order 50.0  lost 16.2  slope 0.71  strength 0.95
+z-near       notes err 9.5  err_uneven 8.9  top 88.3  order 68.8  lost 7.9  slope 1.00  strength 0.92

@@ -56,7 +56,6 @@ each item is below. The types are the skills in `.claude/skills/`
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
-| 142 | Lab: the same sound with less work on phones | Research | Sonnet 5.6, medium | ready |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
@@ -191,24 +190,6 @@ something sooner, do a small one after item 143, as item 135b did.
 **145a is done** (2026-12-24, Mikey asked for it early): piles 14 and 15, and one
 sketch, breathTempo (now item 146). The last synthesis can use its numbers and
 `tools/ears/breathe.py`.
-
-## 142. Lab: the same sound with less work on phones
-
-Mikey said yes on 2026-12-23. Run it with `/research lab`. It tests leads 1
-and 2 of the scout of 2026-12-22 (`docs/inbox.md`). Both must keep every
-sample the same, so his ears are not needed.
-
-- **Hypothesis:** the full-quality render costs at least 5% less, with the same
-  bits. Less than that, or one changed sample, and the idea loses.
-- **The saturator** (lead 1): sum the upsampler's four outputs at a time
-  (`Up::process`, `core/src/resample.rs`). Look at the downsampler's FFT too.
-- **The envelopes** (lead 2): work out each segment's step once per event, not
-  in every block (`Param::fill`, `core/src/param.rs`).
-- **Measure** each one alone, then both: the goldens, the core baseline, and
-  the wasm player's time for a block before and after, in Node. Lite does not
-  use the saturator, so give its number apart.
-- A phone's number needs `speed.html` on the Moto. Add it to
-  `docs/notes/for-mikey.md` only if the Lab wins. Nothing waits on it.
 
 ## 138. Remove the old worktrees on moose
 

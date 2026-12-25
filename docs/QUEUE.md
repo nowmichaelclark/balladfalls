@@ -259,6 +259,9 @@ says that the pilot did not work, skip this item.**
   20 of 200 corpus loops (4.6 dB at most), and too quiet in 23. The decisions of
   2026-12-01 stand against a faster glide and a quieter start. Idea: keep the readings of
   saved loops with them. No phone is measured.
+  A loop that the core makes at a track's end starts on the guess too. That is rare: its
+  own loops play on, so it comes once after a listener sets a length. The page has the
+  reading (`expect`) and could hand it over early, but a changed pick must then clear it.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

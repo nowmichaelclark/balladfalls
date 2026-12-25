@@ -2,7 +2,7 @@
 //   his two mixes, a 60/30/10 and a 70/30: each once by the new form (the first whose whole length is 95 to 125 s) and once as the app plays it today (48 s of the same mix). The order is shuffled with a fixed seed.
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { Rng } from '../js/rng.js';
 const [D, page, bin, keyFile] = process.argv.slice(2), read = (n) => { const o = new Map(); for (const l of fs.readFileSync(`${D}/${n}.jsonl`, 'utf8').trim().split('\n')) { const j = JSON.parse(l); (o.get(j.mix) ?? o.set(j.mix, []).get(j.mix)).push(j); } return o; };
-const kinds = [['fmikey', 'mtoday', 'glacial/merry/happy'], ['fmikey', 'mtoday', 'bubbly/adventurous/moonlit'], ['final', 'ftoday', '60/30/10'], ['final', 'ftoday', '70/30']], out = [];
+const kinds = [['fmikey2', 'mtoday', 'glacial/merry/happy'], ['fmikey2', 'mtoday', 'bubbly/adventurous/moonlit'], ['final2', 'ftoday', '60/30/10'], ['final2', 'ftoday', '70/30']], out = [];
 for (const [a, b, split] of kinds) { const now = read(b), t = [...read(a).values()].find((g) => g[0].split === split && (split !== '60/30/10' || !['glacial', 'bubbly'].includes(g[0].words[0])) && ((s) => s >= 95 && s <= 125)(g.reduce((x, j) => x + j.t, 0)));
   out.push({ arm: 'new', parts: t, seconds: Math.min(125, t.reduce((x, j) => x + j.t, 0)) }, { arm: 'today', parts: now.get(t[0].mix), seconds: 48 }); }
 const r = new Rng(1521225); for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r.f() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }

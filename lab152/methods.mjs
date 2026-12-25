@@ -76,5 +76,5 @@ export const phraseOf = (s) => ((s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s
 export function track(words, shares, asks, seeds, plan) {
   const sp = asks.map((a, i) => SPEC(seeds[i], a)), phrase = sp.map((s) => { const b = s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars; return (b * s.stepsPerBar * 15) / s.bpm; }), bar = sp.map((s) => (s.stepsPerBar * 15) / s.bpm);
   const order = visits(shares), l = lay(order, phrase); let at = 0;
-  return order.map(([i], j) => { const o = { request: asks[i], seed: seeds[i], word: words[i], t: +l.sec[j].toFixed(3), at: j ? +(at - bar[order[j - 1][0]] / 2).toFixed(3) : 0, sec: j, plan }; at += l.sec[j]; return o; });
+  return order.map(([i], j) => { const o = { request: asks[i], seed: seeds[i], word: words[i], t: +l.sec[j].toFixed(3), at: j ? +(at - Math.min(0.8 * phrase[order[j - 1][0]], Math.max(1.5, bar[order[j - 1][0]] / 2))).toFixed(3) : 0, sec: j, plan }; at += l.sec[j]; return o; });
 }

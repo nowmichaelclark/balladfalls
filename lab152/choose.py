@@ -34,5 +34,5 @@ out=[]
 for mix in sorted(best):
     _,c,n,x,g,e,near,m=best[mix]; t0=0
     for j,i in enumerate(c['order']):
-        t=float(n[j]*c['phrase'][i]); out.append(dict(id=len(out),mix=mix,method=OUT,split=c['split'],words=c['words'],shares=c['shares'],seed=c['seed'],request=c['requests'][i],word=c['words'][i],t=round(t,3),at=round(t0-c['bar'][c['order'][j-1]]/2,3) if j else 0,sec=j,plan=c['plan'],notes=c['notes'][i],steer=[round(float(v),3) for v in x])); t0+=t
+        t=float(n[j]*c['phrase'][i]); out.append(dict(id=len(out),mix=mix,method=OUT,split=c['split'],words=c['words'],shares=c['shares'],seed=c['seed'],request=c['requests'][i],word=c['words'][i],t=round(t,3),at=round(t0-min(.8*c['phrase'][c['order'][j-1]],max(1.5,c['bar'][c['order'][j-1]]/2)),3) if j else 0,sec=j,plan=c['plan'],notes=c['notes'][i],steer=[round(float(v),3) for v in x])); t0+=t
 open(f'{D}/{OUT}.jsonl','w').write('\n'.join(json.dumps(j) for j in out)+'\n'); K=np.array([b[5:8] for b in best.values()]); print(OUT,len(best),'tracks',len(out),'sections; all candidates: error, neighbors, unclear',np.round(np.mean(al,0),3),'; kept',np.round(K.mean(0),3))

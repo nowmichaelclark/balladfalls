@@ -110,3 +110,21 @@ The form is frozen: `sung`, the three clearest ways of a word, 60 candidates, UN
 ahead. 200 tracks (seed 152200), beside `today` and `plain` (no candidates, no steering, the asked times) on the same mixes.
 Mikey's two mixes: 30 tracks each (seed 152201), beside today's.
 Prediction: 1 point worse than the tuning mixes.
+Result, the frozen run (`final`, 199 of 200 tracks; today on the same mixes in brackets): off by 4.0 (30.9), uneven 4.1 (33.0),
+largest right 97% (50), order 95% (14), lost 0.2% (37.5), slope 1.03 (0.15), strength 0.98 (0.51). By the sound alone 13.0 (34.8),
+uneven 12.6. The second judge: notes 7.5 (32.2), sound 12.4 (33.9). Variety 0.95. Under 120 Hz -6.27 dB (-6.03). Neighbors 0.87
+apart, loudness over a join 0.8 LU (worst tenth 3.1). At every join the metre, the home note and the pulse hold.
+`plain`: 8.7, uneven 9.5, largest right 81%, order 66%, lost 5%, slope 0.80, strength 0.91, sound 14.3.
+Mikey's mixes: glacial/merry/happy 50/30/20 reads 51/32/17, off by 3.3 (28.8), largest right in 30 of 30; the equal mix reads
+36/34/29, off by 5.6 (32.5). Their neighbors are 0.96 apart.
+The prediction (1 point worse than the tuning mixes) was right for the error: 3.9 to 4.0.
+
+The track that failed (mix 136): its last part was gone. The test renderer was asked for each change half a bar before the
+phrase line, and at 24 kHz it then missed the line in 14 of 29 joins, so the track slid by one phrase. Asked 1.5 s before,
+it missed none of 29. `final2`, `fplain2` and `fmikey2` are the same tracks with that timing (results/final2.txt). Mikey's
+clips are rendered at 48 kHz, where no join was late: the clips came out the same to the byte with the new timing.
+
+## Where it stops
+
+The share targets are met on the unseen set, so the rounds stop here. Not met: unity (target 6). What tells two words apart,
+the style, the tempo and the mode, is also what sets two parts apart. Mikey's ears decide if it is one piece.

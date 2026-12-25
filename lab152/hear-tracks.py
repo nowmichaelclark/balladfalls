@@ -17,6 +17,7 @@ def one(g):
     L=[float(l.split()[-1]) for l in r.stdout.split('\n') if l.startswith('loop at')]; y,_=sf.read(w,dtype='float32',always_2d=True); os.unlink(w)
     if len(L)!=len(g): return None,f'{len(L)} loops of {len(g)}'
     L.append(len(y)/SR); X,T=[],[]
+    if min(b-a for a,b in zip(L,L[1:]))<2: return None,'a part under 2 s: planned '+str([j['t'] for j in g])+' starts '+str(L)
     for k in range(len(g)):
         a,b=(max(L[k],4) if k==0 else L[k]+.5),L[k+1]; n=max(1,round((b-a)/8)); e=np.linspace(a*SR,b*SR,n+1).astype(int); f=[ears(y[p:q]) for p,q in zip(e,e[1:]) if q-p>2*SR]
         if not f: f=[ears(y[int(L[k]*SR):int(L[k+1]*SR)])]

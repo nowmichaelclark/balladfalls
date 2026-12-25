@@ -1,0 +1,65 @@
+== ftoday: 200 tracks
+  both  err 30.9  err_uneven 33.0  top 50.0  order 13.8  lost 37.5  slope 0.15  strength 0.51
+  sound err 34.8  err_uneven 36.6  top 48.3  order 6.2  lost 46.6  slope 0.23  strength 0.67
+  notes err 33.6  err_uneven 35.1  top 48.3  order 15.0  lost 43.6  slope 0.11  strength 0.48
+    50/30/20                 asked [50, 30, 20] measured [36, 30, 33] (spread [34, 33, 34]); error a track 29.9; largest right 45; strength 0.55
+    60/30/10                 asked [60, 30, 10] measured [35, 39, 27] (spread [37, 35, 33]); error a track 31.8; largest right 42; strength 0.58
+    70/30                    asked [70, 30] measured [54, 46] (spread [40, 40]); error a track 37.5; largest right 62; strength 0.48
+    40/30/30                 asked [40, 30, 30] measured [36, 35, 29] (spread [33, 34, 30]); error a track 27.3; largest right 48; strength 0.47
+    equal                    asked [33, 33, 33] measured [53, 22, 25] (spread [36, 28, 30]); error a track 28.1; largest right 70; strength 0.47
+  energy under 120 Hz -6.03 dB, 120 to 500 Hz -3.29 dB (of the whole); in the worst tenth -1.43 and -0.93; the longest parts of the tracks lie 1.00 of the catalog apart
+  by word, measured less asked, and how often lost: {'happy': (1, '38%'), 'joyful': (-6, '56%'), 'merry': (-9, '43%'), 'glacial': (2, '25%'), 'bubbly': (2, '35%'), 'adventurous': (2, '42%'), 'moonlit': (3, '34%'), 'peaceful': (9, '27%'), 'heartwarming': (4, '39%'), 'mysterious': (-6, '39%')}
+== final: 199 tracks
+  both  err 4.0  err_uneven 4.1  top 96.6  order 94.9  lost 0.2  slope 1.03  strength 0.98
+  sound err 13.0  err_uneven 12.6  top 75.6  order 58.2  lost 12.2  slope 0.84  strength 0.93
+  notes err 3.2  err_uneven 3.3  top 95.8  order 96.2  lost 0.2  slope 1.04  strength 0.97
+    50/30/20                 asked [50, 30, 20] measured [51, 32, 17] (spread [5, 5, 4]); error a track 3.9; largest right 98; strength 0.98
+    60/30/10                 asked [60, 30, 10] measured [61, 31, 7] (spread [5, 5, 3]); error a track 3.3; largest right 100; strength 0.98
+    70/30                    asked [70, 30] measured [68, 32] (spread [9, 9]); error a track 4.9; largest right 92; strength 0.99
+    40/30/30                 asked [40, 30, 30] measured [42, 31, 27] (spread [6, 4, 5]); error a track 3.9; largest right 92; strength 0.97
+    equal                    asked [33, 33, 33] measured [35, 34, 31] (spread [5, 4, 5]); error a track 3.9; largest right 45; strength 0.99
+  energy under 120 Hz -6.27 dB, 120 to 500 Hz -3.03 dB (of the whole); in the worst tenth -2.11 and -1.35; the longest parts of the tracks lie 0.95 of the catalog apart
+  one piece: neighbors 0.87 apart (8.1 raw); step over a join 1.4 dB (worst tenth 5.1); hole -8.5 dB (worst tenth -22.9); loudness over a join 0.8 LU (worst tenth 3.1)
+  by word, measured less asked, and how often lost: {'happy': (-1, '2%'), 'joyful': (1, '0%'), 'merry': (1, '0%'), 'glacial': (0, '0%'), 'bubbly': (-1, '0%'), 'adventurous': (1, '0%'), 'moonlit': (-1, '0%'), 'peaceful': (0, '0%'), 'heartwarming': (-1, '0%'), 'mysterious': (-1, '0%')}
+== fplain: 200 tracks
+  both  err 8.7  err_uneven 9.5  top 80.8  order 66.2  lost 5.4  slope 0.80  strength 0.91
+  sound err 14.3  err_uneven 14.2  top 74.2  order 52.5  lost 13.0  slope 0.71  strength 0.90
+  notes err 9.4  err_uneven 10.6  top 80.0  order 66.2  lost 6.4  slope 0.81  strength 0.89
+    50/30/20                 asked [50, 30, 20] measured [50, 32, 18] (spread [12, 11, 10]); error a track 8.1; largest right 88; strength 0.94
+    60/30/10                 asked [60, 30, 10] measured [51, 36, 13] (spread [18, 12, 14]); error a track 10.1; largest right 70; strength 0.91
+    70/30                    asked [70, 30] measured [65, 35] (spread [18, 18]); error a track 10.2; largest right 85; strength 0.87
+    40/30/30                 asked [40, 30, 30] measured [40, 33, 27] (spread [12, 13, 12]); error a track 8.1; largest right 72; strength 0.90
+    equal                    asked [33, 33, 33] measured [34, 33, 33] (spread [11, 10, 9]); error a track 7.0; largest right 32; strength 0.95
+  energy under 120 Hz -7.19 dB, 120 to 500 Hz -2.92 dB (of the whole); in the worst tenth -2.66 and -1.35; the longest parts of the tracks lie 0.98 of the catalog apart
+  one piece: neighbors 0.92 apart (8.6 raw); step over a join 1.6 dB (worst tenth 6.7); hole -8.1 dB (worst tenth -23.5); loudness over a join 0.9 LU (worst tenth 4.7)
+  by word, measured less asked, and how often lost: {'happy': (0, '8%'), 'joyful': (0, '6%'), 'merry': (4, '0%'), 'glacial': (1, '0%'), 'bubbly': (1, '5%'), 'adventurous': (-7, '22%'), 'moonlit': (1, '0%'), 'peaceful': (2, '0%'), 'heartwarming': (-6, '18%'), 'mysterious': (2, '0%')}
+== mtoday: 60 tracks
+  both    strength 0.58
+  sound   strength 0.72
+  notes   strength 0.56
+    glacial/merry/happy      asked [50, 30, 20] measured [53, 33, 14] (spread [40, 34, 24]); error a track 28.8; largest right 60; strength 0.56
+    bubbly/adventurous/moonlit asked [33, 33, 33] measured [43, 25, 32] (spread [36, 35, 37]); error a track 32.5; largest right 47; strength 0.60
+  energy under 120 Hz -5.82 dB, 120 to 500 Hz -2.84 dB (of the whole); in the worst tenth -1.79 and -0.83; the longest parts of the tracks lie 0.97 of the catalog apart
+  by word, measured less asked, and how often lost: {'happy': (-6, '63%'), 'merry': (3, '37%'), 'glacial': (3, '23%'), 'bubbly': (10, '30%'), 'adventurous': (-9, '57%'), 'moonlit': (-1, '47%')}
+== fmikey: 60 tracks
+  both    strength 0.98
+  sound   strength 0.92
+  notes   strength 0.97
+    glacial/merry/happy      asked [50, 30, 20] measured [51, 32, 17] (spread [3, 4, 4]); error a track 3.3; largest right 100; strength 0.98
+    bubbly/adventurous/moonlit asked [33, 33, 33] measured [36, 34, 29] (spread [8, 7, 3]); error a track 5.6; largest right 63; strength 0.97
+  energy under 120 Hz -6.23 dB, 120 to 500 Hz -3.16 dB (of the whole); in the worst tenth -2.49 and -1.99; the longest parts of the tracks lie 0.86 of the catalog apart
+  one piece: neighbors 0.96 apart (8.5 raw); step over a join 1.5 dB (worst tenth 5.5); hole -7.8 dB (worst tenth -24.5); loudness over a join 0.9 LU (worst tenth 3.7)
+  by word, measured less asked, and how often lost: {'happy': (-3, '0%'), 'merry': (2, '0%'), 'glacial': (1, '0%'), 'bubbly': (3, '0%'), 'adventurous': (1, '0%'), 'moonlit': (-4, '0%')}
+known mixes, sound err 14.5  err_uneven 15.4  top 70.3  order 41.2  lost 12.8  slope 0.59
+known mixes, notes err 8.7  err_uneven 9.1  top 80.5  order 60.2  lost 4.0  slope 0.76
+ftoday       sound err 33.9  err_uneven 35.1  top 51.7  order 10.0  lost 44.8  slope 0.27  strength 0.70
+ftoday       notes err 32.2  err_uneven 32.8  top 47.5  order 11.2  lost 42.9  slope 0.36  strength 0.64
+final        sound err 12.4  err_uneven 12.8  top 81.5  order 59.5  lost 10.4  slope 0.86  strength 0.93
+final        notes err 7.5  err_uneven 8.2  top 80.7  order 75.9  lost 0.9  slope 0.87  strength 0.97
+fplain       sound err 14.7  err_uneven 14.3  top 72.5  order 51.2  lost 14.3  slope 0.66  strength 0.90
+fplain       notes err 10.3  err_uneven 11.4  top 72.5  order 48.8  lost 5.2  slope 0.73  strength 0.92
+final      joins 517: metre changes 0.0%, home note changes 0.0%, off the pulse 0.0%, tempo doubles or halves 51%, a jump of four 1%; tune drawn in 85% of parts
+fplain     joins 520: metre changes 0.0%, home note changes 0.0%, off the pulse 0.0%, tempo doubles or halves 55%, a jump of four 0%; tune drawn in 91% of parts
+fmikey     joins 150: metre changes 0.0%, home note changes 0.0%, off the pulse 0.0%, tempo doubles or halves 81%, a jump of four 0%; tune drawn in 88% of parts
+final side by side: onsets agree 89% (224), onset and note agree 35% (224)
+final different tracks: onsets agree 32% (268), onset and note agree 3% (268)

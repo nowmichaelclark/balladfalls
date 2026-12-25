@@ -15,6 +15,10 @@ stays the same. With the lever off, the build plays the app's sound bit for bit.
 Rebuild the clips as `../ears135b/README.md` says, with this folder's patch,
 `jobs/breathTempo.json` and `clip_plan.json`.
 
+**In the app since item 146** (`core/src/generator/breath.rs`), where no two
+breaths are the same. `jobs/breathTempo-core.json` has the clips from the core
+itself: one loop for 2:32 each, gentle, deep and without. It needs no patch.
+
 **A limit:** only the beat moves. Note lengths and the echo keep the steady
 tempo. `player/mod.rs` still works out a jump, a track's end and the next loop
 from an even step. A build must handle those.

@@ -15,6 +15,7 @@
 //! engine's own code, not data, and are ported here as they stand.
 
 use super::{LAYERS, Layer};
+use super::breath::{Breath, Clock};
 use super::canon::{Sink, Writer};
 use super::choices::{self, Arc, Fall, LateFloor, PadSweep, PadWow, SubDuck, TunedKick};
 use super::js;
@@ -125,6 +126,8 @@ pub struct Load {
     /// The twang the loop plays, by its place in
     /// `choices::TWANG_KINDS`: 0 none (most loops), 1 soft.
     pub twang: u8,
+    /// How the loop's tempo breathes (breathTempo); steady for most loops.
+    pub breath: Breath,
     /// The profile's pump, and its level (`setCharacterLevel`).
     pub pump: f64,
     /// Its level, stored against 1.0 as `echo_beats` is against 0.75.
@@ -162,6 +165,7 @@ impl Load {
         low_bell: 0,
         spotlight: false,
         twang: 0,
+        breath: Breath::STEADY,
         pump: 0.0,
         level: Biased::DEFAULT,
         bpm: 0.0,
@@ -250,12 +254,19 @@ impl Load {
             low_bell: bell,
             spotlight: choices::spotlight_of(spec.seed, bell, drops, v, p, spec.version),
             twang,
+            breath: Breath::of(spec.seed, r.choice("breathTempo"), spb),
             pump: cx.c.pump.unwrap_or(0.0),
             level: Biased::of(cx.c.level.unwrap_or(1.0)),
             bpm: spec.bpm,
             tone: spec.tone,
             muted: spec.layers_off,
         }
+    }
+
+    /// When the loop's steps fall, at its own tempo.
+    #[must_use]
+    pub fn clock(&self) -> Clock {
+        Clock::new(60.0 / self.bpm / 4.0, self.breath)
     }
 
     /// The echo's time in seconds, as the engine sends it.

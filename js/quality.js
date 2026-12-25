@@ -192,20 +192,17 @@ export function source({ yours, auto, cores }) {
 
 // The first boundary of `unit` steps (a pass: the loop's length; a bar)
 // that falls at or after `after` seconds, on `engine`'s clock: the time of a
-// step whose number from the loop's top is a multiple of `unit`.
+// step whose number from the loop's top is a multiple of `unit`. The engine
+// says when each step falls (`timeOfStep`), because a loop's tempo may
+// breathe.
 export function boundary(engine, unit, after) {
-  const dur = engine.stepDur;
-  if (!(unit >= 1) || !(dur > 0)) return null;
-  let step = engine.step;
-  let t = engine.nextStepTime;
+  if (!(unit >= 1)) return null;
   // The next step to decide, then forward to the boundary; or, if the
   // decided steps run past `after`, back to the first boundary after it.
-  const toNext = (unit - (step % unit)) % unit;
-  t += toNext * dur;
-  step += toNext;
-  while (t - unit * dur >= after) t -= unit * dur;
-  while (t < after) t += unit * dur;
-  return t;
+  let n = (unit - (engine.step % unit)) % unit;
+  while (engine.timeOfStep(n - unit) >= after) n -= unit;
+  while (engine.timeOfStep(n) < after) n += unit;
+  return engine.timeOfStep(n);
 }
 
 // The old quality's part of a switch. `old` ({ engine, output }) decides

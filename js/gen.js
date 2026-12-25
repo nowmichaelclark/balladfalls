@@ -26,6 +26,8 @@
 //                            core/docs/codes.md the format)
 //   render(spec)             that record's notes, layer by layer, as the
 //                            grid and the MIDI export read them
+//   stepsBetween(loop, a, b) how long a loop takes from one step to another,
+//                            in even steps (breathTempo moves them)
 //   pieceMarks(spec, opts)   a long piece's marks: where its movements and
 //                            its roles, themes and keys begin
 //
@@ -243,10 +245,11 @@ function track(layer) {
 }
 
 // The loop of a record, as composed: { spec, stepsPerBar, totalSteps,
-// cycles, tracks, form, choir }. It is made from the record's seed, request
+// cycles, breath, tracks, form, choir }. It is made from the record's seed, request
 // and edits (`askOf`), exactly as the core that plays it is asked. `form`
 // is true if its layers come and go (an airy loop). `choir` is true for one
-// of the rare choir loops.
+// of the rare choir loops. `breath` is how far its tempo leans either way
+// (breathTempo), 0 for a steady loop.
 export function render(spec) {
   make(spec.seed, askOf(spec));
   const d = about();
@@ -257,10 +260,21 @@ export function render(spec) {
     stepsPerBar,
     totalSteps: Number(d.bars) * stepsPerBar,
     cycles,
+    breath: Number(d.breath) || 0,
     tracks: Object.fromEntries(LAYERS.map((l) => [l, track(l)])),
     form: d.airy === '1',
     choir: d.choir === '1',
   };
+}
+
+// How long `loop` (a `render`) takes from step `from` to step `to`, both
+// counted from its load, in even steps: `to - from` in a steady loop. In one
+// that breathes, the core says where each step falls (`Breath::offset`), so
+// the page's clock and the MIDI file keep the player's time.
+export function stepsBetween(loop, from, to) {
+  if (!loop.breath) return to - from;
+  const at = (step) => step + x.dl_breath(loop.spec.seed >>> 0, loop.breath, loop.stepsPerBar, step);
+  return at(to) - at(from);
 }
 
 // A long piece's plan, by the numbers the core gives (core/src/generator/

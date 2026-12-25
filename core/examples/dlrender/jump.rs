@@ -234,8 +234,7 @@ fn measure(way: &Way) -> Result<(), String> {
             player.load(seed, &Request::parse(&way.request).map_err(|e| format!("--request: {e}"))?);
             player.ready(&mut *core);
             let spec = player.generator().spec();
-            let sd = 60.0 / spec.bpm / 4.0;
-            let target = dlcore::player::track::phrase_before(spec, (way.at / sd) as u64);
+            let target = dlcore::player::track::phrase_before(spec, player.generator().settings().clock().step_by(way.at) as u64);
             (target, target as f64 / spec.steps_per_bar, player.generator().settings().organ.is_some())
         };
         let played = render(seed, way, 0.0, None, target)?;

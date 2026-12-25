@@ -1,0 +1,35 @@
+[
+ {
+  "name": "breathTempo-dust97-long-gentle",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 152,
+  "force": {
+   "breathTempo": "gentle"
+  }
+ },
+ {
+  "name": "breathTempo-dust97-long-deep",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 152,
+  "force": {
+   "breathTempo": "deep"
+  }
+ },
+ {
+  "name": "breathTempo-dust97-long-without",
+  "corpus": [
+   20261009,
+   97
+  ],
+  "seconds": 152,
+  "force": {
+   "breathTempo": "today"
+  }
+ }
+]

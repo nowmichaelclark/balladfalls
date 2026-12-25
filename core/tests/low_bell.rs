@@ -193,7 +193,7 @@ fn a_note_on_each_chord_whose_root_changes_at_the_root_s_pitch_class() {
         let mut g = Box::new(Generator::new());
         let (mut loops, mut strikes, mut changes) = (0, 0, 0);
         for (n, seed) in corpus(120).into_iter().enumerate() {
-            let text = if n % 2 == 0 { "lowBell.kind=struck,lowBell.drops=today,tuning.cents=0" } else { "lowBell.kind=swell,lowBell.drops=today,tuning.cents=0" };
+            let text = if n % 2 == 0 { "lowBell.kind=struck,lowBell.drops=today,tuning.cents=0,breathTempo=today" } else { "lowBell.kind=swell,lowBell.drops=today,tuning.cents=0,breathTempo=today" };
             g.load_with(seed, &ask(text));
             if g.settings().low_bell == 0 || g.render().form.is_some() {
                 continue;
@@ -251,7 +251,7 @@ fn never_in_a_full_stop_and_damped_there() {
         let mut g = Box::new(Generator::new());
         let mut stops = 0;
         for seed in corpus(400) {
-            g.load_with(seed, &ask("lowBell.kind=struck,lowBell.drops=today"));
+            g.load_with(seed, &ask("lowBell.kind=struck,lowBell.drops=today,breathTempo=today"));
             let r = g.render();
             if g.settings().low_bell == 0 || r.quiet.is_empty() {
                 continue;
@@ -260,7 +260,7 @@ fn never_in_a_full_stop_and_damped_there() {
             let bar = spec.steps_per_bar * 15.0 / spec.bpm;
             let total = spec.bars * bar;
             let quiet: Vec<f64> = r.quiet.iter().map(|&b| b as f64 * bar).collect();
-            let heard = play(seed, "lowBell.kind=struck,lowBell.drops=today", 1.0, 40);
+            let heard = play(seed, "lowBell.kind=struck,lowBell.drops=today,breathTempo=today", 1.0, 40);
             // The loop's first step, the player's `START` on.
             let start = 0.05;
             let into = |t: f64| ((t - start) % total + total) % total;
@@ -428,7 +428,7 @@ impl Host for Drops {
 fn the_spotlight_strikes_in_the_drops_alone_on_their_first_beat_and_the_floor_damps_it() {
     roomy(|| {
         let mut g = Box::new(Generator::new());
-        let text = "floorDrop=shapes,lowBell.kind=struck,lowBell.drops=on";
+        let text = "floorDrop=shapes,lowBell.kind=struck,lowBell.drops=on,breathTempo=today";
         let (mut loops, mut drops, mut caught, mut damped) = (0usize, 0usize, 0usize, 0usize);
         for seed in corpus(160) {
             g.load_with(seed, &ask(text));

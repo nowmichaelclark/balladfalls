@@ -397,23 +397,23 @@
     "seed": 289351446,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "b8effb29",
+    "out": "cb408345",
     "layers": {
-     "drums": "e898dd0f",
-     "bass": "323a3f0a",
-     "chords": "04beec97",
-     "melody": "16cec3ba",
-     "texture": "80125b00"
+     "drums": "32c07e4a",
+     "bass": "73239c4d",
+     "chords": "c70de346",
+     "melody": "18d8acce",
+     "texture": "3472b34a"
     },
-    "lufs": -21.96,
+    "lufs": -21.06,
     "trim": 4.68,
-    "peakDb": -1.5,
+    "peakDb": -1.1,
     "layerLufs": {
-     "drums": -23.77,
-     "bass": -27.86,
-     "chords": -37.37,
-     "melody": -30.69,
-     "texture": -42.68
+     "drums": -23.45,
+     "bass": -28.03,
+     "chords": -38.53,
+     "melody": -30.73,
+     "texture": -42.75
     }
    },
    "koun-nuing": {
@@ -719,21 +719,21 @@
     "seed": 828129958,
     "profile": "vapor",
     "seconds": 45,
-    "out": "8cca8ce9",
+    "out": "82785241",
     "layers": {
      "drums": "2ba3f5d5",
-     "bass": "7b54f14c",
-     "chords": "23b1e36f",
-     "melody": "8c7096d2",
-     "texture": "6631c53d"
+     "bass": "34794bf1",
+     "chords": "5856085c",
+     "melody": "209da942",
+     "texture": "1e364546"
     },
-    "lufs": -21.13,
+    "lufs": -21.21,
     "trim": 7.92,
-    "peakDb": -6.85,
+    "peakDb": -5.79,
     "layerLufs": {
      "drums": null,
-     "bass": -25.97,
-     "chords": -41.79,
+     "bass": -25.99,
+     "chords": -41.78,
      "melody": -33.61,
      "texture": -35.42
     }
@@ -1319,23 +1319,23 @@
     "seed": 289351446,
     "profile": "halcyon",
     "seconds": 45,
-    "out": "332e22a9",
+    "out": "a2a4b7f0",
     "layers": {
-     "drums": "e898dd0f",
-     "bass": "29922d90",
-     "chords": "fa1694e2",
-     "melody": "aeda35e8",
-     "texture": "80125b00"
+     "drums": "b209e9d1",
+     "bass": "94208460",
+     "chords": "25ec906d",
+     "melody": "ce361824",
+     "texture": "3472b34a"
     },
-    "lufs": -22.07,
+    "lufs": -21.13,
     "trim": 4.68,
-    "peakDb": -1.51,
+    "peakDb": -1.1,
     "layerLufs": {
-     "drums": -23.77,
-     "bass": -27.86,
-     "chords": -40.44,
-     "melody": -30.69,
-     "texture": -42.68
+     "drums": -23.45,
+     "bass": -28.03,
+     "chords": -42.34,
+     "melody": -30.73,
+     "texture": -42.75
     }
    },
    "koun-nuing": {
@@ -1641,23 +1641,23 @@
     "seed": 828129958,
     "profile": "vapor",
     "seconds": 45,
-    "out": "c8e57f0e",
+    "out": "378fa212",
     "layers": {
      "drums": "2ba3f5d5",
-     "bass": "07619aad",
-     "chords": "c2e58f39",
-     "melody": "8c7096d2",
-     "texture": "bdcb68b1"
+     "bass": "3827adca",
+     "chords": "e9e95f12",
+     "melody": "209da942",
+     "texture": "c63335f3"
     },
-    "lufs": -21.21,
+    "lufs": -21.27,
     "trim": 7.92,
-    "peakDb": -6.83,
+    "peakDb": -5.81,
     "layerLufs": {
      "drums": null,
-     "bass": -25.97,
-     "chords": -45.52,
+     "bass": -25.99,
+     "chords": -45.5,
      "melody": -33.61,
-     "texture": -35.37
+     "texture": -35.34
     }
    },
    "broul-fuisk": {
@@ -1985,12 +1985,12 @@
     "sideMidDb": -25.2
    },
    "ri-houng": {
-    "left": "3c3ab273",
-    "right": "b5b146c5",
+    "left": "93125028",
+    "right": "cba29acb",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -79.03,
-    "sideMidDb": -22.38
+    "foldResidDb": -81.56,
+    "sideMidDb": -24.45
    },
    "koun-nuing": {
     "left": "9aa78379",
@@ -2097,12 +2097,12 @@
     "sideMidDb": -30.98
    },
    "voth-rur": {
-    "left": "169b7069",
-    "right": "780c1869",
+    "left": "456b44ab",
+    "right": "0f86c231",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -81.01,
-    "sideMidDb": -19.39
+    "foldResidDb": -81.24,
+    "sideMidDb": -19.27
    },
    "broul-fuisk": {
     "left": "2c4e590c",
@@ -2307,12 +2307,12 @@
     "sideMidDb": -29.16
    },
    "ri-houng": {
-    "left": "18d2312c",
-    "right": "65f04e25",
+    "left": "4f204954",
+    "right": "8f3a0439",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -81.71,
-    "sideMidDb": -24.35
+    "foldResidDb": -83.25,
+    "sideMidDb": -26.95
    },
    "koun-nuing": {
     "left": "8a4eda14",
@@ -2419,12 +2419,12 @@
     "sideMidDb": -33.6
    },
    "voth-rur": {
-    "left": "1d4f5b5b",
-    "right": "c2929452",
+    "left": "5f132f53",
+    "right": "2e7fc865",
     "monoOnEachSide": false,
     "foldLU": 0,
-    "foldResidDb": -82.3,
-    "sideMidDb": -20.91
+    "foldResidDb": -82.48,
+    "sideMidDb": -20.8
    },
    "broul-fuisk": {
     "left": "34bcf12c",
@@ -2600,9 +2600,9 @@
    },
    "ri-houng": {
     "seed": 289351446,
-    "out": "b8effb29",
-    "left": "3c3ab273",
-    "right": "b5b146c5"
+    "out": "cb408345",
+    "left": "93125028",
+    "right": "cba29acb"
    },
    "koun-nuing": {
     "seed": 1694877057,
@@ -2684,9 +2684,9 @@
    },
    "voth-rur": {
     "seed": 828129958,
-    "out": "8cca8ce9",
-    "left": "169b7069",
-    "right": "780c1869"
+    "out": "82785241",
+    "left": "456b44ab",
+    "right": "0f86c231"
    },
    "broul-fuisk": {
     "seed": 3096446930,
@@ -2842,9 +2842,9 @@
    },
    "ri-houng": {
     "seed": 289351446,
-    "out": "332e22a9",
-    "left": "18d2312c",
-    "right": "65f04e25"
+    "out": "a2a4b7f0",
+    "left": "4f204954",
+    "right": "8f3a0439"
    },
    "koun-nuing": {
     "seed": 1694877057,
@@ -2926,9 +2926,9 @@
    },
    "voth-rur": {
     "seed": 828129958,
-    "out": "c8e57f0e",
-    "left": "1d4f5b5b",
-    "right": "c2929452"
+    "out": "378fa212",
+    "left": "5f132f53",
+    "right": "2e7fc865"
    },
    "broul-fuisk": {
     "seed": 3096446930,
@@ -3355,8 +3355,8 @@
   "full": {
    "loops": 100,
    "asked": {
-    "drums": 4464,
-    "bass": 1534,
+    "drums": 4535,
+    "bass": 1579,
     "chords": 5120,
     "melody": 2624,
     "texture": 323
@@ -3364,14 +3364,14 @@
    "refused": {
     "drums": 0,
     "bass": 0,
-    "chords": 142,
+    "chords": 143,
     "melody": 0,
     "texture": 49
    },
    "letGo": {
     "drums": 0,
     "bass": 10,
-    "chords": 1629,
+    "chords": 1646,
     "melody": 26,
     "texture": 24
    },
@@ -3381,8 +3381,8 @@
   "lite": {
    "loops": 100,
    "asked": {
-    "drums": 4464,
-    "bass": 1534,
+    "drums": 4535,
+    "bass": 1579,
     "chords": 5120,
     "melody": 2624,
     "texture": 323
@@ -3390,14 +3390,14 @@
    "refused": {
     "drums": 0,
     "bass": 1,
-    "chords": 1252,
+    "chords": 1282,
     "melody": 0,
     "texture": 122
    },
    "letGo": {
     "drums": 0,
     "bass": 23,
-    "chords": 2954,
+    "chords": 2921,
     "melody": 56,
     "texture": 30
    },

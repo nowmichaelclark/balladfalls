@@ -1598,7 +1598,9 @@ async function main() {
       p = await probe();
       const st = (await steps()).filter((e) => e[1] === kinds.step).slice(-6);
       const gaps = st.slice(1).map((e, i) => e[0] - st[i][0]);
-      row('tempo: the core plays at the slider\'s tempo, its steps that far apart', Number(p.d.bpm) === 120 && gaps.every((g) => Math.abs(g - 60 / 120 / 4) < 1e-6), `${p.d.bpm} bpm, ${gaps.map((g) => g.toFixed(4)).join(' ')}`);
+      // A loop with breathTempo leans about the tempo (`breath`, its share).
+      const lean = 1.3 * Number(p.d.breath || 0) * (60 / 120 / 4);
+      row('tempo: the core plays at the slider\'s tempo, its steps that far apart', Number(p.d.bpm) === 120 && gaps.every((g) => Math.abs(g - 60 / 120 / 4) < 1e-6 + lean), `${p.d.bpm} bpm, ${gaps.map((g) => g.toFixed(4)).join(' ')}`);
       row('tone: the core\'s warmth, space and wobble are the sliders\'', p.d.tone === '0.13|0.77|0.21', p.d.tone);
     }
 
@@ -3625,6 +3627,9 @@ async function timelineRows(browser) {
   p = await k.probe();
   r = await k.rail();
   const sd = 60 / Number(p.d.bpm) / 4;
+  // The most that breathTempo moves a step from its even place, if the loop
+  // has it.
+  const lean = 4 * spb * Number(p.d.breath || 0) * sd;
   const endStep = p.trackEnd;
   row('timeline: with a Track length the rail is the track, its value said as time of its length', /^\d+:\d\d of (0:59|1:00|1:01)$/.test(r.said) && r.max >= 59 && r.max <= 61 && endStep > 0, `${r.said}, end step ${endStep}`);
   t0 = await k.clock();
@@ -3639,7 +3644,7 @@ async function timelineRows(browser) {
   const leftThen = (endStep - sent.at) * sd;
   const leftNow = hit ? p.trackAt - hit.time : NaN;
   row('timeline: a short loop with a Track length, playing, a press three quarters along lands on the step asked, and the track ends as long after it as that step was from its end (its clock moved)',
-    hit && hit.step === sent.at && Math.abs(leftNow - leftThen) < sd + 0.01 && Math.abs(r.frac - 0.75) < 0.05 && secsOf(r.text) <= 16 && secsOf(r.text) >= 13 && Math.abs(p.trackEnd - endStep) <= 1,
+    hit && hit.step === sent.at && Math.abs(leftNow - leftThen) < sd + lean + 0.01 && Math.abs(r.frac - 0.75) < 0.05 && secsOf(r.text) <= 16 && secsOf(r.text) >= 13 && Math.abs(p.trackEnd - endStep) <= 1,
     `asked ${sent && sent.at} of ${endStep}; left ${leftNow.toFixed(2)} s for ${leftThen.toFixed(2)}; rail ${r.frac}, ${r.text}; end step ${p.trackEnd}`);
   await k.pause();
   await sleep(500);
@@ -3657,7 +3662,7 @@ async function timelineRows(browser) {
   await sleep(400);
   p = await k.probe();
   row('timeline: then Play starts on that step, the track ending as long after it as it was from its end',
-    hit && hit.step === sent.at && Math.abs((p.trackAt - hit.time) - (endStep - sent.at) * sd) < 2 * sd + 0.01, `landed ${hit && hit.step} for ${sent && sent.at}; left ${hit ? (p.trackAt - hit.time).toFixed(2) : '-'} s`);
+    hit && hit.step === sent.at && Math.abs((p.trackAt - hit.time) - (endStep - sent.at) * sd) < 2 * sd + lean + 0.01, `landed ${hit && hit.step} for ${sent && sent.at}; left ${hit ? (p.trackAt - hit.time).toFixed(2) : '-'} s`);
   await trackTo(k.tev, null);
   await sleep(300);
   await k.pause();

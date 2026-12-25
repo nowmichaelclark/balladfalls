@@ -212,7 +212,7 @@ fn now_lands_on_the_old_loops_grid_however_long_the_loop_takes_to_make() {
         for asked in (block_at(2.2)..block_at(2.36)).step_by(3) {
             let (mut core, mut player) = playing(old, 1.0);
             let first = player.position().2;
-            let sd = 60.0 / player.generator().spec().bpm / 4.0;
+            let clock = player.generator().settings().clock();
             let mut seen = Seen { stop: Some(0.3), ..Seen::default() };
             run(&mut core, &mut player, 6.0, &mut seen, |p, b| {
                 if b == asked {
@@ -221,8 +221,9 @@ fn now_lands_on_the_old_loops_grid_however_long_the_loop_takes_to_make() {
             });
             let &[(began, at)] = seen.began.as_slice() else { panic!("asked in block {asked}: one change, not {:?}", seen.began) };
             assert_eq!(began, new);
-            let steps = (at - first) / sd;
-            assert!((steps - steps.round()).abs() < 1e-6, "asked in block {asked}: on a step of the old loop ({steps})");
+            // The old loop's own steps: its tempo may breathe.
+            let k = clock.step_by(at - first + 1e-6);
+            assert!((first + clock.between(0.0, k) - at).abs() < 1e-6, "asked in block {asked}: on a step of the old loop (after {k})");
             assert!(seen.notes.iter().filter(|n| n.0 == old).all(|n| n.1 < at), "asked in block {asked}: the old loop stops where the new one starts");
         }
     });

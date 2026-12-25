@@ -4,6 +4,8 @@
 // Volca, an MPC, or anything with a MIDI in. It is written by hand, because
 // the part of the spec that it needs is about eighty bytes of structure.
 
+import { stepsBetween } from './gen.js';
+
 const PPQ = 480;
 
 function varLen(n) {
@@ -88,6 +90,18 @@ function timeSignature(stepsPerBar) {
   return [4, 2, 24, 8];                            // 4/4
 }
 
+// The tempo as the file's events, [tick, microseconds a beat]: one for a
+// steady loop. A loop with breathTempo leans ahead and settles, so it has
+// one on each beat, with that beat's own length. The notes stay on the grid,
+// and the file keeps the player's time.
+function tempoMap(pattern, steps) {
+  const beat = 60000000 / pattern.spec.bpm;
+  if (!pattern.breath) return [[0, Math.round(beat)]];
+  const out = [];
+  for (let s = 0; s < steps; s += 4) out.push([s * (PPQ / 4), Math.round((beat * stepsBetween(pattern, s, s + 4)) / 4)]);
+  return out;
+}
+
 // `code`: the loop's code, written as a text event beside its name (the
 // audio files' COMMENT), so the file says how to play it again.
 export function patternToMidi(pattern, { repeats = 1, code = '' } = {}) {
@@ -97,13 +111,21 @@ export function patternToMidi(pattern, { repeats = 1, code = '' } = {}) {
   const swingTicks = Math.round(spec.swing * ticksPerStep);
   const at = (step) => step * ticksPerStep + (step % 2 === 1 ? swingTicks : 0);
 
-  const tempoUs = Math.round(60000000 / spec.bpm);
+  const [[, first], ...later] = tempoMap(pattern, pattern.totalSteps * repeats);
+  const tempo = (us) => [0xff, 0x51, 0x03, (us >> 16) & 255, (us >> 8) & 255, us & 255];
+  let last = 0;
+  const changes = later.flatMap(([tick, us]) => {
+    const e = [...varLen(tick - last), ...tempo(us)];
+    last = tick;
+    return e;
+  });
   const tempoTrack = chunk('MTrk', [
-    ...varLen(0), 0xff, 0x51, 0x03, (tempoUs >> 16) & 255, (tempoUs >> 8) & 255, tempoUs & 255,
+    ...varLen(0), ...tempo(first),
     ...varLen(0), 0xff, 0x58, 0x04, ...timeSignature(spec.stepsPerBar || 16),
     ...varLen(0), ...metaText(0x03, spec.name),
     ...(code ? [...varLen(0), ...metaText(0x01, code)] : []),
-    ...varLen(loopTicks * repeats), 0xff, 0x2f, 0x00,
+    ...changes,
+    ...varLen(loopTicks * repeats - last), 0xff, 0x2f, 0x00,
   ]);
 
   const totalTicks = loopTicks * repeats;

@@ -35,7 +35,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 | Sitting | Needs | How long | Waits on it |
 |---|---|---|---|
-| One long breathTempo clip, from item 146 | headphones | about five minutes | the merge of item 146 |
+| One long breathTempo clip, from item 146 (sent in its session): gentle, then deep from 2:34 | headphones | about five minutes | the merge of item 146 |
 | F-Droid's review | your GitLab account | when they answer | item 107's `APP_LINK` |
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
@@ -51,7 +51,7 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 146 | breathTempo: the tempo leans in and relaxes | Build | Opus 5.6, high | ready |
+| 146 | breathTempo: the tempo leans in and relaxes | Build | Opus 5.6, high | built, in its PR; waits for Mikey's answer to the clip |
 | 147 | Moods: what the words mean, a pilot of ten | Research | Opus 5.6, high | ready |
 | 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | after 146 and 147 |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |

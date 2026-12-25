@@ -107,6 +107,13 @@ fn a_pinned_tempo_is_played() {
     std::thread::Builder::new().stack_size(64 << 20).spawn(pinned).expect("a thread").join().expect("pinned");
 }
 
+/// `r`, its tempo steady: breathTempo leans a loop's tempo about its mean, and
+/// the first beats measured here are not a whole breath (`tests/breath.rs`
+/// holds the mean).
+fn steady(r: &Request) -> Request {
+    r.with_pin(90, 0.0).expect("breathTempo's today")
+}
+
 /// At least 200 loops, pins across the core's whole range, until every
 /// profile has led three of them: each measured within 0.5 bpm of its pin.
 fn pinned() {
@@ -119,7 +126,7 @@ fn pinned() {
         assert!(loops < 4000, "no pin led every profile: {led:?}");
         let seed = r.seed32();
         let pin = 32.0 + js_floor(r.f() * 159.0);
-        let request = Request::new().with_tempo(pin, pin).expect("in range");
+        let request = steady(&Request::new().with_tempo(pin, pin).expect("in range"));
         let p = lead(seed, &request);
         // Past 200 loops, only those a profile still short of three leads.
         if loops >= 200 && led[p] >= 3 {
@@ -146,7 +153,7 @@ fn a_ranged_tempo_stays_inside_and_covers_it() {
 }
 
 fn ranged() {
-    let request = Request::new().with_tempo(70.0, 85.0).expect("in range");
+    let request = steady(&Request::new().with_tempo(70.0, 85.0).expect("in range"));
     let mut r = Rng::new(48);
     let mut counts = [0usize; 16];
     let mut player = Box::new(Player::new());

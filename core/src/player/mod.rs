@@ -64,6 +64,7 @@ pub mod sequencer;
 pub mod synth;
 pub mod track;
 
+use crate::generator::breath::Clock;
 use crate::generator::js;
 use crate::generator::piece::Piece;
 use crate::generator::plan::Cx;
@@ -772,8 +773,13 @@ impl Player {
         }
         let sd = self.seq.step_dur();
         let ahead = if self.state == State::Playing && sd.is_finite() && sd > 0.0 {
+            // The step falling nearest now.
+            let clock = self.seq.clock();
+            #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
+            let here = self.seq.abs_step as f64;
+            let back = self.seq.next_step_time - now;
             #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // a few steps
-            let n = js::round((self.seq.next_step_time - now) / sd).max(0.0) as u64;
+            let n = clock.settle(js::round(back / sd).max(0.0), |k| clock.between(here - k, here) > back - 0.5 * sd) as u64;
             n
         } else {
             0
@@ -814,14 +820,12 @@ impl Player {
 
     /// The first step (from the load) at or after `time` on the core's
     /// clock, at the tempo playing.
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // steps, far below 2^53
     fn step_at(&self, time: f64) -> u64 {
         let sd = self.seq.step_dur();
         if !(sd.is_finite() && sd > 0.0) {
             return self.seq.abs_step;
         }
-        let ahead = js::ceil((time - self.seq.next_step_time) / sd - 1e-9).max(0.0);
-        self.seq.abs_step + ahead as u64
+        self.seq.abs_step + self.seq.steps_in(time - self.seq.next_step_time, 1e-9)
     }
 
     /// The track's gain at `time` as planned: 1 with nothing planned.
@@ -1134,7 +1138,7 @@ impl Player {
         let target = match to {
             Jump::Section(n) => Self::section_start(spec, n),
             Jump::Bar(b) if b.is_finite() && b >= 0.0 => track::phrase_before(spec, (js::floor(b) * spb) as u64),
-            Jump::Seconds(t) if t.is_finite() && t >= 0.0 => track::phrase_before(spec, js::floor(t / sd) as u64),
+            Jump::Seconds(t) if t.is_finite() && t >= 0.0 => track::phrase_before(spec, self.seq.clock().step_by(t) as u64),
             Jump::Step(n) => n,
             _ => return false,
         };
@@ -1165,13 +1169,12 @@ impl Player {
     /// on the track's clock as it stands: its second, less the time that
     /// step falls at at the tempo playing. None for any other track, or a
     /// time not yet counting.
-    #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
     fn track_left_at(&self, step: u64) -> Option<f64> {
         let sd = self.seq.step_dur();
         if !(matches!(self.track, Track::Seconds(_)) && self.track_at > 0.0 && sd.is_finite() && sd > 0.0) {
             return None;
         }
-        Some(self.track_at - (self.seq.next_step_time + (step as f64 - self.seq.abs_step as f64) * sd))
+        Some(self.track_at - (self.seq.next_step_time + self.seq.until(step)))
     }
 
     /// The first step of section `n` (a loop's pass) from the piece's start.
@@ -1224,11 +1227,11 @@ impl Player {
         let now = self.now(host);
         // Where in the core's block playing from a load would have it, to the
         // fraction of a frame: a loop's first step falls `START` after a
-        // block's start, and step `n` that many step lengths on. The core
+        // block's start, and step `n` as far on as the loop's clock says. The core
         // works some things a block at a time (a param's automation, a
         // route's signal), so the jump's notes meet them as playing's do.
         let quantum = crate::QUANTUM as f64;
-        let at = self.jump_to as f64 * self.seq.step_dur() * self.rate;
+        let at = self.seq.clock().between(0.0, self.jump_to as f64) * self.rate;
         let start = now + START + (at - js::floor(at / quantum) * quantum) / self.rate;
         host.fade_all(start, start + JUMP_FADE);
         self.synth.budget.end_by(start);
@@ -1284,7 +1287,7 @@ impl Player {
         if !(spb >= 1.0 && sd.is_finite() && sd > 0.0) {
             return None;
         }
-        let ahead = js::ceil((self.seq.next_step_time - self.now(host)) / sd).max(0.0) as u64;
+        let ahead = self.seq.steps_back(self.seq.next_step_time - self.now(host));
         let heard = if held { self.jump_to } else { self.seq.abs_step.saturating_sub(ahead) };
         let endless = Piece::of(spec).is_some_and(|p| p.end.is_none());
         let round = if endless { None } else { track::round_steps(spec) };
@@ -1298,7 +1301,9 @@ impl Player {
             (None, None) => None,
         };
         // A time's track: the seconds to its end, or the round's, sooner.
-        let left = left.map(|l| l as f64 * sd);
+        let clock = self.seq.clock();
+        let from = heard as f64;
+        let left = left.map(|l| clock.span(from, l as f64));
         // Held, the track's clock as it stands at the pause (or, for a
         // step's jump, as it will stand there).
         let to = if held {
@@ -1310,7 +1315,7 @@ impl Player {
             Some(to) => {
                 let to = to.max(0.0);
                 Some(match round {
-                    Some(r) => to.min((r - into) as f64 * sd),
+                    Some(r) => to.min(clock.span(from, (r - into) as f64)),
                     None => to,
                 })
             }
@@ -1319,7 +1324,7 @@ impl Player {
         Some(Place {
             bar: into as f64 / spb,
             bars: round.map(|r| r as f64 / spb),
-            played: into as f64 * sd,
+            played: clock.between((heard - into) as f64, from),
             left,
             section: n,
         })
@@ -1501,8 +1506,11 @@ impl Player {
                 let spec = self.generator.spec();
                 let at = if fresh {
                     let sd = 60.0 / self.tempo.unwrap_or(spec.bpm) / 4.0;
+                    // The last step of the loop being made that falls by
+                    // then.
+                    let clock = Clock::new(sd, self.generator.settings().breath);
                     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // steps, far below 2^53
-                    let n = js::floor(f64::from(n) / sd).max(0.0) as u64;
+                    let n = clock.step_by(f64::from(n)) as u64;
                     n
                 } else {
                     self.step_at(self.track_at().unwrap_or(0.0))
@@ -1563,7 +1571,7 @@ impl Player {
             // lookahead), so its next step has passed: the first of its
             // steps still to come, so the new loop starts on its grid all
             // the same.
-            at + (js::floor((now - at) / sd) + 1.0) * sd
+            self.seq.next_after(now, f64::INFINITY).1
         } else {
             now + START
         };
@@ -1650,9 +1658,9 @@ impl Player {
         let mut start = self.seq.next_step_time;
         let mut skip = 0;
         if !(start > now) && sd.is_finite() && sd > 0.0 {
-            let k = js::floor((now - start) / sd) + 1.0;
-            skip = k.clamp(0.0, 4096.0) as u32;
-            start += f64::from(skip) * sd;
+            let (k, time) = self.seq.next_after(now, 4096.0);
+            skip = k as u32;
+            start = time;
         }
         self.generator.keep_late(was.late);
         let g = &self.generator;
@@ -1819,9 +1827,8 @@ impl Player {
 
     /// When step `target` (from the load) of the loop playing falls, at its
     /// tempo, on the core's clock.
-    #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
     fn time_of(&self, target: u64) -> f64 {
-        self.seq.next_step_time + target.saturating_sub(self.seq.abs_step) as f64 * self.seq.step_dur()
+        self.seq.next_step_time + self.seq.until(target.max(self.seq.abs_step))
     }
 
     /// The change waiting that starts soonest, the latest asked among those
@@ -1855,9 +1862,7 @@ impl Player {
             if !(sd.is_finite() && sd > 0.0) {
                 return None;
             }
-            let need = js::ceil((now + self.lead() - self.seq.next_step_time) / sd).max(0.0);
-            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // steps, far below 2^53
-            let first = self.seq.abs_step + need as u64;
+            let first = self.seq.abs_step + self.seq.steps_in(now + self.lead() - self.seq.next_step_time, 0.0);
             // A time's: the first step on or after its second (the next
             // loop starts on the second itself, `arm`).
             if let Some(t) = self.track_at() {

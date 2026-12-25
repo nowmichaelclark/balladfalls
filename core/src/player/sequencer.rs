@@ -10,6 +10,7 @@
 //! sits in its loop.
 
 use crate::block::event::NOTES;
+use crate::generator::breath::{Breath, Clock};
 use crate::generator::choices::{self, Fall};
 use crate::blocks::{low_bell, twang};
 use crate::generator::data;
@@ -385,6 +386,8 @@ pub struct Sequencer {
     /// The tempo playing, in beats a minute (the loop's, unless a host set
     /// another).
     pub bpm: f64,
+    /// How the loop's tempo breathes (breathTempo); steady for most loops.
+    breath: Breath,
     /// Each layer muted, in the generator's layer order.
     pub mutes: [bool; 5],
     tails_ducked: bool,
@@ -489,6 +492,7 @@ impl Sequencer {
             pass_steps: 0.0,
             origin: 0,
             bpm: 0.0,
+            breath: Breath::STEADY,
             mutes: [false; 5],
             tails_ducked: false,
             hold: NO_HOLD,
@@ -546,10 +550,59 @@ impl Sequencer {
         *self = Sequencer::new();
     }
 
-    /// `60 / bpm / 4`: a step's length, in seconds.
+    /// `60 / bpm / 4`: a step's length, in seconds; the mean, in a loop whose
+    /// tempo breathes (`clock` says when each step falls).
     #[must_use]
     pub fn step_dur(&self) -> f64 {
         60.0 / self.bpm / 4.0
+    }
+
+    /// When the loop's steps fall, at the tempo playing: every time worked
+    /// out from a step's number comes from it.
+    #[must_use]
+    pub fn clock(&self) -> Clock {
+        Clock::new(self.step_dur(), self.breath)
+    }
+
+    /// The seconds from the next step to decide to step `target` from the
+    /// load (under 0 for one before it).
+    #[must_use]
+    #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
+    pub fn until(&self, target: u64) -> f64 {
+        self.clock().between(self.abs_step as f64, target as f64)
+    }
+
+    /// The first step from the next to decide on that falls `seconds` or
+    /// more after it, as steps from it (`slack` of a step early still
+    /// counts).
+    #[must_use]
+    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)] // steps, far below 2^53
+    pub fn steps_in(&self, seconds: f64, slack: f64) -> u64 {
+        let (clock, here) = (self.clock(), self.abs_step as f64);
+        let even = js::ceil(seconds / clock.sd - slack).max(0.0);
+        clock.settle(even, |k| clock.span(here, k) >= seconds - slack * clock.sd) as u64
+    }
+
+    /// How many of the steps decided fall in the `seconds` before the next:
+    /// the first that reaches back that far.
+    #[must_use]
+    #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation, clippy::cast_sign_loss)] // a few steps
+    pub fn steps_back(&self, seconds: f64) -> u64 {
+        let (clock, here) = (self.clock(), self.abs_step as f64);
+        let even = js::ceil(seconds / clock.sd).max(0.0);
+        clock.settle(even, |k| clock.between(here - k, here) >= seconds) as u64
+    }
+
+    /// The first step still to come after `now`, from a next step that has
+    /// passed (a loop that took longer to make than what was decided ahead):
+    /// how many steps on it is, `most` at most, and its time.
+    #[must_use]
+    #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
+    pub fn next_after(&self, now: f64, most: f64) -> (f64, f64) {
+        let (clock, here, at) = (self.clock(), self.abs_step as f64, self.next_step_time);
+        let even = js::floor((now - at) / clock.sd) + 1.0;
+        let k = clock.settle(even, |k| at + clock.span(here, k) > now).clamp(0.0, most);
+        (k, at + clock.span(here, k))
     }
 
     /// `Engine.load(spec)` for a loop that starts (not a re-roll, which keeps
@@ -599,6 +652,7 @@ impl Sequencer {
         self.swell_bass = on("swellBass");
         self.choir = lp.spec.choir().is_some();
         self.bpm = lp.spec.bpm;
+        self.breath = s.breath;
         // A new loop has no plan on its levels or its tone.
         synth.clear_plan();
         synth.let_go_aim(host, at);
@@ -662,6 +716,7 @@ impl Sequencer {
         self.glass = on("glass");
         self.swell_bass = on("swellBass");
         self.choir = lp.spec.choir().is_some();
+        self.breath = s.breath;
         synth.set_tone(host, lp.spec.tone, now);
         synth.set_level(host, s.level.get(), now);
         Synth::set_echo(host, (60.0 / self.bpm) * s.echo_beats.get(), now);
@@ -719,8 +774,8 @@ impl Sequencer {
     /// out; nothing else sounds after it (the pass leaves every layer's
     /// notes out). A muted layer stays silent.
     #[allow(clippy::too_many_arguments)] // the step's own place and times
-    fn land<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, l: &heard::Landing, mutes: [bool; 5], sounded: &mut [f64; 5], t: f64, sd: f64, key: &mut impl FnMut(Layer) -> Key) {
-        let dur = l.hold * sd;
+    fn land<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, l: &heard::Landing, mutes: [bool; 5], sounded: &mut [f64; 5], t: f64, long: impl Fn(f64) -> f64, key: &mut impl FnMut(Layer) -> Key) {
+        let dur = long(l.hold);
         synth.budget.set_firm(true);
         if !mutes[Layer::Chords as usize] && !l.chord.is_empty() {
             let e = lp.base.chords.get(l.chord_from);
@@ -760,12 +815,12 @@ impl Sequencer {
     /// share, in the chords' voice as the plan has it there, held across
     /// the line. A muted layer stays silent.
     #[allow(clippy::too_many_arguments)] // the step's own place and times
-    fn pivot<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, u: &heard::Unit, mutes: [bool; 5], sounded: &mut [f64; 5], t: f64, sd: f64, key: &mut impl FnMut(Layer) -> Key) {
+    fn pivot<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, u: &heard::Unit, mutes: [bool; 5], sounded: &mut [f64; 5], t: f64, long: impl Fn(f64) -> f64, key: &mut impl FnMut(Layer) -> Key) {
         if mutes[Layer::Chords as usize] {
             return;
         }
         let notes = &u.pivot[..u.pivot_count.min(3)];
-        let dur = u.pivot_hold * sd;
+        let dur = long(u.pivot_hold);
         let e = lp.base.chords.get(u.pivot_from);
         let voice = lp.voice(Layer::Chords, e.map_or("", |e| e.voice.get()));
         let opts = Opts { vowel: e.and_then(|e| e.vowel), detune: e.and_then(|e| e.detune), ..Opts::default() };
@@ -842,7 +897,7 @@ impl Sequencer {
         let spb = lp.spec.steps_per_bar;
         let (abs, step) = (self.abs_step as f64, self.step as f64);
         let rel = (self.abs_step - self.origin) as f64;
-        let age = abs * self.step_dur();
+        let age = self.clock().between(0.0, abs);
         // The organ holds the chord playing would have it hold there, moving
         // to it from the one it held (a note the two share sounding on), or
         // lets go.
@@ -906,7 +961,9 @@ impl Sequencer {
     /// piece a pass is a section: a round's last may be cut
     /// short, and the round after it counts its bars from where it begins.
     pub fn advance(&mut self, lp: &Loop) -> bool {
-        self.next_step_time += self.step_dur();
+        #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
+        let here = self.abs_step as f64;
+        self.next_step_time += self.clock().span(here, 1.0);
         self.step += 1;
         self.abs_step += 1;
         #[allow(clippy::cast_precision_loss)] // steps, far below 2^53
@@ -1049,9 +1106,17 @@ impl Sequencer {
             let len = lp.cycle(layer);
             if len == total { stepf } else { ((abs % len) + len) % len }
         };
-        let sd = self.step_dur();
-        let swing = if step % 2 == 1 { lp.spec.swing * sd } else { 0.0 };
+        // A step's even length, for what fades and for the rules that count
+        // seconds; a note's own length, its swing and its place between the
+        // steps are the clock's (`long`), so a note held to the next still
+        // meets it in a loop whose tempo breathes.
+        let clock = self.clock();
+        let sd = clock.sd;
+        let long = |steps: f64| clock.span(abs, steps);
+        let late_by = if step % 2 == 1 { lp.spec.swing } else { 0.0 };
+        let swing = if step % 2 == 1 { long(lp.spec.swing) } else { 0.0 };
         let t = time + swing;
+        let even = clock.even(abs + late_by, t);
         let seed = lp.spec.seed;
         let pass = self.loop_count;
         #[allow(clippy::cast_possible_truncation)] // a step of the loop, under 2^32
@@ -1078,7 +1143,7 @@ impl Sequencer {
                     continue;
                 }
                 // Rolls sit between the steps, and skip the jitter.
-                let micro = e.micro.filter(|&m| truthy(m)).map_or(0.0, |m| m * sd);
+                let micro = e.micro.filter(|&m| truthy(m)).map_or(0.0, long);
                 let key = key_of(Layer::Drums);
                 // lateFloor: the kit sits out from the load (its place among
                 // the notes still counted, so no draw moves).
@@ -1152,7 +1217,7 @@ impl Sequencer {
                 }
                 let voice = lp.voice(Layer::Bass, e.voice.get());
                 let rise = if self.swell_bass { layers::bass_rise(voice, e.dur * sd, e.chug) } else { 0.0 };
-                synth.bass(host, key, midi, t, e.dur * sd, vel, e.glide, voice, e.chug, rise);
+                synth.bass(host, key, midi, t, long(e.dur), vel, e.glide, voice, e.chug, rise);
                 sound(&mut self.sounded, Layer::Bass, vel, synth.budget.end());
             }
         }
@@ -1186,7 +1251,7 @@ impl Sequencer {
                 if e.step != s_at || !truthy(vel) {
                     continue;
                 }
-                let dur = lp.chord_dur(i, e) * sd;
+                let dur = long(lp.chord_dur(i, e));
                 let opts = Opts { vowel: e.vowel, detune: e.detune, ..Opts::default() };
                 let voice = lp.voice(Layer::Chords, e.voice.get());
                 if voice == "pad" {
@@ -1226,20 +1291,20 @@ impl Sequencer {
                 }
             }
             if self.had_color {
-                self.colors(host, synth, lp, s_at, t, sd);
+                self.colors(host, synth, lp, s_at, t, long);
             }
             if s.low_bell != 0 && (!s.spotlight || in_drop) && !lp.rests(Layer::Chords) && !Self::is_silent_bar(lp, abs, rel) {
                 let kind = Bell { swell: s.low_bell == 2, spot: s.spotlight, first: spot_first };
-                self.low_bell(host, synth, lp, s_at, t, kind, Key { seed, pass, step: step32, ord: BELL_ORD });
+                self.low_bell(host, synth, lp, s_at, [t, even], kind, Key { seed, pass, step: step32, ord: BELL_ORD });
             }
             if s.twang != 0 && !lp.rests(Layer::Chords) && !Self::is_silent_bar(lp, abs, rel) {
-                self.twang(host, synth, lp, [s_at, abs], t, Key { seed, pass, step: step32, ord: TWANG_ORD });
+                self.twang(host, synth, lp, [s_at, abs], [t, even], Key { seed, pass, step: step32, ord: TWANG_ORD });
             }
             if s.organ.is_some() {
-                self.organ(host, synth, lp, s_at, t, sd, abs);
+                self.organ(host, synth, lp, s_at, t, long, abs);
             } #[cfg(feature = "sketch")] if s.organ.is_none() { Self::retune_chords(host, lp, s_at, t); }
             if self.glass {
-                Self::glass(host, synth, lp, s_at, t, sd, Key { seed, pass, step: step32, ord: 0 });
+                Self::glass(host, synth, lp, s_at, t, long, Key { seed, pass, step: step32, ord: 0 });
             }
             if let Some(stab) = &s.stab {
                 Self::dub_stab(host, synth, lp, stab, mutes, &at, s_at, t, [abs, rel], Key { seed, pass, step: step32, ord: 0 });
@@ -1286,7 +1351,7 @@ impl Sequencer {
                 if !truthy(vel) {
                     continue;
                 }
-                let dur = e.dur * sd * if stretched { 2.0 } else { 1.0 };
+                let dur = long(e.dur * if stretched { 2.0 } else { 1.0 });
                 let vowel = (!e.vowel.is_empty()).then_some(e.vowel.get());
                 let opts = Opts { vowel, detune: e.detune, prev: e.prev.map(mv), ..Opts::default() };
                 let k = key_of(Layer::Melody);
@@ -1328,12 +1393,12 @@ impl Sequencer {
         }
         // A finite arc lands, on its landing's first step.
         if let Some(l) = lp.pass.map(|p| &p.heard.landing).filter(|l| l.on && l.strikes && l.at == stepf) {
-            Self::land(host, synth, lp, l, mutes, &mut self.sounded, t, sd, &mut key_of);
+            Self::land(host, synth, lp, l, mutes, &mut self.sounded, t, long, &mut key_of);
         }
         // A long piece's key changes across a line: a chord
         // both keys share, held across it.
         if let Some(u) = lp.pass.and_then(|p| p.pivot_at(stepf)) {
-            Self::pivot(host, synth, lp, u, mutes, &mut self.sounded, t, sd, &mut key_of);
+            Self::pivot(host, synth, lp, u, mutes, &mut self.sounded, t, long, &mut key_of);
         }
         if !mutes[Layer::Texture as usize] {
             let s_at = at(Layer::Texture);
@@ -1352,7 +1417,7 @@ impl Sequencer {
                 #[allow(clippy::cast_possible_truncation)] // whole semitones
                 notes.iter_mut().for_each(|n| *n += lp.moved(Layer::Texture, f64::from(*n)) as i16);
                 synth.budget.begin(Some(Layer::Texture), k);
-                synth.texture(host, k, e.kind.get(), &notes, t, e.dur * sd, e.vel, e.band);
+                synth.texture(host, k, e.kind.get(), &notes, t, long(e.dur), e.vel, e.band);
                 sound(&mut self.sounded, Layer::Texture, e.vel, synth.budget.end());
             }
         }
@@ -1384,11 +1449,11 @@ impl Sequencer {
     /// of its notes), and after a chord the loop rests from for more than two
     /// bars, lets go.
     #[allow(clippy::too_many_arguments)] // the step's own place and times
-    fn organ<H: Host>(&mut self, host: &mut H, synth: &Synth, lp: &Loop, s: f64, t: f64, sd: f64, abs: f64) {
+    fn organ<H: Host>(&mut self, host: &mut H, synth: &Synth, lp: &Loop, s: f64, t: f64, long: impl Fn(f64) -> f64, abs: f64) {
         self.hold = Self::organ_moves(lp, self.hold, s, abs, |chord, off| {
             synth.organ_chord(host, &chord.notes()[..chord.len.min(NOTES)], t);
             if let Some(off) = off {
-                Synth::organ_off(host, t + off * sd, 0.6);
+                Synth::organ_off(host, t + long(off), 0.6);
             }
         });
     }
@@ -1475,7 +1540,7 @@ impl Sequencer {
     /// colorTone's colors that start at chords step `s`:
     /// each where the chord it sounds with is played this pass (not in a
     /// gap, a rest or a breath), in the plan's key, held its length.
-    fn colors<H: Host>(&mut self, host: &mut H, synth: &Synth, lp: &Loop, s: f64, t: f64, sd: f64) {
+    fn colors<H: Host>(&mut self, host: &mut H, synth: &Synth, lp: &Loop, s: f64, t: f64, long: impl Fn(f64) -> f64) {
         for c in lp.base.colors.iter().filter(|c| c.step == s) {
             let i = usize::from(c.anchor);
             let Some(e) = lp.base.chords.get(i) else { continue };
@@ -1483,7 +1548,7 @@ impl Sequencer {
                 continue;
             }
             let midi = f64::from(c.midi);
-            let seconds = c.dur * sd;
+            let seconds = long(c.dur);
             synth.color(host, midi + lp.moved(Layer::Chords, midi), t, seconds);
             self.color_until = js::max(self.color_until, t + seconds);
         }
@@ -1502,14 +1567,14 @@ impl Sequencer {
     /// progression there, whatever it struck before and whether or not the
     /// chords play it (`low_bell::ALONE` where they don't).
     #[allow(clippy::too_many_arguments)] // the step's own place and times
-    fn low_bell<H: Host>(&mut self, host: &mut H, synth: &mut Synth, lp: &Loop, s: f64, t: f64, kind: Bell, key: Key) {
-        let Some((midi, parts)) = self.bell_decides(lp, s, t, kind) else { return };
+    fn low_bell<H: Host>(&mut self, host: &mut H, synth: &mut Synth, lp: &Loop, s: f64, [t, even]: [f64; 2], kind: Bell, key: Key) {
+        let Some((midi, parts)) = self.bell_decides(lp, s, even, kind) else { return };
         synth.low_bell(host, key, midi, t, parts);
         self.bell_until = js::max(self.bell_until, t + LOW_BELL_RING);
     }
 
-    /// What the low bell strikes at chords step `s` at `t` (`low_bell`'s
-    /// rules), and the root it struck last kept: its note and its parts, or
+    /// What the low bell strikes at chords step `s` at `t` on the even clock
+    /// (`Clock::even`; `low_bell`'s rules), and the root it struck last kept: its note and its parts, or
     /// none. Nothing sounds: a jump walks it (`walk_to`).
     fn bell_decides(&mut self, lp: &Loop, s: f64, t: f64, kind: Bell) -> Option<(f64, u32)> {
         let h = &lp.base.harmony;
@@ -1584,7 +1649,10 @@ impl Sequencer {
     fn walk_to(&mut self, lp: &Loop, start: f64) {
         let s = lp.settings;
         let spb = lp.spec.steps_per_bar;
-        let sd = self.step_dur();
+        // On the even clock, as the bell and twang count their seconds.
+        let clock = self.clock();
+        let sd = clock.sd;
+        let start = clock.even(self.abs_step as f64, start);
         let total = lp.total();
         let len = lp.cycle(Layer::Chords);
         let first = self.abs_step - self.step;
@@ -1687,8 +1755,8 @@ impl Sequencer {
     /// ran fast, so its picks a beat apart all came at once).
     /// A new root's chord takes the place of picks still to come. `at[1]`
     /// is the step from the load.
-    fn twang<H: Host>(&mut self, host: &mut H, synth: &mut Synth, lp: &Loop, at: [f64; 2], t: f64, key: Key) {
-        let (picks, n) = self.twang_decides(lp, at, t);
+    fn twang<H: Host>(&mut self, host: &mut H, synth: &mut Synth, lp: &Loop, at: [f64; 2], [t, even]: [f64; 2], key: Key) {
+        let (picks, n) = self.twang_decides(lp, at, even);
         for (i, &midi) in picks[..n].iter().enumerate() {
             #[allow(clippy::cast_possible_truncation)] // three at most
             let ord = key.ord + i as u32;
@@ -1696,7 +1764,7 @@ impl Sequencer {
         }
     }
 
-    /// What twang picks at step `at` at `t` (`twang`'s rules), in order, and
+    /// What twang picks at step `at` at `t` on the even clock (`twang`'s rules), in order, and
     /// how many; its picks to come and the root it picked last kept.
     /// Nothing sounds: a jump walks it (`walk_to`).
     fn twang_decides(&mut self, lp: &Loop, at: [f64; 2], t: f64) -> ([f64; 3], usize) {
@@ -1846,7 +1914,7 @@ impl Sequencer {
     /// apart, into the texture's channel; every decision a draw from where
     /// the chord sits.
     #[allow(clippy::too_many_arguments)] // the step's own place and times
-    fn glass<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, s: f64, t: f64, sd: f64, key: Key) {
+    fn glass<H: Host>(host: &mut H, synth: &mut Synth, lp: &Loop, s: f64, t: f64, long: impl Fn(f64) -> f64, key: Key) {
         let mut ord = 0;
         for (i, e) in lp.base.chords.iter().enumerate() {
             let (vel, chord) = lp.chord(i, e);
@@ -1882,12 +1950,12 @@ impl Sequencer {
                     m -= 12;
                 }
                 let kf = js::num(k);
-                let when = t + kf * 3.0 * sd;
+                let when = t + long(kf * 3.0);
                 let v = GLASS_VEL * (vel / GLASS_CHORD_VEL) * lp.settings.glass_scale * (1.0 - kf * 0.18);
                 #[allow(clippy::cast_possible_truncation)] // a note's place, a few
                 let place = Key { ord: GLASS_ORD + at.ord * 4 + k as u32, ..key };
                 let bell = Fm { ratio: 3.5, index: 150.0, decay: Some(1.8), attack: 0.003, detune: 3.0, cost: Some(6.0), yields: true, ..Fm::into(TEXTURE_CHANNEL) };
-                synth.fm(host, place, f64::from(m), when, js::max(0.6, 2.5 * sd), v, &bell);
+                synth.fm(host, place, f64::from(m), when, js::max(0.6, long(2.5)), v, &bell);
             }
         }
     }

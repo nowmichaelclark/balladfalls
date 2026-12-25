@@ -48,6 +48,10 @@
 //                                            //   EQ, not the core's: it comes after the limiter
 //     "bin": "/path/to/dlrender",            // this job's own dlrender (another build: a commit
 //                                            //   before, or a scratch sketch of a voice); --bin's otherwise
+//     "ahead": false,                        // leave out the render ahead (dlrender --ahead). By default a clip
+//                                            //   plays at the level that the app gives it: measured, not guessed
+//                                            //   from its notes, which can be 2 dB off (item 153). A "bin" from
+//                                            //   before v229 has no --ahead: set false on both sides of the A/B
 //     "match": "other-job" }                 // scaled so its integrated loudness (BS.1770, after 5 s)
 //                                            //   equals that earlier job's clip: an A/B at one level.
 //                                            //   The index gives the gain. It can clip past 0 dBFS;
@@ -144,6 +148,8 @@ const flagsOf = (j) => {
   for (const [name, v] of Object.entries(j.route ?? {})) a.push('--route', `${name}=${v}`);
   if (j.sketch) a.push('--sketch');
   if (j.stem) a.push('--stem', j.stem);
+  // A stem is taken before the trim, so it needs no level.
+  else if (j.ahead !== false) a.push('--ahead');
   for (const [name, v] of Object.entries(j.hold ?? {})) a.push('--hold', `${name}=${v}`);
   if (j.drop?.length) {
     const numbers = voiceNumbers();
@@ -305,7 +311,7 @@ for (const j of jobs) {
     row.opus = path.basename(out);
   }
   index.push(row);
-  console.log(`${j.name}: ${row.loop} ${row.choices.join(',') || '-'}`);
+  console.log(`${j.name}: ${row.loop} ${row.choices.join(',') || '-'}, ${row.lufs.toFixed(1)} LUFS`);
 }
 
 fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);

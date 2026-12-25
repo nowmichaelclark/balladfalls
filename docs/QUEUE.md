@@ -26,9 +26,9 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Two sessions run now** (`/cycle start`, 2026-12-25): lab item 152 (mixed
-  moods) and fix item 153 (the heavy low end). Then the **next session is
-  `/birdseye`:** it writes item 149 from items 148 and 152.
+- **Lab item 152 is measured** (2026-12-25), and fix item 153 (the heavy low end)
+  runs or waits for Mikey's ears. Then the **next session is `/birdseye`:** it
+  writes item 149 from items 148 and 152.
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
 
@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| The listening page: ten loops, two comparisons | where the bass was too heavy | about 10 minutes | items 148 and 153 |
+| Two listening pages: ten loops and two comparisons, then eight mixed tracks | where the bass was too heavy | about 10 minutes each | items 148, 152 and 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -53,9 +53,11 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | measured; Mikey's ten answers decide |
+| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud; waits for Mikey's ears at one level |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
+| 152 | Lab: mixed moods, do the shares sound true? | Research | Opus 5.6, high | measured; Mikey's eight answers decide |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
@@ -83,6 +85,27 @@ clear picture of the word, with no loss of variety.
   `lab148/album-key.json` on the branch. When he answers, count the yes answers of each
   kind. Then this item leaves.
 
+## 153. The low end is overwhelming in some loops
+
+Mikey, 2026-12-25, about item 148's clips 04 and 05: "like listening to a
+subwoofer that's way too loud". Two complaints are little data.
+
+- **Measured:** the clips' `dlrender` command had no `--ahead`, so their level was a
+  guess from the notes. 04 played at -15.9 LUFS and 05 at -16.7. The other eight were
+  at -17.4 or less. At the level that the app gives them, both play at -17.4.
+- **In the corpus** (20261009, 60 loops), a plain render is 0.8 dB or more over the
+  target in 6 loops, 2.4 dB at most. With `--ahead`, in none.
+- **No low-end figure singles out the two clips.** At one level, 08 and 10 have harder low
+  hits. In 04 and 05 the kick lands with a low bass note, so extra level is heard there.
+- **Done:** `clips.mjs`, `fidelity.mjs` and `mixreview.mjs` render with `--ahead`.
+- **Open:** the conductor's page has 04 and 05 as he heard them, at the app's level, and
+  with less drums and bass. His picks tell level from balance. If the app's level is
+  fine, this item leaves.
+- **If they are still too much:** one fixed kick cut a loop, set from the low end that the
+  render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
+  down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB
+  (2026-10-29) adds about 0.6 dB, so it can stay.
+
 ## 149. Moods: the winning recipe form in the core
 
 Bird's-eye writes this item from the result of item 148. It must cover the format
@@ -106,7 +129,29 @@ each family, when he likes.
 - Make the limit clear, and show what a loop holds. A share on a label stays only
   if it is measured (`docs/MOODS.md`).
 
-## The mood words: items 147 to 151
+## 152. Lab: mixed moods, do the shares sound true?
+
+Mikey, 2026-12-25: "Does a track that is 20% mood X, 30% mood Y and 50% mood Z
+actually sound like that?" The full result is in the wiki, "Ballad Falls/Experiments/Do
+the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
+
+- **Today: no.** A track is 31 points off its shares, close to a loop with no word (33).
+  The order of the words is right in 14%, and 38% of the words are lost.
+- **Time works.** Each word gets its share of the track's time, as one of its ways. The
+  largest word is home, and the others are visits from it. All parts share the tune, the
+  home note, the meter and one pulse (the tempo stays, doubles or halves).
+- **On unseen mixes:** 4 points off, the order right in 95%, 0.2% lost. That form picks the
+  best of 60 candidates. The plain form picks nothing, and it is easy to build: 9 points
+  off, the order right in 66%, 5% lost. Both use only the three clearest ways of a word.
+- **A blend inside one loop fails,** and so do shared instruments.
+- **Not met: one piece.** Parts side by side sound 0.87 apart, where 1 is two different
+  tracks. The app's own long pieces read 0.27.
+- **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.
+- **Open:** Mikey's eight answers (`docs/notes/for-mikey.md`). If the tracks feel like one
+  piece, item 149 gets the plain form for weighted mixes. If not, item 148's one word a
+  loop stays, with the turns dealt by the shares. Then this item leaves.
+
+## The mood words: items 147 to 152
 
 Mikey, 2026-12-25: "we should aim for getting what a human selects when they
 select various mood words". His ears are tired, so Claude does the careful part
@@ -229,6 +274,14 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
+- **K5. The first loop can start too loud or too quiet in the app** (item 153). The page
+  asks for the measured level when it starts a loop (`js/player.js`, `load` and
+  `_begin`). So a loop that was not armed starts on the guess from its notes. The trim
+  then glides at 0.5 dB a second. In Chromium in a container, the first Play's reading
+  came 1.85 s after the start. Next plays the armed loop, and the page asks for its level
+  earlier. The guess is more than 1.5 dB too loud in 20 of 200 corpus loops (4.6 dB at
+  most), and more than 1.5 dB too quiet in 23. A phone is slower [unverified]. Idea:
+  measure the loaded loop before Play.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

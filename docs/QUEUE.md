@@ -50,7 +50,7 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | after 146 and 147 |
+| 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | measured; Mikey's ten answers decide |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
@@ -61,21 +61,25 @@ each item is below. The types are the skills in `.claude/skills/`
 
 ## 148. Lab: several ways for each word, and a better mix
 
-Use `/research lab`, on the pilot's ten words. Nothing goes in the app.
+The measuring is done (2026-12-25). The full result is in the wiki,
+"Ballad Falls/Experiments/Several ways for each word". The branch is
+`lab/148-mood-ways`. It used item 147's corrected hypothesis: more loops land on a
+clear picture of the word, with no loss of variety.
 
-- **Hypothesis:** with several ways for each word, loops of one word differ more
-  from each other, and still fit the word better than its near neighbors.
-- **Ways.** A word holds several small recipes, and each loop draws one of them.
-- **Mixes.** Compare today's average with at least two others. In one, a word leads and
-  the others color single parts (the tune, the space, the rhythm). In the other, the
-  words take turns over time, as in Mikey's balloon (*bouncy* and *floating*,
-  `docs/MOODS.md`). Try 1, 3, 5 and 8 words. Say how many a loop can carry before
-  the words stop being heard.
-- **Judge** with the dials, with the ear tools on rendered audio, and with item
-  147's second listener if it agreed with Mikey's rankings. A number alone does
-  not prove a mood.
-- **For Mikey's ears:** one album of ten loops at most, with a yes or a no for
-  each. Nothing else waits on him.
+- **Several ways: they wait for Mikey's ears.** The best form is one way, written as a
+  request, on top of the word's recipe. Loops with a fault of their word fall from 34%
+  to 20%. On the sound the gain is small: a judge taught by today's loops names 24% of
+  them, against 18% today.
+- **Today's recipe format cannot hold a way.** As strong leans, a way comes through
+  whole in 17% of loops. As a request, it always does, and `main` already plays it.
+- **A mix: one word a loop.** A loop carries about one word at 3, 5 or 8 words. A lead
+  word with colors loses: the lead is heard in 56% of loops, against 88% alone. So let
+  the words take turns from loop to loop.
+- **Requests need more fields before item 150:** the length of the loop and of a chord,
+  and the span and note length of the tune.
+- **Open:** ten loops went to Mikey on 2026-12-25 (`docs/notes/for-mikey.md`). The key is
+  `lab148/album-key.json` on the branch. When he answers, count the yes answers of each
+  kind. Then this item leaves.
 
 ## 149. Moods: the winning recipe form in the core
 

@@ -249,6 +249,14 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
+- **K5. The first loop can start too loud or too quiet in the app** (item 153). The page
+  asks for the measured level when it starts a loop (`js/player.js`, `load` and
+  `_begin`). So a loop that was not armed starts on the guess from its notes. The trim
+  then glides at 0.5 dB a second. In Chromium in a container, the first Play's reading
+  came 1.85 s after the start. Next plays the armed loop, and the page asks for its level
+  earlier. The guess is more than 1.5 dB too loud in 20 of 200 corpus loops (4.6 dB at
+  most), and more than 1.5 dB too quiet in 23. A phone is slower [unverified]. Idea:
+  measure the loaded loop before Play.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

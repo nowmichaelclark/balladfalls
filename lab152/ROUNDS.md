@@ -173,3 +173,9 @@ points worse, and the plan allows 2. So it fails by the plan's own rule, narrowl
 
 `near` is the form, beside `p0`: 200 mixes, seed 152210; Mikey's two mixes, 30 each, seed 152211. `nearair` runs on the same 200 for the
 comparison only, and it cannot become the form by this run. Prediction for `near`: neighbors 0.84 against 0.93, uneven 10, largest right 80%, lost 6%.
+Result on 200 unseen mixes (plain in brackets): neighbors 0.87 (0.94), 0.07 nearer (95% range 0.05 to 0.10); nearer in 59% of the mixes, the
+same in 14%. Error 8.6 (7.2), uneven 8.7 (7.2), largest right 87% (88), order 65% (68), lost 6.1% (4.5). Sound alone 15.3 (13.0).
+By the plan's rule it is NOT clearly better. The gain is real, and every share floor holds. But three lines are missed, each narrowly: 0.87 where
+0.85 was asked, nearer in 59% where 60% was asked, and the sound 2.3 points worse where 2 were allowed. The tuning mixes flattered it (0.83).
+So there is no second page for Mikey. `album2.mjs` and `page2.html` can make it, if he asks. The plain form stays as it is, and near
+ways are a small option for item 149: a fixed table, no ruler.

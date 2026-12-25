@@ -152,8 +152,7 @@ items 143 and 144. Rank the sound ideas with `tools/ears/synth.py` and
 to the wiki's "The third synthesis", or start a fourth. If Mikey wants to hear
 something sooner, do a small one after item 143, as item 135b did.
 
-**145a is done** (2026-12-24, Mikey asked for it early): piles 14 and 15, and one
-sketch, breathTempo (now item 146). The last synthesis can use its numbers and
+The last synthesis can also use 145a's numbers (`docs/DONE.md`, #121) and
 `tools/ears/breathe.py`.
 
 ## 138. Remove the old worktrees on moose
@@ -188,20 +187,6 @@ commit of the new history, because 8b9750c is in the old one.
 **Then:** when the listing is up, point `APP_LINK` in `js/main.js` at
 <https://f-droid.org/packages/com.balladfalls.app/>, and bump `BUILD` and
 `CACHE`.
-
-**Also noted, not queued: the player's stack.** The player's calls use 45 to
-47 KB of the caller's stack (Emscripten, measured), under its default of
-64 KB [checked: "Emscripten Compiler Settings", STACK_SIZE,
-https://emscripten.org/docs/tools_reference/settings_reference.html,
-Emscripten 7.0.6-git docs, 2026-12-13]. The header names `-sSTACK_SIZE`.
-This is fine for the browser (1 MB: rustc gives wasm targets
-`-z stack-size=1048576`, and `tools/build-core.sh` sets no other [checked:
-rustc_target `spec/base/wasm.rs`,
-https://doc.rust-lang.org/beta/nightly-rustc/src/rustc_target/spec/base/wasm.rs.html,
-rustc beta source, not the pinned 1.99.0 itself, 2026-12-13]) and native
-games. Before a port to a small device (the charter's handhelds
-and consoles), an item must trim the generator's frames, with a measured
-aim.
 
 ## 37. Word albums on `/rank`: one word, "does it fit?"
 

@@ -29,7 +29,8 @@ sounds.
    the summary, and cut what is not needed.
 7. Move the inbox's lines that are now queue items, done or wrong out of
    `docs/inbox.md`. Bird's-eye sorts the rest.
-8. Remove old worktrees (`git worktree list`, also the app's worktree
+8. Remove old worktrees, where you can reach them (a cloud session cannot)
+   (`git worktree list`, also the app's worktree
    folder, .claude/worktrees). Remove one only if `git status` in it is
    clean and its commits are on `main`
    (`git merge-base --is-ancestor <commit> origin/main`). Then run

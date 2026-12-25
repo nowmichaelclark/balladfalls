@@ -8,9 +8,9 @@ Mikey starts it with `/cycle start`, or `/cycle start <types>` (for example
 runs `/cycle start`. It starts the other sessions as fresh sessions,
 sends each one "go" when its turn comes, watches them, sees that their
 PRs merge, and reports. It does no work of a
-type itself. It works only in the Claude desktop app, which can start
-sessions. If you cannot start a session, say so, and give Mikey the
-commands to type.
+type itself. It needs a place that can start sessions: the Claude desktop
+app, or a cloud session with the `create_session` tool. If you cannot
+start a session, say so, and give Mikey the commands to type.
 
 **Start sessions only on Mikey's own turn.** The app refuses to start a
 session on a turn that a background command or a session's note began.
@@ -53,8 +53,10 @@ the run on Mikey's turn. The later ones wait for your "go" (step 4).
    Then start them. Do not wait for an answer, because Mikey asked for the
    start.
 4. Start every session of the run now, each as a fresh session in its own
-   worktree, with the model and the effort of the table. Give it this
-   brief, filled in:
+   worktree, with the model and the effort of the table. From a cloud
+   session, each one gets its own container and clone instead, "go" goes
+   by `send_message`, and the brief also asks for a message back at each
+   PR, merge and wait for Mikey. Give it this brief, filled in:
    "You are a <type> session for <item>. Read
    `.claude/skills/<type>/SKILL.md` and follow it. Other sessions run at the
    same time: <types and their files>. Do not change their files. Change
@@ -70,7 +72,8 @@ the run on Mikey's turn. The later ones wait for your "go" (step 4).
 5. Wait, and make sure that you wake again. A note from a session means
    only that its turn ended, not that the session is done.
    - On every note, read the session's PR and its checks yourself
-     (`gh pr checks <n>`). If the checks of the merge policy are green
+     (`tools/wait-ci.sh <n> 0` reads them once, also in the cloud, where
+     `gh pr` commands are refused). If the checks of the merge policy are green
      and the PR is not merged, tell the session to merge. This also holds
      when the checks were green on an earlier commit and the commits since
      then change only docs. Do not ask Mikey first. A red job is re-run
@@ -91,7 +94,11 @@ the run on Mikey's turn. The later ones wait for your "go" (step 4).
      (`git -C <worktree> log -1 --format=%cr`), a changed file
      (`find <worktree> -mmin -15 -not -path '*/.git/*' | head -1`)
      or a running process of the session. If a session shows none for
-     about 15 minutes, tell Mikey at once. A session that waits for your
+     about 15 minutes, tell Mikey at once. From a cloud session there is
+     no worktree to see: read `get_session`, `list_events` and the branches
+     on GitHub (`git ls-remote`). There, a session that waits on its own
+     background run also reads as idle, so look for that run in its events
+     first. A session that waits for your
      "go" is not quiet. Say that it probably waits on
      a permission prompt, and link the session. Do not
      investigate further, and do not wait longer. If the prompt is for a

@@ -77,7 +77,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Use it to | Run | Limits |
 |---|---|---|
 | Run what CI holds a merge to | `tools/gate.sh [core|sketch|node|baseline|docs]` | about 35 minutes locally for all; CI runs it in about ten. Never two heavy runs at once (about 7 GB) |
-| Wait for the checks that a merge needs on a PR, so that a session wakes when CI ends | `tools/wait-ci.sh <pr> [minutes]`, as a background command | needs `gh` (REST only, so it works in a cloud session); waits for `export`'s jobs except `long`, skips `long` and the nightly; exit 0 green, 1 red, 2 time limit (default 60 min) |
+| Wait for the checks that a merge needs on a PR, so that a session wakes when CI ends | `tools/wait-ci.sh <pr> [minutes]`, as a background command | needs `gh` (REST only, so it works in a cloud session); `0` minutes reads them once; waits for `export`'s jobs except `long`, skips `long` and the nightly; exit 0 green, 1 red, 2 time limit (default 60 min) |
 | Check the docs' sizes, the queue's status lines and every pointer into `docs/` and `design/` | `node tools/check-docs.mjs [--list]` | checks only pointers that start with `docs/` or `design/`, not relative links |
 | Check that `sw.js` lists every file that the app loads (the APK bundles that list) | `node tools/sw-files.mjs` | follows static imports, workers and the worklet from `index.html`; not a name built at run time; CI's `docs` workflow runs it |
 | See what the workflow costs a session, week by week | `python3 tools/workflow-cost.py [--weeks N]` | reads git history only; the read-before-work count is today's files |
@@ -118,7 +118,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 | Hold each voice's loudness over a note's life | `node tools/voice-loudness.mjs [--check]` | a new voice needs its line in `[longform loudness]` |
 | Compare what the layers draw with what each layer sounds | `node tools/heard.mjs` | note by note |
 | Find clicks, clipping and a muddy balance (low mids against the corpus) in a loop, see the notes behind each click, find the stage that makes it (`--why`), and cut listening clips | `node tools/fidelity.mjs --code CODE` (or `--seed N`, `--corpus SEED:I`, `--wav FILE`) `[--why] [--drop VOICE] [--clips DIR] [--json FILE]` | native dlrender; a minute of a loop takes about 2 s, `--why` seven renders; `--wav` gives no notes and no `--why`; a code's mutes are not played |
-| Make listening clips with a sketch's levers, and A/B pairs at one level (`hold`, `drop`, an offline EQ `post`, `match`) | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them, but it stops when a forced choice is not what the loop drew (item 140b); `post` comes after the limiter, so it sketches a master EQ, not the core's |
+| Make listening clips with a sketch's levers, and A/B pairs at one level (`hold`, `drop`, an offline EQ `post`, `match`) | `node tools/clips.mjs` | clips are for Mikey's ears; the tool does not judge them, but it stops when a forced choice is not what the loop drew (item 140b), so an old job can now stop; `post` comes after the limiter, so it sketches a master EQ, not the core's |
 | Review the mix as an engineer would: the balance, the octaves and tilt, width, crest, loudness range, the reverb's and echo's share, each layer's register, masking between layers, and each voice's note starts; the same measures on records | `node tools/mixreview.mjs --corpus SEED:N [--stems] [--wet] [--attacks]`, `--records DIR`, `--against FILE` | about 25 s a loop with `--stems --wet` at two jobs; `--wet` needs dlrender's `--hold` (PR #59); a stem is dry, so masking leaves out the reverb; `--records` reads the first 90 s of a file |
 | Check the FLAC writer and the Ogg files | `node tools/flac.mjs`, `tools/ogg-read.mjs` (a library) | – |
 | Measure track length's fades and ends | `node tools/track-fades.mjs` | on renders, not the live app |
@@ -127,7 +127,7 @@ The "Limits" column says what a tool cannot do, or what it needs.
 
 | Use it to | Run | Limits |
 |---|---|---|
-| Play the corpus's long pieces and check what is played | `node tools/longform.mjs [--arcs 10] [--plan] [--shard]` | about an hour with its arcs; read the full run from CI, never locally |
+| Play the corpus's long pieces and check what is played | `node tools/longform.mjs [--arcs 10] [--plan] [--shard]` | about an hour with its arcs; read the full run from CI, never locally. Against `main`'s table, only the step check is judged piece by piece: the others by a count, so one fixed and one broken piece stay green |
 | Measure the themes as they are played | `node tools/longform-themes.mjs` | about eight minutes |
 | Read the wander as it is played | `node tools/longform-played.mjs` | needs `tools/build-core.sh --tools` first |
 | Find holes at the joins, wide | `node tools/longform-holes.mjs [--endless 20 --long 4]` | about 90 minutes on four cores (the nightly's `holes` job) |
@@ -235,5 +235,5 @@ The sessions before 1.0 learned these things. They still hold.
 - There is one generator and one engine, the core's. A change to
   what is generated is made once, in `core/src/generator/`, with its data
   in `data/*.txt`; the page only reads.
-- In a cloud session GitHub's API may be closed to the session while a
-  pasted token still pushes: then the PR is Mikey's to open.
+- In a cloud session the `gh pr` commands are refused (they use GraphQL).
+  Use `gh api` (REST), as `tools/wait-ci.sh` does.

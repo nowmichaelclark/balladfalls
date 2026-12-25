@@ -26,7 +26,7 @@
 //     "track": "bars=120",           // the length slider (dlrender --track: bars=N or passes=N),
 //                                    //   the core's own next loop after its end, as in the app
 //     "lite": false,                 // the lite mix (a phone's)
-//     "force": { "lateFloor": "on" },        // choices forced ("today": without it); tripletKit and dottedPulse are
+//     "force": { "lateFloor": "on" },        // choices forced ("today": without it)
 //     "set": { "bass.LIFT_DB": 3 },          // constants moved (core/src/tuning.rs)
 //     "pin": { "sub_duck.depth": 0.5 },      // a channel block's setting pinned
 //     "space": { "spread-chords": 1.4 },     // a space setting pinned, past its range if you like;

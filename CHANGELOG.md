@@ -12,6 +12,9 @@ On the site now, and in the Android app with the next release.
 
 - **Open chords.** About one new loop in seven plays chords with no third:
   calm and wide, neither happy nor sad.
+- **A tempo that breathes.** About one new loop in eight leans in and relaxes,
+  a little quicker and then a little slower. A loop with a steady kick never
+  does.
 - **A bass that swells.** In about one new loop in fourteen, the long bass
   notes rise slowly, like a bowed string. A plucked bass keeps its strike.
 - **Softer starts and a clearer mix.** The electric keys, bells and kalimbas

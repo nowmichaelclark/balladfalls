@@ -1,9 +1,7 @@
 # Item 142: the same sound with less work on phones (a Lab, lost)
 
-Research, lab mode, 2026-12-25. This note is the record of the result. It
-moves to the wiki as `Experiments/Less work on phones, the same sound` when a
-session can reach the hub. This session could not: auto mode refused to
-attach `nowmichaelclark/hub`.
+Research, lab mode, 2026-12-25. This note is the record of the result. The
+wiki has it too: `Experiments/Less work on phones, the same sound`.
 
 ## Decision
 

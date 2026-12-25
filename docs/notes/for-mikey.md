@@ -1,19 +1,9 @@
 # For Mikey
 
-What the long hands run toward 1.0 left for Mikey: his phone, his computer,
-his eyes and ears, his accounts. One line each: what, which PR, what to look
-for. The hands add lines as they go and never wait on them; an answered line
-is removed (or moved to `docs/DECISIONS.md` by the brain). Cleaned by session
-30 (2026-11-24) and after 1.0 (2026-11-26): what you had answered, replaced or
-done is gone; the words table of item 113 is in
-`docs/archive/notes/113-words-table.md`.
-
-**1.0 is out (2026-11-25; this list brought up to date 2026-11-26).** The
-`v1.0` release with its signed APK, balladfalls.com, the old address sending
-every link on, and driftloom archived are all done. What is yours from here is
-F-Droid's review (under Accounts) and then one line of code once the listing is
-up; everything else is a check that closes with your phone or your ears, and a
-revert follows if you find trouble.
+What waits for your phone, computer, eyes, ears or accounts. One line each:
+what, which PR, what to look for. Sessions add lines and never wait on them.
+An answered line leaves (a decision goes to `docs/DECISIONS.md`). The words
+table of item 113 is in `docs/archive/notes/113-words-table.md`.
 
 **At a glance:** the table is in `docs/QUEUE.md`, "Waits on Mikey" (as
 Broken Friends' play rows: one row for each sitting). The sections below
@@ -186,10 +176,8 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## On moose, for the ears
 
-- **The albums for the ears** (your top priority, 2026-12-23): the checklist is
-  `docs/notes/143-ears-albums.md`, 43 albums. Put each one in
-  `~/Music/for-claude - pile <number>/`. No Drive upload. When one pile has some
-  albums, type `/research` and say which pile.
+- **On hold** (you, 2026-12-25: "we have plenty of sounds"). When you want them
+  again, the albums and the steps are in `docs/notes/143-ears-albums.md`.
 
 ## For your eyes (any device)
 
@@ -276,6 +264,8 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## Small calls (nothing waits on them)
 
+- **The mood pilot's two questions** (a listening model, your 181 rankings):
+  `docs/notes/147-mood-pilot.md`.
 - **Text stops at 1.5x in the views that don't scroll** (the card, the keys, the
   pickers), as since Painter 5, so they fit; browser zoom still takes them to
   200%, and the lists and Advanced go all the way (the Android app now does the

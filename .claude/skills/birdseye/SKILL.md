@@ -62,7 +62,8 @@ needs them.
    (`.claude/skills/birdseye/albums.md`). Mikey listens when he likes.
 7. Check the way of working: the cycle and the model table in `/cycle`.
    Read the "Model check" lines of the merged PRs
-   (`gh pr list --state merged --search "Model check" -L 20`). Change the
+   (`gh pr list --state merged --search "Model check" -L 20`, or in the cloud
+   `gh api -X GET search/issues` with `q='repo:<owner>/<repo> is:pr is:merged "Model check"'`). Change the
    table and the matching skill lines from them. Run
    `python3 tools/workflow-cost.py`. If a number climbs two weeks in a row,
    queue a Hygiene item.

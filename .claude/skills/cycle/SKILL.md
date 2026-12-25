@@ -6,8 +6,8 @@ argument-hint: "[start [types]]"
 
 # The cycle and the rules of every session
 
-A session is one Claude Code session in `~/dev/balladfalls`. Each session
-has one type. The type says what to do and what not to do. One session
+A session is one Claude Code session, in `~/dev/balladfalls` or in a cloud
+clone. Each session has one type. The type says what to do and what not to do. One session
 runs at a time, or two or three when `/cycle start` starts them.
 
 ## Pick the next type

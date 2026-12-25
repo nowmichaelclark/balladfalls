@@ -873,6 +873,9 @@ impl Render {
             // swellBass: a loop with a bass note that would rise, by the
             // rule the player plays by (its voice, no chug, its seconds).
             "swellBass" => self.bass_rises(cx),
+            // breathTempo: any loop but one whose kit drives with a steady
+            // kick, which a leaning tempo would pull about.
+            "breathTempo" => !self.steady_kick(cx),
             "wash" | "arc" => true,
             // tripletKit: any loop with a kit, but in 6/8,
             // whose beat's thirds are the eighths it already plays.
@@ -904,6 +907,34 @@ impl Render {
     fn bass_rises(&self, cx: &Cx) -> bool {
         let step = 60.0 / cx.spec.bpm / 4.0;
         self.bass.iter().any(|e| e.vel != 0.0 && layers::bass_rise(e.voice.get(), e.dur * step, e.chug) > 0.0)
+    }
+
+    /// Whether the kit drives with a steady kick: a kick on `[setting
+    /// breathtempo] steadyKick` of the beats or more, over the bars of the
+    /// kit's own cycle in which it plays (a bar the form leaves out is no
+    /// beat missed). A roll's hits are not on a beat.
+    fn steady_kick(&self, cx: &Cx) -> bool {
+        let spec = cx.spec;
+        let beat = if cx.metre == Metre::SixEight { 6.0 } else { 4.0 };
+        let cycle = spec.cycles.of(Layer::Drums as usize).filter(|&c| c > 0.0).unwrap_or(spec.bars * cx.spb);
+        let hits = || self.drums.iter().filter(|e| e.vel != 0.0);
+        let (mut beats, mut kicks) = (0.0, 0.0);
+        let mut bar = 0.0;
+        while bar < cycle {
+            let end = js::min(bar + cx.spb, cycle);
+            if hits().any(|e| e.step >= bar && e.step < end) {
+                let mut at = bar;
+                while at < end {
+                    beats += 1.0;
+                    if hits().any(|e| e.step == at && !e.roll && kit::is_kick(e.inst.get())) {
+                        kicks += 1.0;
+                    }
+                    at += beat;
+                }
+            }
+            bar += cx.spb;
+        }
+        beats > 0.0 && kicks >= data::BREATHTEMPO.steady_kick * beats
     }
 
     /// `notesPerSecond(spec, tracks)`: how many notes a second the loop

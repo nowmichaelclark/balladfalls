@@ -606,7 +606,7 @@ impl Reader<'_> {
 /// The choices and every setting they draw from:
 /// the draw's counts and leans, each choice's options and vibes, and the
 /// settings of the arc, the tuned kick, subDuck, lateFloor, the floor drop's
-/// shapes, the pedal, swellBass, padSweep, padWow, the echo time, the tuning, the
+/// shapes, the pedal, swellBass, breathTempo, padSweep, padWow, the echo time, the tuning, the
 /// progression's kind, lowBell, twang and the bass's level, each block's keys exactly the
 /// ones `js/choices.js` reads.
 #[allow(clippy::too_many_lines)] // every setting, key by key, in the file's order
@@ -744,6 +744,19 @@ fn choices(out: &mut String, blocks: &[Block]) {
         swell.need_num("from"),
         swell.need_num("rise"),
         swell.need_num("share")
+    );
+    let breath = find("setting", "breathtempo");
+    breath.only(&["gentle", "deep", "bars", "apart", "depth", "skew", "steadyKick"]);
+    let _ = writeln!(
+        out,
+        "/// breathTempo's settings (`[setting breathtempo]`).\npub static BREATHTEMPO: BreathTempo = BreathTempo {{ gentle: {}, deep: {}, bars: {}, apart: {}, depth: {}, skew: {}, steady_kick: {} }};",
+        breath.need_num("gentle"),
+        breath.need_num("deep"),
+        breath.need_num("bars"),
+        breath.need_num("apart"),
+        breath.need_range("depth"),
+        breath.need_num("skew"),
+        breath.need_num("steadyKick")
     );
     let pad = find("setting", "padsweep");
     let kinds = ["wide", "fast"];

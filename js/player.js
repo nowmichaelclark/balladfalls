@@ -34,7 +34,7 @@
 // playhead (visualStep); the Now playing clock (audibleSteps, endStep,
 // roundSteps); and Diagnostics (report).
 
-import { render } from './gen.js';
+import { render, stepsBetween } from './gen.js';
 import { HeardSteps } from './heard.js';
 import { coreTrack } from './tracklen.js';
 import { LAYERS, askOf, picksAsk, pieceOf, loopBars } from './request.js';
@@ -270,9 +270,11 @@ export class PlayerEngine {
     if (this.playing) this._begin();
   }
 
-  // The length of one step in seconds (a step is a sixteenth note).
-  get stepDur() {
-    return 60 / this.spec.bpm / 4;
+  // The seconds from step `from` of the loop to step `to`, both counted from
+  // its load (a step is a sixteenth note). A loop with breathTempo leans
+  // ahead and settles, so its steps are not all of one length.
+  secondsBetween(from, to) {
+    return stepsBetween(this.base, from, to) * (60 / this.spec.bpm / 4);
   }
 
   // The salt that the wander uses now: the salt of this play at the top of
@@ -289,7 +291,14 @@ export class PlayerEngine {
   }
 
   get nextStepTime() {
-    return this.decided ? this.decided.time + this.stepDur : this.ctx.currentTime + 0.3;
+    return this.decided ? this.decided.time + this.secondsBetween(this.decided.step, this.decided.step + 1) : this.ctx.currentTime + 0.3;
+  }
+
+  // The time of the step `n` steps after the next one (before it, if `n` is
+  // less than 0).
+  timeOfStep(n) {
+    const next = this.decided ? this.decided.step + 1 : 0;
+    return this.nextStepTime + this.secondsBetween(next, next + n);
   }
 
   // Give the engine a loop to play, and return its render.
@@ -647,7 +656,7 @@ export class PlayerEngine {
   // Where the listener is in this loop, in steps from its load.
   audibleSteps() {
     if (!this.playing || !this.heard || !this.spec) return null;
-    const into = (this.heardTime() - this.heard.time) / this.stepDur;
+    const into = (this.heardTime() - this.heard.time) / this.secondsBetween(this.heard.abs, this.heard.abs + 1);
     return this.heard.abs + Math.max(0, Math.min(1, into));
   }
 

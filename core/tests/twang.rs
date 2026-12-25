@@ -212,7 +212,7 @@ fn play(seed: u32, text: &str, wander: f64, seconds: u64) -> Heard {
     host
 }
 
-const PINNED: &str = "twang.kind=soft,tuning.cents=0";
+const PINNED: &str = "twang.kind=soft,tuning.cents=0,breathTempo=today";
 
 #[test]
 fn it_picks_the_chord_s_lowest_note_its_fifth_and_its_tenth() {
@@ -321,7 +321,7 @@ fn never_in_a_full_stop_and_let_go_there() {
         let mut g = Box::new(Generator::new());
         let mut stops = 0;
         for seed in corpus(600) {
-            g.load_with(seed, &ask("twang.kind=soft"));
+            g.load_with(seed, &ask("twang.kind=soft,breathTempo=today"));
             let r = g.render();
             if g.settings().twang == 0 || r.quiet.is_empty() {
                 continue;
@@ -330,7 +330,7 @@ fn never_in_a_full_stop_and_let_go_there() {
             let bar = spec.steps_per_bar * 15.0 / spec.bpm;
             let total = spec.bars * bar;
             let quiet: Vec<f64> = r.quiet.iter().map(|&b| b as f64 * bar).collect();
-            let heard = play(seed, "twang.kind=soft", 1.0, 40);
+            let heard = play(seed, "twang.kind=soft,breathTempo=today", 1.0, 40);
             // The loop's first step, the player's `START` on.
             let start = 0.05;
             let into = |t: f64| ((t - start) % total + total) % total;

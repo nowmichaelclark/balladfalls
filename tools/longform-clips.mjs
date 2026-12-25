@@ -33,7 +33,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pieceMap, playedJoins } from './gen-lib.mjs';
+import { breathing, pieceMap, playedJoins } from './gen-lib.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DLRENDER = path.join(ROOT, 'core', 'target', 'release', 'examples', 'dlrender');
@@ -55,9 +55,10 @@ if (process.env.LONGFORM_BUILD !== 'no') execFileSync('cargo', ['build', '--rele
 function timed(seed, request, sections) {
   const { form, units } = pieceMap(seed, request, 0, sections);
   const bar = form.unitSeconds / form.unitBars;
+  const on = breathing(seed, request);
   let t = 0;
   for (const u of units) {
-    u.t = t;
+    u.t = on(t);
     t += u.bars * bar;
   }
   return { form, units, bar, end: t };

@@ -35,7 +35,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LAYERS, newSpec, parts, pieceMap, playedJoins, render } from './gen-lib.mjs';
+import { LAYERS, breathing, newSpec, parts, pieceMap, playedJoins, render } from './gen-lib.mjs';
 import { SCALES } from '../js/theory.js';
 
 const SCALE_STEPS = Object.fromEntries(Object.entries(SCALES).map(([id, s]) => [id, s.steps]));
@@ -362,6 +362,7 @@ export function joinDepths(seed, request, count, start, piece, loop, rate) {
   const sectionSeconds = form.sectionBars / form.unitBars * form.unitSeconds;
   const step = sectionSeconds / played.steps;
   const beat = form.unitSeconds / form.unitBars / 4;
+  const on = breathing(seed, request);
   const loopParts = parts(seed, request);
   const cycle = (layer) => loopParts.form.cycles?.[layer] || played.steps;
   const notes = (layer) => loopParts[layer] ?? [];
@@ -381,8 +382,8 @@ export function joinDepths(seed, request, count, start, piece, loop, rate) {
   for (const u of played.units) {
     if (['none', 'glide', 'prepared'].includes(u.join)) continue;
     if (!['pivot', 'fill'].includes(u.join) && !takes(u)) continue;
-    const at = start + u.section * sectionSeconds;
-    const [from, end] = [at + u.from * step, at + u.to * step];
+    const at = u.section * sectionSeconds;
+    const [from, end] = [start + on(at + u.from * step), start + on(at + u.to * step)];
     const [a, b] = [Math.round(from * rate), Math.round(end * rate)];
     if (b > Math.min(piece.length, loop.length)) break;
     const own = powerDb(loop, a, b);
@@ -415,9 +416,10 @@ export function soundChecks(seed, request, seconds, lines) {
   const { form } = pieceMap(seed, request, 0, 1);
   const sectionSeconds = form.sectionBars / form.unitBars * form.unitSeconds;
   const start = 0.05;
+  const on = breathing(seed, request);
   // The joins: each move's line, from 20 ms before it to 300 ms after.
   const windows = lines.map((l) => {
-    const t = start + l.section * sectionSeconds + l.phrase * form.unitSeconds;
+    const t = start + on(l.section * sectionSeconds + l.phrase * form.unitSeconds);
     return [Math.round((t - 0.02) * rate), Math.round((t + 0.3) * rate)];
   }).filter(([, to]) => to < data.length);
   let own = 0;
@@ -553,25 +555,29 @@ export function arcChecks(seed, request, { extra = 20, rate = 44100, wander = 1 
   fs.rmSync(wavFile, { force: true });
   fs.rmSync(callFile, { force: true });
   const start = 0.05;
+  // (A piece whose tempo breathes plays a line a little before its even
+  // place.)
+  const even = breathing(seed, request);
+  const on = (t) => start + even(t - start);
   // Each unit's samples.
   let t = start;
   const spans = units.map((u) => {
-    const a = Math.round(t * rate);
+    const a = Math.round(on(t) * rate);
     t += u.bars * barSeconds;
-    return [a, Math.min(data.length, Math.round(t * rate))];
+    return [a, Math.min(data.length, Math.round(on(t) * rate))];
   });
   // The landing (the round's last bars) is not the close's body: a unit's
   // loudness and brightness stop where it starts.
-  const landAt = Math.round((start + roundSeconds - Math.max(1, Math.ceil(LAND / barSeconds)) * barSeconds) * rate);
+  const landAt = Math.round(on(start + roundSeconds - Math.max(1, Math.ceil(LAND / barSeconds)) * barSeconds) * rate);
   for (const sp of spans) sp[1] = Math.min(sp[1], landAt);
   // A unit all landing (or under a second before it) is left out.
   const body = spans.map(([a, b]) => b - a >= rate);
   const lufs = lufsOf(data, rate, spans.map(([a, b]) => [a, Math.max(a + 1, b)]));
   const bright = spans.map(([a, b]) => brightness(data, rate, a, Math.max(a + 1, b)));
   // The round's end, and the landing before it.
-  const end = Math.round((start + roundSeconds) * rate);
+  const end = Math.round(on(start + roundSeconds) * rate);
   const landBars = Math.max(1, Math.ceil(LAND / barSeconds));
-  const land = Math.round((start + roundSeconds - landBars * barSeconds) * rate);
+  const land = Math.round(on(start + roundSeconds - landBars * barSeconds) * rate);
   const win = Math.round(0.05 * rate);
   const rms = [];
   for (let a = land; a + win <= end; a += win) {
@@ -586,8 +592,8 @@ export function arcChecks(seed, request, { extra = 20, rate = 44100, wander = 1 
   // The last chord sounded before the round's end: the chords channel's
   // (1) notes that start in the landing's first 0.4 s (a roll's three),
   // and any that start after them before the end (none: it plays alone).
-  const landT = start + roundSeconds - landBars * barSeconds - 0.001;
-  const endT = start + roundSeconds;
+  const landT = on(start + roundSeconds - landBars * barSeconds) - 0.001;
+  const endT = on(start + roundSeconds);
   const last = [];
   let lastT = Infinity;
   let later = 0;
@@ -782,12 +788,14 @@ export function arcJoins(seed, request, seconds) {
   const { form, units } = pieceMap(seed, request, 0, 2000);
   const bar = form.unitSeconds / form.unitBars;
   const start = 0.05;
+  const even = breathing(seed, request);
+  const on = (t) => start + even(t - start);
   const rate = piece.rate;
   let t = start;
   const joins = [];
   for (const u of units) {
     if (t > 30 && t + 0.3 < seconds) {
-      const [a, b] = [Math.round((t - 0.02) * rate), Math.round((t + 0.3) * rate)];
+      const [a, b] = [Math.round((on(t) - 0.02) * rate), Math.round((on(t) + 0.3) * rate)];
       joins.push({ t, piece: stepMax(piece.data, a, b), loop: stepMax(loop.data, a, b) });
     }
     // Where a join begins inside the unit: `[longform joins]`'s
@@ -797,7 +805,7 @@ export function arcJoins(seed, request, seconds) {
     const from = { fill: Math.min(0.25 * bar, len), breath: len * JOIN.breath }[u.join] ?? len;
     const at = t + u.bars * bar - from;
     if (!['none', 'glide', 'prepared'].includes(u.join) && at > 30 && at + 0.3 < seconds) {
-      const [a, b] = [Math.round((at - 0.02) * rate), Math.round((at + 0.3) * rate)];
+      const [a, b] = [Math.round((on(at) - 0.02) * rate), Math.round((on(at) + 0.3) * rate)];
       joins.push({ t: at, join: u.join, piece: stepMax(piece.data, a, b), loop: stepMax(loop.data, a, b) });
     }
     t += u.bars * bar;
@@ -847,8 +855,9 @@ export function endingChecks(seed, request, bars, { wander = 1, rate = 44100 } =
   }
   // The core's clock: the first note's time is the piece's first step.
   const t0 = Math.min(...notes.map((n) => n.t));
-  const stopT = t0 + stopBars * barSeconds;
-  const landT = stopT - landBars * barSeconds;
+  const on = breathing(seed, request);
+  const stopT = t0 + on(stopBars * barSeconds);
+  const landT = t0 + on((stopBars - landBars) * barSeconds);
   // (Struck: a note at velocity 0 is silent.)
   const chord = notes.filter((n) => n.ch === 1 && n.vel > 0 && n.t >= landT - 0.02 && n.t < landT + 0.4).map((n) => Math.round(n.midi));
   // (The next loop's first notes may fall a few milliseconds early: their jitter.)

@@ -81,7 +81,8 @@ impl Player {
         // A loop that began after a lead-in and has decided no step yet: its
         // first pass, lead-in and all, not the lead-in alone.
         let left = if self.lead_in && self.seq.abs_step == 0 { mine } else { (mine - self.seq.step % mine) % mine };
-        let mut end = self.seq.next_step_time + left as f64 * sd;
+        let mut last = self.seq.abs_step + left;
+        let mut end = self.seq.next_step_time + self.seq.until(last);
         let served = core.served();
         let frame = |t: f64| crate::math::ceil(t * self.rate).max(0.0) as u64;
         let mut guard = 0;
@@ -89,7 +90,8 @@ impl Player {
         // playing ends on the next step).
         let mut n = self.seq.loop_count.wrapping_add(u32::from(left != 0));
         while frame(end) <= served && guard < 64 {
-            end += steps(n) as f64 * sd;
+            end += self.seq.clock().span(last as f64, steps(n) as f64);
+            last += steps(n);
             n = n.wrapping_add(1);
             guard += 1;
         }

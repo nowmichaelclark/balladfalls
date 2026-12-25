@@ -130,7 +130,7 @@ fn measure(i: usize, seeds: (u32, u32), way: &Way) -> Measured {
     let mut boundary: Option<f64> = None;
     let mut said: Option<f64> = None;
     let mut old_start = 0.0;
-    let mut old_bpm = 0.0;
+    let mut old_clock = None;
     let mut grid = None;
     let mut out = Vec::new();
     let mut times = Vec::new();
@@ -139,7 +139,7 @@ fn measure(i: usize, seeds: (u32, u32), way: &Way) -> Measured {
         player.load(old, &Request::new());
         player.ready(&mut *core);
         old_start = player.position().2;
-        old_bpm = player.generator().spec().bpm;
+        old_clock = Some(player.generator().settings().clock());
         let spec = player.generator().spec();
         let beat = if Cx::new(spec).metre == Metre::SixEight { 6.0 } else { 4.0 };
         grid = unit(moment, beat, spec.steps_per_bar, spec.bars * spec.steps_per_bar);
@@ -182,9 +182,9 @@ fn measure(i: usize, seeds: (u32, u32), way: &Way) -> Measured {
     blocks(&mut core, &mut player, &mut alone, &mut no_times, |_, _| true);
 
     // On the moment.
-    let sd = 60.0 / old_bpm / 4.0;
-    let steps = (tb - old_start) / sd;
-    let on_grid = (steps - steps.round()).abs() < 1e-6 && grid.is_none_or(|u| steps.round() % u == 0.0);
+    let clock = old_clock.expect("the old loop played");
+    let steps = clock.step_by(tb - old_start + 1e-6);
+    let on_grid = (clock.between(0.0, steps) - (tb - old_start)).abs() < 1e-6 && grid.is_none_or(|u| steps.round() % u == 0.0);
     let on_said = moment == Moment::Now || said.is_some_and(|s| (s - tb).abs() < 1e-6);
     let missed = !on_grid || !on_said;
 

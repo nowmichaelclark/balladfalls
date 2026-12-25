@@ -63,7 +63,7 @@ fn render(way: &Way) -> Result<(), String> {
     player.ready(&mut *core);
     let name = player.generator().spec().name.as_str().to_string();
     let bpm = player.generator().spec().bpm;
-    let sd = 60.0 / bpm / 4.0;
+    let clock = player.generator().settings().clock();
     // The step grid's origin: the first step's time.
     let (_, _, first) = player.position();
     let hour_frames = (3600.0 * way.rate) as usize;
@@ -99,7 +99,7 @@ fn render(way: &Way) -> Result<(), String> {
             // The next step against the grid.
             let (_, _, next) = player.position();
             let steps = player.steps() as f64;
-            worst_drift = worst_drift.max((next - (first + steps * sd)).abs());
+            worst_drift = worst_drift.max((next - (first + clock.between(0.0, steps))).abs());
             if let Some(u) = player.units() {
                 units += u;
                 readings += 1;

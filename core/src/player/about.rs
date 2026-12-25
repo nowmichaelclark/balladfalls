@@ -5,6 +5,7 @@
 
 use core::fmt::{self, Write};
 
+use crate::generator::breath::Breath;
 use crate::generator::data::{CHARACTERS, MOODS, VIBES};
 use crate::generator::plan::{Cx, NOTES_MAX};
 use crate::generator::request::{LAYER_NAMES, Length};
@@ -226,6 +227,12 @@ impl Player {
         let r = g.render();
         writeln!(w, "airy={}", u8::from(r.form.is_some()))?;
         writeln!(w, "drifting={}", u8::from(spec.cycles.set))?;
+        // breathTempo: how far the tempo leans either way (`Breath::with`
+        // says when each step falls), for a loop that breathes.
+        let lean = Breath::lean_of(r.choice("breathTempo"));
+        if lean > 0.0 {
+            writeln!(w, "breath={lean}")?;
+        }
         writeln!(w, "choir={}", u8::from(spec.choir().is_some()))?;
         let plays = |l: Layer| match l {
             Layer::Drums => !r.drums.is_empty(),

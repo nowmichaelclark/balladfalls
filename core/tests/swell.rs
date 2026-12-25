@@ -162,12 +162,12 @@ fn every_note_is_the_one_it_was_but_for_its_rise() {
         let mut g = Box::new(Generator::new());
         let (mut swelled, mut struck) = (0, 0);
         for seed in corpus(80) {
-            g.load_with(seed, &ask("swellBass=on"));
+            g.load_with(seed, &ask("swellBass=on,breathTempo=today"));
             if !may(&g) {
                 continue;
             }
-            let on = play(seed, "swellBass=on", 20);
-            let off = play(seed, "swellBass=today", 20);
+            let on = play(seed, "swellBass=on,breathTempo=today", 20);
+            let off = play(seed, "swellBass=today,breathTempo=today", 20);
             assert_eq!(on.len(), off.len(), "seed {seed}: as many notes");
             for (x, y) in on.iter().zip(off.iter()) {
                 let mut same = x.clone();

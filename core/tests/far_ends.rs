@@ -166,8 +166,8 @@ fn the_vibes_lean_them_as_the_batch_s_table_says() {
         for (choice, option, toward, away) in
             [("subDuck", "deep", "pulsing", "hushed"), ("padSweep", "wide", "hypnotic", "still"), ("lateFloor", "slow", "meditative", "lively")]
         {
-            let (a, an) = share(&mut g, toward, choice, option, 300);
-            let (b, bn) = share(&mut g, away, choice, option, 300);
+            let (a, an) = share(&mut g, toward, choice, option, 1500);
+            let (b, bn) = share(&mut g, away, choice, option, 1500);
             let (fa, fb) = (a as f64 / an.max(1) as f64, b as f64 / bn.max(1) as f64);
             println!("{choice}={option}: {toward} {a}/{an}, {away} {b}/{bn}");
             assert!(an > 0 && fa > fb, "{choice}={option}: {toward} {fa:.2} against {away} {fb:.2}");

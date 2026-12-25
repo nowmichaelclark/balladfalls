@@ -172,6 +172,21 @@ pub struct SwellBass {
     pub share: f64,
 }
 
+/// breathTempo's settings (`[setting breathtempo]`): how far each option
+/// leans, the bars of a breath, how far a line between two may sit from its
+/// even place, the spread of a breath's depth, how far its middle may move,
+/// and the share of the beats a steady kick strikes.
+#[derive(Clone, Copy, Debug)]
+pub struct BreathTempo {
+    pub gentle: f64,
+    pub deep: f64,
+    pub bars: f64,
+    pub apart: f64,
+    pub depth: [f64; 2],
+    pub skew: f64,
+    pub steady_kick: f64,
+}
+
 /// The arc's swing periods in seconds, by the pace a loop's vibes pick
 /// (`period.*`; `arcPace`).
 #[derive(Clone, Copy, Debug)]
@@ -573,7 +588,7 @@ pub struct VoiceCosts {
 #[allow(clippy::unreadable_literal)]
 mod tables {
     use super::{
-        Arc, ArcPeriods, BassLift, Character, Choice, ColorTone, Degree, Dotted, Echo, Energy, FloorDrop, Gait, Joins, Kick, LateFloor, Mood, NumPool, PadSweep, Pedal,
+        Arc, ArcPeriods, BassLift, BreathTempo, Character, Choice, ColorTone, Degree, Dotted, Echo, Energy, FloorDrop, Gait, Joins, Kick, LateFloor, Mood, NumPool, PadSweep, Pedal,
         Ids, Longform, LowBellDraw, Member, Numbers, Progression, Progressions, SubDuck, SweepRanges, SwellBass, Tuning, TwangDraw, Vibe, VoiceCosts, Wow, f,
     };
     include!(concat!(env!("OUT_DIR"), "/gen_data.rs"));

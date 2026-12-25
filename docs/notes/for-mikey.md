@@ -239,6 +239,19 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
+- **breathTempo** (item 146): the tempo leans in and relaxes, in about 15% of
+  the loops that may have it. Corpus loops that draw it: luir-wo `GTYm7NBjA`
+  (#97), gentle, and thei-loa `GEAR_wBOa` (#72), deep, both from the start.
+  Clips of #97 with and without: `node tools/clips.mjs
+  tools/ears/sketches/ears145a/jobs/breathTempo-core.json "$HOME/Music/Ballad
+  Falls clips/item 146 breathTempo" --opus`. Four calls to judge, each a number
+  in `data/choices.txt`:
+  - how much the breaths differ (length 6 to 10 bars, depth 0.75 to 1.25 of the
+    lean, and which half is quicker);
+  - who goes without it: a kit with a kick on 70% of its beats or more. That is
+    256 of the 1,233 loops with a kit;
+  - the echo keeps the steady tempo, as in the clips that you liked;
+  - notes grow and shrink with the breath, so a held note still meets the next.
 - **The album "Open and Swelling"** (items 136 and 137): ten loops, a minute
   each. The code and the list are in `docs/ALBUMS.md`. One word a track: keep,
   tune or drop. Two calls to judge. A loop with colorTone never opens, because its 13th

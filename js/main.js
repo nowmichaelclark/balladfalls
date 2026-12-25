@@ -16,7 +16,7 @@ import * as share from './share.js';
 // Build stamp. Shown in Diagnostics so that after a deploy you can confirm
 // in one glance which version you are actually running, rather than
 // guessing whether a change landed. Bump it with CACHE in sw.js.
-const BUILD = 'v244';
+const BUILD = 'v245';
 // The version the listener reads (1.0 since 2026-11-25). It is the last
 // line of Advanced and the first of Diagnostics. The APK's versionName
 // (android/gradle.properties) is the same, and android/fdroid/check-metadata.mjs
@@ -1317,10 +1317,10 @@ function updateNowClock() {
   // Pressed: the rail and the clock show where a let-go goes.
   const at = drag && span ? railStep(span, drag.f) : pos;
   if (span.track) {
-    text = `\u2212${clock(Math.max(0, span.to - at) * e.stepDur)}`;
+    text = `\u2212${clock(e.secondsBetween(Math.min(at, span.to), span.to))}`;
     frac = Math.min(1, Math.max(0, (at - span.from) / (span.to - span.from)));
   } else {
-    text = clock(at * e.stepDur);
+    text = clock(e.secondsBetween(0, at));
     frac = Math.min(1, Math.max(0, (at - span.from) / (span.to - span.from)));
   }
   setNowText(text);
@@ -1376,9 +1376,9 @@ function sayRail(span, at) {
   if (!span) {
     said = '';
   } else if (span.track) {
-    const sd = state.engine.stepDur;
-    const total = Math.round((span.to - span.from) * sd);
-    const into = Math.min(total, Math.round(Math.max(0, at - span.from) * sd));
+    const e = state.engine;
+    const total = Math.round(e.secondsBetween(span.from, span.to));
+    const into = Math.min(total, Math.round(e.secondsBetween(span.from, Math.max(span.from, at))));
     said = `0|${total}|${into}|${clock(into)} of ${clock(total)}`;
   } else {
     const spb = (state.spec && state.spec.stepsPerBar) || 16;

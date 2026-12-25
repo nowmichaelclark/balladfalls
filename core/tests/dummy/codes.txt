@@ -41,7 +41,7 @@ ids = dummystyle 5 4, dummyplod 6 2 gone held
 ids = dummy 2 4, dummyclink 3 2 gone, dummyshine 4 2 gone on
 
 [code choices]
-ids = dummyAlone 18 4, dummyWas 19 2 gone organ, dummyGone 20 2 gone
+ids = dummyAlone 19 4, dummyWas 20 2 gone organ, dummyGone 21 2 gone
 
 [options dummyAlone]
 ids = today 0 4, on 1 4

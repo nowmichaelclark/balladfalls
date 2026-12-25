@@ -83,7 +83,7 @@ check('the guess', q.source({ yours: undefined, auto: null, cores: 4 }) === 'gue
 console.log('the boundary');
 {
   // 120 bpm: a step is 0.125 s; a pass of 32 steps, 4 s.
-  const engine = { stepDur: 0.125, step: 10, nextStepTime: 11.25 };
+  const engine = { step: 10, timeOfStep: (n) => 11.25 + n * 0.125 };
   // Step 10 at 11.25: the pass began at 10.0, the next at 14.0.
   check('the next pass', q.boundary(engine, 32, 12) === 14, `${q.boundary(engine, 32, 12)}`);
   check('the one after, if that is too soon', q.boundary(engine, 32, 14.5) === 18);
@@ -92,6 +92,9 @@ console.log('the boundary');
   check('one already decided', q.boundary(engine, 32, 9.5) === 10, `${q.boundary(engine, 32, 9.5)}`);
   check('the next bar', q.boundary(engine, 16, 12) === 12, `${q.boundary(engine, 16, 12)}`);
   check('no unit, no boundary', q.boundary(engine, 0, 12) === null);
+  // A loop whose tempo breathes: the boundary is the step's own time.
+  const breathing = { step: 10, timeOfStep: (n) => 11.25 + n * 0.125 - 0.05 * Math.sin(n / 9) ** 2 };
+  check('a breathing loop\'s next pass', q.boundary(breathing, 32, 12) === breathing.timeOfStep(22));
 }
 
 console.log('the hand-off');

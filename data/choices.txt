@@ -305,6 +305,22 @@ ownStream = 1
 alone = 0.15
 vibes = dreamy 2, floating 2, restful 2, bouncy 0.3, groovy 0.4, plucky 0.3
 
+# breathTempo (queue item 146; Ears 145a's sketch, approved by Mikey
+# 2026-12-25): the tempo leans in and relaxes, every layer together, and its
+# mean stays the loop's own ([setting breathtempo], below). Every note stays,
+# at its step; only when a step falls moves (core/src/generator/breath.rs).
+# Gentle comes twice as often as deep. For any loop but one whose kit drives
+# with a steady kick (`steadyKick`, below). Drawn alone, counted against the
+# changes (above), on a stream of its own, for 15% of the loops that may
+# have it before the vibes lean it. The vibes are Mikey's, with batch 6's
+# lean sizes.
+[choice breathTempo]
+options = today 1, gentle 2, deep 1
+ownStream = 1
+alone = 0.15
+vibes = dreamy 2, floating 2, restful 2, peaceful 2, misty 1.5,
+    groovy 0.3, bouncy 0.3, plucky 0.3
+
 # The arc's settings (queue items 63 and 63b; Mikey, 2026-10-21 and 22):
 # every variable of the arc, named, with the range a loop draws it from, in
 # this one place, so phase 2's requests can pin them (docs/CORE.md, promises
@@ -496,6 +512,27 @@ wholeUnder = 8
 from = 0.5
 rise = 0.36
 share = 0.45
+
+# breathTempo's settings (queue item 146). A breath leans in and relaxes over
+# about `bars` bars, and ends where the even tempo would have it, so the mean
+# tempo holds. Each line between two breaths sits up to `apart` bars either
+# way of its even place, so a breath lasts `bars` give or take twice `apart`.
+# The most a breath leans is its option's share of the tempo (Mikey heard
+# 0.02 and 0.04) times a draw from `depth`; `skew` is how far its middle may
+# move, so one breath leans in quickly and relaxes slowly and another the
+# other way round (0: every breath the sketch's even shape). `bars` is the
+# sketch's; `apart`, `depth` and `skew` are for Mikey's ears.
+[setting breathtempo]
+gentle = 0.02
+deep = 0.04
+bars = 8
+apart = 1
+depth = 0.75 1.25
+skew = 0.35
+# A loop goes without it where its kit strikes a kick on this share of the
+# beats or more, over the bars the kit plays: a steady kick. Over 2,000
+# corpus loops that is 256 of the 1,233 with a kit (for Mikey's ears).
+steadyKick = 0.7
 
 # pedalBass's settings (queue item 71; Ears 8's pedalBass, approved by Mikey
 # 2026-10-18): the bass holds the key's tonic in a rhythm while the chords

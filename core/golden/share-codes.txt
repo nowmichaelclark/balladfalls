@@ -35,6 +35,8 @@ loop 77 version=2,cozy 0 0 - ENBAAAABN3P
 loop 20261009 version=3 0 0 - GRiSNBAsl
 loop 77 version=3,openFifths=on 0 0 - GNBAAAAPQBid
 loop 77 version=3,swellBass=on 0 0 - GNBAAAAPRBie
+loop 77 version=3,breathTempo=gentle 0 0 - GNBAAAAPSBif
+loop 77 version=3,breathTempo=deep 0 0 - GNBAAAAPSCjf
 loop 77 - 0 0 Rainy%20Sunday ENBAAAAeMUmFpbnkgU3VuZGF53c
 loop 77 - 0 0 ฝนตกที่กรุงเทพ ENBAAAAeqB4Lid4LiZ4LiV4LiB4LiX4Li14LmI4LiB4Lij4Li44LiH4LmA4LiX4LieQR
 loop 77 glacial,cozy,bars=64 0 0 เพลงรักริมทะเล%20🌊 ENBAAAABNBbF_BevB4LmA4Lie4Lil4LiH4Lij4Lix4LiB4Lij4Li04Lih4LiX4Liw4LmA4LilIPCfjIoA7

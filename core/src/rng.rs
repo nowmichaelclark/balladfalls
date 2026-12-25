@@ -95,6 +95,9 @@ pub mod salt {
     pub const HOST_DRIFT_TO: u32 = 104;
     pub const HOST_GLASS: u32 = 105;
     pub const HOST_STAB: u32 = 106;
+    /// breathTempo's breaths (`generator::breath`), the breath's number in
+    /// the key: where it ends, how deep it leans, and its shape.
+    pub const BREATH_TEMPO: u32 = 107;
 }
 
 // Multiplying and shifting a word into the hash, in the order of the

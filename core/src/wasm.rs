@@ -982,6 +982,16 @@ mod player {
         }
     }
 
+    /// How far step `step` from the load falls from its even place, in even
+    /// steps (0 or less; `Breath::offset`), in the loop of `seed` whose
+    /// tempo leans `lean` either way (`breath=` in its description), in bars
+    /// of `spb` steps. Of the numbers alone: the page asks it for its clock
+    /// and its MIDI file, whatever loop this instance made last.
+    #[unsafe(no_mangle)]
+    pub extern "C" fn dl_breath(seed: u32, lean: f64, spb: f64, step: f64) -> f64 {
+        crate::generator::breath::Breath::with(seed, lean, spb).offset(step)
+    }
+
     /// Where `dl_play_describe` writes.
     #[unsafe(no_mangle)]
     pub extern "C" fn dl_play_about_at() -> *const u8 {

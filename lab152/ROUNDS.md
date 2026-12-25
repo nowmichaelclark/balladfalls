@@ -9,18 +9,33 @@ reads 36 (of 100, among ten words and none), no word 9. Alone, the style adds 10
 tempo 6, the mode 1, and the voices, the texture and the kit 0 to 1. Item 148's lead mix gave the other words
 exactly the voice, the texture or the mode: the traits that hardly count.
 
+## Today (500 tracks, DEV)
+
+Off by 32.2 points a track; uneven splits 32.3; largest right 55%, order 13%, lost 42%, slope 0.39, strength 0.51.
+A loop with no word at all, scored against the same asks: off by 33.3, largest right 53%, order 6.5%, lost 41%,
+slope -0.06. So today's lean is real and weak: on the error alone it is near chance. Mean measured: 50/30/20 reads
+41/30/30, 60/30/10 reads 44/31/25, 70/30 reads 58/42. Most lost: adventurous 51%, happy 47%, joyful 46%.
+One word a loop (item 148's advice, for the comparison): one loop is off by 36.9; over many loops the mean is right.
+
 ## Round 1: whole parts by the shares, the strongest first (`parts`)
 
 Idea: the style, the tempo, the mode, the tune, the kit, the chords and the texture each belong to one word, so that
 their worth adds up to the shares. The words' recipes lean by the shares as today.
 Prediction: the slope rises well above today's (guess: today 0.3, this 0.6), the strength from about 0.5 to 0.7. The
 error stays over 15, because one part is worth more than the smallest share, and which picture wins is a matter of luck.
+Result: off by 27.4 (today 32.2), order 23.5%, lost 34.5%, slope 0.51, strength 0.76. By the sound alone no gain
+(34.4). KEEP as an ingredient only: far from the target.
 
 ## Round 2: many candidates, keep the nearest (`parts` x 40, `keep.py`)
 
 Idea: 40 loops for each mix, each with its own ways, deal and seed. A steering ruler (notes only, taught on seeds of
 its own) keeps the one whose shares are nearest to the asked ones, with strength.
 Prediction: the largest gain of the rounds inside one loop: the error falls by a third by the notes, and less by the sound.
+Result (300 tracks): off by 14.4, uneven 12.5, largest right 81%, order 57%, lost 14%, slope 0.93, strength 0.88. But
+the half of the ruler that reads the sound sees no gain: off by 32.4, slope 0.50. The steering ruler reads notes, so
+the choice pleased the notes half, not the ears. From here on a method must also pass by the sound alone: its error at
+most 17 on uneven splits (the sound half's own error on known mixes is 15.9). This makes the target harder, not easier.
+DROP as a way of its own; choosing among candidates stays useful where the sound follows.
 
 ## Round 3: the share as time (`time`)
 
@@ -31,3 +46,11 @@ Prediction: near the ruler's own error on known mixes (5 points), because that i
 unity. Sections side by side lie about 0.31 apart in the app's own long pieces (`piece.py`; 1 = sections of different
 tracks). A few trial tracks of this kind read 0.99. If it stays over 0.8, this is a playlist and not a piece, and round
 4 must bring it down.
+
+## Round 4: threads (`threadV`, `threadVV`, `threadT`, `threadA`; 80 tracks each, the same mixes as round 3's first 80)
+
+Idea: a voice hardly tells a word (groundwork: 0 to 1 of 27 points), but it tells the ear "the same piece". So the
+sections of round 3 keep home's tune voice (V), also its chord and bass voices (VV), also its tone (T), also its air
+and its kit (A).
+Prediction: V and VV bring neighbors from about 0.95 to 0.75 apart at a cost under 2 points. T and A bring them
+to 0.6, and make home too large, because the tone and the kit do tell words.

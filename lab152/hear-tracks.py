@@ -15,12 +15,14 @@ def one(g):
         a,b=(max(L[k],4) if k==0 else L[k]+.5),L[k+1]; n=max(1,round((b-a)/8)); e=np.linspace(a*SR,b*SR,n+1).astype(int); f=[ears(y[p:q]) for p,q in zip(e,e[1:]) if q-p>2*SR]
         if not f: f=[ears(y[int(L[k]*SR):int(L[k+1]*SR)])]
         X.append(np.mean([list(z.values()) for z in f],0)); T.append((L[k],L[k+1]-L[k]))
-    return X,(T,list(f[0]))
+    m=y.mean(1); r=20*np.log10(np.sqrt(np.convolve(m**2,np.ones(SR//2)/(SR//2),'same')[::SR//20]+1e-12)); lev=20*np.log10(np.sqrt(np.mean(m[4*SR:]**2))+1e-9); db=lambda a,b:10*np.log10(np.mean(m[int(a*SR):int(b*SR)]**2)+1e-12)
+    JO=[(np.nan,np.nan)]+[(db(t+.5,t+8)-db(t-8,t),r[int((t-2)*20):int((t+2)*20)].min()-lev) for t in L[1:-1]]   # each join: the change of level, and the quietest half second near it against the track
+    return X,(T,list(f[0]),JO)
 if __name__=='__main__':
-    J=[json.loads(l) for l in open(sys.argv[1])]; G={}; [G.setdefault(j['mix'],[]).append(j) for j in J]; bad=set(); X={}
+    J=[json.loads(l) for l in open(sys.argv[1])]; G={}; [G.setdefault(j['mix'],[]).append(j) for j in J]; bad=set(); X={}; Q={}
     with Pool(int(sys.argv[4]) if len(sys.argv)>4 else 4) as p:
         for m,(x,t) in zip(G,p.imap(one,G.values(),chunksize=2)):
             if x is None: print('FAIL',m,t,flush=True); bad.add(m); continue
-            for j,v,(a,d) in zip(G[m],x,t[0]): j['from'],j['t']=round(a,3),round(d,3); X[j['id']]=v; names=t[1]
+            for j,v,(a,d),q in zip(G[m],x,t[0],t[2]): Q[j['id']]=q; j['from'],j['t']=round(a,3),round(d,3); X[j['id']]=v; names=t[1]
     J=[j for j in J if j['mix'] not in bad]; open(sys.argv[1],'w').write('\n'.join(json.dumps(j) for j in J)+'\n')
-    np.savez_compressed(sys.argv[2],X=np.nan_to_num(np.stack([X[j['id']] for j in J])).astype('float32')[:,None],ids=np.array([j['id'] for j in J]),names=names); print('heard',len(G)-len(bad),'tracks of',len(G))
+    np.savez_compressed(sys.argv[2],X=np.nan_to_num(np.stack([X[j['id']] for j in J])).astype('float32')[:,None],joins=np.array([Q[j['id']] for j in J]),ids=np.array([j['id'] for j in J]),names=names); print('heard',len(G)-len(bad),'tracks of',len(G))

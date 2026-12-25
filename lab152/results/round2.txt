@@ -1,0 +1,20 @@
+== oneword: 300 tracks
+  both  err 36.9  err_uneven 35.4  top 56.1  order 8.3  lost 54.0  slope 0.83  strength 0.97
+  sound err 36.4  err_uneven 35.1  top 51.7  order 7.5  lost 51.7  slope 0.50  strength 0.88
+  notes err 37.8  err_uneven 36.2  top 56.7  order 7.5  lost 56.5  slope 0.86  strength 0.96
+    50/30/20                 asked [50, 30, 20] measured [43, 32, 25] (spread [44, 42, 39]); error a track 37.0; largest right 43; strength 0.96
+    60/30/10                 asked [60, 30, 10] measured [56, 33, 11] (spread [44, 44, 25]); error a track 32.6; largest right 55; strength 0.96
+    70/30                    asked [70, 30] measured [68, 32] (spread [41, 41]); error a track 36.6; largest right 70; strength 0.98
+    40/30/30                 asked [40, 30, 30] measured [35, 39, 26] (spread [45, 46, 41]); error a track 41.0; largest right 35; strength 0.97
+    equal                    asked [33, 33, 33] measured [29, 43, 29] (spread [39, 44, 40]); error a track 37.5; largest right 23; strength 0.96
+  energy under 120 Hz -5.63 dB, 120 to 500 Hz -3.38 dB (of the whole); in the worst tenth -1.37 and -1.09; tracks of all these mixes lie 1.03 of the catalog apart
+== r2best: 300 tracks
+  both  err 14.4  err_uneven 12.5  top 81.1  order 56.7  lost 14.4  slope 0.93  strength 0.88
+  sound err 32.4  err_uneven 32.0  top 49.4  order 17.5  lost 43.6  slope 0.50  strength 0.84
+  notes err 11.9  err_uneven 10.3  top 85.6  order 74.2  lost 10.8  slope 1.01  strength 0.87
+    50/30/20                 asked [50, 30, 20] measured [46, 33, 21] (spread [19, 15, 17]); error a track 13.8; largest right 62; strength 0.89
+    60/30/10                 asked [60, 30, 10] measured [59, 29, 12] (spread [15, 15, 15]); error a track 11.7; largest right 88; strength 0.92
+    70/30                    asked [70, 30] measured [71, 29] (spread [15, 15]); error a track 12.0; largest right 93; strength 0.86
+    40/30/30                 asked [40, 30, 30] measured [37, 36, 26] (spread [21, 23, 18]); error a track 16.9; largest right 43; strength 0.84
+    equal                    asked [33, 33, 33] measured [35, 37, 28] (spread [21, 23, 19]); error a track 17.5; largest right 32; strength 0.87
+  energy under 120 Hz -6.15 dB, 120 to 500 Hz -3.19 dB (of the whole); in the worst tenth -1.38 and -0.81; tracks of all these mixes lie 1.00 of the catalog apart

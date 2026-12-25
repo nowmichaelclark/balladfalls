@@ -1,7 +1,7 @@
 // The ways to make a mix. Each takes { words, shares, seed } and gives the loops of the track: [{ request, t (its share of the time), plan }].
 import { WAYS, wayOf } from '../lab148/ways.mjs';
 import { Rng } from '../js/rng.js';
-import { newSpec as SPEC } from '../tools/gen-lib.mjs';
+import { newSpec as SPEC, render } from '../tools/gen-lib.mjs';
 import { DEAL, KEY, partsRequest } from './parts.mjs';
 export const HOLD = 'breathTempo=today', ask = (words, shares) => words.map((w, i) => `${w}=${+shares[i].toFixed(3)}`).join(',');
 // what each slot is worth (ruler2.py, SLOT); the lean is dealt by the shares themselves
@@ -49,7 +49,20 @@ export const METHODS = {
     const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w])), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, asks = words.map((w, i) => `${w},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}` })},theme=${seed},key=${KEYS[key]},${HOLD}`);
     return track(words, shares, asks, words.map(() => seed), { bpm, m, off: +off.toFixed(3), ways: ways.map((w) => w.name) });
   },
+  // round 4: the same track, with threads that go through all of it (the voices, the tone, the air and the kit of home)
+  threadV: (m) => threads(m, ['tune']), threadVV: (m) => threads(m, ['tune', 'chords', 'bass']), threadT: (m) => threads(m, ['tune', 'chords', 'bass', 'tone']), threadA: (m) => threads(m, ['tune', 'chords', 'bass', 'tone', 'air', 'kit']),
 };
+/** can the request name this voice? (hum and vowel cannot be asked) */
+const can = (layer, v) => { try { SPEC(1, `voice.${layer}=${v}`); return !!v; } catch { return false; } };
+const VOICE = { tune: 'melody', chords: 'chords', bass: 'bass', air: 'texture' };
+/** `time`, where the named threads of home hold in every section */
+export function threads({ words, shares, seed }, keep) {
+  const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w])), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, h = shares.indexOf(Math.max(...shares));
+  const req = (i, over) => `${words[i]},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}`, ...over })},theme=${seed},key=${KEYS[key]},${HOLD}`;
+  const home = SPEC(seed, req(h, {})), p = render(home), over = {}, voice = (l) => { const e = p.tracks[l].find((n) => n.vel > 0) ?? p.tracks[l][0]; return e?.voice ?? e?.kind; };
+  for (const k of keep) if (VOICE[k]) { const v = voice(VOICE[k]); const n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (k === 'air' ? can('texture', n) : can(VOICE[k], v)) over[`voice.${VOICE[k]}`] = k === 'air' ? n : v; } else if (k === 'kit') over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; else if (k === 'tone') for (const [a, b] of Object.entries(home.tone)) over[`edit.${a}`] = +b.toFixed(2);
+  return track(words, shares, words.map((_, i) => req(i, i === h ? {} : over)), words.map(() => seed), { bpm, m, off: +off.toFixed(3), keep, ways: ways.map((w) => w.name) });
+}
 const text = (parts) => Object.entries(parts).map(([k, v]) => `${k}=${v}`).join(',');
 /** the sections of a track as jobs: `at` is when to ask for the section (half a bar before its phrase line) */
 export function track(words, shares, asks, seeds, plan) {

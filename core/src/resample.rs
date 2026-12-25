@@ -82,25 +82,24 @@ impl Up {
         if let Some(new) = self.input.get_mut(QUANTUM..) {
             new.copy_from_slice(source);
         }
+        // Lab 142: four outputs at a time. Each keeps its own running sum
+        // over the taps in the same order, so the bits are the same.
         let half = UP_TAPS / 2;
-        for i in 0..QUANTUM {
-            // The even frames: the input, half a kernel late.
-            let even = self.input.get(QUANTUM + i - half).copied().unwrap_or(0.0);
-            // The odd ones: sum over the taps, oldest input first, as
-            // Chromium's `Conv` runs it.
-            let mut sum = 0.0f32;
-            for m in 0..UP_TAPS {
-                let x = self
-                    .input
-                    .get(QUANTUM + i + 1 + m - UP_TAPS)
-                    .copied()
-                    .unwrap_or(0.0);
-                let h = self.kernel.get(UP_TAPS - 1 - m).copied().unwrap_or(0.0);
-                sum += h * x;
+        for (q, pairs) in dest.chunks_exact_mut(8).enumerate() {
+            let i = 4 * q;
+            let mut sum = [0.0f32; 4];
+            let tail = self.input.get(QUANTUM + i + 1 - UP_TAPS..).unwrap_or(&[]);
+            for (x, &h) in tail.windows(4).zip(self.kernel.iter().rev()) {
+                if let Ok(x) = <[f32; 4]>::try_from(x) {
+                    for (s, x) in sum.iter_mut().zip(x) {
+                        *s += h * x;
+                    }
+                }
             }
-            if let Some(pair) = dest.get_mut(2 * i..2 * i + 2) {
-                pair[0] = even;
-                pair[1] = sum;
+            for (j, (pair, odd)) in pairs.chunks_exact_mut(2).zip(sum).enumerate() {
+                // The even frames: the input, half a kernel late.
+                pair[0] = self.input.get(QUANTUM + i + j - half).copied().unwrap_or(0.0);
+                pair[1] = odd;
             }
         }
         self.input.copy_within(QUANTUM.., 0);

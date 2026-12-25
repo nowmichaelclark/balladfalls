@@ -47,6 +47,9 @@ unity. Sections side by side lie about 0.31 apart in the app's own long pieces (
 tracks). A few trial tracks of this kind read 0.99. If it stays over 0.8, this is a playlist and not a piece, and round
 4 must bring it down.
 
+Result (200 tracks): off by 10.6, uneven 10.0, largest right 82%, order 71%, lost 8%, slope 0.86, strength 0.89. The
+sound alone agrees this time: 34.4 (today) to 19.5. Neighbors 0.93 apart: a playlist, as feared. KEEP the time, fix the unity.
+
 ## Round 4: threads (`threadV`, `threadVV`, `threadT`, `threadA`; 80 tracks each, the same mixes as round 3's first 80)
 
 Idea: a voice hardly tells a word (groundwork: 0 to 1 of 27 points), but it tells the ear "the same piece". So the
@@ -54,3 +57,13 @@ sections of round 3 keep home's tune voice (V), also its chord and bass voices (
 and its kit (A).
 Prediction: V and VV bring neighbors from about 0.95 to 0.75 apart at a cost under 2 points. T and A bring them
 to 0.6, and make home too large, because the tone and the kit do tell words.
+
+## Round 5: loops that get along (`pool.mjs`, `choose.py`)
+
+Three things found so far go together. (1) Home's tune, chord and bass voices run through the track. (2) Only the three
+clearest ways of each word, where clearest is by the sound and the notes on loops no ruler was taught on (`clear.py`:
+"Open road" tells adventurous at 94 of 100, "Into the unknown" at 40). (3) 30 candidates a mix. The steering ruler reads
+each word's loop once, the times move by whole phrases (a word keeps 0.7 to 1.4 of its asked time), and the kept track
+has the least error plus UNITY x the distance of its neighbors' notes. Two arms: UNITY 0.1 with a crossfade of 1 s, and
+0.4 with 4 s.
+Prediction: by both halves 6 to 7 points, by the sound alone 17 (from 19.5). Neighbors 0.8 (arm 1) and 0.7 (arm 2).

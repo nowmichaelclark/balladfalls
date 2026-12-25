@@ -1,0 +1,2 @@
+"""python head.py DIR NAME K OUT : the first K tracks of a set as a set of its own (jobs and sound), to compare methods on the same mixes."""
+import sys,json,numpy as np; D,n,k,o=sys.argv[1:5]; J=[json.loads(l) for l in open(f'{D}/{n}.jsonl')]; z=np.load(f'{D}/{n}.npz'); I=[i for i,j in enumerate(J) if j['mix']<int(k)]; open(f'{D}/{o}.jsonl','w').write('\n'.join(json.dumps(J[i]) for i in I)+'\n'); np.savez_compressed(f'{D}/{o}.npz',**{f:(z[f][I] if f!='names' else z[f]) for f in z.files})

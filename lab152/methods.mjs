@@ -55,16 +55,18 @@ export const METHODS = {
 /** can the request name this voice? (hum and vowel cannot be asked) */
 const can = (layer, v) => { try { SPEC(1, `voice.${layer}=${v}`); return !!v; } catch { return false; } };
 const VOICE = { tune: 'melody', chords: 'chords', bass: 'bass', air: 'texture' };
-/** `time`, where the named threads of home hold in every section */
-export function threads({ words, shares, seed }, keep) {
-  const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w])), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, h = shares.indexOf(Math.max(...shares));
+/** the loops of a track where the named threads of home hold in every section: one loop a word, with one key, one tune and one pulse */
+export function loops({ words, shares, seed }, keep, usable = () => true) {
+  const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w].filter((x) => usable(w, x.name)))), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, h = shares.indexOf(Math.max(...shares));
   const req = (i, over) => `${words[i]},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}`, ...over })},theme=${seed},key=${KEYS[key]},${HOLD}`;
   const home = SPEC(seed, req(h, {})), p = render(home), over = {}, voice = (l) => { const e = p.tracks[l].find((n) => n.vel > 0) ?? p.tracks[l][0]; return e?.voice ?? e?.kind; };
   for (const k of keep) if (VOICE[k]) { const v = voice(VOICE[k]); const n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (k === 'air' ? can('texture', n) : can(VOICE[k], v)) over[`voice.${VOICE[k]}`] = k === 'air' ? n : v; } else if (k === 'kit') over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; else if (k === 'tone') for (const [a, b] of Object.entries(home.tone)) over[`edit.${a}`] = +b.toFixed(2);
-  return track(words, shares, words.map((_, i) => req(i, i === h ? {} : over)), words.map(() => seed), { bpm, m, off: +off.toFixed(3), keep, ways: ways.map((w) => w.name) });
+  return { requests: words.map((_, i) => req(i, i === h ? {} : over)), plan: { bpm, m, off: +off.toFixed(3), keep, ways: ways.map((w) => w.name) } };
 }
+export function threads(m, keep) { const { requests, plan } = loops(m, keep); return track(m.words, m.shares, requests, m.words.map(() => m.seed), plan); }
 const text = (parts) => Object.entries(parts).map(([k, v]) => `${k}=${v}`).join(',');
 /** the sections of a track as jobs: `at` is when to ask for the section (half a bar before its phrase line) */
+export const phraseOf = (s) => ((s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars) * s.stepsPerBar * 15) / s.bpm;
 export function track(words, shares, asks, seeds, plan) {
   const sp = asks.map((a, i) => SPEC(seeds[i], a)), phrase = sp.map((s) => { const b = s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars; return (b * s.stepsPerBar * 15) / s.bpm; }), bar = sp.map((s) => (s.stepsPerBar * 15) / s.bpm);
   const order = visits(shares), l = lay(order, phrase); let at = 0;

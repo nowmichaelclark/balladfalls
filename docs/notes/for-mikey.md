@@ -227,10 +227,10 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **Does it sound like the word?** (item 148, 2026-12-25): ten clips of 48 seconds,
-  sent in the session of item 148, eight minutes in all. Each name has a number and a
-  word, such as "01 happy". Say yes or no for each one. "Kind of" is a good answer
-  too. Some are today's loops and some are the new kind, mixed.
+- **Does it sound like the word?** (items 148 and 153, 2026-12-25): the listening
+  page, <https://claude.ai/artifact/96NaqjDekVRAgZgnrizngA>. Tap yes, kind of or no for
+  each of ten loops, and say if the bass and drums are too much. Then pick the most
+  comfortable of four versions of loops 04 and 05. Each tap is saved.
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and
   relaxes, in about 15% of the loops that may have it. The first question is
   if it still feels natural after some minutes. The five-minute clip is in item

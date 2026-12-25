@@ -145,8 +145,14 @@ the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
   off, the order right in 66%, 5% lost. Both use only the three clearest ways of a word.
 - **Shared instruments fail:** the visits then sound like the main word. A blend inside
   one loop is open: the ruler reads known blends no better than chance.
-- **Not met: one piece.** Parts side by side sound 0.87 apart, where 1 is two different
-  tracks. The app's own long pieces read 0.27.
+- **One piece is open.** Parts side by side sound 0.87 apart, where 1 is two different
+  tracks. The measure is strict: a track whose word never changes reads 0.85 to 0.88. The
+  app's own long pieces (0.27) are one loop that goes on, so they are no goal here.
+- **Phase 2, the plain form closer together:** three rounds, not clearly better by the rule
+  written first. If each visit takes the clear way nearest to home's way (a small fixed
+  table, no ruler), the parts go from 0.94 to 0.87 apart on 200 unseen mixes. The shares
+  hold, but the sound alone reads them 2.3 points worse. One tempo loses too many words,
+  and a held bass does nothing. Near ways are an option for item 149, not a need.
 - **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.
 - **The join itself is calm,** but the tempo doubles or halves at 51% of the joins. So the
   jump is in the whole section.

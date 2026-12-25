@@ -62,3 +62,30 @@ happy, and bubbly, adventurous and moonlit.
 ## Rounds
 
 Each round writes its idea and its prediction in `ROUNDS.md` before its figures.
+
+# Phase 2: one piece, for the plain form (written 2026-12-25, before any result of its rounds)
+
+Goal: the plain form (no choice among candidates, no ruler in the app) with parts that sit closer together, and shares that hold.
+Three rounds at most, one idea each, on the same 120 tuning mixes (DEV groups, seed 152170) beside the plain form there (`q-p0`).
+
+**Is the unity measure fair?** (`unity.py`, results/unity-known.txt; 1 = parts of two different tracks.) One loop heard twice in a
+track 0.17. The app's own long pieces 0.27. The two halves of one short loop 0.55. Two loops of one way 0.85, of one word 0.99, of two
+words 1.03. Tracks built like ours, where the word never changes: the same way on another seed 0.85, another way of the same word
+0.88. So the measure is strict: it counts any new loop as far, and it hardly sees the word. 0.27 is what one loop reads against
+itself, so it is no goal for a track that changes loops. The full form (0.87) is already as near as a track of one word.
+
+**Targets**
+1. Neighbors 0.85 or less: as near as a track that never changes its word. "Clearly better than plain" means at least 0.05 nearer
+   than plain on the same mixes, and nearer in at least 60% of the mixes.
+2. The shares do not go below: error 12 points or less on uneven splits, largest right 75% or more, lost 10% or less. By the
+   sound alone not more than 2 points worse than plain on the same mixes.
+3. No more clicks, no more energy under 120 Hz (0.5 dB at most), variety 0.80 or more.
+
+**Rounds.** 8: one tempo (`onetempo`): no doubling, no halving; each visit takes the way whose tempo fits home's way best (any
+way with a clearness of 0.59 or more). 9: near ways (`near`): each visit takes the one of its three clear ways that lies nearest
+to home's way in a fixed table (results/way-distance.json). 10: one layer that holds: home's texture, or home's bass, goes through
+the track. What passes is put together, and runs once on the FINAL groups with new seeds (152210). Those groups were never tuned
+on, but phase 1 showed one result on them.
+
+**Predictions** (neighbors; error on uneven splits). Plain 0.93; 9.5. Round 8: 0.88; 14, because slow words lose their tempo, so it
+fails the shares. Round 9: 0.87; 10. Round 10: texture 0.90 and 10, bass 0.90 and 11, with the sound 2 points worse.

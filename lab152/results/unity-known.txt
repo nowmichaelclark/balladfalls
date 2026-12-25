@@ -1,0 +1,15 @@
+windows a loop 3 ; one unit is 9.23
+one loop, its first half against its second half                   0.55  (middle half 0.31 to 0.67)
+one loop heard twice in a track (home, visit, home)                0.17  (middle half 0.11 to 0.20)
+two loops of one way, two seeds                                    0.85  (middle half 0.68 to 1.00)
+two loops of one word, two ways                                    0.99  (middle half 0.82 to 1.13)
+two loops of two words                                             1.03  (middle half 0.85 to 1.19)
+two loops with no word                                             0.98  (middle half 0.80 to 1.14)
+q-sameway: a part and its neighbor                                 0.85  (middle half 0.66 to 0.99)
+    by kind of trait: tone 0.96, motion 0.70, harmony 0.88
+q-sameword: a part and its neighbor                                0.88  (middle half 0.71 to 1.01)
+    by kind of trait: tone 0.96, motion 0.79, harmony 0.78
+fplain2: a part and its neighbor                                   0.93  (middle half 0.75 to 1.10)
+    by kind of trait: tone 0.93, motion 0.94, harmony 0.84
+final2: a part and its neighbor                                    0.87  (middle half 0.67 to 1.06)
+    by kind of trait: tone 0.85, motion 0.90, harmony 0.82

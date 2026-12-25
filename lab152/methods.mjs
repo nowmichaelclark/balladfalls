@@ -78,3 +78,22 @@ export function track(words, shares, asks, seeds, plan) {
   const order = visits(shares), l = lay(order, phrase); let at = 0;
   return order.map(([i], j) => { const o = { request: asks[i], seed: seeds[i], word: words[i], t: +l.sec[j].toFixed(3), at: j ? +(at - Math.min(0.8 * phrase[order[j - 1][0]], Math.max(1.5, bar[order[j - 1][0]] / 2))).toFixed(3) : 0, sec: j, plan }; at += l.sec[j]; return o; });
 }
+
+// ---- phase 2: the plain form with parts that sit closer together (no choice among candidates, no ruler in the app)
+const FULL = JSON.parse(fs.readFileSync(new URL('./results/clear-ways-full.json', import.meta.url))), TABLE = new URL('./results/way-distance.json', import.meta.url), FAR = fs.existsSync(TABLE) ? JSON.parse(fs.readFileSync(TABLE)) : null;
+/** one tempo for all: the tempo with the least share-weighted distance to the ways' own bands */
+const oneTempo = (r, ways, shares) => { const b = []; for (let t = 40; t <= 146; t++) b.push([ways.reduce((e, w, i) => e + shares[i] * gap(t, band(w)), 0), t, ways.map(() => 1)]); b.sort((x, y) => x[0] - y[0]); return pick(r, b.filter((x) => x[0] < b[0][0] + 0.01)); };
+/** the track: home's way is drawn from its clear three; `visit(home's way, word)` gives the visit's way; tempo 'one' or 'pulse'; `hold` names layers of home that go through the track */
+export function closer(m, { visit, tempo = 'pulse', hold = [], same } = {}) {
+  const { shares, seed } = m, h = shares.indexOf(Math.max(...shares)), words = same ? m.words.map(() => m.words[h]) : m.words, r = new Rng(seed ^ 0x31), clear = (w) => WAYS[w].filter((x) => CLEAR[w].includes(x.name)), drawn = words.map((w) => pick(r, clear(w)));
+  const ways = same === 'way' ? words.map(() => drawn[h]) : same === 'word' ? words.map((w, i) => clear(w)[(clear(w).indexOf(drawn[h]) + ((i - h + 3) % 3)) % 3]) : words.map((w, i) => i === h || !visit ? drawn[i] : visit(drawn[h], w, m.words[h]));
+  const [off, bpm, k] = (tempo === 'one' ? oneTempo : onePulse)(r, ways, shares), key = SPEC(seed, HOLD).root, seeds = words.map((_, i) => same === 'way' && i !== h ? (seed + 7919 * (i + 1)) >>> 0 : seed);
+  const req = (i, over) => `${words[i]},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * k[i])}`, ...over })},theme=${seed},key=${KEYS[key]},${HOLD}`, home = SPEC(seed, req(h, {})), p = render(home), over = { 'layer.melody': home.mutes.melody || !p.tracks.melody.length ? 'off' : 'on' };
+  for (const l of hold) { if (l === 'drums') { over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; continue; } const e = p.tracks[l].find((n) => n.vel > 0) ?? p.tracks[l][0], v = e?.voice ?? e?.kind, n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (home.mutes[l] || !p.tracks[l].length) over[`layer.${l}`] = 'off'; else if (can(l, l === 'texture' ? n : v)) { over[`voice.${l}`] = l === 'texture' ? n : v; over[`layer.${l}`] = 'on'; } }
+  return track(words, shares, words.map((_, i) => req(i, i === h ? {} : over)), seeds, { bpm, m: k, off: +off.toFixed(3), hold, ways: ways.map((w) => w.name) });
+}
+/** the way of `w` that fits home's tempo best: any way that is clear enough (0.59 or more) */
+const fits = (hw, w) => { const mid = (x) => Math.sqrt(band(x)[0] * band(x)[1]); return WAYS[w].filter((x) => FULL[w][x.name] >= 0.59).sort((a, b) => Math.abs(Math.log2(mid(a) / mid(hw))) - Math.abs(Math.log2(mid(b) / mid(hw))))[0]; };
+/** the clear way of `w` nearest to home's way in the fixed table */
+const nearest = (hw, w, home) => WAYS[w].filter((x) => CLEAR[w].includes(x.name)).sort((a, b) => FAR[`${home}/${hw.name}`][`${w}/${a.name}`] - FAR[`${home}/${hw.name}`][`${w}/${b.name}`])[0];
+Object.assign(METHODS, { sameway: (m) => closer(m, { same: 'way' }), sameword: (m) => closer(m, { same: 'word' }), p0: (m) => closer(m), onetempo: (m) => closer(m, { visit: fits, tempo: 'one' }), near: (m) => closer(m, { visit: nearest }) });

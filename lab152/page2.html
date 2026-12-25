@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Which one is one piece?</title>
+<meta name="claude:search" content="A blind listening page for Ballad Falls. Eight short tracks, each made from two or three mood words, with a player, buttons for the strongest word, the other words heard and whether it feels like one piece, and a note box. Each tap is saved.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1013);--ink:light-dark(#2a0f14,#ffe9e2);--mute:light-dark(#76525a,#c99f9d);--field:light-dark(#e5484d,#8f2430);--on:#fff;--soft:light-dark(#ffe1da,#3a1c22);--line:light-dark(#f0c4ba,#57303a);--pop:light-dark(#2a0f14,#ffc7b8);--popink:light-dark(#fff,#2a0f14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+.in{max-width:860px;margin:auto;padding:0 16px}
+header{background:var(--field);color:var(--on);padding:36px 0 26px}
+h1{font-size:clamp(34px,8vw,52px)}
+header p{margin-top:12px}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:22px}
+.dots a{display:grid;place-items:center;height:44px;border-radius:10px;background:#ffffff2e;color:var(--on);text-decoration:none;font-weight:700}
+.dots a.done{background:#fff;color:#a02732}
+#state{margin-top:12px;font-size:15px}
+section.c{border-bottom:1px solid var(--line);padding:26px 0;scroll-margin-top:8px}
+.top{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--field);color:var(--on);cursor:pointer;display:grid;place-items:center}
+.play svg{width:24px;height:24px;fill:currentColor}
+h3{font-size:clamp(28px,7vw,40px)}
+.n{color:var(--mute);font-weight:700}
+.seek{display:flex;align-items:center;gap:12px;margin:10px 0 4px}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--field);cursor:pointer}
+.time{flex:none;width:6.6em;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+fieldset{border:0;padding:0;margin:12px 0 0}
+legend{padding:0;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button,.copy{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.row button[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:var(--popink)}
+textarea{display:block;width:100%;margin-top:14px;min-height:48px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;resize:vertical}
+.saved{display:block;min-height:1.5em;font-size:14px;color:var(--mute);margin-top:4px}
+.two{background:var(--soft);padding:38px 0 14px;margin-top:-1px}
+.two h2,.end h2{font-size:34px;margin-bottom:10px}
+.two section.c:last-child{border:0}
+.end{padding:34px 0 70px}
+.copy{margin-top:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:560px){.dots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="in">
+<h1>Which one is one piece?</h1>
+<p>Four mixes, each in two versions, A and B. Each version lasts a bit over a minute, ten minutes in all. Both were made from the words on the card. Play A to the end, then B, then tap what you hear. There are no wrong answers, and you can stop at any time.</p>
+<nav class="dots" id="dots" aria-label="Loops"></nav>
+<p id="state" role="status">Connecting to your saved answers…</p>
+</div></header>
+<main>
+<div class="in" id="ten"></div>
+<div class="in end">
+<h2>Anything else?</h2>
+<p>Something you noticed over all of them.</p>
+<textarea id="n-free" aria-label="Anything else"></textarea><span class="saved" id="s-free"></span>
+<button class="copy" id="copy">Copy my answers as text</button> <span class="saved" id="copied" role="status"></span>
+</div>
+</main>
+<script>
+{
+const WORDS=/*WORDS*/[];
+const two=n=>String(n).padStart(2,'0'), $=id=>document.getElementById(id), cap=w=>w[0].toUpperCase()+w.slice(1), list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const ONE=[['yes','Yes'],['kind','Kind of'],['no','No, it sounds like different tracks']];
+// 'heard' takes several answers: one key a word
+const ITEMS=WORDS.map((ws,i)=>({id:'t'+two(i+1),label:two(i+1),dot:i+1,word:cap(list(ws)),src:['a','b'].map(v=>`clips/t${two(i+1)}${v}.mp3`),need:'piece',asks:[['piece','Which one feels more like one piece?',[['A','A'],['B','B'],['same','Both the same'],['neither','Neither feels like one piece']]],...['A','B'].map(v=>['heard'+v,`Which words do you hear in ${v}? Tap each one.`,[...ws.map(w=>[w,cap(w)]),['none','None of them']],true])]}));
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>'};
+const card=t=>`<section class="c" id="${t.id}"><div class="top"><button class="play" id="p-${t.id}" aria-label="Play ${t.label} ${t.word}">${ICON.play}</button><div><span class="n">${t.label}</span><h3>${t.word}</h3></div></div>
+<div class="seek"><input type="range" id="r-${t.id}" min="0" max="1000" value="0" aria-label="Position in ${t.label} ${t.word}"><span class="time" id="t-${t.id}"></span></div>
+${t.src.length>1?`<fieldset><legend>Version playing</legend><div class="row">${[...'ABCD'].slice(0,t.src.length).map((l,i)=>`<button data-v="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div></fieldset>`:''}
+${t.asks.map(([k,q,o,m])=>`<fieldset><legend>${q}</legend><div class="row">${o.map(([v,l])=>`<button ${m?'data-m="1" ':''}data-k="${k}" data-a="${v}" aria-pressed="false">${l}</button>`).join('')}</div></fieldset>`).join('')}
+<textarea id="n-${t.id}" rows="1" placeholder="A note, if you like" aria-label="Note for ${t.label} ${t.word}"></textarea><span class="saved" id="s-${t.id}"></span></section>`;
+$('ten').innerHTML=ITEMS.map(card).join('');
+$('dots').innerHTML=ITEMS.map(t=>`<a href="#${t.id}" id="d-${t.id}" aria-label="${t.label} ${t.word}">${t.dot}</a>`).join('');
+
+// One player for the page. A version switch keeps the moment.
+const au=new Audio(); let cur=null, ver={}; au.preload='auto';
+const mmss=s=>Math.floor(s/60)+':'+two(Math.floor(s%60));
+const draw=()=>{for(const t of ITEMS){const on=cur===t&&!au.paused,b=$('p-'+t.id);if(b.dataset.on!==String(on)){b.dataset.on=on;b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',(on?'Pause ':'Play ')+t.label+' '+t.word)}}
+ if(cur&&au.duration){$('r-'+cur.id).value=1000*au.currentTime/au.duration;$('t-'+cur.id).textContent=mmss(au.currentTime)+' of '+mmss(au.duration)}};
+const start=(t,at)=>{cur=t;au.src=t.src[ver[t.id]||0];if(at)au.addEventListener('loadedmetadata',()=>{au.currentTime=Math.min(at,au.duration-.1)},{once:true});return au.play().catch(()=>{$('s-'+t.id).textContent='The clip did not play. Tap play again.'})};
+for(const e of['play','pause','timeupdate','ended'])au.addEventListener(e,draw);
+
+const st={}, busy={}, again={}; let db=null;
+const paint=id=>{const t=ITEMS.find(x=>x.id===id),s=st[id]||{};
+ if(t){for(const b of $(id).querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',String(b.dataset.m?(s[b.dataset.k]||[]).includes(b.dataset.a):s[b.dataset.k]===b.dataset.a));$('d-'+id).classList.toggle('done',!!s[t.need])}
+ const n=$('n-'+id);if(n&&document.activeElement!==n&&s.note!=null)n.value=s.note;
+ if(db){const d=ITEMS.filter(x=>st[x.id]?.[x.need]).length;$('state').textContent=d===ITEMS.length?'All 4 answered. Thank you, that is everything I need.':`${d} of 4 answered. Each tap is saved.`}};
+const save=async id=>{const s=$('s-'+id);if(!db){s.textContent='Not saved in this view. Use "Copy my answers" at the end.';return}
+ if(busy[id]){again[id]=true;return}busy[id]=true;s.textContent='Saving…';
+ try{do{again[id]=false;await db.collection('answers').doc(id).set({...st[id],at:new Date().toISOString()})}while(again[id]);s.textContent='Saved'}catch(e){s.textContent='Not saved. Tap it again.'}busy[id]=false};
+const timer={};
+document.addEventListener('input',e=>{const m=/^n-(.+)$/.exec(e.target.id);if(m){const id=m[1];st[id]={...st[id],note:e.target.value};clearTimeout(timer[id]);timer[id]=setTimeout(()=>save(id),900)}
+ const r=/^r-(.+)$/.exec(e.target.id);if(r){const t=ITEMS.find(x=>x.id===r[1]),f=e.target.value/1000;if(cur===t&&au.duration)au.currentTime=f*au.duration;else start(t,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('section.c'),t=c&&ITEMS.find(x=>x.id===c.id);
+ if(b.id==='copy'){const L=ITEMS.map(x=>{const s=st[x.id]||{};return `${x.label} ${x.word}: ${x.asks.map(([k])=>Array.isArray(s[k])?s[k].join('+')||'-':s[k]||'-').join(', ')}${s.note?' ('+s.note+')':''}`});if(st.free?.note)L.push('Also: '+st.free.note);navigator.clipboard.writeText(L.join('\n')).then(()=>{$('copied').textContent='Copied'},()=>{$('copied').textContent='Copy did not work in this view'});return}
+ if(!t)return;
+ if(b.classList.contains('play')){if(cur===t){au.paused?au.play().catch(()=>{}):au.pause()}else start(t);return}
+ if(b.dataset.v){ver[t.id]=+b.dataset.v;for(const x of c.querySelectorAll('[data-v]'))x.setAttribute('aria-pressed',String(x===b));start(t,cur===t&&!au.ended?au.currentTime:0);return}
+ if(b.dataset.k){const k=b.dataset.k,s={...st[t.id]};if(b.dataset.m){const h=s[k]||[],v=b.dataset.a;s[k]=h.includes(v)?h.filter(x=>x!==v):v==='none'?['none']:[...h.filter(x=>x!=='none'),v]}else s[k]=s[k]===b.dataset.a?null:b.dataset.a;st[t.id]=s;paint(t.id);save(t.id)}});
+
+(async()=>{const no='Your taps cannot be saved in this view. Open the page signed in to claude.ai, or use "Copy my answers" at the end.';
+ const w=setTimeout(()=>{if(!db)$('state').textContent=no},10000);
+ try{db=await window.claude?.use?.('db')||null}catch(e){db=null}
+ clearTimeout(w);if(!db){$('state').textContent=no;return}
+ paint('');db.collection('answers').onSnapshot(q=>{for(const d of q.docs){if(busy[d.id])continue;const v=d.data()||{};st[d.id]={...v};delete st[d.id].at;paint(d.id)}},()=>{$('state').textContent='Your saved answers did not load. Reload the page to try again.'})})();
+}
+</script></body></html>

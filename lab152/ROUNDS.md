@@ -154,3 +154,16 @@ fire" and "Under the water" in 33 to 42%. The ways with a clearness of 0.75 or m
 
 Result: neighbors 0.83 (0.10 nearer, 95% range 0.07 to 0.13; nearer in 63% of the mixes, the same in 12%). Error 8.8, uneven 9.1,
 largest right 86%, lost 4.5%, slope 0.95, sound 16.4. Better than the prediction (0.87 and 10). KEEP: it meets every target.
+
+## Round 10: one layer that holds (`holdair`, `holdbass`)
+
+Result, texture: neighbors 0.88 (0.045 nearer, 95% range 0.03 to 0.07; nearer in 56%, the same in 18%). Error 8.1, uneven 8.2, lost 3.9%, sound
+16.4. Alone it is short of "clearly better", but it costs nothing. KEEP. Bass: neighbors 0.92 (the range touches zero), and 0.7 dB
+more energy under 120 Hz. DROP. The prediction was right for the texture and too hopeful for the bass.
+One tempo was also tried on top of the near ways, on paper only: joins that change tempo fall from 41 to 40 or 42%, because slow words and fast
+words have no band in common. Not rendered.
+
+## What passed, together (`nearair`): near ways, and home's texture through the track
+Prediction, before it was heard: neighbors 0.80, uneven 9.5, sound 17.
+
+## The last run on the FINAL groups (written before it): `p0` and `nearair`, 200 mixes, seed 152210; Mikey's two mixes, 30 each, seed 152211

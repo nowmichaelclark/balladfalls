@@ -1,0 +1,21 @@
+windows a loop 3 ; one unit is 9.23
+q-p0         120 tracks  neighbors 0.93
+    both  err 7.8  err_uneven 7.9  top 84.7  order 68.8  lost 3.9  slope 0.86  strength 0.92
+    sound err 15.5  err_uneven 16.7  top 66.7  order 37.5  lost 15.5  slope 0.69
+    loudness over a join 0.9 LU (worst tenth 4.3); under 120 Hz -6.68 dB
+q-onetempo   120 tracks  neighbors 0.81 (-0.115, 95% -0.153 to -0.079; nearer in 68% of mixes, the same in 7%)
+    both  err 13.2  err_uneven 12.8  top 88.9  order 54.2  lost 14.0  slope 1.16  strength 0.86
+    sound err 19.7  err_uneven 19.1  top 73.6  order 31.2  lost 22.9  slope 0.96
+    loudness over a join 0.9 LU (worst tenth 4.0); under 120 Hz -6.46 dB
+q-near       120 tracks  neighbors 0.83 (-0.101, 95% -0.136 to -0.068; nearer in 63% of mixes, the same in 12%)
+    both  err 8.8  err_uneven 9.1  top 86.1  order 68.8  lost 4.5  slope 0.95  strength 0.94
+    sound err 16.4  err_uneven 17.0  top 75.0  order 39.6  lost 18.8  slope 0.92
+    loudness over a join 0.8 LU (worst tenth 4.3); under 120 Hz -6.98 dB
+q-holdair    120 tracks  neighbors 0.88 (-0.045, 95% -0.065 to -0.026; nearer in 56% of mixes, the same in 18%)
+    both  err 8.1  err_uneven 8.2  top 86.1  order 66.7  lost 3.9  slope 0.88  strength 0.92
+    sound err 16.4  err_uneven 17.8  top 65.3  order 33.3  lost 17.0  slope 0.75
+    loudness over a join 0.8 LU (worst tenth 4.1); under 120 Hz -6.69 dB
+q-holdbass   120 tracks  neighbors 0.92 (-0.011, 95% -0.024 to +0.001; nearer in 52% of mixes, the same in 9%)
+    both  err 8.0  err_uneven 8.0  top 84.7  order 68.8  lost 4.2  slope 0.86  strength 0.92
+    sound err 15.9  err_uneven 17.4  top 68.1  order 41.7  lost 17.0  slope 0.73
+    loudness over a join 0.9 LU (worst tenth 4.1); under 120 Hz -6.01 dB

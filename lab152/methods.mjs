@@ -73,9 +73,9 @@ export function threads(m, keep, usable) { const { requests, plan } = loops(m, k
 const text = (parts) => Object.entries(parts).map(([k, v]) => `${k}=${v}`).join(',');
 /** the sections of a track as jobs: `at` is when to ask for the section (half a bar before its phrase line) */
 export const phraseOf = (s) => ((s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars) * s.stepsPerBar * 15) / s.bpm;
-export function track(words, shares, asks, seeds, plan) {
+export function track(words, shares, asks, seeds, plan, span = [100, 190]) {
   const sp = asks.map((a, i) => SPEC(seeds[i], a)), phrase = sp.map((s) => { const b = s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars; return (b * s.stepsPerBar * 15) / s.bpm; }), bar = sp.map((s) => (s.stepsPerBar * 15) / s.bpm);
-  const order = visits(shares), l = lay(order, phrase); let at = 0;
+  const order = visits(shares), l = lay(order, phrase, ...span); let at = 0;
   return order.map(([i], j) => { const o = { request: asks[i], seed: seeds[i], word: words[i], t: +l.sec[j].toFixed(3), at: j ? +(at - Math.min(0.8 * phrase[order[j - 1][0]], Math.max(1.5, bar[order[j - 1][0]] / 2))).toFixed(3) : 0, sec: j, plan }; at += l.sec[j]; return o; });
 }
 
@@ -90,7 +90,7 @@ export function closer(m, { visit, tempo = 'pulse', hold = [], same } = {}) {
   const [off, bpm, k] = (tempo === 'one' ? oneTempo : onePulse)(r, ways, shares), key = SPEC(seed, HOLD).root, seeds = words.map((_, i) => same === 'way' && i !== h ? (seed + 7919 * (i + 1)) >>> 0 : seed);
   const req = (i, over) => `${words[i]},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * k[i])}`, ...over })},theme=${seed},key=${KEYS[key]},${HOLD}`, home = SPEC(seed, req(h, {})), p = render(home), over = { 'layer.melody': home.mutes.melody || !p.tracks.melody.length ? 'off' : 'on' };
   for (const l of hold) { if (l === 'drums') { over['layer.drums'] = home.mutes.drums || !p.tracks.drums.length ? 'off' : 'on'; continue; } const e = p.tracks[l].find((n) => n.vel > 0) ?? p.tracks[l][0], v = e?.voice ?? e?.kind, n = { bell: 'bells', drop: 'drops' }[v] ?? v; if (home.mutes[l] || !p.tracks[l].length) over[`layer.${l}`] = 'off'; else if (can(l, l === 'texture' ? n : v)) { over[`voice.${l}`] = l === 'texture' ? n : v; over[`layer.${l}`] = 'on'; } }
-  return track(words, shares, words.map((_, i) => req(i, i === h ? {} : over)), seeds, { bpm, m: k, off: +off.toFixed(3), hold, ways: ways.map((w) => w.name) });
+  return track(words, shares, words.map((_, i) => req(i, i === h ? {} : over)), seeds, { bpm, m: k, off: +off.toFixed(3), hold, ways: ways.map((w) => w.name) }, m.span);
 }
 /** the way of `w` that fits home's tempo best: any way that is clear enough (0.59 or more) */
 const fits = (hw, w) => { const mid = (x) => Math.sqrt(band(x)[0] * band(x)[1]); return WAYS[w].filter((x) => FULL[w][x.name] >= 0.59).sort((a, b) => Math.abs(Math.log2(mid(a) / mid(hw))) - Math.abs(Math.log2(mid(b) / mid(hw))))[0]; };
@@ -98,7 +98,5 @@ const fits = (hw, w) => { const mid = (x) => Math.sqrt(band(x)[0] * band(x)[1]);
 const nearest = (hw, w, home) => WAYS[w].filter((x) => CLEAR[w].includes(x.name)).sort((a, b) => FAR[`${home}/${hw.name}`][`${w}/${a.name}`] - FAR[`${home}/${hw.name}`][`${w}/${b.name}`])[0];
 Object.assign(METHODS, { sameway: (m) => closer(m, { same: 'way' }), sameword: (m) => closer(m, { same: 'word' }), p0: (m) => closer(m), onetempo: (m) => closer(m, { visit: fits, tempo: 'one' }), near: (m) => closer(m, { visit: nearest }) });
 Object.assign(METHODS, { holdair: (m) => closer(m, { hold: ['texture'] }), holdbass: (m) => closer(m, { hold: ['bass'] }) });
-// what passed, together: near ways, and one tempo where the ways allow it (no gap over 0.06 octaves), else the pulse. Only ways with a clearness of 0.75 or more.
-const over2 = (a, b) => Math.max(0, Math.log2(Math.max(a[0], b[0]) / Math.min(a[1], b[1]))), sure = (w) => WAYS[w].filter((x) => FULL[w][x.name] >= 0.75), dist = (a, hw, w, x) => FAR[`${a}/${hw.name}`][`${w}/${x.name}`];
-const steady = (hw, w, home) => (sure(w).length ? sure(w) : WAYS[w].filter((x) => CLEAR[w].includes(x.name))).sort((a, b) => dist(home, hw, w, a) + 3 * Math.min(1, over2(band(hw), band(a)) / 0.12) - dist(home, hw, w, b) - 3 * Math.min(1, over2(band(hw), band(b)) / 0.12))[0];
-METHODS.steady = (m) => { const one = closer(m, { visit: steady, tempo: 'one' }); return one[0].plan.off < 0.02 ? one : closer(m, { visit: steady }); };
+// what passed, together
+METHODS.nearair = (m) => closer(m, { visit: nearest, hold: ['texture'] });

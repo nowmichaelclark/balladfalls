@@ -48,6 +48,8 @@ export const METHODS = {
   oneword: ({ words, shares, seed }) => { let u = new Rng(seed ^ 0x11).f(), i = 0; while (i < words.length - 1 && u > shares[i]) u -= shares[i++]; return [{ request: `${words[i]},${wayOf(seed, words[i]).request},${HOLD}`, plan: words[i] }]; },
   // round 1: whole musical parts by the shares, the parts that matter most first
   parts: ({ words, shares, seed }) => { const r = new Rng(seed ^ 0x21), ways = words.map((w) => pick(r, WAYS[w])), [e, owner] = dealSlots(r, ways, shares); return [{ request: partsRequest(words, ways, owner, shares), plan: { owner, off: +e.toFixed(3), ways: ways.map((w) => w.name) } }]; },
+  // round 6 without a choice among candidates: the clear ways, the tune in every part, the asked times as they are
+  plain: (m) => threads(m, ['sung'], (w, n) => CLEAR[w].includes(n)),
   // round 3: a track of sections, one tune, one key, one pulse; each word has its share of the time, and the largest is home
   time: ({ words, shares, seed }) => {
     const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w])), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, asks = words.map((w, i) => `${w},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}` })},theme=${seed},key=${KEYS[key]},${HOLD}`);

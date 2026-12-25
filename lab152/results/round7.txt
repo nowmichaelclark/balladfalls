@@ -1,0 +1,28 @@
+== r7a: 120 tracks
+  both  err 5.2  err_uneven 5.1  top 93.1  order 83.3  lost 1.2  slope 0.93  strength 0.98
+  sound err 17.8  err_uneven 18.3  top 58.3  order 43.8  lost 15.8  slope 0.58  strength 0.92
+  notes err 4.1  err_uneven 3.8  top 98.6  order 97.9  lost 0.3  slope 0.98  strength 0.97
+    50/30/20                 asked [50, 30, 20] measured [48, 33, 19] (spread [8, 7, 8]); error a track 5.4; largest right 88; strength 0.97
+    60/30/10                 asked [60, 30, 10] measured [57, 33, 10] (spread [9, 8, 7]); error a track 5.6; largest right 92; strength 0.98
+    70/30                    asked [70, 30] measured [68, 32] (spread [7, 7]); error a track 4.3; largest right 100; strength 1.01
+    40/30/30                 asked [40, 30, 30] measured [42, 31, 28] (spread [8, 8, 5]); error a track 5.2; largest right 79; strength 0.96
+    equal                    asked [33, 33, 33] measured [36, 34, 29] (spread [8, 8, 5]); error a track 5.3; largest right 50; strength 0.98
+  energy under 120 Hz -7.00 dB, 120 to 500 Hz -2.87 dB (of the whole); in the worst tenth -2.11 and -1.25; the longest parts of the tracks lie 0.95 of the catalog apart
+  one piece: neighbors 0.80 apart (7.3 raw); step over a join 1.4 dB (worst tenth 6.3); hole -8.7 dB (worst tenth -31.0)
+== r7b: 120 tracks
+  both  err 3.9  err_uneven 3.8  top 95.8  order 93.8  lost 0.6  slope 0.98  strength 0.99
+  sound err 14.3  err_uneven 13.4  top 75.0  order 62.5  lost 11.9  slope 0.77  strength 0.92
+  notes err 3.7  err_uneven 3.6  top 97.2  order 93.8  lost 0.3  slope 1.00  strength 0.99
+    50/30/20                 asked [50, 30, 20] measured [51, 32, 17] (spread [6, 5, 4]); error a track 3.9; largest right 92; strength 1.00
+    60/30/10                 asked [60, 30, 10] measured [58, 32, 10] (spread [8, 5, 5]); error a track 4.1; largest right 96; strength 0.98
+    70/30                    asked [70, 30] measured [69, 31] (spread [6, 6]); error a track 3.5; largest right 100; strength 1.00
+    40/30/30                 asked [40, 30, 30] measured [41, 31, 28] (spread [6, 6, 4]); error a track 4.0; largest right 79; strength 0.99
+    equal                    asked [33, 33, 33] measured [34, 35, 30] (spread [7, 7, 4]); error a track 3.9; largest right 33; strength 0.99
+  energy under 120 Hz -6.57 dB, 120 to 500 Hz -3.04 dB (of the whole); in the worst tenth -2.15 and -1.30; the longest parts of the tracks lie 0.98 of the catalog apart
+  one piece: neighbors 0.82 apart (7.8 raw); step over a join 1.5 dB (worst tenth 5.6); hole -9.0 dB (worst tenth -28.1)
+known mixes, sound err 14.5  err_uneven 15.4  top 70.3  order 41.2  lost 12.8  slope 0.59
+known mixes, notes err 8.7  err_uneven 9.1  top 80.5  order 60.2  lost 4.0  slope 0.76
+r7a          sound err 18.7  err_uneven 18.8  top 63.9  order 43.8  lost 18.8  slope 0.56  strength 0.94
+r7a          notes err 9.9  err_uneven 10.5  top 79.2  order 62.5  lost 4.2  slope 0.71  strength 0.96
+r7b          sound err 17.0  err_uneven 17.2  top 68.1  order 54.2  lost 16.1  slope 0.59  strength 0.94
+r7b          notes err 9.0  err_uneven 9.9  top 80.6  order 72.9  lost 3.0  slope 0.72  strength 0.97

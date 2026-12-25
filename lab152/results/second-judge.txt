@@ -1,0 +1,10 @@
+known mixes, sound err 14.5  err_uneven 15.4  top 70.3  order 41.2  lost 12.8  slope 0.59
+known mixes, notes err 8.7  err_uneven 9.1  top 80.5  order 60.2  lost 4.0  slope 0.76
+today        sound err 33.4  err_uneven 34.1  top 51.7  order 6.5  lost 44.9  slope 0.30  strength 0.69
+today        notes err 32.8  err_uneven 33.6  top 53.3  order 11.0  lost 43.5  slope 0.31  strength 0.60
+r3time       sound err 18.0  err_uneven 18.7  top 62.5  order 32.5  lost 18.9  slope 0.67  strength 0.88
+r3time       notes err 11.7  err_uneven 11.5  top 79.2  order 57.5  lost 8.6  slope 0.86  strength 0.90
+r5u0.1       sound err 16.6  err_uneven 16.7  top 83.3  order 50.0  lost 20.5  slope 1.26  strength 0.94
+r5u0.1       notes err 7.3  err_uneven 8.0  top 91.7  order 75.0  lost 2.2  slope 0.95  strength 0.97
+r6s          sound err 15.6  err_uneven 16.9  top 60.4  order 43.8  lost 12.9  slope 0.65  strength 0.94
+r6s          notes err 9.8  err_uneven 10.0  top 89.6  order 53.1  lost 5.4  slope 0.84  strength 0.97

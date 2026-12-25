@@ -98,3 +98,15 @@ Idea: weigh the clear ways more (CLEARW 0.5, from 0.15), choose from 60 candidat
 measured ahead, as the app does (`--ahead`), so that the level steps less at a join. `r7a` is round 6 as it was, on the
 same new mixes; `r7b` is the new form.
 Prediction: `r7b` by the sound 16 on uneven splits against 18 for `r7a`; by both the same (about 4.5); steps near 1.2 dB.
+Result (120 new tuning mixes). `r7a`, round 6 again: off by 5.2, uneven 5.1, order 83%, sound 17.8 (uneven 18.3), neighbors
+0.80. `r7b`: off by 3.9, uneven 3.8, largest right 96%, order 94%, lost 0.6%, slope 0.98, strength 0.99; by the sound alone
+14.3, uneven 13.4, order 63%; neighbors 0.82; variety 0.98; under 120 Hz -6.57 dB (today -5.96). KEEP: every share target and
+the added sound line pass on the tuning mixes. The second judge (`judge2.py`: another kind, never used to choose) agrees:
+notes 9.0 (its own error on known mixes is 8.7), sound 17.0 (its own 14.5); it reads today at 32.8 and 33.4.
+
+## Final (unseen triples, pairs and seeds; written before the run)
+
+The form is frozen: `sung`, the three clearest ways of a word, 60 candidates, UNITY 0.2, CLEARW 0.5, crossfade 4 s, measured
+ahead. 200 tracks (seed 152200), beside `today` and `plain` (no candidates, no steering, the asked times) on the same mixes.
+Mikey's two mixes: 30 tracks each (seed 152201), beside today's.
+Prediction: 1 point worse than the tuning mixes.

@@ -16,7 +16,7 @@ import * as share from './share.js';
 // Build stamp. Shown in Diagnostics so that after a deploy you can confirm
 // in one glance which version you are actually running, rather than
 // guessing whether a change landed. Bump it with CACHE in sw.js.
-const BUILD = 'v245';
+const BUILD = 'v246';
 // The version the listener reads (1.0 since 2026-11-25). It is the last
 // line of Advanced and the first of Diagnostics. The APK's versionName
 // (android/gradle.properties) is the same, and android/fdroid/check-metadata.mjs
@@ -546,8 +546,12 @@ function loadSpec(spec, { keepPosition = false, id = null, pushToHistory = false
 // album's next, the history's next, or a new loop drawn ahead. The core's player is armed with it, so it starts on the line with
 // the page asleep; onTrackEnd then takes the same one.
 function nextForEnd() {
-  const spec = state.spec;
-  if (!spec || !tracklen.ends(spec)) return null;
+  return state.spec && tracklen.ends(state.spec) ? nextOfPage() : null;
+}
+
+// The loop of the page's own that comes next: the album's or the history's,
+// or null where the core makes the next one.
+function nextOfPage() {
   const pl = state.playlist;
   if (pl && pl.ids.length) {
     const id = pl.ids[(pl.index + 1) % pl.ids.length];
@@ -562,6 +566,36 @@ function nextForEnd() {
 
 function armNext() {
   if (state.engine) state.engine.arm(nextForEnd());
+  expectNext();
+}
+
+// Tell the engine which loop Next would play, so that it is measured before
+// it starts (known issue K5). A little later: picks and sliders move in
+// bursts. Until then the engine expects none.
+let expecting = null;
+function expectNext() {
+  if (!state.engine) return;
+  state.engine.expect(null);
+  clearTimeout(expecting);
+  expecting = setTimeout(() => {
+    const engine = state.engine;
+    if (!engine || !engine.playing) return;
+    const page = nextOfPage();
+    const seed = engine.nextOwnSeed;
+    if (page) engine.expect(page);
+    else if (seed != null) engine.expect(ownSpec(seed, state.picksTag), true);
+  }, 300);
+}
+
+// The page's record of a loop that the core makes itself from `seed`, with
+// the picks numbered `tag`.
+function ownSpec(seed, tag) {
+  try {
+    return drawSpec(seed, heldRequest(state.sentPicks.get(tag)));
+  } catch (e) {
+    if (!(e instanceof RequestError)) throw e;
+    return drawSpec(seed, state.vibes);
+  }
 }
 
 // ------------------------------------------------------- while hidden
@@ -1127,6 +1161,7 @@ function onPicksHeld({ tag, met, why }) {
   entry.met = met && !entry.vibesOnly;
   entry.coreWhy = why;
   state.held = entry;
+  expectNext();
   if (state.view === 'now') renderNow();
   if (state.view === 'vibe') picks.renderPanel();
 }
@@ -1145,13 +1180,7 @@ function heldRequest(entry) {
 // it and sends nothing.
 function onOwn(seed, tag) {
   setTimeout(() => {
-    let spec;
-    try {
-      spec = drawSpec(seed, heldRequest(state.sentPicks.get(tag)));
-    } catch (e) {
-      if (!(e instanceof RequestError)) throw e;
-      spec = drawSpec(seed, state.vibes);
-    }
+    const spec = ownSpec(seed, tag);
     state.playlist = null;
     // A new track made (Next, or the core's own at a track's end): the
     // album's way back goes until another album is left.
@@ -1850,6 +1879,7 @@ function togglePlay() {
 // What the page does when it starts playing: the frames drawn, the phone
 // told, the button.
 function nowPlaying() {
+  expectNext();
   if (!state.frameHandle) state.frameHandle = requestAnimationFrame(frameLoop);
   syncMediaMetadata();
   state.media.setPlaybackState(true);
@@ -2542,6 +2572,7 @@ function wire() {
     const on = v > 0;
     // Off, the loop as composed; on, as far as asked.
     if (state.engine) state.engine.setWander(v);
+    expectNext();
     ui.el('wanderRow').classList.toggle('off', !on);
     store.setPrefs(on ? { drift: true, driftAmount: v } : { drift: false });
   });

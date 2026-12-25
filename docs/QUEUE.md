@@ -26,8 +26,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Lab item 152 is measured** (2026-12-25), and fix item 153 (the heavy low end)
-  runs or waits for Mikey's ears. Then the **next session is `/birdseye`:** it
+- **Lab item 152 is measured** (2026-12-25). Fix item 153 (the heavy low end) waits
+  for Mikey's ears on the listening page. Then the **next session is `/birdseye`:** it
   writes item 149 from items 148 and 152.
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
@@ -279,14 +279,17 @@ says that the pilot did not work, skip this item.**
 
 ## Known issues
 
-- **K5. The first loop can start too loud or too quiet in the app** (item 153). The page
-  asks for the measured level when it starts a loop (`js/player.js`, `load` and
-  `_begin`). So a loop that was not armed starts on the guess from its notes. The trim
-  then glides at 0.5 dB a second. In Chromium in a container, the first Play's reading
-  came 1.85 s after the start. Next plays the armed loop, and the page asks for its level
-  earlier. The guess is more than 1.5 dB too loud in 20 of 200 corpus loops (4.6 dB at
-  most), and more than 1.5 dB too quiet in 23. A phone is slower [unverified]. Idea:
-  measure the loaded loop before Play.
+- **K5. The first Play and a loop from the Library start on a guessed level** (item 153;
+  Next is fixed in v246). The page asks for the measured level when such a loop starts.
+  Until it comes, the level is the guess from the notes, and the trim then glides at
+  0.5 dB a second. On a page slowed 5 times, 2 starts of 12 were more than 1.5 dB too
+  loud, and right after 8 and 13 s (`tools/start-level.mjs`). The guess is more than 1.5 dB too loud in
+  20 of 200 corpus loops (4.6 dB at most), and too quiet in 23. The decisions of
+  2026-12-01 stand against a faster glide and a quieter start. Idea: keep the readings of
+  saved loops with them. No phone is measured.
+  A loop that the core makes at a track's end starts on the guess too. That is rare: its
+  own loops play on, so it comes once after a listener sets a length. The page has the
+  reading (`expect`) and could hand it over early, but a changed pick must then clear it.
 - **CI's timings.** Two checks are timings, and they flake on a busy shared
   runner: "a section costs the same at one and at a billion" in
   `tests/longform.rs`, and "no section line's block over the loop's own worst

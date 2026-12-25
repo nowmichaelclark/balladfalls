@@ -39,6 +39,7 @@ import { HeardSteps } from './heard.js';
 import { coreTrack } from './tracklen.js';
 import { LAYERS, askOf, picksAsk, pieceOf, loopBars } from './request.js';
 import { Levels } from './level.js';
+import { Rng } from './rng.js';
 import { appBridge } from './app.js';
 
 // Other modules import these two from here.
@@ -52,6 +53,12 @@ export { askOf, picksAsk };
 // This value is the conservative start: only the top sixth of the slider.
 // For Mikey's ears.
 export const UNREPEATABLE_FROM = 2.0;
+
+// The seed of loop number `count` (from 0) that a core makes itself, where
+// `draws` is the seed that it draws from (`Player::draw_seed` in the core).
+export function ownSeed(draws, count) {
+  return new Rng((draws ^ Math.imul(count, 0x9e3779b9)) >>> 0).seed32();
+}
 
 // Make a new salt for a play. The salt is never 0, because 0 means "no salt".
 export function freshSalt() {
@@ -106,6 +113,9 @@ export class PlayerEngine {
     this.driftAmount = 1;
     // The wander salt of this play (see UNREPEATABLE_FROM).
     this.salt = 0;
+    // The salt of the next play, known ahead so that its loop can be
+    // measured with it (`expect`).
+    this.nextSalt = freshSalt();
     this.onStep = null;
     this.onLoop = null;
     this.onTrackEnd = null;
@@ -121,12 +131,16 @@ export class PlayerEngine {
     // - `picks`: the picks sent ({ ask, tag }).
     // - `picksFor`: the core that has them.
     // - `drawsFor`: the core that has a seed for its own loops.
+    // - `draws`, `drawn`: that seed, and how many loops of its own the core
+    //   has made from it.
     // - `wantOwn`: Next asked for a loop of the core's own, and no core could
     //   take the request yet.
     // - `ownTag`: the tag of the core's own loop whose Loop event comes next.
     this.picks = null;
     this.picksFor = null;
     this.drawsFor = null;
+    this.draws = 0;
+    this.drawn = 0;
     this.wantOwn = false;
     this.ownTag = null;
     this.visualQueue = [];
@@ -165,6 +179,10 @@ export class PlayerEngine {
     this.track = null;
     this.armed = null;
     this.taken = null;
+    // The spec of the loop that Next would play, as far as the page knows
+    // (`expect`), and whether the core would make it itself.
+    this.expected = null;
+    this.expectedOwn = false;
     // The count of loops that the core started, for Diagnostics.
     this.loops = 0;
     // The render ahead (item 124b): each loop's first seconds measured in a
@@ -185,15 +203,49 @@ export class PlayerEngine {
 
   // Measure `spec`'s loop ahead, as the core that plays will play it.
   _measure(spec) {
-    const c = this._core();
-    if (!c || !spec || !this.levels) return;
-    this.levels.measure(spec, {
+    if (!this._core() || !spec || !this.levels) return;
+    this.levels.measure(spec, this._how(this.salt));
+  }
+
+  // How the core plays a loop now, for its render ahead. `salt` is the salt
+  // of that play.
+  _how(salt) {
+    return {
       wander: this.driftOn ? this.driftAmount : 0,
-      salt: this.wanderSalt,
+      salt: this._salted ? salt : 0,
       rate: this.ctx.sampleRate,
-      layout: c.layout === 2 ? 2 : 1,
+      layout: this._core().layout === 2 ? 2 : 1,
       full: this.output.quality !== 'lite',
-    });
+    };
+  }
+
+  // Send the core the reading of the loop that it is asked for next, if
+  // there is one. Then the loop starts at its measured level (item 124b).
+  _offer(spec) {
+    if (this._core() && spec && this.levels) this.levels.offer(spec, this._how(this.salt));
+  }
+
+  // The loop that Next would play now is `spec` (null: not known). `own`:
+  // the core would make it itself, from `nextOwnSeed` and the picks. It is
+  // measured while this loop plays.
+  expect(spec, own = false) {
+    this.expected = spec || null;
+    this.expectedOwn = own;
+    if (!this._core() || !this.playing || !this.levels) return;
+    this.levels.expect(this.expected, this._how(this.nextSalt));
+  }
+
+  // The seed of the next loop that the core would make itself, or null while
+  // no core has a seed to draw from.
+  get nextOwnSeed() {
+    const c = this._core();
+    return c && this.drawsFor === c ? ownSeed(this.draws, this.drawn) : null;
+  }
+
+  // Take the salt of a new play.
+  _takeSalt() {
+    this.salt = this.nextSalt;
+    this.nextSalt = freshSalt();
   }
 
   // Return the core's node if it is the one that plays, else null.
@@ -227,7 +279,9 @@ export class PlayerEngine {
     if (this.drawsFor !== core) {
       // Give each new core a new seed to draw from. The core's own loops
       // come only from this seed and the picks.
-      core.playDraws(freshSalt());
+      this.draws = freshSalt();
+      this.drawn = 0;
+      core.playDraws(this.draws);
       this.drawsFor = core;
     }
     core.playPicks(this.picks.ask, this.picks.tag);
@@ -239,7 +293,7 @@ export class PlayerEngine {
   // loop it is from `onOwn`. If paused, Next starts to play. If the core is
   // not loaded yet, the request waits for it.
   next() {
-    this.salt = freshSalt();
+    this._takeSalt();
     this.wantOwn = true;
     if (!this.playing) {
       this.playing = true;
@@ -257,7 +311,10 @@ export class PlayerEngine {
     this.wantOwn = false;
     this.taken = null;
     core.playWander(this.driftOn ? this.driftAmount : 0, this.wanderSalt);
+    if (this.expectedOwn && this.expected && this.expected.seed >>> 0 === this.nextOwnSeed) this._offer(this.expected);
+    this.expected = null;
     core.playNext(MOMENT.now, CHANGE_FADE);
+    this.drawn++;
     this.visualQueue = [];
     this.gridQueue = [];
     this.countFrom = 0;
@@ -280,7 +337,12 @@ export class PlayerEngine {
   // The salt that the wander uses now: the salt of this play at the top of
   // the slider (UNREPEATABLE_FROM and up), else 0.
   get wanderSalt() {
-    return this.driftOn && this.driftAmount >= UNREPEATABLE_FROM ? this.salt : 0;
+    return this._salted ? this.salt : 0;
+  }
+
+  // Whether each play wanders with a salt of its own.
+  get _salted() {
+    return this.driftOn && this.driftAmount >= UNREPEATABLE_FROM;
   }
 
   // The next step to decide (its number in the pass) and its time.
@@ -315,7 +377,7 @@ export class PlayerEngine {
     // (at the end of the track, or as its own), the loop keeps the salt
     // that it started with.
     const caught = !keepPosition && this.taken != null && this.taken === spec.seed >>> 0;
-    if (!keepPosition && !resume && !caught) this.salt = freshSalt();
+    if (!keepPosition && !resume && !caught) this._takeSalt();
     if (!keepPosition) {
       this.gridQueue = [];
       this.countFrom = 0;
@@ -336,6 +398,7 @@ export class PlayerEngine {
       this.taken = null;
     } else {
       this.taken = null;
+      this._offer(spec);
       core.playChange(seed, askOf(spec), MOMENT.now, CHANGE_FADE);
       this.visualQueue = [];
     }
@@ -411,6 +474,7 @@ export class PlayerEngine {
       return;
     }
     if (this.needs) {
+      this._offer(this.spec);
       core.playLoad(this.spec.seed >>> 0, askOf(this.spec), 0, this.needs === 'resumed');
       this._measure(this.spec);
       this.taken = null;
@@ -532,6 +596,7 @@ export class PlayerEngine {
           const tag = this.ownTag;
           this.ownTag = null;
           this.taken = number >>> 0;
+          this._countOwn(this.taken);
           if (this.onOwn) this.onOwn(number >>> 0, tag);
         }
       } else if (kind === KIND.end) {
@@ -555,6 +620,17 @@ export class PlayerEngine {
     // While paused, the page draws no frames. So draw a place that the core
     // reports (a jump held for Play) when it comes.
     if (!this.playing && m.place && this.onPlace) this.onPlace(m.place);
+  }
+
+  // The core made the loop of `seed` itself. Count it: Next counts its loop
+  // when it asks, but a track's end asks for one without the page.
+  _countOwn(seed) {
+    for (let n = Math.max(0, this.drawn - 8); n < this.drawn + 8; n++) {
+      if (ownSeed(this.draws, n) === seed) {
+        this.drawn = Math.max(this.drawn, n + 1);
+        return;
+      }
+    }
   }
 
   // Jump to another place in the loop. `kind` is a JUMP. `at` counts from

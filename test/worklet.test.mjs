@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { newSpec, ROLES } from '../js/gen.js';
 import { rerollLayer, vibeSelection, LAYERS } from '../js/request.js';
-import { askOf, picksAsk, KIND, JUMP, END_FADE, MOMENT, CHANGE_FADE } from '../js/player.js';
+import { askOf, picksAsk, KIND, JUMP, END_FADE, MOMENT, CHANGE_FADE, ownSeed } from '../js/player.js';
 import { Rng } from '../js/rng.js';
 
 const QUANTUM = 128;
@@ -369,6 +369,30 @@ console.log('\nThe picks through the core (queue item 95)');
   r3.receive({ type: 'playTrack', kind: 1, count: 1, arm: null });
   render(r3, pass + 2);
   check('the core\'s own seeds are a function of the seed the page gave', own(events(r3)).seed === o.seed);
+  // The page knows those seeds ahead (`ownSeed`), so it can measure the loop
+  // that Next would play before it starts (known issue K5).
+  check('the page knows the seeds of the core\'s own loops ahead', o.seed === ownSeed(9501, 0) && n.seed === ownSeed(9501, 1), `${o.seed} ${n.seed}, ${ownSeed(9501, 0)} ${ownSeed(9501, 1)}`);
+  // A reading that comes before the loop starts sets its trim at once. One
+  // that comes later glides there. Both end on the same trim.
+  const trims = [true, false].map((ahead) => {
+    const t = make();
+    const level = { type: 'playMeasured', seed: first.seed, level: -24, peak: -9 };
+    if (ahead) t.receive(level);
+    t.receive({ type: 'playLoad', seed: first.seed, ask: askOf(first), at: 0 });
+    render(t, 1);
+    if (!ahead) t.receive(level);
+    const read = () => {
+      t.receive({ type: 'ping', id: 1 });
+      return t.sent.filter((m) => m.type === 'pong').pop().loudness.trim;
+    };
+    render(t, 0.1);
+    const start = read();
+    render(t, 40);
+    return { start, end: read() };
+  });
+  const [early, late] = trims;
+  check('a loop measured ahead starts at its trim, and settles on the trim that a late reading gives, to the bit',
+    early.start[0] === early.start[3] && late.start[0] !== late.start[3] && same(early.end, late.end), JSON.stringify(trims));
   // Picks the core can't meet: their vibes alone, and why, in its words.
   const bad = make();
   bad.receive({ type: 'playPicks', ask: { ...sent.ask, tempo: [20, 30] }, tag: 6 });

@@ -1,0 +1,77 @@
+[
+ {
+  "track": 1,
+  "word": "happy",
+  "arm": "both",
+  "seed": 3523729507,
+  "request": "happy,style=grove,voice.chords=marimba|kalimba,voice.melody=kalimba|marimba,scale=majorPent|ionian,bpm=84-104,breathTempo=today",
+  "way": "Wooden toys"
+ },
+ {
+  "track": 2,
+  "word": "glacial",
+  "arm": "today",
+  "seed": 1006629324,
+  "request": "glacial,breathTempo=today"
+ },
+ {
+  "track": 3,
+  "word": "peaceful",
+  "arm": "both",
+  "seed": 362702624,
+  "request": "peaceful,style=haven,voice.chords=rhodes,voice.melody=rhodes|sine,scale=ionian|lydian|majorPent,bpm=50-62,breathTempo=today",
+  "way": "Quiet room"
+ },
+ {
+  "track": 4,
+  "word": "merry",
+  "arm": "both",
+  "seed": 754377351,
+  "request": "merry,style=glade,voice.chords=harp|musicbox,voice.melody=celeste|musicbox|bell,voice.texture=bells|chime,scale=ionian,bpm=104-120,layer.drums=on,breathTempo=today",
+  "way": "Bells in the snow"
+ },
+ {
+  "track": 5,
+  "word": "peaceful",
+  "arm": "today",
+  "seed": 2792061410,
+  "request": "peaceful,breathTempo=today"
+ },
+ {
+  "track": 6,
+  "word": "merry",
+  "arm": "today",
+  "seed": 3255287113,
+  "request": "merry,breathTempo=today"
+ },
+ {
+  "track": 7,
+  "word": "glacial",
+  "arm": "both",
+  "seed": 1551616761,
+  "request": "glacial,style=shrine,voice.chords=pad|softpad,voice.melody=templebell|tubular,scale=aeolian|kumoi|dorian,bpm=42-52,layer.drums=off,breathTempo=today",
+  "way": "Under the glacier"
+ },
+ {
+  "track": 8,
+  "word": "adventurous",
+  "arm": "today",
+  "seed": 870112744,
+  "request": "adventurous,breathTempo=today"
+ },
+ {
+  "track": 9,
+  "word": "happy",
+  "arm": "today",
+  "seed": 3024353837,
+  "request": "happy,breathTempo=today"
+ },
+ {
+  "track": 10,
+  "word": "adventurous",
+  "arm": "both",
+  "seed": 192969143,
+  "request": "adventurous,style=cinder,voice.chords=nylon,voice.melody=panflute|fiddle,scale=phrygianDominant|harmonicMinor|dorian,bpm=124-146,layer.drums=on,breathTempo=today",
+  "way": "Volcano island"
+ }
+]

@@ -1,5 +1,5 @@
 // turns: does the tune stay when the word changes? share of a section's tune steps/pitches kept from the first section, up to transposition and rhythm
-import { newSpec, render } from './wt/tools/gen-lib.mjs';
+import { newSpec, render } from '../tools/gen-lib.mjs';
 import fs from 'node:fs';
 const T=fs.readFileSync('jobs.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(j=>j.set==='turns'); const P={};
 for(const j of T)(P[j.piece]||=[]).push(j);

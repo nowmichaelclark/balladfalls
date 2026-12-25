@@ -1,0 +1,39 @@
+loops heard 2216
+
+== mixes. Presence: a detector for each word against no word, at the line that 20% of no-word loops pass
+-- detectors taught by today; a word alone is heard in {'happy': 32, 'joyful': 45, 'merry': 20, 'glacial': 78, 'bubbly': 35, 'adventurous': 30, 'moonlit': 52, 'peaceful': 32, 'heartwarming': 32, 'mysterious': 42}
+  average mikey  picked words heard 22%, words not picked 24%; carried 0.35; loops with 0,1,2,3+ words [37, 60, 3] 0 {'bubbly': 27, 'adventurous': 10, 'moonlit': 30} 
+  average mix3   picked words heard 27%, words not picked 24%; carried 1.02; loops with 0,1,2,3+ words [37, 48, 12] 3  
+  average mix5   picked words heard 29%, words not picked 22%; carried 2.15; loops with 0,1,2,3+ words [27, 33, 22] 18  
+  average mix8   picked words heard 27%, words not picked 24%; carried 2.80; loops with 0,1,2,3+ words [12, 25, 25] 38  
+  lead    mikey  picked words heard 31%, words not picked 27%; carried 1.74; loops with 0,1,2,3+ words [27, 53, 20] 0 {'bubbly': 37, 'adventurous': 27, 'moonlit': 30} lead word 50%, colors 22% (n 60)
+  lead    mix3   picked words heard 33%, words not picked 25%; carried 1.89; loops with 0,1,2,3+ words [32, 43, 18] 7  lead word 42%, colors 29% (n 120)
+  lead    mix5   picked words heard 28%, words not picked 31%; carried 1.98; loops with 0,1,2,3+ words [25, 28, 30] 17  lead word 37%, colors 26% (n 180)
+  lead    mix8   picked words heard 25%, words not picked 32%; carried 1.89; loops with 0,1,2,3+ words [18, 32, 15] 35  lead word 43%, colors 24% (n 180)
+  turns   mix3   its own word heard in a section 52%; words over the whole piece 1.6; two sections side by side are 0.91 as far apart as two of different pieces
+  turns   mix5   its own word heard in a section 42%; words over the whole piece 2.1; two sections side by side are 0.85 as far apart as two of different pieces
+  turns   mix8   its own word heard in a section 39%; words over the whole piece 3.1; two sections side by side are 0.96 as far apart as two of different pieces
+-- detectors taught by ways; a word alone is heard in {'happy': 55, 'joyful': 35, 'merry': 57, 'glacial': 80, 'bubbly': 55, 'adventurous': 65, 'moonlit': 85, 'peaceful': 98, 'heartwarming': 52, 'mysterious': 72}
+  average mikey  picked words heard 18%, words not picked 21%; carried -0.14; loops with 0,1,2,3+ words [47, 53, 0] 0 {'bubbly': 27, 'adventurous': 10, 'moonlit': 17} 
+  average mix3   picked words heard 26%, words not picked 22%; carried 0.35; loops with 0,1,2,3+ words [43, 37, 20] 0  
+  average mix5   picked words heard 23%, words not picked 19%; carried 0.34; loops with 0,1,2,3+ words [27, 43, 18] 12  
+  average mix8   picked words heard 24%, words not picked 16%; carried 0.66; loops with 0,1,2,3+ words [20, 25, 20] 35  
+  lead    mikey  picked words heard 28%, words not picked 24%; carried 0.48; loops with 0,1,2,3+ words [33, 53, 10] 3 {'bubbly': 23, 'adventurous': 23, 'moonlit': 37} lead word 53%, colors 15% (n 60)
+  lead    mix3   picked words heard 37%, words not picked 20%; carried 1.05; loops with 0,1,2,3+ words [28, 38, 28] 5  lead word 60%, colors 25% (n 120)
+  lead    mix5   picked words heard 30%, words not picked 27%; carried 1.17; loops with 0,1,2,3+ words [22, 33, 22] 23  lead word 52%, colors 27% (n 180)
+  lead    mix8   picked words heard 28%, words not picked 26%; carried 1.46; loops with 0,1,2,3+ words [18, 10, 25] 47  lead word 57%, colors 27% (n 180)
+  turns   mix3   its own word heard in a section 61%; words over the whole piece 1.8; two sections side by side are 0.91 as far apart as two of different pieces
+  turns   mix5   its own word heard in a section 63%; words over the whole piece 3.2; two sections side by side are 0.85 as far apart as two of different pieces
+  turns   mix8   its own word heard in a section 72%; words over the whole piece 5.8; two sections side by side are 0.96 as far apart as two of different pieces
+-- detectors taught by today+ways+both; a word alone is heard in {'happy': 55, 'joyful': 52, 'merry': 50, 'glacial': 83, 'bubbly': 57, 'adventurous': 58, 'moonlit': 69, 'peaceful': 73, 'heartwarming': 46, 'mysterious': 69}
+  average mikey  picked words heard 14%, words not picked 18%; carried -0.40; loops with 0,1,2,3+ words [60, 37, 3] 0 {'bubbly': 17, 'adventurous': 10, 'moonlit': 17} 
+  average mix3   picked words heard 23%, words not picked 19%; carried 0.19; loops with 0,1,2,3+ words [45, 43, 10] 2  
+  average mix5   picked words heard 26%, words not picked 18%; carried 0.69; loops with 0,1,2,3+ words [22, 43, 22] 13  
+  average mix8   picked words heard 22%, words not picked 18%; carried 0.36; loops with 0,1,2,3+ words [23, 15, 38] 23  
+  lead    mikey  picked words heard 29%, words not picked 26%; carried 0.64; loops with 0,1,2,3+ words [30, 57, 10] 3 {'bubbly': 20, 'adventurous': 33, 'moonlit': 33} lead word 60%, colors 13% (n 60)
+  lead    mix3   picked words heard 37%, words not picked 20%; carried 1.21; loops with 0,1,2,3+ words [32, 35, 23] 10  lead word 53%, colors 29% (n 120)
+  lead    mix5   picked words heard 27%, words not picked 27%; carried 0.90; loops with 0,1,2,3+ words [32, 27, 17] 25  lead word 48%, colors 23% (n 180)
+  lead    mix8   picked words heard 28%, words not picked 31%; carried 1.53; loops with 0,1,2,3+ words [15, 18, 27] 40  lead word 57%, colors 26% (n 180)
+  turns   mix3   its own word heard in a section 62%; words over the whole piece 1.9; two sections side by side are 0.91 as far apart as two of different pieces
+  turns   mix5   its own word heard in a section 57%; words over the whole piece 2.8; two sections side by side are 0.85 as far apart as two of different pieces
+  turns   mix8   its own word heard in a section 57%; words over the whole piece 4.6; two sections side by side are 0.96 as far apart as two of different pieces

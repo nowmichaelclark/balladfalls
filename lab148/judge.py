@@ -19,7 +19,7 @@ cv=StratifiedKFold(4,shuffle=True,random_state=1); se=lambda p,n:100*np.sqrt(p*(
 none_i=idx('none'); out={}
 def pdist(A): return np.sqrt(((A[:,None]-A[None])**2).sum(-1))[np.triu_indices(len(A),1)].mean()
 base=pdist(X[none_i])
-for arm in ('today','leans','ways','both'):
+for arm in os.environ.get('ARMS','').split():
     I=idx(arm)
     if len(I)<150: continue
     y=np.array([W.index(D[i]['words'][0]) for i in I]); p=cross_val_predict(clf(),X[I],y,cv=cv); ok=(p==y)
@@ -52,22 +52,23 @@ if os.environ.get('CLAPLIB'):
     for arm in ('today','leans','ways','both'):
         I=idx(arm)
         if len(I): own=np.array([S[i,W.index(D[i]['words'][0])] for i in I]); nb=np.array([np.mean([S[i,W.index(v)] for v in NEAR[D[i]['words'][0]]]) for i in I]); print(' ',arm,round(own.mean(),2),round((own-nb).mean(),2),{w:round((own-nb)[[D[i]['words'][0]==w for i in I]].mean(),2) for w in W},'named',round(100*np.mean([S[i].argmax()==W.index(D[i]['words'][0]) for i in I])))
+if not os.environ.get('MIX'): sys.exit()
 print('\n== mixes. Presence: a detector for each word against no word, at the line that 20% of no-word loops pass')
 def detectors(arm):
     d={}
     for w in W:
-        K=np.concatenate([idx(arm,w),none_i]); yy=np.r_[np.ones(len(K)-len(none_i)),np.zeros(len(none_i))]; s=cross_val_predict(clf(),X[K],yy,cv=cv,method='decision_function'); line=np.quantile(s[yy==0],.8); d[w]=(clf().fit(X[K],yy),line,(s[yy==1]>line).mean())
+        K=np.concatenate([np.concatenate([idx(a,w) for a in arm.split('+')]),none_i]); yy=np.r_[np.ones(len(K)-len(none_i)),np.zeros(len(none_i))]; s=cross_val_predict(clf(),X[K],yy,cv=cv,method='decision_function'); line=np.quantile(s[yy==0],.8); d[w]=(clf().fit(X[K],yy),line,(s[yy==1]>line).mean())
     return d
-for arm in('today','ways'):
-    if len(idx(arm))<300: continue
+for arm in('today','ways','today+ways+both'):
     det=detectors(arm); print(f'-- detectors taught by {arm}; a word alone is heard in',{w:round(100*det[w][2]) for w in W}); hit={w:det[w][0].decision_function(X)>det[w][1] for w in W}
     for meth in('average','lead'):
         for g in('mikey','mix3','mix5','mix8'):
             I=idx(meth,None,g)
             if not len(I): continue
             h=[[hit[w][i] for w in D[i]['words']] for i in I]; u=[[hit[w][i] for w in W if w not in D[i]['words']] for i in I]
-            car=np.array([sum((hit[w][i]-.2)/max(.1,det[w][2]-.2) for w in D[i]['words']) for i in I]); n=np.array([sum(x) for x in h]); lo=np.mean(sum(u,[]))
-            print(f'  {meth:8}{g:6} picked words heard {100*np.mean(sum(h,[])):.0f}%, words not picked {100*lo:.0f}%; carried {car.mean():.2f} (se {car.std()/np.sqrt(len(I)):.2f}); loops with 0,1,2,3+ words',[round(100*np.mean(n==k)) for k in(0,1,2)],round(100*np.mean(n>=3)),({w:round(100*hit[w][I].mean()) for w in D[I[0]]['words']} if g=='mikey' else ''))
+            n=np.array([sum(x) for x in h]); lo=np.mean(sum(u,[])); k=len(h[0]); ph=np.mean(sum(h,[])); al=np.mean([det[w][2] for i in I for w in D[i]['words']]); car=k*(ph-.2)/(al-.2); L=''
+            if meth=='lead': f=[next(iter(D[i]['by'])) for i in I]; oth=[hit[w][i] for i,x in zip(I,f) for w in D[i]['by'] if w!=x]; L=f'lead word {100*np.mean([hit[x][i] for i,x in zip(I,f)]):.0f}%, colors {100*np.mean(oth):.0f}% (n {len(oth)})'
+            print(f'  {meth:8}{g:6} picked words heard {100*np.mean(sum(h,[])):.0f}%, words not picked {100*lo:.0f}%; carried {car:.2f}; loops with 0,1,2,3+ words',[round(100*np.mean(n==k)) for k in(0,1,2)],round(100*np.mean(n>=3)),({w:round(100*hit[w][I].mean()) for w in D[I[0]]['words']} if g=='mikey' else ''),L)
     T=idx('turns')
     for g in('mix3','mix5','mix8'):
         I=[i for i in T if D[i]['group']==g]

@@ -1,0 +1,16 @@
+loops heard 2216
+
+== today: 400 loops. 1 naming, of ten: 19% (se 2.0) {'happy': 12, 'joyful': 18, 'merry': 12, 'glacial': 45, 'bubbly': 22, 'adventurous': 18, 'moonlit': 30, 'peaceful': 5, 'heartwarming': 15, 'mysterious': 10}
+  against its two neighbors 62 {'happy/joyful': 55, 'happy/merry': 61, 'joyful/merry': 39, 'joyful/happy': 55, 'merry/joyful': 39, 'merry/happy': 61, 'glacial/moonlit': 70, 'glacial/peaceful': 82, 'bubbly/happy': 60, 'bubbly/joyful': 74, 'adventurous/merry': 44, 'adventurous/joyful': 35, 'moonlit/glacial': 70, 'moonlit/peaceful': 72, 'peaceful/heartwarming': 74, 'peaceful/moonlit': 72, 'heartwarming/peaceful': 74, 'heartwarming/happy': 50, 'mysterious/glacial': 74, 'mysterious/moonlit': 70}
+  5 variety {'happy': 0.93, 'joyful': 0.99, 'merry': 1.07, 'glacial': 0.94, 'bubbly': 0.92, 'adventurous': 0.95, 'moonlit': 1.01, 'peaceful': 0.96, 'heartwarming': 0.98, 'mysterious': 1.03} mean 0.98
+
+== leans: 200 loops. 1 naming, of ten: 16% (se 2.6) {'happy': 25, 'joyful': 20, 'merry': 5, 'glacial': 40, 'bubbly': 0, 'adventurous': 20, 'moonlit': 5, 'peaceful': 30, 'heartwarming': 0, 'mysterious': 15}
+  against its two neighbors 62 {'happy/joyful': 74, 'happy/merry': 74, 'joyful/merry': 76, 'joyful/happy': 75, 'merry/joyful': 76, 'merry/happy': 74, 'glacial/moonlit': 80, 'glacial/peaceful': 62, 'bubbly/happy': 41, 'bubbly/joyful': 56, 'adventurous/merry': 56, 'adventurous/joyful': 52, 'moonlit/glacial': 80, 'moonlit/peaceful': 48, 'peaceful/heartwarming': 69, 'peaceful/moonlit': 48, 'heartwarming/peaceful': 69, 'heartwarming/happy': 33, 'mysterious/glacial': 59, 'mysterious/moonlit': 41}
+  5 variety {'happy': 0.94, 'joyful': 0.84, 'merry': 1.02, 'glacial': 1.0, 'bubbly': 1.01, 'adventurous': 0.94, 'moonlit': 1.03, 'peaceful': 0.86, 'heartwarming': 1.03, 'mysterious': 0.99} mean 0.97
+  3 taught by today: 22% {'happy': 10, 'joyful': 15, 'merry': 0, 'glacial': 55, 'bubbly': 30, 'adventurous': 20, 'moonlit': 25, 'peaceful': 20, 'heartwarming': 30, 'mysterious': 20}
+
+== 6 NO VOTE: the model, own word over no-word loops (in its spreads), and own word less the two neighbors
+  today -0.16 -0.01 {'happy': 0.05, 'joyful': -0.0, 'merry': -0.13, 'glacial': -0.19, 'bubbly': -0.01, 'adventurous': -0.07, 'moonlit': 0.15, 'peaceful': -0.23, 'heartwarming': 0.03, 'mysterious': 0.35} named 15
+  leans -0.1 0.05 {'happy': 0.12, 'joyful': -0.2, 'merry': 0.2, 'glacial': -0.18, 'bubbly': 0.13, 'adventurous': 0.2, 'moonlit': 0.1, 'peaceful': -0.28, 'heartwarming': -0.06, 'mysterious': 0.43} named 10
+  ways 0.06 0.13 {'happy': 0.15, 'joyful': 0.05, 'merry': 0.09, 'glacial': -0.18, 'bubbly': 0.24, 'adventurous': 0.22, 'moonlit': 0.02, 'peaceful': -0.06, 'heartwarming': 0.08, 'mysterious': 0.65} named 15
+  both 0.09 0.13 {'happy': 0.18, 'joyful': 0.06, 'merry': 0.14, 'glacial': -0.1, 'bubbly': 0.27, 'adventurous': 0.18, 'moonlit': -0.05, 'peaceful': -0.13, 'heartwarming': 0.08, 'mysterious': 0.72} named 16

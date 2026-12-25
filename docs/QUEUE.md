@@ -52,7 +52,6 @@ each item is below. The types are the skills in `.claude/skills/`
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
 | 146 | breathTempo: the tempo leans in and relaxes | Build | Opus 5.6, high | ready |
-| 147 | Moods: what the words mean, a pilot of ten | Research | Opus 5.6, high | ready |
 | 148 | Lab: several ways for each word, and a better mix | Research | Opus 5.6, high | after 146 and 147 |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | after 148 |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
@@ -113,36 +112,6 @@ and brings him little to hear. His words and the principles are in
 - **A lean cannot bring in a voice** that the profile lacks.
 - **Nobody measured most words against a listener.** In the 181 rankings, a fit
   guessed Mikey's first word 32% of the time. Chance was 20%.
-
-## 147. Moods: what the words mean, a pilot of ten
-
-Research only: wiki pages, and no app change. The pilot finds the method before
-the other 78 words use it. **The ten:** happy, joyful, merry, glacial, bubbly,
-adventurous, moonlit, peaceful, heartwarming and mysterious. They hold near
-neighbors, a hard mix, Mikey's own examples and two words that move a loop only a
-little today.
-
-- **Research each word.** Use studies of music and emotion, how people describe
-  and tag music, and the ears' cards. Name the sources. Where they disagree with
-  Mikey's words in `docs/MOODS.md`, his words win.
-- **Write a page for each word** in the wiki, under "Mood words and vibes": what a
-  listener expects; **three to five ways it can sound** that differ from each other
-  (merry: a village dance, bells in the snow, a music box, a warm tavern); what all
-  the ways share; what breaks the word; and how it differs from its near neighbors.
-  Copy no real tune.
-- **Say each way in the app's terms:** profile, tempo, mode, rhythm, voices, space,
-  form and choices. If the app has no sound for it, list the missing sound.
-- **Measure today.** Draw loops for each word alone, and measure them with
-  `tools/stats.mjs --vibe-each` and `tools/dials.mjs`. Say which words are hard
-  to tell apart, and which ones always sound the same. Do the same for the mix of
-  bubbly, adventurous and moonlit.
-- **Find a second listener.** Claude cannot hear. Look for a free model that scores
-  audio against words, and that runs on moose (8 GB of RAM). Give its license, size
-  and source. Ask Mikey before a download. Look for his 181 rankings too: they are
-  not in the repo and were not found on moose (2026-12-25), so they may be in the
-  browser where he used `/rank`. They can show if the model agrees with him.
-- **Checks:** ten pages with sources, the measured table, and a short plan for
-  item 148 that names what would prove it wrong.
 
 ## 148. Lab: several ways for each word, and a better mix
 

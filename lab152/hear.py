@@ -11,6 +11,7 @@ def one(l):
         w=tempfile.mktemp('.wav',dir=os.environ.get('TMPD','/tmp')); r=subprocess.run([BIN,'--seed',str(j['seed']),'--request',j['request'],'--seconds','32','--rate','24000','--stereo','--wav',w],capture_output=True,text=True)
         if r.returncode: return j['id'],r.stderr[:200],None
         y,sr=sf.read(w,dtype='float32',always_2d=True); os.unlink(w); y=y[8*sr:]; k=3
+    if min(np.abs(y[i*WIN*sr:(i+1)*WIN*sr]).max() for i in range(k))<1e-4: print('8 s of silence in',j['id'],j.get('request'),j.get('seed'),flush=True)
     y=y if sr==SR else resample_poly(y,SR,sr,axis=0); fs=[ears(y[i*WIN*SR:(i+1)*WIN*SR]) for i in range(k)]
     return j['id'],list(fs[0]),np.array([list(f.values()) for f in fs],'float32')
 if __name__=='__main__':

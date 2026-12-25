@@ -1,6 +1,7 @@
 // The ways to make a mix. Each takes { words, shares, seed } and gives the loops of the track: [{ request, t (its share of the time), plan }].
 import { WAYS, wayOf } from '../lab148/ways.mjs';
 import { Rng } from '../js/rng.js';
+import { newSpec as SPEC } from '../tools/gen-lib.mjs';
 import { DEAL, KEY, partsRequest } from './parts.mjs';
 export const HOLD = 'breathTempo=today', ask = (words, shares) => words.map((w, i) => `${w}=${+shares[i].toFixed(3)}`).join(',');
 // what each slot is worth (ruler2.py, SLOT); the lean is dealt by the shares themselves
@@ -17,6 +18,25 @@ export function dealSlots(r, ways, shares, worth = WORTH, lean = LEAN) {
   };
   walk(0, {}, shares.map((x) => x * lean)); best.sort((a, b) => a[0] - b[0]); return pick(r, best.slice(0, 3));
 }
+const band = (w) => w.parts.bpm.split('-').map(Number), gap = (x, [lo, hi]) => x < lo ? Math.log2(lo / x) : x > hi ? Math.log2(x / hi) : 0;
+/** one pulse for all: a tempo, and each word plays at it, at half or at double (the same grid), as near to its own band as it can */
+export function onePulse(r, ways, shares) {
+  const best = [];
+  for (let t = 40; t <= 146; t++) { let e = 0; const m = ways.map((w, i) => { const c = [1, 0.5, 2].map((k) => [gap(t * k, band(w)) + (k === 1 ? 0 : 0.02), k]).filter(([, k]) => t * k >= 36 && t * k <= 160).sort((a, b) => a[0] - b[0])[0]; e += shares[i] * c[0]; return c[1]; }); best.push([e, t, m]); }
+  best.sort((a, b) => a[0] - b[0]); const near = best.filter((b) => b[0] < best[0][0] + 0.01); return pick(r, near);
+}
+const KEYS = 'C|C#|D|D#|E|F|F#|G|G#|A|A#|B'.split('|');
+/** the order of a track: the largest word is home, and each other word is a visit from it */
+export function visits(shares) {
+  const o = shares.map((_, i) => i).sort((a, b) => shares[b] - shares[a]), [h, ...rest] = o, out = [];
+  if (Math.abs(shares[o[0]] - shares[o[o.length - 1]]) < 0.02) return o.map((i) => [i, shares[i]]);
+  if (rest.length === 1) return [[h, shares[h] / 2], [rest[0], shares[rest[0]]], [h, shares[h] / 2]];
+  for (const i of rest) out.push([h, shares[h] / rest.length], [i, shares[i]]); return out;
+}
+/** sections of whole phrases whose time comes nearest to the shares, the whole between lo and hi seconds */
+export function lay(plan, phraseSec, lo = 100, hi = 190) {
+  let best = null; for (let total = lo; total <= hi; total += 2) { const n = plan.map(([i, s]) => Math.max(1, Math.round((s * total) / phraseSec[i]))), sec = n.map((k, j) => k * phraseSec[plan[j][0]]), t = sec.reduce((a, b) => a + b, 0); if (t > hi * 1.15) continue;
+    const e = plan.reduce((a, [, s], j) => a + Math.abs(sec[j] / t - s), 0) + 0.0002 * t; if (!best || e < best.e) best = { e, sec, n }; } return best; }
 export const METHODS = {
   // the app now: the words with their weights
   today: ({ words, shares }) => [{ request: `${ask(words, shares)},${HOLD}` }],
@@ -24,4 +44,16 @@ export const METHODS = {
   oneword: ({ words, shares, seed }) => { let u = new Rng(seed ^ 0x11).f(), i = 0; while (i < words.length - 1 && u > shares[i]) u -= shares[i++]; return [{ request: `${words[i]},${wayOf(seed, words[i]).request},${HOLD}`, plan: words[i] }]; },
   // round 1: whole musical parts by the shares, the parts that matter most first
   parts: ({ words, shares, seed }) => { const r = new Rng(seed ^ 0x21), ways = words.map((w) => pick(r, WAYS[w])), [e, owner] = dealSlots(r, ways, shares); return [{ request: partsRequest(words, ways, owner, shares), plan: { owner, off: +e.toFixed(3), ways: ways.map((w) => w.name) } }]; },
+  // round 3: a track of sections, one tune, one key, one pulse; each word has its share of the time, and the largest is home
+  time: ({ words, shares, seed }) => {
+    const r = new Rng(seed ^ 0x31), ways = words.map((w) => pick(r, WAYS[w])), [off, bpm, m] = onePulse(r, ways, shares), key = SPEC(seed, HOLD).root, asks = words.map((w, i) => `${w},${text({ ...ways[i].parts, bpm: `${Math.round(bpm * m[i])}` })},theme=${seed},key=${KEYS[key]},${HOLD}`);
+    return track(words, shares, asks, words.map(() => seed), { bpm, m, off: +off.toFixed(3), ways: ways.map((w) => w.name) });
+  },
 };
+const text = (parts) => Object.entries(parts).map(([k, v]) => `${k}=${v}`).join(',');
+/** the sections of a track as jobs: `at` is when to ask for the section (half a bar before its phrase line) */
+export function track(words, shares, asks, seeds, plan) {
+  const sp = asks.map((a, i) => SPEC(seeds[i], a)), phrase = sp.map((s) => { const b = s.bars % 4 === 0 ? 4 : s.bars % 2 === 0 ? 2 : s.bars; return (b * s.stepsPerBar * 15) / s.bpm; }), bar = sp.map((s) => (s.stepsPerBar * 15) / s.bpm);
+  const order = visits(shares), l = lay(order, phrase); let at = 0;
+  return order.map(([i], j) => { const o = { request: asks[i], seed: seeds[i], word: words[i], t: +l.sec[j].toFixed(3), at: j ? +(at - bar[order[j - 1][0]] / 2).toFixed(3) : 0, sec: j, plan }; at += l.sec[j]; return o; });
+}

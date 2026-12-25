@@ -402,7 +402,8 @@ pub fn theme_tune(theme: &Spec) -> Option<(Figure, &'static str)> {
 #[allow(clippy::too_many_lines, clippy::many_single_char_names)] // one function, as genMelody is: its draws in order
 pub fn gen_melody(cx: &Cx, bars: f64, seed: u32, over: &Over, dev: Option<&Handed>, out: &mut Melody) -> MelodyOut {
     let spec = cx.spec;
-    let c = &cx.c;
+    let own = cx.spec.character_for(Layer::Melody, &cx.c);
+    let c = &own;
     let mut r = Rng::new(seed);
     let spb = cx.spb;
     let scale = spec.steps();

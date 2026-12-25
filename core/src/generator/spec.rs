@@ -108,6 +108,8 @@ pub struct Spec {
     /// its pools hold only what had joined by then. 0, the newest. Not
     /// written among the spec's text.
     pub version: u32,
+    /// Lab 152 (`Request::lab_by`).
+    pub lab_by: [[u8; 2]; 5],
 }
 
 /// Each layer's own cycle in steps, or none (`cycles` in the JavaScript spec,
@@ -169,6 +171,7 @@ impl Spec {
         rolled: 0,
         tune: None,
         cycles: Cycles::NONE,
+        lab_by: [[0; 2]; 5],
     };
 
     /// The layer's seed.
@@ -194,6 +197,18 @@ impl Spec {
     #[must_use]
     pub fn character(&self) -> Char {
         character::character_of(&self.mix, self.vibes.as_ref(), self.version)
+    }
+
+    /// Lab 152: a layer's own character, where it was asked a style and a word of its own; else the loop's.
+    #[must_use]
+    pub fn character_for(&self, layer: Layer, c: &Char) -> Char {
+        let [style, word] = self.lab_by[layer as usize];
+        if style == 0 {
+            return *c;
+        }
+        let mut list = List::new();
+        list.push((usize::from(word) - 1, 1.0));
+        character::character_of(&[(character_of_bit(usize::from(style) - 1), 1.0)], Some(&Vibes { list, strength: 0.9 }), self.version)
     }
 
     /// The key, the layers, the modes and the styles asked:
@@ -691,6 +706,26 @@ pub fn new_spec(seed: u32, request: &Request) -> Spec {
         mix = ask_mix(seed, &mix, request.styles(), &pool_all);
     }
 
+    // Lab 152: the styles and their weights as asked (the four heaviest).
+    if request.lab_mix.iter().any(|&w| w > 0.0) {
+        let mut left = request.lab_mix;
+        let mut own: List<(usize, f64), MIX_MAX> = List::new();
+        let total: f64 = left.iter().sum();
+        for _ in 0..MIX_MAX {
+            let mut best = 0;
+            for i in 0..left.len() {
+                if left[i] > left[best] {
+                    best = i;
+                }
+            }
+            if left[best] > 0.0 {
+                own.push((character_of_bit(best), q8(left[best] / total)));
+                left[best] = 0.0;
+            }
+        }
+        mix = own;
+    }
+
     let c = character::character_of(&mix, v, request.version());
 
     let fit = |m: &data::Mood| {
@@ -871,6 +906,7 @@ pub fn new_spec(seed: u32, request: &Request) -> Spec {
         rolled: 0,
         tune: held.as_ref().map(melody::theme_tune),
         cycles,
+        lab_by: request.lab_by,
     };
     // A code's edits, after every draw, as the app makes
     // them on the spec it holds.

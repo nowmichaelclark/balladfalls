@@ -10,7 +10,7 @@ KM=np.array([6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88]); Km=n
 def spec(y):
     n=1+(len(y)-N)//H; i=np.arange(N)[None]+H*np.arange(n)[:,None]; return np.abs(np.fft.rfft(y[i]*W,axis=1)).astype('float32')**2
 def ears(st):
-    y=st.mean(1); f={}; S=spec(y); e=S.sum(1)+1e-12; loud=e>np.percentile(e,20); sp=S[loud].sum(0); tot=sp.sum()+1e-12
+    y=st.mean(1); f={}; S=spec(y); e=S.sum(1)+1e-12; loud=e>=np.percentile(e,20); sp=S[loud].sum(0); tot=sp.sum()+1e-12
     for k,(a,b) in BANDS.items(): f[k]=np.log10(1e-6+sp[(F>=a)&(F<b)].sum()/tot)
     M=np.log10(S@MEL.T+1e-9); mm=M[loud].mean(0); mm=mm-mm.mean(); ms=M[loud].std(0)
     from scipy.fft import dct

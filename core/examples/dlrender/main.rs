@@ -310,6 +310,8 @@ enum Measure {
 #[derive(Default)]
 #[allow(clippy::struct_excessive_bools, reason = "command-line switches, each its own")]
 struct BySeed {
+    then: Vec<(f64, u32, String)>,
+    cross: Option<f64>,
     seeds: Vec<(Option<usize>, u32)>,
     calls_to: Option<String>,
     /// `--costs` or `--fades` in place of the renders.
@@ -366,6 +368,7 @@ impl BySeed {
     /// costs or fades measured.
     fn run(self, rate: Option<f64>, layout: u32, wav_to: Option<&str>) -> Result<(), String> {
         let mut b = self;
+        let _ = seed::THEN.set((std::mem::take(&mut b.then), b.cross.unwrap_or(1.0)));
         // `--pick I` keeps the corpus's loop I and renders nothing else.
         if let Some(i) = b.pick {
             b.seeds.retain(|(at, _)| *at == Some(i));
@@ -417,6 +420,13 @@ impl BySeed {
             "--salt" => self.salt = args.next().and_then(|s| s.parse().ok()).ok_or(USAGE)?,
             "--vibes" => self.vibes = args.next().ok_or(USAGE)?.split(',').map(str::to_string).collect(),
             "--request" => self.request = Some(args.next().ok_or(USAGE)?),
+            "--then" => {
+                let word = args.next().ok_or(USAGE)?;
+                let mut p = word.splitn(3, ':');
+                let (at, s, r) = (p.next(), p.next(), p.next());
+                self.then.push((number(at.map(str::to_string))?, s.and_then(|s| s.parse().ok()).ok_or(USAGE)?, r.unwrap_or("").to_string()));
+            }
+            "--cross" => self.cross = Some(number(args.next())?),
             "--track" => {
                 let word = args.next().ok_or(USAGE)?;
                 let (kind, count) = word.split_once('=').ok_or("--track is bars=N or passes=N")?;

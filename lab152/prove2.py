@@ -11,7 +11,7 @@ def deal(J,Y):   # the random words: each way of a word goes to a word drawn at 
 WAY={}
 for l in open(os.path.join(sys.path[0],'../lab148/ways.txt')):
     if ' | ' in l and l[0]!='#': a=l.split(' | '); WAY.setdefault(a[0],[]).append(a[1])
-r=build(D,view,relabel=deal if ctl else None,cap=int(os.environ.get('CAP',12200))); R=r.raw(S,N); P=r.raw(PS,PN)
+T=('teach','pteach','teach2','pteach2') if os.path.exists(f'{D}/pteach2.npz') else ('teach','pteach'); r=build(D,view,teach=T,relabel=deal if ctl else None,cap=int(os.environ.get('CAP',12200))); R=r.raw(S,N); P=r.raw(PS,PN)
 SPL=[[.5,.3,.2],[.6,.3,.1],[.7,.3],[.4,.3,.3],[1/3]*3]; by=lambda s,w:[i for i,j in enumerate(J) if j['set']==s and j['word']==w]; T=[]
 for i in range(1000): a=SPL[i%5]; ws=[W[k] for k in g.permutation(10)[:len(a)]]; T.append((ws,a,[g.choice(by('both',w)) for w in ws]))
 out=[r.read(R,ix,a,ws) for ws,a,ix in T]; got=[o[0] for o in out]; tag=view+(' RANDOM WORDS' if ctl else '')

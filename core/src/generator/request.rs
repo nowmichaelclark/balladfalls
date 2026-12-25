@@ -349,13 +349,17 @@ pub struct Request {
     /// whose draws see only what existed then (`data::joined`); 0, this
     /// build's newest, for a loop no code asked for.
     version: u32,
+    /// Lab 152: the styles with their weights (`mix=tide:0.5+vapor:0.5`), by place in `PROFILE_ORDER`; all 0 for none.
+    pub lab_mix: [f64; 32],
+    /// Lab 152: a layer's own style and word (`by.melody=tide:merry`), each its number plus one; 0 for none.
+    pub lab_by: [[u8; 2]; 5],
 }
 
 impl Request {
     /// Nothing asked for: the loop the seed makes.
     #[must_use]
     pub const fn new() -> Self {
-        Request { asked: [false; VIBE_COUNT], weights: [0.0; VIBE_COUNT], tempo: None, theme: None, pins: Pins::NONE, length: None, keys: 0, scales: 0, styles: 0, voices: [0; 5], layers_on: 0, layers_off: 0, edits: Edits::NONE, journey: None, version: 0 }
+        Request { asked: [false; VIBE_COUNT], weights: [0.0; VIBE_COUNT], tempo: None, theme: None, pins: Pins::NONE, length: None, keys: 0, scales: 0, styles: 0, voices: [0; 5], layers_on: 0, layers_off: 0, edits: Edits::NONE, journey: None, version: 0, lab_mix: [0.0; 32], lab_by: [[0; 2]; 5] }
     }
 
     /// The same, drawn at `version`: what a share code of
@@ -780,6 +784,20 @@ impl Request {
                 });
             } else if name == "key" {
                 out.keys = keys_text(value.unwrap_or(""))?;
+            } else if name == "mix" {
+                for part in value.unwrap_or("").split('+') {
+                    let (id, w) = part.split_once(':').ok_or(BAD_SETTING)?;
+                    let i = PROFILE_ORDER.iter().position(|&p| p == id).ok_or(NO_SUCH_VIBE)?;
+                    out.lab_mix[i] += decimal(w).ok_or(BAD_WEIGHT)?;
+                }
+            } else if let Some(layer) = name.strip_prefix("by.") {
+                let l = LAYER_NAMES.iter().position(|&l| l == layer).ok_or(NO_SUCH_LAYER)?;
+                let (id, word) = value.unwrap_or("").split_once(':').ok_or(BAD_SETTING)?;
+                let i = PROFILE_ORDER.iter().position(|&p| p == id).ok_or(NO_SUCH_VIBE)?;
+                #[allow(clippy::cast_possible_truncation)]
+                {
+                    out.lab_by[l] = [i as u8 + 1, data::vibe_index(word).ok_or(NO_SUCH_VIBE)? as u8 + 1];
+                }
             } else if name == "scale" {
                 out.scales = scales_text(value.unwrap_or(""))?;
             } else if name == "style" {

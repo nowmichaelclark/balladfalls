@@ -111,7 +111,8 @@ const PULSE_16: [&[f64]; 4] = [&[0.0, 8.0], &[0.0, 6.0, 10.0], &[0.0, 4.0, 8.0, 
 #[allow(clippy::too_many_lines)] // one function, as genBass is: its draws in order
 pub fn gen_bass(cx: &Cx, bars: f64, slots: &[Slot], out: &mut Bass) -> BassOut {
     let spec = cx.spec;
-    let c = &cx.c;
+    let own = cx.spec.character_for(Layer::Bass, &cx.c);
+    let c = &own;
     let seed = spec.layer_seed(Layer::Bass);
     let mut r = Rng::new(seed);
     let spb = cx.spb;
@@ -448,7 +449,8 @@ fn hit(step: f64, inst: &'static str, vel: f64) -> DrumEvent {
 #[allow(clippy::too_many_lines)] // one function, as genDrums is: its draws in order
 pub fn gen_drums(cx: &Cx, bars: f64, out: &mut Drums) -> DrumsOut {
     let spec = cx.spec;
-    let c = &cx.c;
+    let own = cx.spec.character_for(Layer::Drums, &cx.c);
+    let c = &own;
     let mut r = Rng::new(spec.layer_seed(Layer::Drums));
     let spb = cx.spb;
     let beat = if cx.metre == Metre::SixEight { 6.0 } else { 4.0 };
@@ -764,7 +766,8 @@ pub fn gen_texture(cx: &Cx, bars: f64, slots: &[Slot], cycle_steps: f64, out: &m
     let spb = cx.spb;
     let total = bars * spb;
     let fallback = super::character::kept(&TEXTURES, data::CODE_VOICES[4], spec.version);
-    let all = match &cx.c.textures {
+    let own = cx.spec.character_for(Layer::Texture, &cx.c);
+    let all = match &own.textures {
         Some(p) => &p[..],
         None => &fallback[..],
     };

@@ -1,0 +1,33 @@
+== today: 500 tracks
+  both  err 32.2  err_uneven 32.3  top 55.3  order 13.0  lost 42.4  slope 0.39  strength 0.51
+  sound err 34.4  err_uneven 35.0  top 52.3  order 9.5  lost 45.9  slope 0.27  strength 0.65
+  notes err 32.5  err_uneven 32.4  top 58.0  order 10.0  lost 43.2  slope 0.44  strength 0.47
+    50/30/20                 asked [50, 30, 20] measured [41, 30, 30] (spread [39, 36, 36]); error a track 31.5; largest right 50; strength 0.50
+    60/30/10                 asked [60, 30, 10] measured [44, 31, 25] (spread [39, 37, 34]); error a track 31.5; largest right 49; strength 0.56
+    70/30                    asked [70, 30] measured [58, 42] (spread [38, 38]); error a track 34.0; largest right 67; strength 0.48
+    40/30/30                 asked [40, 30, 30] measured [38, 27, 35] (spread [37, 34, 38]); error a track 30.8; largest right 49; strength 0.53
+    equal                    asked [33, 33, 33] measured [36, 33, 30] (spread [40, 39, 37]); error a track 33.3; largest right 41; strength 0.48
+  energy under 120 Hz -5.96 dB, 120 to 500 Hz -3.30 dB (of the whole); in the worst tenth -1.42 and -0.97; tracks of all these mixes lie 1.00 of the catalog apart
+  by word, measured less asked, and how often lost: {'happy': (-3, '47%'), 'joyful': (0, '46%'), 'merry': (3, '40%'), 'glacial': (2, '35%'), 'bubbly': (0, '42%'), 'adventurous': (0, '51%'), 'moonlit': (-4, '39%'), 'peaceful': (4, '43%'), 'heartwarming': (-6, '43%'), 'mysterious': (4, '39%')}
+== todaymikey: 160 tracks
+  both    strength 0.51
+  sound   strength 0.74
+  notes   strength 0.48
+    glacial/merry/happy      asked [50, 30, 20] measured [59, 20, 21] (spread [40, 30, 34]); error a track 31.0; largest right 56; strength 0.51
+    bubbly/adventurous/moonlit asked [33, 33, 33] measured [38, 26, 36] (spread [39, 38, 40]); error a track 34.7; largest right 44; strength 0.52
+  energy under 120 Hz -8.08 dB, 120 to 500 Hz -2.37 dB (of the whole); in the worst tenth -1.73 and -0.62; tracks of all these mixes lie 0.94 of the catalog apart
+  by word, measured less asked, and how often lost: {'happy': (1, '66%'), 'merry': (-10, '61%'), 'glacial': (9, '22%'), 'bubbly': (4, '44%'), 'adventurous': (-7, '59%'), 'moonlit': (3, '44%')}
+== r1parts: 500 tracks
+  both  err 27.4  err_uneven 27.2  top 53.0  order 23.5  lost 34.5  slope 0.51  strength 0.76
+  sound err 34.4  err_uneven 34.8  top 44.3  order 12.5  lost 46.1  slope 0.27  strength 0.82
+  notes err 27.5  err_uneven 27.5  top 53.7  order 19.5  lost 35.3  slope 0.61  strength 0.72
+    50/30/20                 asked [50, 30, 20] measured [33, 39, 28] (spread [30, 32, 28]); error a track 27.3; largest right 33; strength 0.76
+    60/30/10                 asked [60, 30, 10] measured [46, 31, 22] (spread [35, 31, 31]); error a track 26.6; largest right 53; strength 0.76
+    70/30                    asked [70, 30] measured [66, 34] (spread [33, 33]); error a track 27.7; largest right 73; strength 0.75
+    40/30/30                 asked [40, 30, 30] measured [35, 34, 31] (spread [32, 31, 33]); error a track 27.1; largest right 34; strength 0.76
+    equal                    asked [33, 33, 33] measured [28, 35, 37] (spread [30, 33, 34]); error a track 28.0; largest right 27; strength 0.75
+  energy under 120 Hz -6.21 dB, 120 to 500 Hz -3.17 dB (of the whole); in the worst tenth -1.33 and -0.80; tracks of all these mixes lie 0.99 of the catalog apart
+  by word, measured less asked, and how often lost: {'happy': (2, '32%'), 'joyful': (-2, '44%'), 'merry': (-2, '37%'), 'glacial': (1, '23%'), 'bubbly': (-5, '44%'), 'adventurous': (-10, '46%'), 'moonlit': (5, '23%'), 'peaceful': (9, '26%'), 'heartwarming': (0, '38%'), 'mysterious': (-3, '37%')}
+  no word, both  err 33.3  err_uneven 35.3  top 52.7  order 6.5  lost 41.2  slope -0.06  strength 0.40
+  no word, sound err 35.1  err_uneven 36.6  top 49.7  order 6.0  lost 44.9  slope -0.11  strength 0.60
+  no word, notes err 33.4  err_uneven 34.7  top 54.0  order 5.5  lost 41.3  slope -0.08  strength 0.37

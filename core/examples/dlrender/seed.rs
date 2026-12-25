@@ -23,6 +23,10 @@ use dlcore::{Core, EXTRA, Key, Tap};
 
 use crate::notelist::{Fnv, wav, wav_channels};
 
+/// Lab 152 (never merges): the loops that follow in the same track (`--then SECONDS:SEED:REQUEST`), each from the
+/// first phrase line after its time, and how long the old loop's notes fall (`--cross S`).
+pub static THEN: std::sync::OnceLock<(Vec<(f64, u32, String)>, f64)> = std::sync::OnceLock::new();
+
 /// How a loop is rendered.
 #[derive(Clone)]
 #[allow(clippy::struct_excessive_bools)] // each a switch of its own on the command line
@@ -346,7 +350,24 @@ fn render_on(seed: u32, way: &Way, request: &Request, frames: usize, calls: bool
         let mut out: Vec<&mut [f32]> = if channels == 2 { vec![&mut left, &mut right] } else { vec![&mut left] };
         let mut block = String::new();
         let mut held = Held::new(way.rate);
+        let (then, cross) = THEN.get().map_or((&[][..], 1.0), |t| (&t.0[..], t.1));
+        let mut asked = 0;
         core.render_with(&mut out, |core| {
+            if let Some((at, seed, text)) = then.get(asked)
+                && core.next_frame() as f64 >= at * way.rate
+            {
+                if let Ok(r) = Request::parse(text) {
+                    player.change(*seed, &r, dlcore::player::Moment::Phrase, dlcore::player::Handover::Crossfade(cross));
+                } else {
+                    eprintln!("--then: cannot ask {text}");
+                }
+                asked += 1;
+            }
+            while let Some(e) = player.event() {
+                if !then.is_empty() && e.kind == dlcore::player::events::Kind::Loop {
+                    println!("loop at {:.3}", e.time);
+                }
+            }
             if way.meter {
                 held.block(core);
             }

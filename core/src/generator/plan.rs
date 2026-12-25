@@ -423,7 +423,8 @@ fn note(x: f64) -> i16 {
 #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
 pub fn gen_harmony(cx: &Cx, out: &mut Harmony, bars: f64, chords_seed: u32, vary: Option<&mut Rng>, besides: Option<&[Degree]>) {
     let spec = cx.spec;
-    let c = &cx.c;
+    let own = cx.spec.character_for(Layer::Chords, &cx.c);
+    let c = &own;
     let mut r = Rng::new(chords_seed);
     let spb = cx.spb;
     let scale = spec.steps();

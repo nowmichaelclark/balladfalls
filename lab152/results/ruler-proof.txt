@@ -1,0 +1,20 @@
+both      by time : err 5.3  err_uneven 5.3  top 89.0  order 76.5  lost 1.3  slope 0.87  strength 0.95
+          by parts: err 23.4 (all equal 20.7)  slope 0.91  r 0.60  the largest right 65  strength 0.81
+          one word: share 90, largest in 94%, strength 0.96;  today's recipe alone: share 55, strength 0.58;  no word: strength 0.43
+          what a slot is worth to it: {'style': 0.23, 'tempo': 0.27, 'mode': 0.12, 'chords': -0.07, 'tune': 0.01, 'air': -0.01, 'kit': 0.12, 'lean': 0.19} sum 0.86
+notes     by time : err 4.9  err_uneven 4.9  top 90.2  order 79.8  lost 2.0  slope 0.88  strength 0.95
+          by parts: err 22.9 (all equal 20.7)  slope 0.99  r 0.63  the largest right 70  strength 0.79
+          one word: share 92, largest in 96%, strength 0.96;  today's recipe alone: share 56, strength 0.54;  no word: strength 0.37
+          what a slot is worth to it: {'style': 0.27, 'tempo': 0.28, 'mode': 0.15, 'chords': -0.05, 'tune': -0.01, 'air': -0.01, 'kit': 0.09, 'lean': 0.18} sum 0.91
+sound     by time : err 14.7  err_uneven 15.9  top 69.2  order 45.2  lost 13.2  slope 0.60  strength 0.88
+          by parts: err 30.9 (all equal 20.7)  slope 0.57  r 0.35  the largest right 59  strength 0.82
+          one word: share 73, largest in 74%, strength 0.88;  today's recipe alone: share 47, strength 0.70;  no word: strength 0.63
+          what a slot is worth to it: {'style': 0.12, 'tempo': 0.13, 'mode': -0.01, 'chords': -0.02, 'tune': 0.06, 'air': 0.01, 'kit': 0.22, 'lean': 0.21} sum 0.72
+both RANDOM WORDS by time : err 26.5  err_uneven 29.4  top 41.5  order 18.5  lost 27.6  slope 0.02  strength 0.56
+          by parts: err 34.7 (all equal 20.7)  slope 0.06  r 0.04  the largest right 44  strength 0.46
+          one word: share 40, largest in 36%, strength 0.57;  today's recipe alone: share 43, strength 0.44;  no word: strength 0.33
+          what a slot is worth to it: {'style': 0.02, 'tempo': 0.06, 'mode': -0.01, 'chords': -0.02, 'tune': -0.05, 'air': -0.01, 'kit': 0.08, 'lean': -0.1} sum -0.04
+both RANDOM WORDS by time : err 27.3  err_uneven 30.0  top 42.2  order 14.2  lost 31.0  slope 0.06  strength 0.55
+          by parts: err 37.1 (all equal 20.7)  slope -0.01  r -0.01  the largest right 43  strength 0.48
+          one word: share 36, largest in 30%, strength 0.58;  today's recipe alone: share 37, strength 0.42;  no word: strength 0.38
+          what a slot is worth to it: {'style': 0.03, 'tempo': -0.04, 'mode': 0.02, 'chords': -0.05, 'tune': -0.01, 'air': -0.01, 'kit': 0.08, 'lean': -0.15} sum -0.12

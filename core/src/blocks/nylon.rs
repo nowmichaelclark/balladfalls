@@ -137,7 +137,7 @@ impl Block for Nylon {
         for ((osc, g), wave) in self
             .oscs
             .iter_mut()
-            .zip(self.gains.iter())
+            .zip(self.gains.iter_mut())
             .zip([&waves.nylon_mellow, &waves.nylon_bright])
         {
             let mut w = [0.0f32; QUANTUM];

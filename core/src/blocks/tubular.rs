@@ -128,7 +128,7 @@ impl Block for Tubular {
         for ((osc, pg), (&freq, &detune)) in self
             .oscs
             .iter_mut()
-            .zip(self.gains.iter())
+            .zip(self.gains.iter_mut())
             .zip(self.pitch.iter().zip(self.detune.iter()))
         {
             let pitch = Pitch::Steady { freq, detune };

@@ -105,6 +105,9 @@ pub struct Param<const N: usize = MAX_EVENTS> {
     intrinsic: f32,
     events: [Event; N],
     len: usize,
+    /// Lab 142: each event's step from frame to frame, worked out the first
+    /// time it is filled; zero until then.
+    steps: [f64; N],
     /// The sample rate, when target curves start where Chromium starts
     /// them (above); zero for the spec's start.
     rate: f64,
@@ -117,6 +120,7 @@ impl<const N: usize> Param<N> {
             intrinsic,
             events: [EMPTY; N],
             len: 0,
+            steps: [0.0; N],
             rate: 0.0,
         }
     }
@@ -201,6 +205,7 @@ impl<const N: usize> Param<N> {
         let rate = self.rate;
         let mut prev: Option<Event> = None;
         let len = self.len;
+        self.steps = [0.0; N];
         for e in self.events.iter_mut().take(len) {
             match e.kind {
                 Kind::Linear | Kind::Exponential => {
@@ -268,7 +273,7 @@ impl<const N: usize> Param<N> {
     /// Chromium steps them, where `value_at` takes a power or an exponential
     /// at every frame. In 64-bit floats, a ramp of a hundred thousand frames
     /// drifts from the closed form by about one part in 10^11.
-    pub fn fill(&self, block: u64, rate: f64, out: &mut [f32; QUANTUM]) {
+    pub fn fill(&mut self, block: u64, rate: f64, out: &mut [f32; QUANTUM]) {
         let mut i = 0;
         while i < QUANTUM {
             let frame = (block + i as u64) as f64;
@@ -279,10 +284,22 @@ impl<const N: usize> Param<N> {
                 Curve::Linear(e) | Curve::Exponential(e) => ramp_at(e, t),
                 Curve::Target(e) => target_at(e, t),
             };
-            let step = match curve {
-                Curve::Exponential(e) => exponential_step(e, rate),
-                Curve::Target(e) if e.tau > 0.0 => math::exp(-1.0 / (e.tau * rate)),
-                _ => 1.0,
+            // The event the curve belongs to, for its cached step.
+            let at = match curve {
+                Curve::Exponential(e) | Curve::Target(e) => Some(
+                    self.events.iter().position(|x| core::ptr::eq(x, e)).unwrap_or(N),
+                ),
+                _ => None,
+            };
+            let cached = at.and_then(|i| self.steps.get(i)).copied().unwrap_or(0.0);
+            let step = if cached != 0.0 {
+                cached
+            } else {
+                match curve {
+                    Curve::Exponential(e) => exponential_step(e, rate),
+                    Curve::Target(e) if e.tau > 0.0 => math::exp(-1.0 / (e.tau * rate)),
+                    _ => 1.0,
+                }
             };
             while i < QUANTUM {
                 let frame = (block + i as u64) as f64;
@@ -302,6 +319,9 @@ impl<const N: usize> Param<N> {
                     _ => v,
                 };
                 i += 1;
+            }
+            if let Some(slot) = at.and_then(|at| self.steps.get_mut(at)) {
+                *slot = step;
             }
         }
     }

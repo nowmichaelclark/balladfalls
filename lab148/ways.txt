@@ -1,0 +1,44 @@
+# Item 148: the 42 ways of the ten pilot words, as requests (from the wiki pages of item 147).
+# A line: word | way | request
+happy | Sunny porch | style=wayfare|grove,voice.chords=nylon,voice.melody=whistle|ocarina,scale=ionian|mixolydian|majorPent,bpm=96-116
+happy | Wooden toys | style=grove,voice.chords=marimba|kalimba,voice.melody=kalimba|marimba,scale=majorPent|ionian,bpm=84-104
+happy | Kitchen radio | style=dust,voice.chords=keys|rhodes,voice.melody=keys|pluck,scale=ionian|lydian|majorPent,bpm=74-88,layer.drums=on
+happy | Bright toy synth | style=bloom,voice.melody=moog|whistle,scale=ionian|lydian,bpm=96-114,layer.drums=on
+joyful | Running downhill | style=wayfare,voice.melody=whistle|fiddle,scale=ionian|mixolydian|lydian,bpm=124-138,layer.drums=on
+joyful | A fountain of harps | style=glade,voice.chords=harp,voice.melody=ocarina|harp|whistle,voice.texture=bells|chime,scale=lydian|ionian,bpm=104-120
+joyful | Bells across the valley | style=glade|shrine,voice.chords=tubular,voice.melody=bell|celeste|whistle,scale=ionian|majorPent,bpm=96-116,layer.drums=on
+joyful | Sunrise over a beat | style=halcyon,voice.chords=analogpad,voice.melody=analoglead|whistle,scale=ionian|lydian,bpm=112-128,layer.drums=on
+merry | Village dance | style=tide,voice.chords=accordion|nylon,voice.melody=fiddle|whistle,scale=mixolydian|ionian,bpm=112-140,layer.drums=on
+merry | Bells in the snow | style=glade,voice.chords=harp|musicbox,voice.melody=celeste|musicbox|bell,voice.texture=bells|chime,scale=ionian,bpm=104-120,layer.drums=on
+merry | Music box | style=clockwork,voice.chords=musicbox,voice.melody=musicbox|celeste,scale=ionian|majorPent,bpm=66-84,layer.drums=off
+merry | Warm tavern | style=wayfare|tide,voice.chords=accordion,voice.melody=accordion|panflute|marimba,voice.bass=pluckbass,scale=mixolydian|ionian,bpm=92-110
+glacial | Ice field | style=vapor,voice.chords=softpad|pad,voice.melody=sine,voice.texture=wind,openFifths=on,bpm=40-52,layer.drums=off
+glacial | Light through ice | style=thaw,voice.melody=piano|celeste|musicbox,voice.texture=chime|swell,scale=lydian|majorPent|kumoi,bpm=50-62,layer.drums=off
+glacial | Under the glacier | style=shrine,voice.chords=pad|softpad,voice.melody=templebell|tubular,scale=aeolian|kumoi|dorian,bpm=42-52,layer.drums=off
+glacial | Slow choir | style=hollow,scale=lydian|ionian|dorian,bpm=46-56,layer.drums=off
+glacial | Far-off pulse | style=undertow,voice.chords=analogpad|pad,voice.melody=sine,voice.texture=swell,arc=on,bpm=84-96,layer.drums=on
+bubbly | Fizzing synth | style=bloom,voice.melody=moog|pluck,voice.texture=drops,scale=ionian|lydian|majorPent,bpm=96-116,layer.drums=on
+bubbly | Wood and water | style=grove,voice.chords=marimba|harp,voice.melody=kalimba|marimba,voice.texture=drops,scale=majorPent|lydian,bpm=84-104
+bubbly | Under the water | style=halcyon,voice.melody=sine|pluck,voice.texture=drops,padSweep=wide,scale=lydian|ionian|dorian,bpm=76-92
+bubbly | Popping clockwork | style=clockwork,voice.melody=prepared|musicbox,voice.texture=drops,scale=ionian|lydian|majorPent,bpm=80-96
+adventurous | Open road | style=wayfare,voice.melody=panflute|fiddle,scale=mixolydian|ionian,bpm=116-138,layer.drums=on
+adventurous | Out to sea | style=tide,voice.chords=accordion|harp,voice.melody=fiddle|whistle,voice.texture=waves,scale=dorian|mixolydian,bpm=112-138
+adventurous | Volcano island | style=cinder,voice.chords=nylon,voice.melody=panflute|fiddle,scale=phrygianDominant|harmonicMinor|dorian,bpm=124-146,layer.drums=on
+adventurous | Into the unknown | style=glade,voice.chords=harp,voice.melody=ocarina|flute,scale=lydian|dorianSharp4|lydianDominant,bpm=76-98
+moonlit | Nocturne | style=thaw,voice.chords=piano|harp,voice.melody=piano,scale=ionian|aeolian|dorian,bpm=54-70,layer.drums=off
+moonlit | Moon on water | style=tide|glade,voice.chords=harp,voice.melody=flute|panflute,voice.texture=waves,scale=dorian|lydian|aeolian,bpm=60-78,layer.drums=off
+moonlit | Late-night keys | style=dust|haven,voice.chords=rhodes,voice.melody=sine|keys,scale=dorian|aeolian|lydian,bpm=62-76,layer.drums=on
+moonlit | Silver stillness | style=vapor,voice.chords=softpad,voice.melody=celeste|musicbox,voice.texture=chime|bells,scale=lydian|kumoi,bpm=44-56,layer.drums=off
+peaceful | Morning garden | style=grove,voice.chords=harp|kalimba,voice.melody=kalimba|musicbox,scale=majorPent|yo|ionian,bpm=66-80,layer.drums=off
+peaceful | Quiet room | style=haven,voice.chords=rhodes,voice.melody=rhodes|sine,scale=ionian|lydian|majorPent,bpm=50-62
+peaceful | Slow river | style=tide,voice.chords=nylon|harp,voice.melody=ocarina|flute,voice.texture=waves,scale=ionian|mixolydian,bpm=84-96,layer.drums=off
+peaceful | Evening bells | style=shrine,voice.melody=templebell|kalimba,openFifths=on,scale=majorPent|kumoi|yo,bpm=46-58,layer.drums=off
+heartwarming | Music box at home | style=haven,voice.melody=musicbox,scale=lydian|ionian|majorPent,bpm=54-66
+heartwarming | A hummed tune | style=hollow,scale=ionian|lydian|majorPent,bpm=62-74
+heartwarming | Ocarina by the fire | style=glade,voice.chords=harp|keys,voice.melody=ocarina,scale=dorian|mixolydian,bpm=78-98
+heartwarming | Old tape | style=dust,voice.chords=rhodes|keys,voice.melody=rhodes|keys,scale=ionian|mixolydian|lydian,bpm=64-80
+mysterious | Voices in the fog | style=hollow,voice.texture=swell|wind,scale=dorian|aeolian|kumoi,bpm=50-68
+mysterious | Old clockwork | style=clockwork,voice.melody=prepared|celeste,scale=harmonicMinor|dorianSharp4|phrygian,bpm=58-78
+mysterious | Temple at dusk | style=shrine,voice.melody=templebell|sine,scale=hirajoshi|insen,bpm=44-60,layer.drums=off
+mysterious | Dream logic | style=vapor|thaw,voice.melody=sine|celeste,scale=wholeTone|lydianDominant,bpm=48-64,layer.drums=off
+mysterious | Creeping pulse | style=undertow,voice.chords=analogpad|pad,voice.melody=sine|bell,scale=phrygian|dorian|aeolian,bpm=84-104,layer.drums=on

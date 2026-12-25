@@ -36,6 +36,13 @@ ids = adventurous airy booming bouncy breezy bright bubbly cheeky
     soaring soothing sour spacious spicy starry steady still strange
     sunny swaying sweet tangy tart tender tiptoeing triumphant
     twinkling velvety warm whimsical wistful wondrous zany zesty
+    happy1 happy2 happy3 happy4 joyful1 joyful2
+    joyful3 joyful4 merry1 merry2 merry3 merry4
+    glacial1 glacial2 glacial3 glacial4 glacial5 bubbly1
+    bubbly2 bubbly3 bubbly4 adventurous1 adventurous2 adventurous3
+    adventurous4 moonlit1 moonlit2 moonlit3 moonlit4 peaceful1
+    peaceful2 peaceful3 peaceful4 heartwarming1 heartwarming2 heartwarming3
+    heartwarming4 mysterious1 mysterious2 mysterious3 mysterious4 mysterious5
 
 [vibe adventurous]
 feel = lift 0.75, energy 0.8
@@ -816,3 +823,360 @@ modes = lydian 1.5, mixolydian 1.5, dorian 1.3
 profiles = bloom 3.4, grove 3.4, cinder 3.4, wayfare 2.2
 melody = whistle 2.8, pluck 2.8, marimba 2.8
 hats = 1.5
+
+[vibe happy1]
+# Sunny porch
+tempo = 0.53
+profiles = wayfare 60, grove 60
+chords = nylon 30
+melody = whistle 30, ocarina 30
+modes = ionian 30, mixolydian 30, majorPent 30
+
+[vibe happy2]
+# Wooden toys
+tempo = 0.72
+profiles = grove 60
+chords = marimba 30, kalimba 30
+melody = kalimba 30, marimba 30
+modes = majorPent 30, ionian 30
+
+[vibe happy3]
+# Kitchen radio
+tempo = 0.74
+profiles = dust 60
+chords = keys 30, rhodes 30
+melody = keys 30, pluck 30
+modes = ionian 30, lydian 30, majorPent 30
+drums = 30
+
+[vibe happy4]
+# Bright toy synth
+tempo = 0.62
+profiles = bloom 60
+melody = moog 30, whistle 30
+modes = ionian 30, lydian 30
+drums = 30
+
+[vibe joyful1]
+# Running downhill
+tempo = 0.79
+profiles = wayfare 60
+melody = whistle 30, fiddle 30
+modes = ionian 30, mixolydian 30, lydian 30
+drums = 30
+
+[vibe joyful2]
+# A fountain of harps
+tempo = 1.00
+profiles = glade 60
+chords = harp 30
+melody = ocarina 30, harp 30, whistle 30
+texture = bells 30, chime 30
+modes = lydian 30, ionian 30
+
+[vibe joyful3]
+# Bells across the valley
+tempo = 0.92
+profiles = glade 60, shrine 60
+chords = tubular 30
+melody = bell 30, celeste 30, whistle 30
+modes = ionian 30, majorPent 30
+drums = 30
+
+[vibe joyful4]
+# Sunrise over a beat
+tempo = 0.67
+profiles = halcyon 60
+chords = analogpad 30
+melody = analoglead 30, whistle 30
+modes = ionian 30, lydian 30
+drums = 30
+
+[vibe merry1]
+# Village dance
+tempo = 0.75
+profiles = tide 60
+chords = accordion 30, nylon 30
+melody = fiddle 30, whistle 30
+modes = mixolydian 30, ionian 30
+drums = 30
+
+[vibe merry2]
+# Bells in the snow
+tempo = 1.00
+profiles = glade 60
+chords = harp 30, musicbox 30
+melody = celeste 30, musicbox 30, bell 30
+texture = bells 30, chime 30
+modes = ionian 30
+drums = 30
+
+[vibe merry3]
+# Music box
+tempo = 0.70
+profiles = clockwork 60
+chords = musicbox 30
+melody = musicbox 30, celeste 30
+modes = ionian 30, majorPent 30
+drums = 0.005
+
+[vibe merry4]
+# Warm tavern
+tempo = 0.15
+profiles = wayfare 60, tide 60
+chords = accordion 30
+melody = accordion 30, panflute 30, marimba 30
+bass = pluckbass 30
+modes = mixolydian 30, ionian 30
+
+[vibe glacial1]
+# Ice field
+tempo = 0.33
+profiles = vapor 60
+chords = softpad 30, pad 30
+melody = sine 30
+texture = wind 30
+drums = 0.005
+
+[vibe glacial2]
+# Light through ice
+tempo = 0.27
+profiles = thaw 60
+melody = piano 30, celeste 30, musicbox 30
+texture = chime 30, swell 30
+modes = lydian 30, majorPent 30, kumoi 30
+drums = 0.005
+
+[vibe glacial3]
+# Under the glacier
+tempo = 0.18
+profiles = shrine 60
+chords = pad 30, softpad 30
+melody = templebell 30, tubular 30
+modes = aeolian 30, kumoi 30, dorian 30
+drums = 0.005
+
+[vibe glacial4]
+# Slow choir
+tempo = 0.18
+profiles = hollow 60
+modes = lydian 30, ionian 30, dorian 30
+drums = 0.005
+
+[vibe glacial5]
+# Far-off pulse
+tempo = 0.00
+profiles = undertow 60
+chords = analogpad 30, pad 30
+melody = sine 30
+texture = swell 30
+drums = 30
+
+[vibe bubbly1]
+# Fizzing synth
+tempo = 0.65
+profiles = bloom 60
+melody = moog 30, pluck 30
+texture = drops 30
+modes = ionian 30, lydian 30, majorPent 30
+drums = 30
+
+[vibe bubbly2]
+# Wood and water
+tempo = 0.72
+profiles = grove 60
+chords = marimba 30, harp 30
+melody = kalimba 30, marimba 30
+texture = drops 30
+modes = majorPent 30, lydian 30
+
+[vibe bubbly3]
+# Under the water
+tempo = 0.00
+profiles = halcyon 60
+melody = sine 30, pluck 30
+texture = drops 30
+modes = lydian 30, ionian 30, dorian 30
+
+[vibe bubbly4]
+# Popping clockwork
+tempo = 1.00
+profiles = clockwork 60
+melody = prepared 30, musicbox 30
+texture = drops 30
+modes = ionian 30, lydian 30, majorPent 30
+
+[vibe adventurous1]
+# Open road
+tempo = 0.68
+profiles = wayfare 60
+melody = panflute 30, fiddle 30
+modes = mixolydian 30, ionian 30
+drums = 30
+
+[vibe adventurous2]
+# Out to sea
+tempo = 0.73
+profiles = tide 60
+chords = accordion 30, harp 30
+melody = fiddle 30, whistle 30
+texture = waves 30
+modes = dorian 30, mixolydian 30
+
+[vibe adventurous3]
+# Volcano island
+tempo = 0.50
+profiles = cinder 60
+chords = nylon 30
+melody = panflute 30, fiddle 30
+modes = phrygianDominant 30, harmonicMinor 30, dorian 30
+drums = 30
+
+[vibe adventurous4]
+# Into the unknown
+tempo = 0.34
+profiles = glade 60
+chords = harp 30
+melody = ocarina 30, flute 30
+modes = lydian 30, dorianSharp4 30, lydianDominant 30
+
+[vibe moonlit1]
+# Nocturne
+tempo = 0.55
+profiles = thaw 60
+chords = piano 30, harp 30
+melody = piano 30
+modes = ionian 30, aeolian 30, dorian 30
+drums = 0.005
+
+[vibe moonlit2]
+# Moon on water
+tempo = 0.00
+profiles = tide 60, glade 60
+chords = harp 30
+melody = flute 30, panflute 30
+texture = waves 30
+modes = dorian 30, lydian 30, aeolian 30
+drums = 0.005
+
+[vibe moonlit3]
+# Late-night keys
+tempo = 0.65
+profiles = dust 60, haven 60
+chords = rhodes 30
+melody = sine 30, keys 30
+modes = dorian 30, aeolian 30, lydian 30
+drums = 30
+
+[vibe moonlit4]
+# Silver stillness
+tempo = 0.56
+profiles = vapor 60
+chords = softpad 30
+melody = celeste 30, musicbox 30
+texture = chime 30, bells 30
+modes = lydian 30, kumoi 30
+drums = 0.005
+
+[vibe peaceful1]
+# Morning garden
+tempo = 0.14
+profiles = grove 60
+chords = harp 30, kalimba 30
+melody = kalimba 30, musicbox 30
+modes = majorPent 30, yo 30, ionian 30
+drums = 0.005
+
+[vibe peaceful2]
+# Quiet room
+tempo = 0.50
+profiles = haven 60
+chords = rhodes 30
+melody = rhodes 30, sine 30
+modes = ionian 30, lydian 30, majorPent 30
+
+[vibe peaceful3]
+# Slow river
+tempo = 0.11
+profiles = tide 60
+chords = nylon 30, harp 30
+melody = ocarina 30, flute 30
+texture = waves 30
+modes = ionian 30, mixolydian 30
+drums = 0.005
+
+[vibe peaceful4]
+# Evening bells
+tempo = 0.36
+profiles = shrine 60
+melody = templebell 30, kalimba 30
+modes = majorPent 30, kumoi 30, yo 30
+drums = 0.005
+
+[vibe heartwarming1]
+# Music box at home
+tempo = 0.70
+profiles = haven 60
+melody = musicbox 30
+modes = lydian 30, ionian 30, majorPent 30
+
+[vibe heartwarming2]
+# A hummed tune
+tempo = 0.79
+profiles = hollow 60
+modes = ionian 30, lydian 30, majorPent 30
+
+[vibe heartwarming3]
+# Ocarina by the fire
+tempo = 0.37
+profiles = glade 60
+chords = harp 30, keys 30
+melody = ocarina 30
+modes = dorian 30, mixolydian 30
+
+[vibe heartwarming4]
+# Old tape
+tempo = 0.41
+profiles = dust 60
+chords = rhodes 30, keys 30
+melody = rhodes 30, keys 30
+modes = ionian 30, mixolydian 30, lydian 30
+
+[vibe mysterious1]
+# Voices in the fog
+tempo = 0.46
+profiles = hollow 60
+texture = swell 30, wind 30
+modes = dorian 30, aeolian 30, kumoi 30
+
+[vibe mysterious2]
+# Old clockwork
+tempo = 0.47
+profiles = clockwork 60
+melody = prepared 30, celeste 30
+modes = harmonicMinor 30, dorianSharp4 30, phrygian 30
+
+[vibe mysterious3]
+# Temple at dusk
+tempo = 0.36
+profiles = shrine 60
+melody = templebell 30, sine 30
+modes = hirajoshi 30, insen 30
+drums = 0.005
+
+[vibe mysterious4]
+# Dream logic
+tempo = 0.58
+profiles = vapor 60, thaw 60
+melody = sine 30, celeste 30
+modes = wholeTone 30, lydianDominant 30
+drums = 0.005
+
+[vibe mysterious5]
+# Creeping pulse
+tempo = 0.00
+profiles = undertow 60
+chords = analogpad 30, pad 30
+melody = sine 30, bell 30
+modes = phrygian 30, dorian 30, aeolian 30
+drums = 30

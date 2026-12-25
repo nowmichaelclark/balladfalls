@@ -118,23 +118,43 @@ export function render(spec) {
   return { spec, tracks, meta: parseCanonical(text(8)), choices: parseCanonical(text(9)), ...form };
 }
 
-/** The loop's metre, as the player describes it. */
-export function metreOf(spec) {
+/** A loop as the player describes it (`Player::describe`): its lines, name=value. */
+function described(seed, asks) {
   if (!x) open();
-  if (!metreOf.ready) {
+  if (!described.ready) {
     x.dl_init(48000);
     x.dl_quality(0);
     x.dl_play_attach(0);
-    metreOf.ready = true;
+    described.ready = true;
   }
   x.dl_play_stop();
-  const asked = new TextEncoder().encode(textFor(spec));
+  const asked = new TextEncoder().encode(asks);
   new Uint8Array(x.memory.buffer, x.dl_tools_input(), asked.length).set(asked);
-  if (asked.length && !x.dl_tools_ask(asked.length)) throw new Error(`the core refused "${textFor(spec)}"`);
-  x.dl_play_load(spec.seed >>> 0, 0);
+  if (asked.length && !x.dl_tools_ask(asked.length)) throw new Error(`the core refused "${asks}"`);
+  x.dl_play_load(seed >>> 0, 0);
   x.dl_play_ready();
-  const about = new TextDecoder('ascii').decode(new Uint8Array(x.memory.buffer, x.dl_play_about_at(), x.dl_play_describe()));
-  return /^metre=(.*)$/m.exec(about)[1];
+  return new TextDecoder('ascii').decode(new Uint8Array(x.memory.buffer, x.dl_play_about_at(), x.dl_play_describe()));
+}
+const line = (about, name) => new RegExp(`^${name}=(.*)$`, 'm').exec(about)?.[1];
+
+/** The loop's metre, as the player describes it. */
+export function metreOf(spec) {
+  return line(described(spec.seed, textFor(spec)), 'metre');
+}
+
+/**
+ * When a loop plays what falls `t` seconds after its first step at its even
+ * tempo, in seconds from that step: `t` itself in a steady loop, a little
+ * less in one whose tempo breathes (breathTempo, `Breath::offset`). What
+ * reads a render at a bar's line asks it.
+ */
+export function breathing(seed, request = null) {
+  const about = described(seed, textOf(request));
+  const lean = Number(line(about, 'breath') ?? 0);
+  if (!lean) return (t) => t;
+  const spb = Number(line(about, 'steps_per_bar'));
+  const sd = 60 / Number(line(about, 'bpm')) / 4;
+  return (t) => t + x.dl_breath(seed >>> 0, lean, spb, t / sd) * sd;
 }
 
 /** Every part of the loop, by name; `canon` for the texts themselves. */

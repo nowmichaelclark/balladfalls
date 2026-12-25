@@ -109,3 +109,20 @@ dials it needs.
 - **Word albums** ask about one word at a time ("Is this playlist
   heartwarming? Which songs are not?"). They replace the five-word
   ranking.
+
+## Decided (Mikey, 2026-12-25)
+
+The aim: "getting what a human selects when they select various mood words", for
+listeners, developers and Claude. The work is queue items 147 to 151.
+
+- **A word has many ways to sound.** "There isn't one particular thing that makes
+  a track glacial and two tracks can sound completely different from each other in
+  every way but still feel glacial."
+- **Merry** can sound "a bit like christmas music perhaps", which itself has "quite
+  a wide range of feelings and sounds".
+- **Near neighbors need care:** what does joyful sound like, and how does it differ
+  from happy?
+- **Mixes matter as much as single words.** His example is bubbly, adventurous and
+  moonlit. More than three words for a loop is welcome, if it works.
+- **Claude does the close listening and the research.** Mikey's ears are tired, so
+  bring him little to hear.

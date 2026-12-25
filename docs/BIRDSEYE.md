@@ -36,6 +36,7 @@ it.
 | Long Pieces (33 clips, 3 blind pairs, 2026-11-14) | all ten pieces Keep; composed chosen over before; a wander move and the control Same; arc "good enough for now"; joins welcome, wander right, endings real |
 | Phase 2 Blind Album (11 pairs, 2026-11-07) | the null pair Same; no pair worse, apart from downward octave moves of the chords (old preferred 2 of 3); upward moves: new preferred 3 of 3; the stab chords "Fine" in all three |
 | Batch 6 (15 labeled cards and 7 blind pairs, 2026-11-17) | every batch 6 sound Keep except twang: soft only (bright and slow "sounded off"); the nearer chords chosen 5 of 6, the control Same |
+| breathTempo (3 files, four loops: without, gentle, deep, 2026-12-25) | likes all three: a weight, beside the steady tempo; the breaths must differ from each other |
 
 ## Methods that work
 

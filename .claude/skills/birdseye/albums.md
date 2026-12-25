@@ -32,6 +32,19 @@ when he has time, and his verdicts become new queue items.
 - **Never write a key into a public file before Mikey answers.**
 - He rates each track in one word, and he describes freely when asked.
 
+## A listening page
+
+When a session needs answers from Mikey's ears, it gives him a page, not loose files
+(Mikey, 2026-12-25). `tools/listening-page/index.html` is the page of items 148 and 153.
+
+1. Copy it. Change `WORDS`, `ITEMS`, the questions and the text. Put MP3 files in
+   `clips/` with neutral names and no tags. Do not write the key in the page.
+2. For versions of one loop, match the loudness (`ffmpeg`, `ebur128`), shuffle the
+   letters, and check that the files differ.
+3. Create it as a private artifact and declare the `db` capability. The answers are in
+   the collection `answers`: read them with `db_list`.
+4. Test it in a browser first: play, switch, tap, reload.
+
 ## Previews, for an A/B
 
 - Every PR gets preview deploys. The Cloudflare bot's comment on the PR has

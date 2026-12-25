@@ -19,3 +19,7 @@ q-holdbass   120 tracks  neighbors 0.92 (-0.011, 95% -0.024 to +0.001; nearer in
     both  err 8.0  err_uneven 8.0  top 84.7  order 68.8  lost 4.2  slope 0.86  strength 0.92
     sound err 15.9  err_uneven 17.4  top 68.1  order 41.7  lost 17.0  slope 0.73
     loudness over a join 0.9 LU (worst tenth 4.1); under 120 Hz -6.01 dB
+q-nearair    120 tracks  neighbors 0.78 (-0.149, 95% -0.184 to -0.113; nearer in 78% of mixes, the same in 4%)
+    both  err 9.3  err_uneven 9.5  top 86.1  order 64.6  lost 6.2  slope 0.98  strength 0.94
+    sound err 17.9  err_uneven 18.8  top 73.6  order 41.7  lost 19.6  slope 1.02
+    loudness over a join 0.9 LU (worst tenth 3.9); under 120 Hz -6.95 dB

@@ -166,4 +166,10 @@ words have no band in common. Not rendered.
 ## What passed, together (`nearair`): near ways, and home's texture through the track
 Prediction, before it was heard: neighbors 0.80, uneven 9.5, sound 17.
 
-## The last run on the FINAL groups (written before it): `p0` and `nearair`, 200 mixes, seed 152210; Mikey's two mixes, 30 each, seed 152211
+Result: neighbors 0.78 (nearer in 78% of the mixes), error 9.3, uneven 9.5, lost 6.2%. But by the sound alone 17.9 against 15.5 for plain, 2.4
+points worse, and the plan allows 2. So it fails by the plan's own rule, narrowly. The form that goes on is `near` alone: it passed every line.
+
+## The last run on the FINAL groups (written before it)
+
+`near` is the form, beside `p0`: 200 mixes, seed 152210; Mikey's two mixes, 30 each, seed 152211. `nearair` runs on the same 200 for the
+comparison only, and it cannot become the form by this run. Prediction for `near`: neighbors 0.84 against 0.93, uneven 10, largest right 80%, lost 6%.

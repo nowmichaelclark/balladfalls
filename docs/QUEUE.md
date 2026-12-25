@@ -143,7 +143,8 @@ the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
 - **On unseen mixes:** 4 points off, the order right in 95%, 0.2% lost. That form picks the
   best of 60 candidates. The plain form picks nothing, and it is easy to build: 9 points
   off, the order right in 66%, 5% lost. Both use only the three clearest ways of a word.
-- **A blend inside one loop fails,** and so do shared instruments.
+- **Shared instruments fail:** the visits then sound like the main word. A blend inside
+  one loop is open: the ruler reads known blends no better than chance.
 - **Not met: one piece.** Parts side by side sound 0.87 apart, where 1 is two different
   tracks. The app's own long pieces read 0.27.
 - **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.

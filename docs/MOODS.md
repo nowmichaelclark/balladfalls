@@ -129,3 +129,5 @@ listeners, developers and Claude. The work is queue items 147 to 151.
 - **A mix must sound like its shares.** "Does a track that is 20% mood X, 30% mood Y
   and 50% mood Z actually sound like that? If not let's run lots of tests and tweaks
   and iterate again and again until we get it very good." This is queue item 152.
+- **Several ways for each word: yes** (item 148, 2026-12-26). Ten blind loops, two for
+  each of five words. Yes to all five of the new kind, and to one of today's five.

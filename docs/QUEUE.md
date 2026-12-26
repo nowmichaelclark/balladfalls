@@ -28,7 +28,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 - **Mikey's ears chose the new recipes** (item 148, 2026-12-26). Fix item 153 now looks
   for a buzz in the bass. Then the **next session is `/birdseye`:** it writes item 149.
-  The mixes in it wait for his eight answers on item 152's page.
+  Its weighted mixes need one short listen to the plain form first (item 152).
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
 
@@ -40,7 +40,6 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: eight mixed tracks | any device, headphones | 15 minutes | item 152, and the mixes in item 149 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -56,7 +55,7 @@ each item is below. The types are the skills in `.claude/skills/`
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | next: Bird's-eye writes it |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
-| 152 | Lab: mixed moods, do the shares sound true? | Research | Opus 5.6, high | measured; Mikey's eight answers decide |
+| 152 | Lab: mixed moods, do the shares sound true? | Research | Opus 5.6, high | Mikey's ears say yes; the plain form needs a short listen |
 | 138 | Remove the old worktrees on moose | Hygiene | Sonnet 5.6, medium | 8 removed; 5 wait for Mikey's yes |
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
@@ -150,11 +149,15 @@ the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
 - **The ruler is our own.** It says "as merry as our merry", not that a listener agrees.
 - **The join itself is calm,** but the tempo doubles or halves at 51% of the joins. So the
   jump is in the whole section.
-- **Open:** Mikey's eight answers (`docs/notes/for-mikey.md`). If the tracks feel like one
-  piece, item 149 gets shares of time for weighted mixes. The page has only the form with
-  the choice, whose ruler is 360 MB. So the plain form needs a short listen first. If
-  not, item 148's one word a loop stays, with the turns dealt by the shares. Then this
-  item leaves.
+- **Mikey's eight answers** (2026-12-26, blind, four tracks of each kind). With shares of
+  time he heard 10 of the 11 words, and today's mixes gave him 7 of 11. Asked for the
+  strongest word, he named the right one in one new track, and he could not tell in the
+  other three (one of them had equal shares). Today he named a wrong one in two of the
+  three uneven mixes. One piece: yes in two new tracks and kind of in two, never no.
+  Today's four were all yes. He heard distortion in two of the new tracks (item 153).
+- **So item 149 gets shares of time for weighted mixes.** The page had only the form with
+  the choice, whose ruler is 360 MB. So the plain form needs a short listen first. Then
+  this item leaves.
 
 ## The mood words: items 149 to 152
 

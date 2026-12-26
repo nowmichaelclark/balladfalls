@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: keep the sparkle, lose the buzz | the same headphones, the same volume | 3 minutes | item 153 |
+| A listening page: the worst case | the same headphones, the same volume | 3 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -109,9 +109,16 @@ subwoofer that's way too loud". Two complaints are little data.
   04, 8 dB softer and a quarter of the length are clean too, and he likes softer best. In 09
   he hears it in today's, softer and shorter. There he likes today's best, "just wish it
   didn't sound distorted". His marks in 09 all follow its two highest notes, F#6 and E6.
-- **Next:** his answers on the page with three gentler fixes: only notes from C6 up go an
-  octave lower; every note an octave lower with a quiet copy at today's pitch; today's
-  pitch with a third harmonic. He hears a change before it merges.
+- **Three gentler fixes** (2026-12-26, blind): he hears it only in today's app, in both
+  loops. Clean: only notes from C6 up an octave lower; every note an octave lower with a
+  quiet copy at today's pitch; today's pitch with a third harmonic (FM ratio 2, 16 dB
+  under). But he likes today's best in both: "I just want it without the distortion".
+- **His idea, the worst case:** "a loop with what the core is able to make" that distorts
+  throughout, "and we tune for that edge case". From 550 loops with the `bells` texture:
+  seed 2855531160 (`playful,voice.texture=bells`) and 3319643059 (`voice.texture=bells`).
+  The high bell stands 15 dB clear of the rest 73% and 70% of the time (04: 35%, 09: 43%).
+- **Next:** his answers on that page: today; the third harmonic; the same but 7 to 8 dB
+  weaker; today with a soft copy an octave below. He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

@@ -20,3 +20,6 @@ The files, in the order of the work (DIR is a scratch folder for jobs, sound mea
 
 The core has lab changes that must not merge as they are: `mix=` and `by.LAYER=` in a request, and `--then` and `--cross` in
 `dlrender` (a track of loops that follow each other, each measured ahead with `--ahead`).
+
+`album-key.json` is the key of Mikey's page (he answered all eight clips on 2026-12-26). `basses.mjs` lists the bass voices that the clips
+played, from dlrender's `--calls` (results/page1-basses.txt).

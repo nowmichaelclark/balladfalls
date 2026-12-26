@@ -1,0 +1,242 @@
+[
+ {
+  "clip": "01",
+  "arm": "new",
+  "words": [
+   "adventurous",
+   "mysterious"
+  ],
+  "shares": [
+   0.7,
+   0.3
+  ],
+  "seconds": 122.8,
+  "seed": 1820106323,
+  "planned": [
+   52.26,
+   82.331
+  ],
+  "joins": [
+   0.05,
+   53.81,
+   84.286
+  ],
+  "order": [
+   "adventurous",
+   "mysterious",
+   "adventurous"
+  ],
+  "requests": [
+   "adventurous,style=cinder,voice.chords=nylon,voice.melody=panflute|fiddle,scale=phrygianDominant|harmonicMinor|dorian,bpm=125,layer.drums=on,theme=1820106323,key=A#,breathTempo=today",
+   "mysterious,style=shrine,voice.melody=templebell|sine,scale=hirajoshi|insen,bpm=63,layer.drums=off,layer.melody=on,theme=1820106323,key=A#,breathTempo=today",
+   "adventurous,style=cinder,voice.chords=nylon,voice.melody=panflute|fiddle,scale=phrygianDominant|harmonicMinor|dorian,bpm=125,layer.drums=on,theme=1820106323,key=A#,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "02",
+  "arm": "today",
+  "words": [
+   "adventurous",
+   "merry",
+   "mysterious"
+  ],
+  "shares": [
+   0.6,
+   0.3,
+   0.1
+  ],
+  "seconds": 106.7,
+  "seed": 4275607184,
+  "planned": [],
+  "joins": [],
+  "order": [
+   null
+  ],
+  "requests": [
+   "adventurous=0.6,merry=0.3,mysterious=0.1,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "03",
+  "arm": "today",
+  "words": [
+   "glacial",
+   "merry",
+   "happy"
+  ],
+  "shares": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "seconds": 108.7,
+  "seed": 3401373588,
+  "planned": [],
+  "joins": [],
+  "order": [
+   null
+  ],
+  "requests": [
+   "glacial=0.5,merry=0.3,happy=0.2,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "04",
+  "arm": "today",
+  "words": [
+   "adventurous",
+   "mysterious"
+  ],
+  "shares": [
+   0.7,
+   0.3
+  ],
+  "seconds": 122.8,
+  "seed": 980465881,
+  "planned": [],
+  "joins": [],
+  "order": [
+   null
+  ],
+  "requests": [
+   "adventurous=0.7,mysterious=0.3,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "05",
+  "arm": "new",
+  "words": [
+   "bubbly",
+   "adventurous",
+   "moonlit"
+  ],
+  "shares": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "seconds": 112.3,
+  "seed": 474314497,
+  "planned": [
+   33.91,
+   75.221
+  ],
+  "joins": [
+   0.05,
+   35.46,
+   76.771
+  ],
+  "order": [
+   "bubbly",
+   "adventurous",
+   "moonlit"
+  ],
+  "requests": [
+   "bubbly,style=grove,voice.chords=marimba|harp,voice.melody=kalimba|marimba,voice.texture=drops,scale=majorPent|lydian,bpm=122,theme=474314497,key=D,breathTempo=today",
+   "adventurous,style=tide,voice.chords=accordion|harp,voice.melody=fiddle|whistle,voice.texture=waves,scale=dorian|mixolydian,bpm=122,layer.melody=on,theme=474314497,key=D,breathTempo=today",
+   "moonlit,style=tide|glade,voice.chords=harp,voice.melody=flute|panflute,voice.texture=waves,scale=dorian|lydian|aeolian,bpm=61,layer.drums=off,layer.melody=on,theme=474314497,key=D,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "06",
+  "arm": "new",
+  "words": [
+   "glacial",
+   "merry",
+   "happy"
+  ],
+  "shares": [
+   0.5,
+   0.3,
+   0.2
+  ],
+  "seconds": 108.7,
+  "seed": 1756127493,
+  "planned": [
+   27,
+   56.391,
+   84.891
+  ],
+  "joins": [
+   0.05,
+   28.85,
+   57.941,
+   86.741
+  ],
+  "order": [
+   "glacial",
+   "merry",
+   "glacial",
+   "happy"
+  ],
+  "requests": [
+   "glacial,style=vapor,voice.chords=softpad|pad,voice.melody=sine,voice.texture=wind,openFifths=on,bpm=50,layer.drums=off,theme=1756127493,key=C#,breathTempo=today",
+   "merry,style=glade,voice.chords=harp|musicbox,voice.melody=celeste|musicbox|bell,voice.texture=bells|chime,scale=ionian,bpm=99,layer.drums=on,layer.melody=on,theme=1756127493,key=C#,breathTempo=today",
+   "glacial,style=vapor,voice.chords=softpad|pad,voice.melody=sine,voice.texture=wind,openFifths=on,bpm=50,layer.drums=off,theme=1756127493,key=C#,breathTempo=today",
+   "happy,style=dust,voice.chords=keys|rhodes,voice.melody=keys|pluck,scale=ionian|lydian|majorPent,bpm=99,layer.drums=on,layer.melody=on,theme=1756127493,key=C#,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "07",
+  "arm": "today",
+  "words": [
+   "bubbly",
+   "adventurous",
+   "moonlit"
+  ],
+  "shares": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "seconds": 112.3,
+  "seed": 1560678458,
+  "planned": [],
+  "joins": [],
+  "order": [
+   null
+  ],
+  "requests": [
+   "bubbly=0.333,adventurous=0.333,moonlit=0.333,breathTempo=today"
+  ]
+ },
+ {
+  "clip": "08",
+  "arm": "new",
+  "words": [
+   "adventurous",
+   "merry",
+   "mysterious"
+  ],
+  "shares": [
+   0.6,
+   0.3,
+   0.1
+  ],
+  "seconds": 106.7,
+  "seed": 3132970802,
+  "planned": [
+   19.833,
+   62.5,
+   94.5
+  ],
+  "joins": [
+   0.05,
+   21.383,
+   64.05,
+   96.05
+  ],
+  "order": [
+   "adventurous",
+   "merry",
+   "adventurous",
+   "mysterious"
+  ],
+  "requests": [
+   "adventurous,style=wayfare,voice.melody=panflute|fiddle,scale=mixolydian|ionian,bpm=135,layer.drums=on,theme=3132970802,key=D#,breathTempo=today",
+   "merry,style=tide,voice.chords=accordion|nylon,voice.melody=fiddle|whistle,scale=mixolydian|ionian,bpm=135,layer.drums=on,layer.melody=off,theme=3132970802,key=D#,breathTempo=today",
+   "adventurous,style=wayfare,voice.melody=panflute|fiddle,scale=mixolydian|ionian,bpm=135,layer.drums=on,theme=3132970802,key=D#,breathTempo=today",
+   "mysterious,style=hollow,voice.texture=swell|wind,scale=dorian|aeolian|kumoi,bpm=68,layer.melody=off,theme=3132970802,key=D#,breathTempo=today"
+  ]
+ }
+]

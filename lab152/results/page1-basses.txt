@@ -1,0 +1,26 @@
+clip 01 (new, adventurous 70, mysterious 30), 2:02.8 long
+  part 1, adventurous, 0:00.1 to 0:53.8: bass kind 3 90 notes, 0:00.1 to 0:53.7, midi 37-51, mean vel 0.53; the record's bass voice: pluckbass
+  part 2, mysterious, 0:53.8 to 1:24.3: bass kind 2 7 notes, 0:53.8 to 1:24.0, midi 41-46, mean vel 0.55; the record's bass voice: fifths
+  part 3, adventurous, 1:24.3 to 2:02.8: bass kind 3 67 notes, 1:24.3 to 2:02.8, midi 37-51, mean vel 0.53; the record's bass voice: pluckbass
+clip 02 (today, adventurous 60, merry 30, mysterious 10), 1:46.7 long
+  part 1, the whole mix, 0:00.1 to 1:46.7: bass kind 0 32 notes, 0:00.1 to 1:46.7, midi 39.66882268898189-46.66882268898189, mean vel 0.71; the record's bass voice: sub
+clip 03 (today, glacial 50, merry 30, happy 20), 1:48.7 long
+  part 1, the whole mix, 0:00.1 to 1:48.7: bass kind 3 79 notes, 0:00.1 to 1:48.7, midi 40-54, mean vel 0.64; the record's bass voice: pluckbass
+clip 04 (today, adventurous 70, mysterious 30), 2:02.8 long
+  part 1, the whole mix, 0:00.1 to 2:02.8: bass kind 3 113 notes, 0:00.1 to 2:02.8, midi 37-52, mean vel 0.58; the record's bass voice: pluckbass
+clip 05 (new, bubbly 33, adventurous 33, moonlit 33), 1:52.3 long
+  part 1, bubbly, 0:00.1 to 0:35.5: bass kind 1 48 notes, 0:00.1 to 0:35.4, midi 37-44, mean vel 0.61; the record's bass voice: round
+  part 2, adventurous, 0:35.5 to 1:16.8: bass kind 3 31 notes, 0:35.5 to 1:16.8, midi 36-52, mean vel 0.60; the record's bass voice: pluckbass
+  part 3, moonlit, 1:16.8 to 1:52.3: bass kind 3 24 notes, 1:16.8 to 1:50.7, midi 37-57, mean vel 0.58; the record's bass voice: pluckbass
+clip 06 (new, glacial 50, merry 30, happy 20), 1:48.7 long
+  part 1, glacial, 0:00.1 to 0:28.9: bass kind 1 4 notes, 0:00.1 to 0:25.0, midi 37.32548226783983-47.32548226783983, mean vel 0.55; the record's bass voice: round
+  part 2, merry, 0:28.9 to 0:57.9: bass kind 1 16 notes, 0:28.9 to 0:57.9, midi 37.32548226783983-47.32548226783983, mean vel 0.61; the record's bass voice: round
+  part 3, glacial, 0:57.9 to 1:26.7: bass kind 1 4 notes, 0:57.9 to 1:22.8, midi 37.32548226783983-47.32548226783983, mean vel 0.55; the record's bass voice: round
+  part 4, happy, 1:26.7 to 1:48.7: bass kind 1 25 notes, 1:26.7 to 1:48.7, midi 37.32548226783983-49.32548226783983, mean vel 0.60; the record's bass voice: round
+clip 07 (today, bubbly 33, adventurous 33, moonlit 33), 1:52.3 long
+  part 1, the whole mix, 0:00.1 to 1:52.3: bass kind 2 20 notes, 0:00.1 to 1:52.3, midi 36-47, mean vel 0.64; the record's bass voice: fifths
+clip 08 (new, adventurous 60, merry 30, mysterious 10), 1:46.7 long
+  part 1, adventurous, 0:00.1 to 0:21.4: bass kind 1 24 notes, 0:00.1 to 0:21.2, midi 39-46, mean vel 0.59; the record's bass voice: round
+  part 2, merry, 0:21.4 to 1:04.0: bass kind 3 58 notes, 0:21.4 to 1:03.8, midi 37-46, mean vel 0.58; the record's bass voice: pluckbass
+  part 3, adventurous, 1:04.0 to 1:36.0: bass kind 1 36 notes, 1:04.1 to 1:35.8, midi 39-46, mean vel 0.58; the record's bass voice: round
+  part 4, mysterious, 1:36.0 to 1:46.7: bass kind 2 3 notes, 1:36.1 to 1:46.7, midi 39-41, mean vel 0.55; the record's bass voice: fifths

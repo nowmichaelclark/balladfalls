@@ -126,6 +126,11 @@ fn round_trim(kind: u32, lift_db: f64) -> f64 {
 /// taken back, in dB.
 const REGISTER_DB: f64 = -1.0;
 
+/// A sawtooth's fundamental against a triangle's (2 / pi over 8 / pi^2), for
+/// `bass.SUB_SOFT` (`tuning`).
+#[cfg(feature = "sketch")]
+const SAW_TO_TRIANGLE: f64 = core::f64::consts::FRAC_PI_4;
+
 /// A sine, its frequency set once, under its own gain.
 struct Sine {
     osc: TableOsc,
@@ -259,6 +264,12 @@ impl Bass {
 
         if self.main {
             self.triangle = kind == ROUND || kind == PLUCKBASS;
+            #[cfg(feature = "sketch")]
+            let soft = kind == SUB && crate::tuning::get("bass.SUB_SOFT", 0.0) > 0.0;
+            #[cfg(feature = "sketch")]
+            {
+                self.triangle |= soft;
+            }
             // The pitch, gliding in from two thirds if asked. It rests at
             // its first frequency, not Web Audio's 440 Hz:
             // in the block a note starts in its moving pitch is read from
@@ -318,6 +329,8 @@ impl Bass {
                         time + dur.min(0.4),
                         time,
                     );
+                    #[cfg(feature = "sketch")]
+                    let vel = if soft { vel * SAW_TO_TRIANGLE } else { vel };
                     (vel * 0.17, Some(vel * 0.11), let_go(0.06))
                 }
             };
@@ -401,6 +414,8 @@ impl Bass {
             ends = ends.max(self.src.end_frame() + frame_at(FILTER_TAIL, rate));
         }
         // The harmonics, softly, under every voice.
+        #[cfg(feature = "sketch")]
+        let dur = if kind == PLUCKBASS && crate::tuning::get("bass.PLUCK_TAIL", 0.0) > 0.0 { dur.min(0.3) } else { dur };
         self.harmonics.set(
             &harmonics::Settings { midi, time, dur, vel, release: let_go(0.09), stop, swell },
             rate,

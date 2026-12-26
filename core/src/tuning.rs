@@ -41,7 +41,13 @@ use core::sync::atomic::{AtomicU64, Ordering};
 /// - `chords.DIP_DB`: the chords' dip under the bass, in dB
 ///   (`player::synth::CHORDS_DIP_DB`, -3.5); 0 plays the chords as they were
 ///   before queue item 126.
-pub const NAMES: [&str; 6] = ["bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
+/// - `bass.PLUCK_TAIL`: 1 lets a plucked bass's soft harmonics go when the
+///   pluck does, 0.3 s in at the latest; 0 (the default, today's) holds them
+///   for the note's whole length, over a note that is gone (item 153).
+/// - `bass.SUB_SOFT`: 1 plays the `sub` bass's filtered sawtooth as a
+///   triangle with nearly the same fundamental (0.5 dB up), so without the saw's high overtones
+///   (item 153); 0, the default, is today's.
+pub const NAMES: [&str; 8] = ["bass.PLUCK_TAIL", "bass.SUB_SOFT", "bass.LIFT_DB", "latefloor.SECONDS_MAX", "latefloor.FADE", "master.CENTS", "chords.RETUNE", "chords.DIP_DB"];
 
 /// The bits of NaN, which means "not set" (every real value is a finite
 /// number, which `set` insists on).

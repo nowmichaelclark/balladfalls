@@ -80,9 +80,16 @@ subwoofer that's way too loud". Two complaints are little data.
   it is, over less drums and bass, but "it was also hard for me to tell".
 - **A new clue, a buzz:** 09's bass dies away "like it's being played through a busted
   speaker". All four versions of 04 sound "tinny" and "blown out", so a lower level does
-  not cure it. The cause is open. In 09, neither the saturator nor the limiter makes it.
-- **Next:** find what the bass of 01, 04, 05 and 09 has that the other six lack, and
-  prove it by taking it out. Mikey hears the change before it merges.
+  not cure it. In 09, neither the saturator nor the limiter makes it.
+- **A cause in 04 and 05, a fault:** a plucked bass lets go after 0.3 s, but its soft
+  harmonics hold for the note's whole length, over almost no fundamental. They lead it by
+  6 dB or more for 16% of the heard bass time in 04 and 56% in 05 (10% in 10, which he
+  called fine). `bass.PLUCK_TAIL=1` makes that 0%. It touches about 23 loops in 100.
+- **A suspect in 09:** the only `sub` bass of the ten, a sawtooth with far more high
+  overtones. `bass.SUB_SOFT=1` takes them out. It touches about 18 loops in 100.
+- **Not the cause:** 09's low bell, 04's long kick, the bass's reverb (30 dB under it).
+  Nothing odd was found in 01.
+- **Next:** Mikey hears 04, 05 and 09 with and without. What he picks goes in the app.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

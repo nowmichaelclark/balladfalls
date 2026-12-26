@@ -66,6 +66,8 @@
 //   "latefloor.FADE": 12                     seconds the kit and bass take to rise once they arrive (0: at once)
 //   "master.CENTS": -25                      the whole loop's tuning against A440, in cents
 //   "chords.RETUNE": 1                       the chords channel hears a retune to each whole chord, with no organ
+//   "bass.PLUCK_TAIL": 1                     a plucked bass's harmonics let go with the pluck (item 153)
+//   "bass.SUB_SOFT": 1                       the sub bass's sawtooth as a triangle (item 153)
 //
 // Forced choices, levers, constants, pins, spaces and routes are the sketch
 // build's. A clip with

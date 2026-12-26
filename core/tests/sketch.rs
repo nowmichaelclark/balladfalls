@@ -383,3 +383,58 @@ fn routes() {
     }
     assert!(!core.route(MELODY, own::SKETCH, <Sketch as Block>::MODS.len(), drums, 0.0), "no mod past the last");
 }
+
+// ---------------------------------------------------------------------
+// The two bass constants of item 153.
+
+/// A bass note of 0.9 s at A2 (110 Hz), alone, and its level at `hz` from
+/// `from` seconds on, over 0.1 s (whole cycles of 110 Hz).
+fn bass_at(voice: u32, from: f64, hz: f64) -> f64 {
+    use dlcore::block::{Context, NO_EXTRA, Note, Play, solo};
+    const RATE: f64 = 48_000.0;
+    let mut waves = Box::new(dlcore::wave::Waves::new());
+    waves.build(RATE as f32, &mut Box::new(dlcore::wave::Fft::new()));
+    let noise = vec![0.0f32; 48_000];
+    let cx = Context { rate: RATE, waves: &waves, noise: &noise };
+    let mut note = Note::probe(dlcore::BASS, dlcore::BASS_CHANNEL, 45.0, voice, NO_EXTRA);
+    note.dur = 0.9;
+    // The pluck's click: its two draws.
+    (note.extra[0], note.extra[1]) = (0.5, 0.5);
+    let mut out = Vec::new();
+    let mut block = Box::new(dlcore::blocks::bass::Bass::new());
+    solo(&mut *block, &note, &cx, 3.0, Play::Mono, |b| out.extend_from_slice(b));
+    let start = ((note.time + from) * RATE) as usize;
+    let (mut re, mut im) = (0.0, 0.0);
+    for (n, x) in out[start..start + 4800].iter().enumerate() {
+        let turn = std::f64::consts::TAU * hz * n as f64 / RATE;
+        re += f64::from(*x) * turn.cos();
+        im += f64::from(*x) * turn.sin();
+    }
+    re.hypot(im)
+}
+
+#[test]
+fn a_plucked_bass_leaves_no_harmonics_behind_and_a_soft_sub_has_no_saw() {
+    use dlcore::blocks::bass::{PLUCKBASS, SUB};
+    // The wave tables are built on the stack: a thread with room for them.
+    big(|| {
+    let _held = LEVERS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let db = |a: f64, b: f64| 20.0 * (a / b).log10();
+    // The pluck, 0.6 s in: its 2nd partial against its fundamental.
+    let ring = || db(bass_at(PLUCKBASS, 0.6, 220.0), bass_at(PLUCKBASS, 0.6, 110.0));
+    let today = ring();
+    assert!(tuning::set("bass.PLUCK_TAIL", 1.0));
+    let fixed = ring();
+    assert!(tuning::set("bass.PLUCK_TAIL", 0.0));
+    assert!(today > 15.0, "today the harmonics outlast the pluck: {today}");
+    assert!(fixed < 3.0, "they fall with it: {fixed}");
+    // The sub, held: its fundamental stays, its 6th partial goes.
+    let sub = |hz| bass_at(SUB, 0.3, hz);
+    let (f, sixth) = (sub(110.0), sub(660.0));
+    assert!(tuning::set("bass.SUB_SOFT", 1.0));
+    let (soft_f, soft_sixth) = (sub(110.0), sub(660.0));
+    assert!(tuning::set("bass.SUB_SOFT", 0.0));
+    assert!(db(soft_f, f).abs() < 1.0, "nearly the same fundamental: {}", db(soft_f, f));
+    assert!(db(soft_sixth, sixth) < -20.0, "no saw: {}", db(soft_sixth, sixth));
+    });
+}

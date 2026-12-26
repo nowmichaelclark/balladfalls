@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: two instruments at a time | the same headphones, the same volume | 3 minutes | item 153 |
+| A listening page: four kinds of sparkle | the same headphones, the same volume | 3 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -52,7 +52,7 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud (fixed); now a buzz in the bass |
+| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud (fixed); now a buzz with the bell texture |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | next: Bird's-eye writes it |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
@@ -96,12 +96,17 @@ subwoofer that's way too loud". Two complaints are little data.
   and 12.3 s of the clip (loop time 22 s more). In 09 the whole loop has it, at 8, 15.3
   and 19.1 s (24 s more), and the chords "a very very small slight" bit. His guess: how
   the parts "resonate together".
-- **At his marks:** in 04, a long tuned kick (71 to 74 Hz) and the bass (69 Hz) start
-  together 0.5 s before each. In 09, the low bell's 5.5 s rings overlap, up to four.
-  But `tunedKick=short`, `subDuck=on` and no bell change the low band by about 1 dB or
-  less, or make it louder. Neither is proven.
-- **Next:** his answers on the page with two instruments at a time, and the whole loop
-  10 dB lower (does the headphone strain?). He hears a change before it merges.
+- **It needs the sparkles** (2026-12-26, blind, two instruments at a time): he hears it in
+  the whole loop, and in 09 with chords and sparkles and no bass. He does not hear it in
+  04's bass and drums, in either loop's bass and chords, or in the whole loop 10 dB lower.
+  Of the first ten loops, only 04 and 09 have the `bell` texture. His five marks come 0.2 to
+  1.1 s after one of its notes. "I'm almost certain it's how these things are interacting".
+- **The app does not distort there:** what the bell and the rest make only together is 25 dB
+  or more under the bell. The bell is nearly a pure sine (FM index 300 Hz at velocity 0.2),
+  at 830 to 1480 Hz, and holds nearly all the power from 800 to 1700 Hz. The buzz may be
+  made in the headphone or the ear [unverified].
+- **Next:** his answers on the page with four kinds of sparkle: today, 8 dB softer, an
+  octave lower, a quarter of the length. He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

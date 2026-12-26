@@ -40,6 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
+| A listening page: find the blown speaker | the same headphones | 5 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -80,8 +81,14 @@ subwoofer that's way too loud". Two complaints are little data.
 - **A new clue, a buzz:** 09's bass dies away "like it's being played through a busted
   speaker". All four versions of 04 sound "tinny" and "blown out", so a lower level does
   not cure it. The cause is open. In 09, neither the saturator nor the limiter makes it.
-- **Next:** find what the bass of 01, 04, 05 and 09 has that the other six lack, and
-  prove it by taking it out. Mikey hears the change before it merges.
+- **He heard it in two mixed tracks too** (item 152's 01 and 05), on headphones.
+- **A real fault, but maybe not this one:** a plucked bass lets go after 0.3 s, and its
+  soft harmonics hold for the whole note. Draft PR #136 ends them with the pluck. But
+  the mixed track with the most of it, 03, sounded clean to him. The limiter and the
+  saturator do not separate his answers either.
+- **Next:** his answers on the third page (`docs/notes/for-mikey.md`): four loops, each
+  as now, with both trial fixes, with no saturation, and with no bass. The key is in
+  conductor's session. He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

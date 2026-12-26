@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: find the blown speaker | the same headphones | 5 minutes | item 153 |
+| A listening page: one instrument at a time | the same headphones | 4 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -82,13 +82,18 @@ subwoofer that's way too loud". Two complaints are little data.
   speaker". All four versions of 04 sound "tinny" and "blown out", so a lower level does
   not cure it. The cause is open. In 09, neither the saturator nor the limiter makes it.
 - **He heard it in two mixed tracks too** (item 152's 01 and 05), on headphones.
-- **A real fault, but maybe not this one:** a plucked bass lets go after 0.3 s, and its
-  soft harmonics hold for the whole note. Draft PR #136 ends them with the pluck. But
-  the mixed track with the most of it, 03, sounded clean to him. The limiter and the
-  saturator do not separate his answers either.
-- **Next:** his answers on the third page (`docs/notes/for-mikey.md`): four loops, each
-  as now, with both trial fixes, with no saturation, and with no bass. The key is in
-  conductor's session. He hears a change before it merges.
+- **A real fault, but not this one:** a plucked bass lets go after 0.3 s, and its soft
+  harmonics hold for the whole note. Draft PR #136 ends them with the pluck. In 04 and
+  09 he still hears the blown speaker with it.
+- **Ruled out by his ears** in 04 and 09 (2026-12-26, blind, one thing off at a time):
+  the saturator, the reverb with the echo, the wow and flutter, and the compressor with
+  the limiter. With no bass, 04 is clean or nearly, and 09 is less bad but not clean.
+- **Ruled out by measuring:** the cut notes (`steal`) are 28 dB or more under the mix in
+  04 and 09, and the bass is not more exposed there than in loops that he called fine.
+- **In mixed 01 and 05** he heard it on the first page. In 20 s of each he heard none in
+  01, and in 05 "I barely hear it".
+- **Next:** his answers on the page with each instrument alone
+  (`docs/notes/for-mikey.md`). He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

@@ -225,7 +225,14 @@ Each is a few minutes. Say a step's number if something is wrong.
   no line); Library, an album open; More, Advanced to its end. Every line changed
   is in `docs/archive/notes/113-words-table.md`: say a row to put it back.
 
-## For your ears, when you like (nothing waits on it)
+## For your ears, when you like
+
+- **Three mixed mood tracks** (item 154 waits for it, 2026-12-26): about five minutes, with
+  headphones. Open <https://claude.ai/artifact/91tjrqShv4Xf19gr94TUXe>, signed in to Claude.
+  Each track moves through a few moods. Say what you hear, then answer one last question. Your
+  taps save by themselves.
+
+Nothing waits on the rest.
 
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?

@@ -37,6 +37,8 @@ it.
 | Phase 2 Blind Album (11 pairs, 2026-11-07) | the null pair Same; no pair worse, apart from downward octave moves of the chords (old preferred 2 of 3); upward moves: new preferred 3 of 3; the stab chords "Fine" in all three |
 | Batch 6 (15 labeled cards and 7 blind pairs, 2026-11-17) | every batch 6 sound Keep except twang: soft only (bright and slow "sounded off"); the nearer chords chosen 5 of 6, the control Same |
 | breathTempo (3 files, four loops: without, gentle, deep, 2026-12-25) | likes all three: a weight, beside the steady tempo; the breaths must differ from each other |
+| Several ways for a word (blind, 10 loops, 2026-12-26, item 148) | the word is there in 5 of 5 with a way; today's recipes 1 of 5 |
+| Mixed moods (blind, 8 tracks, 2026-12-26, item 152) | shares of time: 10 of 11 words heard; today's blend 7 of 11; one piece: never no |
 
 ## Methods that work
 
@@ -93,20 +95,21 @@ it.
   `measure.mjs` takes a second or two for each loop, so 100 loops take a
   few minutes.
 
-## State: 2026-12-23
+## State: 2026-12-26
 
 ### Start here
 
-- **openFifths (v242) and swellBass (v243) are in the app.** Bird's-eye
-  checked them on 2026-12-23, on corpus loops 0 to 79. 60 render bit for bit
-  as before v242, and the other 20 all draw a new choice. Mikey has not heard
-  them in the app. Their album is out ("Open and Swelling",
-  `docs/ALBUMS.md`), and nothing waits on it.
-- **The committed swellBass clip pairs were wrong:** three of five were the
-  same file twice (item 140). No earlier verdict of Mikey's used that lever on
-  a loop that draws its choice.
-- **Mikey's answers of 2026-12-23:** a plucked bass keeps its strike (item
-  141), and yes to the first Lab (item 142). Only the album is open.
+- **The mood words come first** (Mikey, 2026-12-25). The order of work: 149 (the ways in the
+  core), 155 (the request fields), 150 (the other 78 words), 151 (the cards) and 154 (weighted mixes).
+- **Mikey has a page to hear:** "Three mixed mood tracks", the plain form of item 152
+  (`docs/notes/for-mikey.md`). Its answers are in the page's own store, and its key is not in the
+  repo. When he answers, finish item 154. His last answer also settles item 149's "one word a loop".
+- **One word a loop bends an older decision.** On 2026-10-11 he agreed that each loop leans toward up to
+  five vibes. The page asks him, so do not write the decision before he answers.
+- **Checked on 2026-12-26:** the nightly is green (12-23 to 12-26), the balance lock passes, and
+  no PR was open.
+- **The distortion was a hair in his headphones** (item 153). His answers on distortion do not count.
+- **The ears are on hold** (Mikey, 2026-12-25). Items 143 to 145 wait until he asks.
 - **1.0 is out** (2026-11-25). The history started fresh on 2026-11-26:
   `main` begins at one commit (108e4c5), and the old history is under
   `refs/archive/main-before-fresh-start` (`docs/archived.txt`). The `v1.0` tag
@@ -120,24 +123,13 @@ it.
   on 2026-11-26, because an app must be developed in public for at least
   three months first. Mikey sends a new request at about the end of February
   2027, with a recipe on a commit of the new history.
-- **Second check of 2026-12-23:** items 140a to 140c are merged and hold. Item
-  141 (PR #115) does what it says: of 1,500 loops, 105 keep swellBass, 84 lose
-  it, and no other loop moves. A plucked bass that lost it plays today's strike
-  bit for bit (4 loops). #115 waited for #116, which mends its one red check.
-- **The ears come first** (Mikey, 2026-12-23: "the highest priority for me").
-  43 albums are left (`docs/notes/143-ears-albums.md`). None was on moose or in
-  Drive that day, so items 143 to 145 wait for his files.
-- **The order of work** (`docs/QUEUE.md`, "Work"): 143 to 145, then 142 (the
-  Lab) and 138 (on moose). 107 waits for F-Droid. 37 is on hold. Bird's-eye also
-  offered four other jobs and the 1.2 release. Mikey: "I don't want to do any of
-  this at least not yet". They are in `docs/inbox.md`.
 - **Phone checks** in `docs/notes/for-mikey.md` wait for Mikey. None of them
   holds any work, because each checks something that shipped and can be
   reverted.
 - **The ears are Research now** (Mikey, 2026-11-26). The ears measured piles
   1 to 6, and their batch 6 is built. Piles 10 to 12 have cards and a
-  synthesis (items 131 to 135b, done 2026-12-21), on moose only. Piles 7 to 9 and
-  13 to 18 are items 143 and 144.
+  synthesis (items 131 to 135b, done 2026-12-21), on moose only. The other
+  piles are items 143 and 144.
 - **Skills** (Mikey, 2026-11-29): the session briefs became skills in
   `.claude/skills/`, the same as in Broken Friends. Bird's-eye now runs in
   Claude Code, not in a claude.ai chat, because repo skills do not load in

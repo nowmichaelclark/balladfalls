@@ -23,4 +23,4 @@ The notes here now:
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
 - `143-ears-albums.md`: the albums of items 143 and 144 (on hold).
-- `147-mood-pilot.md`: two questions for Mikey from the mood pilot.
+- `147-mood-pilot.md`: one question for Mikey from the mood pilot.

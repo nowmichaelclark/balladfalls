@@ -227,10 +227,9 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **Which moods do you hear?** (item 152, 2026-12-25): the listening page
-  <https://claude.ai/artifact/6vziW22dAYeGzGyq9DDbqX>. Eight tracks, about 15
-  minutes. Each was made from the two or three words on its card. Tap the strongest
-  word, the words that you hear, and if it feels like one piece. Notes are welcome.
+- **Find the blown speaker** (item 153, 2026-12-26; this one is waited for): the page
+  <https://claude.ai/artifact/3vAraLtGZ59Bu53gfy1Gtg>. Four loops in four versions, five
+  minutes. Tap every version where you still hear it.
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and

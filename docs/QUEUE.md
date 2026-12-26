@@ -26,8 +26,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Mikey's ears chose the new recipes** (item 148, 2026-12-26). Fix item 153 now looks
-  for a buzz in the bass. Then the **next session is `/birdseye`:** it writes item 149.
+- **Mikey's ears chose the new recipes** (item 148, 2026-12-26). The buzz of item 153
+  is his headphones. The **next session is `/birdseye`:** it writes item 149.
   Its weighted mixes need one short listen to the plain form first (item 152).
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
@@ -40,7 +40,6 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| The buzz, without Bluetooth | the phone's own speaker, or wired headphones | 1 minute | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -52,7 +51,7 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud (fixed); now a buzz with the bell texture |
+| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud (fixed); the buzz is his headphones |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | next: Bird's-eye writes it |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
@@ -130,9 +129,12 @@ subwoofer that's way too loud". Two complaints are little data.
   curve, picks the right one 89% of the time. Loudness alone picks 81%. Simulated Bluetooth
   codecs pick 39 to 83%. But that model works on each ear alone, so it does not explain why
   the split is clean. The split is also 3 dB quieter in all.
-- **Next:** he plays 3319643059's whole loop on the same page without Bluetooth. If it is
-  clean, the headphones or their link make it, and the choice is how much the app gives way
-  for such headphones. If not, look at the loop again. No change goes in before that.
+- **It is his headphones, not the app** (2026-12-26): he heard the buzz on Koss KPH30i
+  Wireless. On earbuds the same page has "no distortion anywhere". One side may be at fault:
+  the split put only the bell in the right ear, and it was clean [unverified].
+- **So no change goes in for the buzz.** Do not tune the bell texture for it. Listening
+  answers about distortion need a second pair. Draft PR #136 (the pluck) is not needed for
+  the buzz.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

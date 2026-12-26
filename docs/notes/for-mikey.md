@@ -227,9 +227,9 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **The worst case** (item 153, 2026-12-26; this one is waited for): the page
-  <https://claude.ai/artifact/39s5qRqqqhEH4g7j6JsNoH>. Two new loops, three minutes. Tap
-  every version where you hear the distortion, then the one that you like best.
+- **Where is the buzz made?** (item 153, 2026-12-26; this one is waited for): the page
+  <https://claude.ai/artifact/Q1paRK9fXiL2zomVn3kkZw>. Wear both sides. Tap every version
+  where you hear the distortion. Then play the whole loop on other headphones or a speaker.
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and

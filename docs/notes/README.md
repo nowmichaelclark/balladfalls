@@ -22,7 +22,5 @@ The notes here now:
   toasts and the screen-reader lines fit together.
 - `115-crackles.md`: the Android crackles with the screen off, and the
   measurements behind the native engine's fix.
-- `142-lab-result.md`: the Lab that lost on phones' work. Its wiki article is
-  written, so the note can go when Mikey agrees.
 - `143-ears-albums.md`: the albums of items 143 and 144 (on hold).
 - `147-mood-pilot.md`: two questions for Mikey from the mood pilot.

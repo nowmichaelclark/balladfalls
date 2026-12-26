@@ -8,7 +8,12 @@
 // It measures the loop the page loads or changes to, and the armed loop
 // (the one that plays when the track ends) while this one plays. A loop the
 // core made itself is measured at its Loop event. The readings are kept by
-// seed, and sent again when that loop starts. A Worker that will not start
+// seed, and sent again when that loop starts.
+//
+// It also measures the loop that Next would play, while this one plays
+// (`expect`, known issue K5), so that loop starts at its measured level. That
+// reading is only kept: the core gets it just before the loop is asked for
+// (`offer`). A Worker that will not start
 // leaves every loop on its notes' level, as before.
 //
 // In the Android app (item 124d) the core is native, and so is the second
@@ -43,6 +48,9 @@ export class Levels {
     this.latest = new Map();
     this.asked = new Set();
     this.current = null;
+    // The job of the loop that Next would play, while it waits. It goes
+    // after the others.
+    this.ahead = null;
     this.sentBytes = false;
     // The jobs' numbers, and the timer that gives up on the one being read.
     this.id = 0;
@@ -56,22 +64,63 @@ export class Levels {
   // salt, rate, layout, full }). A loop measured already is sent again.
   measure(spec, how) {
     if (!spec || this.failed) return;
-    const seed = spec.seed >>> 0;
-    const ask = askOf(spec);
-    const job = { seed, ask, wander: how.wander || 0, salt: how.salt || 0, rate: how.rate, layout: how.layout, full: how.full };
-    // A loop is its seed and all that it asks, as it plays.
-    const key = JSON.stringify(job);
-    const kept = this.kept.get(key);
-    if (kept) {
-      this.latest.set(seed, kept);
-      this.send(seed, kept.level, kept.peak);
-      return;
-    }
+    if (this.offer(spec, how)) return;
+    const { key, job } = this._job(spec, how);
+    if (this.ahead && this.ahead.key === key) this.ahead = null;
     if (this.asked.has(key)) return;
     this.asked.add(key);
+    // A loop is asked for that this job is not for: let the job go.
+    if (this.current && this.current.key !== key && !this.asked.has(this.current.key)) this._abandon();
+    if (this.current && this.current.key === key) return;
     this.queue.push({ key, job });
     while (this.queue.length > WAITING) this.asked.delete(this.queue.shift().key);
     this._next();
+  }
+
+  // Send the core the reading of `spec`'s loop, if there is one. Return
+  // whether there is.
+  offer(spec, how) {
+    const { key, job } = this._job(spec, how);
+    const kept = this.kept.get(key);
+    if (!kept) return false;
+    this.latest.set(job.seed, kept);
+    this.send(job.seed, kept.level, kept.peak);
+    return true;
+  }
+
+  // Measure the loop that Next would play, after all others, and only keep
+  // its reading. A later call replaces an earlier one that still waits. Null
+  // drops it.
+  expect(spec, how) {
+    this.ahead = null;
+    if (!spec || this.failed) return;
+    const { key, job } = this._job(spec, how);
+    if (this.kept.has(key) || this.asked.has(key) || (this.current && this.current.key === key)) return;
+    this.ahead = { key, job };
+    // A job for an expected loop that Next would not play now.
+    if (this.current && !this.asked.has(this.current.key)) this._abandon();
+    this._next();
+  }
+
+  // A loop is its seed and all that it asks, as it plays.
+  _job(spec, how) {
+    const job = { seed: spec.seed >>> 0, ask: askOf(spec), wander: how.wander || 0, salt: how.salt || 0, rate: how.rate, layout: how.layout, full: how.full };
+    return { key: JSON.stringify(job), job };
+  }
+
+  // Stop the job being read. A render can't be stopped from outside, so its
+  // Worker goes, and the next job starts a new one. The Android app's port
+  // is the bridge's only one, so there the job runs to its end.
+  _abandon() {
+    if (this.port || !this.worker) return;
+    clearTimeout(this.timer);
+    this.worker.onmessage = null;
+    this.worker.onerror = null;
+    this.worker.terminate();
+    this.worker = null;
+    this.sentBytes = false;
+    this.busy = false;
+    this.current = null;
   }
 
   // A loop started (its Loop event): send its reading again, if there is
@@ -82,9 +131,10 @@ export class Levels {
   }
 
   async _next() {
-    if (this.busy || !this.queue.length || this.failed) return;
+    if (this.busy || !(this.queue.length || this.ahead) || this.failed) return;
     this.busy = true;
-    const { key, job } = this.queue.shift();
+    const { key, job } = this.queue.shift() || this.ahead;
+    if (this.ahead && this.ahead.key === key) this.ahead = null;
     const id = ++this.id;
     this.current = { key, id };
     try {
@@ -92,11 +142,13 @@ export class Levels {
       // The core's bytes go once: the Worker keeps its module. The native
       // core needs none.
       const bytes = this.sentBytes || this.port ? null : await fetchCore();
+      // Let go while it waited here (`_abandon`).
+      if (!this.current || this.current.id !== id) return;
       this.sentBytes = true;
       this.timer = setTimeout(() => this._receive({ type: 'lost', id }), GIVE_UP);
       worker.postMessage({ type: 'measure', bytes, job: { ...job, id } });
     } catch (err) {
-      this._fail(err);
+      if (this.current && this.current.id === id) this._fail(err);
     }
   }
 
@@ -126,16 +178,16 @@ export class Levels {
     this.busy = false;
     const { key } = this.current;
     this.current = null;
-    this.asked.delete(key);
+    const wanted = this.asked.delete(key);
     if (m.type === 'measured' && Number.isFinite(m.level) && Number.isFinite(m.peak)) {
       const reading = { level: m.level, peak: m.peak };
       this.kept.set(key, reading);
-      this.latest.set(m.seed >>> 0, reading);
+      if (wanted) this.latest.set(m.seed >>> 0, reading);
       while (this.kept.size > KEPT) this.kept.delete(this.kept.keys().next().value);
       while (this.latest.size > KEPT) this.latest.delete(this.latest.keys().next().value);
       this.made++;
       this.took = m.took;
-      this.send(m.seed >>> 0, m.level, m.peak);
+      if (wanted) this.send(m.seed >>> 0, m.level, m.peak);
     }
     this._next();
   }
@@ -148,6 +200,7 @@ export class Levels {
     this.busy = false;
     clearTimeout(this.timer);
     this.queue = [];
+    this.ahead = null;
     if (this.worker) this.worker.terminate();
     this.worker = null;
   }

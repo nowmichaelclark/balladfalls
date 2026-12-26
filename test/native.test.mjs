@@ -166,7 +166,56 @@ console.log('\nThe render ahead (item 124d)');
   check('a loop that could not be measured stays on its notes\' level, and the next is free to go', sentTo.length === 1 && !levels.busy && !levels.failed);
   levels.started(7);
   check('a loop measured is sent again when it starts', sentTo.length === 2 && sentTo[1].level === -24.5);
+  // The loop that Next would play (known issue K5).
+  const how = { wander: 1, salt: 0, rate: 48000, layout: 2, full: true };
+  const jobs = () => bridge.sent.slice(n).filter((m) => m.type === 'measure').map((m) => m.job);
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  levels.expect({ seed: 20 }, how);
+  await tick();
+  levels.expect({ seed: 21 }, how);
+  levels.expect({ seed: 22 }, how);
+  levels.measure({ seed: 23 }, how);
+  bridge.hear([{ type: 'measured', id: jobs().at(-1).id, seed: 20, level: -20, peak: -5, took: 9 }]);
+  await tick();
+  check('an expected loop\'s reading is kept, not sent', sentTo.length === 2 && levels.kept.size === 2 && !levels.latest.has(20));
+  check('a loop that plays goes before an expected one', jobs().at(-1).seed === 23, JSON.stringify(jobs().map((j) => j.seed)));
+  bridge.hear([{ type: 'measured', id: jobs().at(-1).id, seed: 23, level: -21, peak: -5, took: 9 }]);
+  await tick();
+  check('and of the expected ones only the last is measured', jobs().at(-1).seed === 22 && !jobs().some((j) => j.seed === 21));
+  check('its reading goes to the core when the loop is asked for', levels.offer({ seed: 20 }, how) && sentTo.at(-1).seed === 20 && sentTo.at(-1).level === -20);
+  check('the same seed asked for another way has no reading', !levels.offer({ seed: 20 }, { ...how, full: false }) && sentTo.at(-1).seed === 20);
+  const count = sentTo.length;
+  levels.measure({ seed: 22 }, how);
+  bridge.hear([{ type: 'measured', id: jobs().at(-1).id, seed: 22, level: -22, peak: -5, took: 9 }]);
+  check('an expected loop that starts before its reading gets it late, from the same job', sentTo.length === count + 1 && sentTo.at(-1).seed === 22 && jobs().filter((j) => j.seed === 22).length === 1);
   ctx.port.onmessage = was;
+}
+
+console.log('\nA job that is not wanted any more');
+{
+  const { Levels } = await import('../js/level.js');
+  const workers = [];
+  const was = globalThis.Worker;
+  globalThis.Worker = class { constructor() { workers.push(this); this.jobs = []; } postMessage(m) { this.jobs.push(m); } terminate() { this.gone = true; } };
+  const levels = new Levels(() => {});
+  const how = { rate: 48000, layout: 2, full: true };
+  levels.sentBytes = true;
+  levels.expect({ seed: 1 }, how);
+  await new Promise((r) => setTimeout(r, 0));
+  levels.sentBytes = true;
+  levels.expect({ seed: 1 }, how);
+  check('the same loop expected again goes on', workers.length === 1 && !workers[0].gone);
+  levels.measure({ seed: 1 }, how);
+  check('and goes on when it is asked for', workers.length === 1 && !workers[0].gone && levels.asked.size === 1);
+  levels.measure({ seed: 2 }, how);
+  check('a loop that plays keeps its job when another is asked for', !workers[0].gone);
+  workers[0].onmessage({ data: { type: 'measured', id: 1, seed: 1, level: -20, peak: -5, took: 1 } });
+  workers[0].onmessage({ data: { type: 'measured', id: 2, seed: 2, level: -20, peak: -5, took: 1 } });
+  levels.expect({ seed: 3 }, how);
+  levels.measure({ seed: 4 }, how);
+  check('a job for a loop that Next would not play now goes, for the loop that plays', workers.length === 2 && workers[0].gone && !workers[1].gone && levels.busy);
+  clearTimeout(levels.timer);
+  globalThis.Worker = was;
 }
 
 console.log('\nThe rest of the page');

@@ -235,6 +235,8 @@ Each is a few minutes. Say a step's number if something is wrong.
   page, <https://claude.ai/artifact/96NaqjDekVRAgZgnrizngA>. Tap yes, kind of or no for
   each of ten loops, and say if the bass and drums are too much. Then pick the most
   comfortable of four versions of loops 04 and 05. Each tap is saved.
+- **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
+  new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and
   relaxes, in about 15% of the loops that may have it. The first question is
   if it still feels natural after some minutes. The five-minute clip is in item

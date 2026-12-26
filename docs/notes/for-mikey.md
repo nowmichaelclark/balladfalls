@@ -227,9 +227,6 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **The buzz, without Bluetooth** (item 153, 2026-12-26; this one is waited for): on
-  <https://claude.ai/artifact/Q1paRK9fXiL2zomVn3kkZw>, play "Worst case 2", version D, on
-  wired headphones or a speaker. Is the buzz still there?
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and

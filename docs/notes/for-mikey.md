@@ -227,9 +227,9 @@ Each is a few minutes. Say a step's number if something is wrong.
 
 ## For your ears, when you like (nothing waits on it)
 
-- **Four kinds of sparkle** (item 153, 2026-12-26; this one is waited for): the page
-  <https://claude.ai/artifact/7d6Rym4SSAfJ3QtjgVw43Z>. Loops 04 and 09, three minutes. Tap
-  every version where you hear the blown speaker, then the one that you like best.
+- **Keep the sparkle, lose the buzz** (item 153, 2026-12-26; this one is waited for): the
+  page <https://claude.ai/artifact/4McEoSjzot68PVMYKf2rEw>. Loops 04 and 09, three minutes.
+  Tap every version where you hear the blown speaker, then the one that you like best.
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and

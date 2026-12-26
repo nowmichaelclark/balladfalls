@@ -26,8 +26,8 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 
 ## Next session (`/cycle`)
 
-- **Mikey's ears chose the new recipes** (item 148, 2026-12-26). The buzz of item 153
-  is his headphones. The **next session is `/birdseye`:** it writes item 149.
+- **Mikey's ears chose the new recipes** (item 148, 2026-12-26). Item 153 is done: the
+  buzz was a hair in his headphones. The **next session is `/birdseye`:** it writes item 149.
   Its weighted mixes need one short listen to the plain form first (item 152).
 - **The ears are on hold** (Mikey, 2026-12-25): "we have plenty of sounds".
   Do not start items 143 to 145 until he asks.
@@ -51,7 +51,6 @@ each item is below. The types are the skills in `.claude/skills/`
 
 | # | Item | Type | Model, effort | Status |
 |---|---|---|---|---|
-| 153 | The low end is overwhelming in some loops | Fix | Opus 5.6, medium | the clips were too loud (fixed); the buzz is his headphones |
 | 149 | Moods: the winning recipe form in the core | Build | Opus 5.6, high | next: Bird's-eye writes it |
 | 150 | Moods: the other 78 words, family by family | Research, then Tune | Opus 5.6, high | after 149; about five sessions |
 | 151 | Moods: the app shows the words of a loop honestly | Build | Opus 5.6, medium | after 149 |
@@ -60,85 +59,6 @@ each item is below. The types are the skills in `.claude/skills/`
 | 143 to 145 | Ears: the last 34 albums, then the last synthesis | Research | Sonnet 5.6, medium | on hold (Mikey, 2026-12-25) |
 | 107 | `APP_LINK` to the F-Droid listing | Build | any, low | waits for F-Droid (about end of February 2027) |
 | 37 | Word albums on `/rank` | Build | not yet written | on hold |
-
-## 153. The low end is overwhelming in some loops
-
-Mikey, 2026-12-25, about item 148's clips 04 and 05: "like listening to a
-subwoofer that's way too loud". Two complaints are little data.
-
-- **Measured:** the clips' `dlrender` command had no `--ahead`, so their level was a
-  guess from the notes. 04 played at -15.9 LUFS and 05 at -16.7. The other eight were
-  at -17.4 or less. At the level that the app gives them, both play at -17.4.
-- **In the corpus** (20261009, 60 loops), a plain render is 0.8 dB or more over the
-  target in 6 loops, 2.4 dB at most. With `--ahead`, in none.
-- **No low-end figure singles out the two clips.** At one level, 08 and 10 have harder low
-  hits. In 04 and 05 the kick lands with a low bass note, so extra level is heard there.
-- **Done:** `clips.mjs`, `fidelity.mjs` and `mixreview.mjs` render with `--ahead`.
-- **Mikey's answers at the app's level** (2026-12-26): a bit too much in 01, 04, 05 and
-  09, fine in the other six, way too much in none. For 05 he picked the app's level as
-  it is, over less drums and bass, but "it was also hard for me to tell".
-- **A new clue, a buzz:** 09's bass dies away "like it's being played through a busted
-  speaker". All four versions of 04 sound "tinny" and "blown out", so a lower level does
-  not cure it. The cause is open. In 09, neither the saturator nor the limiter makes it.
-- **He heard it in two mixed tracks too** (item 152's 01 and 05), on headphones.
-- **A real fault, but not this one:** a plucked bass lets go after 0.3 s, and its soft
-  harmonics hold for the whole note. Draft PR #136 ends them with the pluck. In 04 and
-  09 he still hears the blown speaker with it.
-- **Ruled out by his ears** in 04 and 09 (2026-12-26, blind, one thing off at a time):
-  the saturator, the reverb with the echo, the wow and flutter, and the compressor with
-  the limiter. With no bass, 04 is clean or nearly, and 09 is less bad but not clean.
-- **Ruled out by measuring:** the cut notes (`steal`) are 28 dB or more under the mix in
-  04 and 09, and the bass is not more exposed there than in loops that he called fine.
-- **In mixed 01 and 05** he heard it on the first page. In 20 s of each he heard none in
-  01, and in 05 "I barely hear it".
-- **Each instrument alone** (2026-12-26): in 04 none has it, only the whole loop, at 3.8
-  and 12.3 s of the clip (loop time 22 s more). In 09 the whole loop has it, at 8, 15.3
-  and 19.1 s (24 s more), and the chords "a very very small slight" bit. His guess: how
-  the parts "resonate together".
-- **It needs the sparkles** (2026-12-26, blind, two instruments at a time): he hears it in
-  the whole loop, and in 09 with chords and sparkles and no bass. He does not hear it in
-  04's bass and drums, in either loop's bass and chords, or in the whole loop 10 dB lower.
-  Of the first ten loops, only 04 and 09 have the `bell` texture. His five marks come 0.2 to
-  1.1 s after one of its notes. "I'm almost certain it's how these things are interacting".
-- **The app does not distort there:** what the bell and the rest make only together is 25 dB
-  or more under the bell. The bell is nearly a pure sine (FM index 300 Hz at velocity 0.2),
-  at 830 to 1480 Hz, and holds nearly all the power from 800 to 1700 Hz. The buzz may be
-  made in the headphone or the ear [unverified].
-- **Four kinds of sparkle** (2026-12-26, blind): an octave lower is clean in both loops. In
-  04, 8 dB softer and a quarter of the length are clean too, and he likes softer best. In 09
-  he hears it in today's, softer and shorter. There he likes today's best, "just wish it
-  didn't sound distorted". His marks in 09 all follow its two highest notes, F#6 and E6.
-- **Three gentler fixes** (2026-12-26, blind): he hears it only in today's app, in both
-  loops. Clean: only notes from C6 up an octave lower; every note an octave lower with a
-  quiet copy at today's pitch; today's pitch with a third harmonic (FM ratio 2, 16 dB
-  under). But he likes today's best in both: "I just want it without the distortion".
-- **His idea, the worst case:** "a loop with what the core is able to make" that distorts
-  throughout, "and we tune for that edge case". From 550 loops with the `bells` texture:
-  seed 2855531160 (`playful,voice.texture=bells`) and 3319643059 (`voice.texture=bells`).
-  The high bell stands 15 dB clear of the rest 73% and 70% of the time (04: 35%, 09: 43%).
-- **The worst case breaks the tone fixes** (2026-12-26, blind): in 2855531160 he hears it in
-  today's app, with the third harmonic, and with a copy an octave below. With the weak
-  third harmonic there is "a little bit", and he likes that best. In 3319643059 he hears it
-  in all four. So the tone of the bell is not the cure.
-- **The pages are clean:** what their MP3s add is 60 dB or more under the loop.
-- **Taken apart** (2026-12-26, Bluetooth headphones): he hears it in both whole loops, and in
-  3319643059 without the bell too. So the bell is not the root. The bell alone is clean, and
-  so is the bell in one ear with the rest in the other, in both loops.
-- **What predicts his answers** (73 clips, 36 pairs in one loop where he heard it in one and
-  not in the other): a model of a straining earbud, `x + 0.15x^2 - 0.3x^3` against a masking
-  curve, picks the right one 89% of the time. Loudness alone picks 81%. Simulated Bluetooth
-  codecs pick 39 to 83%. But that model works on each ear alone, so it does not explain why
-  the split is clean. The split is also 3 dB quieter in all.
-- **It is his headphones, not the app** (2026-12-26): he heard the buzz on Koss KPH30i
-  Wireless. On earbuds the same page has "no distortion anywhere". One side may be at fault:
-  the split put only the bell in the right ear, and it was clean [unverified].
-- **So no change goes in for the buzz.** Do not tune the bell texture for it. Listening
-  answers about distortion need a second pair. Draft PR #136 (the pluck) is not needed for
-  the buzz.
-- **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
-  render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
-  down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB
-  (2026-10-29) adds about 0.6 dB, so it can stay.
 
 ## 149. Moods: the winning recipe form in the core
 
@@ -155,6 +75,12 @@ the branch `lab/148-mood-ways`):
   yes to one, kind of to one, and no to three (2026-12-26).
 - **Today's recipe format cannot hold a way.** As strong leans, a way comes through
   whole in 17% of loops. As a request, it always does, and `main` already plays it.
+- **The low end belongs to the word** (Mikey, 2026-12-26): "it was too much bass for those
+  particular tracks and the mood words that were tied to them. Not saying the app itself
+  has too much". A bit too much: happy 2 of 2 clips, merry 1 of 2, peaceful 1 of 2. Fine:
+  glacial and adventurous, 4 of 4. So test a lighter low end in the ways of happy, merry
+  and peaceful, and leave the app's bass level alone. A lower bass alone can fail: the
+  loop's level makes up for it, and in clip 01 the sound below 160 Hz then goes up.
 - **A mix with no weights: one word a loop,** in turns. A loop carries about one word,
   even when 3, 5 or 8 are picked.
 
@@ -207,7 +133,7 @@ the shares of a mix sound true". The branch is `lab/152-mixed-moods`.
   strongest word, he named the right one in one new track, and he could not tell in the
   other three (one of them had equal shares). Today he named a wrong one in two of the
   three uneven mixes. One piece: yes in two new tracks and kind of in two, never no.
-  Today's four were all yes. He heard distortion in two of the new tracks (item 153).
+  Today's four were all yes. He heard distortion in two of the new tracks (a hair in his headphones).
 - **So item 149 gets shares of time for weighted mixes.** The page had only the form with
   the choice, whose ruler is 360 MB. So the plain form needs a short listen first. Then
   this item leaves.

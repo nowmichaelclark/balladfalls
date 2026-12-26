@@ -88,6 +88,8 @@ subwoofer that's way too loud". Two complaints are little data.
 - **A suspect in 09:** the only `sub` bass of the ten, a sawtooth with far more high
   overtones. `bass.SUB_SOFT=1` takes them out. It touches about 18 loops in 100.
 - **Not the cause:** 09's low bell, 04's long kick, the bass's reverb (30 dB under it).
+  Nor the page's compressed clips (no clipping; the codec's error is about the same in
+  10) or the amount of bass at 30 to 80 Hz (04 and 10 hold the same).
   Nothing odd was found in 01.
 - **Next:** Mikey hears 04, 05 and 09 with and without. What he picks goes in the app.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the

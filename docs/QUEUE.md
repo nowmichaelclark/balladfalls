@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: one instrument at a time | the same headphones | 4 minutes | item 153 |
+| A listening page: two instruments at a time | the same headphones, the same volume | 3 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -92,8 +92,16 @@ subwoofer that's way too loud". Two complaints are little data.
   04 and 09, and the bass is not more exposed there than in loops that he called fine.
 - **In mixed 01 and 05** he heard it on the first page. In 20 s of each he heard none in
   01, and in 05 "I barely hear it".
-- **Next:** his answers on the page with each instrument alone
-  (`docs/notes/for-mikey.md`). He hears a change before it merges.
+- **Each instrument alone** (2026-12-26): in 04 none has it, only the whole loop, at 3.8
+  and 12.3 s of the clip (loop time 22 s more). In 09 the whole loop has it, at 8, 15.3
+  and 19.1 s (24 s more), and the chords "a very very small slight" bit. His guess: how
+  the parts "resonate together".
+- **At his marks:** in 04, a long tuned kick (71 to 74 Hz) and the bass (69 Hz) start
+  together 0.5 s before each. In 09, the low bell's 5.5 s rings overlap, up to four.
+  But `tunedKick=short`, `subDuck=on` and no bell change the low band by about 1 dB or
+  less, or make it louder. Neither is proven.
+- **Next:** his answers on the page with two instruments at a time, and the whole loop
+  10 dB lower (does the headphone strain?). He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: the worst case | the same headphones, the same volume | 3 minutes | item 153 |
+| A listening page: where is the buzz made? | the same headphones, then others | 5 minutes | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -117,8 +117,14 @@ subwoofer that's way too loud". Two complaints are little data.
   throughout, "and we tune for that edge case". From 550 loops with the `bells` texture:
   seed 2855531160 (`playful,voice.texture=bells`) and 3319643059 (`voice.texture=bells`).
   The high bell stands 15 dB clear of the rest 73% and 70% of the time (04: 35%, 09: 43%).
-- **Next:** his answers on that page: today; the third harmonic; the same but 7 to 8 dB
-  weaker; today with a soft copy an octave below. He hears a change before it merges.
+- **The worst case breaks the tone fixes** (2026-12-26, blind): in 2855531160 he hears it in
+  today's app, with the third harmonic, and with a copy an octave below. With the weak
+  third harmonic there is "a little bit", and he likes that best. In 3319643059 he hears it
+  in all four. So the tone of the bell is not the cure.
+- **The pages are clean:** what their MP3s add is 60 dB or more under the loop.
+- **Next:** his answers on the page with the bell in one ear and the rest in the other, and
+  each part alone. If the split is clean, the buzz is made in each earbud. No tone change
+  goes in before that. He hears a change before it merges.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

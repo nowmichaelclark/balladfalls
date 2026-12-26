@@ -113,7 +113,7 @@ dials it needs.
 ## Decided (Mikey, 2026-12-25)
 
 The aim: "getting what a human selects when they select various mood words", for
-listeners, developers and Claude. The work is queue items 147 to 151.
+listeners, developers and Claude. The work is queue items 149 to 155.
 
 - **A word has many ways to sound.** "There isn't one particular thing that makes
   a track glacial and two tracks can sound completely different from each other in
@@ -128,6 +128,7 @@ listeners, developers and Claude. The work is queue items 147 to 151.
   bring him little to hear.
 - **A mix must sound like its shares.** "Does a track that is 20% mood X, 30% mood Y
   and 50% mood Z actually sound like that? If not let's run lots of tests and tweaks
-  and iterate again and again until we get it very good." This is queue item 152.
+  and iterate again and again until we get it very good." The lab was item 152, and
+  the build is item 154.
 - **Several ways for each word: yes** (item 148, 2026-12-26). Ten blind loops, two for
   each of five words. Yes to all five of the new kind, and to one of today's five.

@@ -40,7 +40,7 @@ on next to the core track, in separate PRs. App-track sessions stay out of
 | On your Moto, steps 1 to 14 | the Moto | a few minutes each | nothing |
 | On your tablet and in your browsers | the tablet, a friend's Pixel, Discord | a few minutes each | nothing |
 | On a computer | DuckDuckGo or Chrome, a keyboard | five minutes | nothing |
-| A listening page: where is the buzz made? | the same headphones, then others | 5 minutes | item 153 |
+| The buzz, without Bluetooth | the phone's own speaker, or wired headphones | 1 minute | item 153 |
 | For your eyes and ears, and small calls | any device, headphones | when you like | nothing |
 | The old address | the phone with the old app | once | nothing |
 
@@ -122,9 +122,17 @@ subwoofer that's way too loud". Two complaints are little data.
   third harmonic there is "a little bit", and he likes that best. In 3319643059 he hears it
   in all four. So the tone of the bell is not the cure.
 - **The pages are clean:** what their MP3s add is 60 dB or more under the loop.
-- **Next:** his answers on the page with the bell in one ear and the rest in the other, and
-  each part alone. If the split is clean, the buzz is made in each earbud. No tone change
-  goes in before that. He hears a change before it merges.
+- **Taken apart** (2026-12-26, Bluetooth headphones): he hears it in both whole loops, and in
+  3319643059 without the bell too. So the bell is not the root. The bell alone is clean, and
+  so is the bell in one ear with the rest in the other, in both loops.
+- **What predicts his answers** (73 clips, 36 pairs in one loop where he heard it in one and
+  not in the other): a model of a straining earbud, `x + 0.15x^2 - 0.3x^3` against a masking
+  curve, picks the right one 89% of the time. Loudness alone picks 81%. Simulated Bluetooth
+  codecs pick 39 to 83%. But that model works on each ear alone, so it does not explain why
+  the split is clean. The split is also 3 dB quieter in all.
+- **Next:** he plays 3319643059's whole loop on the same page without Bluetooth. If it is
+  clean, the headphones or their link make it, and the choice is how much the app gives way
+  for such headphones. If not, look at the loop again. No change goes in before that.
 - **If the kick is the cause:** one fixed kick cut a loop, set from the low end that the
   render ahead measures (20 s predict 44 s within 0.2 dB). In a sketch, the kick 4 dB
   down took the low hits down 1.2 dB in 04 and 1.5 dB in 05. The bass's +3 dB

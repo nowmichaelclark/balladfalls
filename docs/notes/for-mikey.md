@@ -231,10 +231,6 @@ Each is a few minutes. Say a step's number if something is wrong.
   <https://claude.ai/artifact/6vziW22dAYeGzGyq9DDbqX>. Eight tracks, about 15
   minutes. Each was made from the two or three words on its card. Tap the strongest
   word, the words that you hear, and if it feels like one piece. Notes are welcome.
-- **Does it sound like the word?** (items 148 and 153, 2026-12-25): the listening
-  page, <https://claude.ai/artifact/96NaqjDekVRAgZgnrizngA>. Tap yes, kind of or no for
-  each of ten loops, and say if the bass and drums are too much. Then pick the most
-  comfortable of four versions of loops 04 and 05. Each tap is saved.
 - **Next** (K5, v246): change a vibe, wait ten seconds, press Next. Does the
   new loop start as loud as the one before?
 - **breathTempo** (item 146, in the app since v245): the tempo leans in and

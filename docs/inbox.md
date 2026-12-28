@@ -42,3 +42,4 @@ Broken Friends' `plan/inbox.md`.
 - The long pieces' table job judges only the step check piece by piece (Hygiene 2026-12-25, from #114). The other checks are a count: one fixed piece and one newly broken one stay green.
 - A removed style, mode, voice, journey, choice or setting would make the page refuse a saved record (`docs/notes/105e-page.md`, point 2, open). Nothing queues it. It matters only when a member is removed.
 - swellBass is drawn before the pedal (#115), so a loop whose own bass has only short notes cannot draw it, even with long pedal notes. Nobody asked for it.
+- Radar 2026-12-28: Rust 1.101.0 is out (2026-12-24). It stabilizes a per-function `#[optimize]` attribute and adds Cargo `build.profile` (https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/). Why it matters: `#[optimize(speed)]` on the hot voice loops could help the lite build, but only a measured wasm test can say. The notes name no wasm32 change. [unverified]
